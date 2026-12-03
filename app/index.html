@@ -49,29 +49,17 @@
 
       <!-- MERCADO -->
       <section class="view" id="v-market">
-        <div class="sh"><h1 data-t="nav.market"></h1><span class="note" data-t="mkt.hint"></span></div>
-        <div class="profiles">
-          <div class="chips" id="profChips" role="group"></div>
-          <div class="chips">
-            <button class="btn sm" id="profNew" type="button">＋ <span data-t="mkt.new"></span></button>
-            <button class="btn sm" id="profEdit" type="button" data-t="mkt.edit"></button>
-            <button class="btn sm danger" id="profDel" type="button" data-t="mkt.del"></button>
-          </div>
-        </div>
-        <div class="card editor" id="editor" hidden>
-          <div class="field"><label for="profName" data-t="mkt.name"></label><input type="text" id="profName" maxlength="30"></div>
-          <div class="cats" id="profCats"></div>
-          <div class="row"><button class="btn pri" id="profSave" type="button" data-t="mkt.save"></button><button class="btn" id="profCancel" type="button" data-t="mkt.cancel"></button><span class="note" id="profMsg"></span></div>
-        </div>
+        <div class="co-bar"><button class="co-back" id="coBack" type="button"><span aria-hidden="true">‹</span> <span data-t="co.back"></span></button><button class="btn sm" id="coFollow" type="button"></button></div>
+        <div class="co-head"><span class="sym-tile co-tile tick" id="coTile"></span><div class="stack0"><h1 id="coName"></h1><span class="note" id="coSub"></span></div></div>
         <div class="term">
           <div class="card chartcard">
             <div class="chead">
               <div class="stack0">
-                <span class="small muted" id="cName"></span>
+                <span class="small muted" id="cName" hidden></span>
                 <div class="pxrow"><span class="px" id="cPx"></span><span id="cChg"></span></div>
                 <span class="small muted" id="cRange"></span>
               </div>
-              <div class="seg" id="modeSeg" role="group"><button type="button" data-m="one" data-t="mkt.price"></button><button type="button" data-m="cmp" data-t="mkt.compare"></button></div>
+              <div class="seg" id="modeSeg" role="group" hidden><button type="button" data-m="one" data-t="mkt.price"></button><button type="button" data-m="cmp" data-t="mkt.compare"></button></div>
             </div>
             <div class="period">
               <div class="seg" id="rangeSeg" role="group"></div>
@@ -88,8 +76,16 @@
             </div>
             <div class="links" id="cLinks"></div>
           </div>
-          <div class="card watch"><div class="wh"><span class="lbl" id="watchTitle"></span><span class="small muted" data-t="mkt.day"></span></div><div id="watch"></div></div>
+          <div class="co-body" id="coBody"></div>
         </div>
+        <div class="ad-slot" data-ad></div>
+      </section>
+
+      <!-- BUSCAR -->
+      <section class="view" id="v-search">
+        <div class="sh"><h1 data-t="nav.search"></h1><span class="note" data-t="srch.sub"></span></div>
+        <div class="srch"><svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" id="sq" data-tp="srch.ph" autocomplete="off"></div>
+        <div id="srBody"></div>
         <div class="ad-slot" data-ad></div>
       </section>
 
@@ -341,6 +337,8 @@
 <script src="i18n2.js"></script>
 <script src="lecciones.js"></script>
 <script src="importar.js"></script>
+<script src="empresa.js"></script>
+<script src="tour.js"></script>
 <script src="app.js"></script>
 <script src="bienvenida.js"></script>
 <script src="cuenta.js"></script>
