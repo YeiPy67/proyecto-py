@@ -40,8 +40,14 @@ const INFO={VOO:["Vanguard S&P 500","funds"],QQQ:["Invesco QQQ (Nasdaq 100)","fu
   ANT:["Anthropic","ai"],NVDA:["Nvidia","ai"],AMD:["AMD","ai"],AVGO:["Broadcom","ai"],TSM:["TSMC","ai"],ASML:["ASML","ai"],PLTR:["Palantir","ai"],
   GOOGL:["Alphabet","tech"],META:["Meta Platforms","tech"],AAPL:["Apple","tech"],MSFT:["Microsoft","tech"],AMZN:["Amazon","tech"],TSLA:["Tesla","tech"],NFLX:["Netflix","tech"],
   JPM:["JPMorgan","fin"],V:["Visa","fin"],KO:["Coca-Cola","fin"],MELI:["MercadoLibre","latam"],NU:["Nu Holdings","latam"],EC:["Ecopetrol","latam"],CIB:["Bancolombia","latam"],
-  "BTC-USD":["Bitcoin","crypto"],"ETH-USD":["Ethereum","crypto"],"SOL-USD":["Solana","crypto"]};
-const LAB={"^VIX":"VIX","BZ=F":"Brent","BTC-USD":"BTC","ETH-USD":"ETH","SOL-USD":"SOL"};
+  "BTC-USD":["Bitcoin","crypto"],"ETH-USD":["Ethereum","crypto"],"SOL-USD":["Solana","crypto"],
+  SPY:["SPDR S&P 500","funds"],IVV:["iShares Core S&P 500","funds"],VTI:["Vanguard Total Stock Market","funds"],VEA:["Vanguard Developed Markets","funds"],VWO:["Vanguard Emerging Markets","funds"],IWM:["iShares Russell 2000","funds"],DIA:["SPDR Dow Jones","funds"],ARKK:["ARK Innovation","funds"],IBIT:["iShares Bitcoin Trust","funds"],
+  ORCL:["Oracle","tech"],CRM:["Salesforce","tech"],ADBE:["Adobe","tech"],INTC:["Intel","ai"],UBER:["Uber","tech"],ABNB:["Airbnb","tech"],SHOP:["Shopify","tech"],SPOT:["Spotify","tech"],PYPL:["PayPal","tech"],BABA:["Alibaba","tech"],COIN:["Coinbase","crypto"],HOOD:["Robinhood","fin"],MSTR:["Strategy (MicroStrategy)","crypto"],
+  "BRK-B":["Berkshire Hathaway","fin"],MA:["Mastercard","fin"],BAC:["Bank of America","fin"],GS:["Goldman Sachs","fin"],
+  WMT:["Walmart","fin"],COST:["Costco","fin"],MCD:["McDonald’s","fin"],PEP:["PepsiCo","fin"],PG:["Procter & Gamble","fin"],JNJ:["Johnson & Johnson","fin"],LLY:["Eli Lilly","fin"],UNH:["UnitedHealth","fin"],DIS:["Disney","fin"],NKE:["Nike","fin"],SBUX:["Starbucks","fin"],BA:["Boeing","fin"],XOM:["ExxonMobil","fin"],CVX:["Chevron","fin"],
+  PBR:["Petrobras","latam"],VALE:["Vale","latam"],ITUB:["Itaú Unibanco","latam"],GGAL:["Grupo Galicia","latam"],YPF:["YPF","latam"],
+  "XRP-USD":["XRP","crypto"],"DOGE-USD":["Dogecoin","crypto"],"ADA-USD":["Cardano","crypto"],"BNB-USD":["BNB","crypto"]};
+const LAB={"^VIX":"VIX","BZ=F":"Brent","BTC-USD":"BTC","ETH-USD":"ETH","SOL-USD":"SOL","XRP-USD":"XRP","DOGE-USD":"DOGE","ADA-USD":"ADA","BNB-USD":"BNB","BRK-B":"BRK.B"};
 let D,NEWS,AN,BR,EV,ALL=[],END=0;
 const lab=s=>LAB[s]||s;
 const nm=s=>(INFO[s]||[D?.precios[s]?.nombre||s])[0];
@@ -67,10 +73,12 @@ const PRESETS=[
   {id:"mine",k:"pf.mine",syms:()=>{const s=[...new Set(holdings.map(b=>b.s))];return s.length?s:["VOO","NVDA","GOOGL","ANT"]}},
   {id:"thermo",k:"pf.thermo",syms:()=>["VOO","QQQ","^VIX","GLD","BZ=F","BTC-USD"]},
   {id:"bigtech",k:"pf.bigtech",syms:()=>["AAPL","MSFT","GOOGL","AMZN","META","NVDA","TSLA","NFLX"]},
-  {id:"ai",k:"pf.ai",syms:()=>["NVDA","AMD","AVGO","TSM","ASML","ANT","PLTR"]},
-  {id:"funds",k:"pf.funds",syms:()=>["VOO","QQQ","VT","SCHD","GLD"]},
-  {id:"latam",k:"pf.latam",syms:()=>["MELI","NU","EC","CIB"]},
-  {id:"crypto",k:"pf.crypto",syms:()=>["BTC-USD","ETH-USD","SOL-USD"]}
+  {id:"ai",k:"pf.ai",syms:()=>["NVDA","AMD","AVGO","TSM","ASML","INTC","ANT","PLTR"]},
+  {id:"funds",k:"pf.funds",syms:()=>["VOO","SPY","IVV","VTI","QQQ","VT","VEA","VWO","IWM","DIA","SCHD","ARKK","IBIT","GLD"]},
+  {id:"tech",k:"cat.tech",syms:()=>["NFLX","ORCL","CRM","ADBE","UBER","ABNB","SHOP","SPOT","PYPL","BABA","HOOD"]},
+  {id:"fin",k:"cat.fin",syms:()=>["BRK-B","JPM","V","MA","BAC","GS","KO","PEP","WMT","COST","MCD","PG","JNJ","LLY","UNH","DIS","NKE","SBUX","BA","XOM","CVX"]},
+  {id:"latam",k:"pf.latam",syms:()=>["MELI","NU","EC","CIB","PBR","VALE","ITUB","GGAL","YPF"]},
+  {id:"crypto",k:"pf.crypto",syms:()=>["BTC-USD","ETH-USD","SOL-USD","XRP-USD","BNB-USD","DOGE-USD","ADA-USD","IBIT","COIN","MSTR"]}
 ];
 let profId=store.get("prof","mine");
 const profiles=()=>[...PRESETS.map(p=>({id:p.id,name:t(p.k),syms:p.syms()})),...custom.map(c=>({id:c.id,name:c.name,syms:c.syms,mine:true}))];
@@ -183,9 +191,10 @@ function assetSheet(sym){location.hash="#market?"+encodeURIComponent(sym)}
 /* ---------- Navegación ---------- */
 const NI={home:'<svg viewBox="0 0 24 24" class="ico"><path d="M3.5 10.5 12 3.5l8.5 7V20a1 1 0 0 1-1 1H15v-6H9v6H4.5a1 1 0 0 1-1-1z"/></svg>',
  news:'<svg viewBox="0 0 24 24" class="ico"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h10A1.5 1.5 0 0 1 17 5.5V19a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2zM17 9h2.5a.5.5 0 0 1 .5.5V19a2 2 0 0 1-2 2M7.5 8h6M7.5 12h6M7.5 16h4"/></svg>',
+ what:'<svg viewBox="0 0 24 24" class="ico"><path d="M3.5 20.5h17M5 16l4.5-4.5 3.5 3 6.5-7"/><path d="M15 7h4.5v4.5"/></svg>',
  search:'<svg viewBox="0 0 24 24" class="ico"><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5 16 16"/></svg>',
  more:'<svg viewBox="0 0 24 24" class="ico"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg>'};
-const NAV=[["home",NI.home,"nav.home"],["news",NI.news,"nav.news"],["search",NI.search,"nav.search"],["more",NI.more,"nav.more"]];
+const NAV=[["home",NI.home,"nav.home"],["news",NI.news,"nav.news"],["what",NI.what,"nav.what"],["search",NI.search,"nav.search"],["more",NI.more,"nav.more"]];
 const navItems=()=>NAV;
 /* Más, ordenado en grupos: tu dinero · entender · la app */
 const MORE_GROUPS=[["more.money",[["portfolio","◔","nav.portfolio","more.portfolio"],["sim","∫","nav.sim","more.sim"],["steps","∑","nav.steps","more.steps"]]],
@@ -215,7 +224,7 @@ function route(){const hs=(location.hash||"#home").slice(1).split("?");VIEW=hs[0
 function moveInd(){const tb=$("tabs"),a=tb.querySelector("a.on"),ind=tb.querySelector(".ind");if(!a||!ind)return;ind.style.width=(a.offsetWidth-12)+"px";ind.style.transform=`translateX(${a.offsetLeft+6}px)`}
 addEventListener("resize",()=>moveInd());
 addEventListener("hashchange",route);
-function render(){({home:rHome,market:rMarket,search:rSearch,portfolio:rPortfolio,news:rNews,sim:rSim,analysis:rAnalysis,learn:rLearn,dates:rDates,steps:rSteps,premium:rPremium,settings:rSettings,more:()=>{}})[VIEW]?.();fillAds()}
+function render(){({home:rHome,market:rMarket,search:rSearch,what:rWhat,portfolio:rPortfolio,news:rNews,sim:rSim,analysis:rAnalysis,learn:rLearn,dates:rDates,steps:rSteps,premium:rPremium,settings:rSettings,more:()=>{}})[VIEW]?.();fillAds()}
 
 
 /* ---------- Encabezado ---------- */

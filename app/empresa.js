@@ -80,6 +80,7 @@ function verifyBox(n){const q=encodeURIComponent(n.t.replace(/\s+-\s+.*$/,"").sl
   const L=[["ver.others",`https://news.google.com/search?q=${q}&hl=${hl}`,"Google News"],["ver.agency",`https://www.reuters.com/site-search/?query=${q}`,"Reuters"],["ver.agency",`https://apnews.com/search?q=${q}`,"AP"]];
   if(k&&!/USD$|^\^|=F$/.test(k))L.push(["ver.company",`https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=${encodeURIComponent(k)}&type=8-K&owner=include&count=20`,"SEC"]);
   const ul=el("div",{class:"ver-list"});L.forEach(([k2,u,src])=>{const a=el("a",{class:"ver-i",href:u,target:"_blank",rel:"noopener"});a.append(el("span",{},t(k2)),el("b",{},src+" ↗"));ul.append(a)});
+  if(k&&D.precios[k]){const w=el("a",{class:"btn big-btn sm-from-news",href:"#what?"+encodeURIComponent(k)},"∫ "+t("sm.fromNews"));w.onclick=()=>document.querySelector(".sheet-wrap .ob.x")?.click();b.prepend(w)}
   if(k&&D.precios[k]){const a=el("a",{class:"ver-i",href:"#market?"+encodeURIComponent(k)});a.append(el("span",{},t("ver.price")),el("b",{},lab(k)+" ›"));a.onclick=()=>document.querySelector(".sheet-wrap .ob.x")?.click();ul.append(a)}
   b.append(ul);return b}
 
@@ -129,7 +130,7 @@ function coRender(s){const p=D.precios[s],own=ownQty(s);
       [1,5,10,20].forEach(y=>{const d=END-y*365.25*864e5;if(d<first)return;const v=amt*now/valAt(sr,d),gn=(v/amt-1)*100,row=el("div",{class:"wi-r"});
         row.append(el("span",{},t("co.ago",{n:y,u:t(y===1?"co.yr1":"co.yrs")})),el("b",{"data-roll":""},money(v)),el("span",{class:"chg "+(gn>=0?"up":"dn")},pctf(gn)));ul.append(row)});
       if(!ul.children.length)return c.remove();c.append(ul,el("p",{class:"note"},t("co.whatIfNote")));
-      const a=el("a",{class:"btn sm",href:"#sim"},t("co.tryOther")+" ›");a.onclick=()=>{try{const st=store.get("tm2",{});st.s=s;store.set("tm2",st)}catch(e){}};c.append(a);rollIn(c)};
+      const a=el("a",{class:"btn sm pri",href:"#what?"+encodeURIComponent(s)},t("sm.open")+" ›");c.append(a);rollIn(c)};
     draw();if(!HIST)loadHist().then(h=>h&&VIEW==="market"&&sel===s&&draw())}
   // Para comprobar
   {const c=el("section",{class:"card pad co-links"});c.append(el("h3",{},t("co.check")));const L=el("div",{class:"links"});linksFor(s).forEach(([tx,u])=>L.append(el("a",{class:"pill",href:u,target:"_blank",rel:"noopener"},tx+" ↗")));c.append(L);body.append(c)}
@@ -168,8 +169,12 @@ Object.assign(TXT,{
 "wel.pick":["¿Qué empresas te interesan?","Which companies interest you?","Quais empresas te interessam?","Quelles entreprises vous intéressent ?","Welche Unternehmen interessieren Sie?"],
 "wel.pickSub":["Verás su precio y sus noticias en Inicio. Puedes cambiarlas cuando quieras.","You’ll see their price and news on Home. You can change them anytime.","Você verá o preço e as notícias no Início. Pode mudar quando quiser.","Vous verrez leur cours et leurs actualités sur l’accueil. Modifiable à tout moment.","Sie sehen Kurs und News auf Start. Jederzeit änderbar."],
 "wel.startLearn":["Seguir","Continue","Continuar","Continuer","Weiter"],
-"wel.vidSub":["37 segundos. Cinco amigos, veinte años y una lección que vale oro.","37 seconds. Five friends, twenty years and a golden lesson.","37 segundos. Cinco amigos, vinte anos e uma lição de ouro.","37 secondes. Cinq amis, vingt ans et une leçon en or.","37 Sekunden. Fünf Freunde, zwanzig Jahre und eine goldene Lektion."],
+"wel.vidSub":["1 minuto. Cinco amigos, veinte años y una lección que vale oro.","1 minute. Five friends, twenty years and a golden lesson.","1 minuto. Cinco amigos, vinte anos e uma lição de ouro.","1 minute. Cinq amis, vingt ans et une leçon en or.","1 Minute. Fünf Freunde, zwanzig Jahre und eine goldene Lektion."],
 "vid.card":["Cinco amigos, veinte años","Five friends, twenty years","Cinco amigos, vinte anos","Cinq amis, vingt ans","Fünf Freunde, zwanzig Jahre"],
-"vid.cardSub":["El mismo dinero, cinco formas de invertirlo. ¿Quién gana? Video de 37 segundos.","Same money, five ways to invest it. Who wins? 37-second video.","O mesmo dinheiro, cinco jeitos de investir. Quem ganha? Vídeo de 37 segundos.","Le même argent, cinq façons de l’investir. Qui gagne ? Vidéo de 37 secondes.","Dasselbe Geld, fünf Wege es anzulegen. Wer gewinnt? 37-Sekunden-Video."]
+"vid.cardSub":["El mismo dinero, cinco formas de invertirlo. ¿Quién gana? Video de 1 minuto.","Same money, five ways to invest it. Who wins? 1-minute video.","O mesmo dinheiro, cinco jeitos de investir. Quem ganha? Vídeo de 1 minuto.","Le même argent, cinq façons de l’investir. Qui gagne ? Vidéo d’une minute.","Dasselbe Geld, fünf Wege es anzulegen. Wer gewinnt? 1-Minuten-Video."]
 });
 const inDays=n=>new Intl.RelativeTimeFormat(loc(),{numeric:"auto"}).format(Math.max(0,n),"day");
+Object.assign(TXT,{
+"imp.total":["Detecté {v} en total.","I found {v} in total.","Detectei {v} no total.","J’ai détecté {v} au total.","Erkannt: {v} insgesamt."],
+"imp.totalHint":["Si tu app dice otra cifra, falta algo: agrégalo con «＋ Agregar fila».","If your app shows a different amount, something is missing: add it with “＋ Add row”.","Se o seu app mostra outro valor, falta algo: adicione com “＋ Adicionar linha”.","Si votre app affiche un autre montant, il manque quelque chose : ajoutez-le avec « ＋ Ajouter une ligne ».","Zeigt Ihre App einen anderen Betrag, fehlt etwas: mit „＋ Zeile hinzufügen“ ergänzen."]
+});

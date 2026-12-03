@@ -23,6 +23,13 @@ SIMBOLOS = [
     "AMD", "AVGO", "TSM", "ASML", "PLTR",
     "JPM", "V", "KO", "MELI", "NU", "EC", "CIB",
     "BTC-USD", "ETH-USD", "SOL-USD",
+    # Ampliación v10: lo más común en apps como Hapi, eToro o Robinhood
+    "SPY", "IVV", "VTI", "VEA", "VWO", "IWM", "DIA", "ARKK", "IBIT",
+    "ORCL", "CRM", "ADBE", "INTC", "UBER", "ABNB", "SHOP", "SPOT", "PYPL", "BABA", "COIN", "HOOD", "MSTR",
+    "BRK-B", "MA", "BAC", "GS",
+    "WMT", "COST", "MCD", "PEP", "PG", "JNJ", "LLY", "UNH", "DIS", "NKE", "SBUX", "BA", "XOM", "CVX",
+    "PBR", "VALE", "ITUB", "GGAL", "YPF",
+    "XRP-USD", "DOGE-USD", "ADA-USD", "BNB-USD",
 ]
 # Monedas locales: cuántas unidades de esa moneda vale 1 USD.
 MONEDAS = {"EUR": "EUR=X", "GBP": "GBP=X", "MXN": "MXN=X", "BRL": "BRL=X", "COP": "COP=X",

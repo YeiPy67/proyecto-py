@@ -7,14 +7,20 @@ const PyParse=(()=>{
     ANT:["anthropic"],NVDA:["nvidia","nvda"],GOOGL:["alphabet","google","googl","goog"],META:["meta platforms","meta","facebook"],AAPL:["apple","aapl"],MSFT:["microsoft","msft"],AMZN:["amazon","amzn"],
     TSLA:["tesla","tsla"],NFLX:["netflix","nflx"],AMD:["advanced micro devices","amd"],AVGO:["broadcom","avgo"],TSM:["tsmc","taiwan semiconductor"],ASML:["asml"],PLTR:["palantir","pltr"],
     JPM:["jpmorgan","jp morgan","jpm"],V:["visa inc","visa"],KO:["coca-cola","coca cola","cocacola"],MELI:["mercadolibre","mercado libre","meli"],NU:["nubank","nu holdings"],EC:["ecopetrol"],CIB:["bancolombia"],
-    "BTC-USD":["bitcoin","btc"],"ETH-USD":["ethereum","ether","eth"],"SOL-USD":["solana"]};
-  const UPPER={ANT:"ANT",NU:"NU",EC:"EC",CIB:"CIB",KO:"KO",V:"V",VT:"VT",SOL:"SOL-USD",TSM:"TSM",GLD:"GLD",GOLD:"GLD"};
+    "BTC-USD":["bitcoin","btc","btcusd","btc-usd","xbt"],"ETH-USD":["ethereum","ether","eth","ethusd","eth-usd"],"SOL-USD":["solana","solusd"],
+    SPY:["spy","spdr s&p"],IVV:["ivv","ishares core s&p"],VTI:["vti","total stock market"],VEA:["vea","developed markets"],VWO:["vwo","emerging markets"],IWM:["iwm","russell 2000"],DIA:["dow jones industrial","spdr dow"],ARKK:["arkk","ark innovation"],IBIT:["ibit","ishares bitcoin"],
+    ORCL:["oracle","orcl"],CRM:["salesforce","crm"],ADBE:["adobe","adbe"],INTC:["intel","intc"],UBER:["uber"],ABNB:["airbnb","abnb"],SHOP:["shopify"],SPOT:["spotify"],PYPL:["paypal","pypl"],BABA:["alibaba","baba"],COIN:["coinbase"],HOOD:["robinhood markets"],MSTR:["microstrategy","mstr","strategy inc"],
+    "BRK-B":["berkshire","brk.b","brk-b","brk b"],MA:["mastercard"],BAC:["bank of america"],GS:["goldman sachs","goldman"],
+    WMT:["walmart","wmt"],COST:["costco"],MCD:["mcdonald's","mcdonalds","mcdonald"],PEP:["pepsico","pepsi"],PG:["procter & gamble","procter and gamble","procter"],JNJ:["johnson & johnson","johnson and johnson","jnj"],LLY:["eli lilly","lilly"],UNH:["unitedhealth","unh"],DIS:["disney","walt disney"],NKE:["nike","nke"],SBUX:["starbucks","sbux"],BA:["boeing"],XOM:["exxon","exxonmobil","xom"],CVX:["chevron","cvx"],
+    PBR:["petrobras"],VALE:["vale s.a","vale sa"],ITUB:["itau","itub"],GGAL:["galicia","ggal"],YPF:["ypf"],
+    "XRP-USD":["xrp","ripple"],"DOGE-USD":["dogecoin","doge"],"ADA-USD":["cardano"],"BNB-USD":["bnb","binance coin"]};
+  const UPPER={MA:"MA",BA:"BA",PG:"PG",GS:"GS",DIS:"DIS",COST:"COST",SHOP:"SHOP",SPOT:"SPOT",HOOD:"HOOD",COIN:"COIN",VALE:"VALE",ADA:"ADA-USD",DIA:"DIA",BAC:"BAC",CRM:"CRM",ANT:"ANT",NU:"NU",EC:"EC",CIB:"CIB",KO:"KO",V:"V",VT:"VT",SOL:"SOL-USD",TSM:"TSM",GLD:"GLD",GOLD:"GLD"};
   const APPS=["hapi","trii","etoro","interactive brokers","ibkr","robinhood","binance","nubank","bancolombia","lulo","revolut","degiro","trade republic","xtb","gbm","bitso","mercado pago","schwab","fidelity","webull","coinbase","kraken","tyba","flink"];
   const NICE={ibkr:"Interactive Brokers",gbm:"GBM",xtb:"XTB",etoro:"eToro"};
   const CONN=/\s(?:y|and|e|et|und|plus)\s|[;\n]|,\s/;
   const UNITS=/^\s*(acciones?|accion|shares?|stocks?|acoes|acao|actions?|aktien?|unidades?|units?|titulos?|participaciones|cuotas?|coins?|monedas?|tokens?|btc|eth|sol)\b/;
   const MONEY_AFTER=/^\s*(usd|us\$|u\$s|dolares?|dollars?|dolar|dollar|euros?|eur|reais|reales)\b/;
-  const MONEY_BEFORE=/(\$|usd|us\$|u\$s|€)\s*$/;
+  const MONEY_BEFORE=/(\$|(?<![\/a-z])usd|us\$|u\$s|€)[ \t]*$/;
   const PRICE_BEFORE=/(\ba|\bat|\bpor|@|precio( promedio)?|price|average|avg|costo|cost|preco( medio)?|prix|preis|kurs|compre a|bought at|cada una a)\s*(de\s*)?\$?\s*$/;
   const HALF=/\b(media|medio|half|meia|meio|demi|demie|halbe?)\s+(accion|acciones|share|acao|action|aktie|unidad|bitcoin|btc)/;
   const ONE=/\b(una|un|one|uma|um|une|eine?)\s+(accion|share|acao|action|aktie|unidad)\b/;
@@ -30,7 +36,7 @@ const PyParse=(()=>{
   function mentions(low,up){const out=[];
     for(const [s,al] of Object.entries(ALIAS))for(const a of al){let i=low.indexOf(a);while(i>=0){if(!isW(low[i-1])&&!isW(low[i+a.length]))out.push({i,end:i+a.length,s,len:a.length});i=low.indexOf(a,i+1)}}
     const re=/\b([A-Z]{1,5})\b/g;let m;while((m=re.exec(up))){const s=UPPER[m[1]];if(s)out.push({i:m.index,end:m.index+m[1].length,s,len:m[1].length})}
-    out.sort((a,b)=>a.i-b.i||b.len-a.len);const res=[];for(const x of out){const last=res.at(-1);if(last&&x.i<last.end)continue;if(last&&last.s===x.s&&x.i-last.end<40){last.end=x.end;continue}res.push(x)}
+    out.sort((a,b)=>a.i-b.i||b.len-a.len);const res=[];for(const x of out){if(x.len<=5&&/\d[ \t]*$/.test(low.slice(Math.max(0,x.i-3),x.i))&&res.length)continue;const last=res.at(-1);if(last&&x.i<last.end)continue;if(last&&last.s===x.s&&x.i-last.end<40&&!/\d/.test(low.slice(last.end,x.i))){last.end=x.end;continue}res.push(x)}
     return res}
   function account(ctx){for(const a of APPS){const i=ctx.indexOf(a);if(i>=0&&!isW(ctx[i-1])&&!isW(ctx[i+a.length]))return NICE[a]||a.replace(/\b\w/g,c=>c.toUpperCase())}return""}
   function numbers(ctx){const out=[],re=/[+-]?\$?\s?\d[\d.,]*/g;let m;
@@ -96,14 +102,17 @@ const PyImport=(()=>{
   function drawRows(){const box=$("impRows");box.innerHTML="";
     $("impNone").hidden=!!rows.length;
     rows.forEach((r,i)=>{const row=el("div",{class:"imp-row"});
-      const sel=el("select",{"aria-label":t("port.what")});ALL.filter(s=>!["^VIX","BZ=F"].includes(s)).forEach(s=>sel.append(el("option",{value:s},`${lab(s)} · ${nm(s)}`)));sel.value=r.s;sel.onchange=()=>r.s=sel.value;
-      const q=el("input",{type:"text",inputmode:"decimal",placeholder:"0",autocomplete:"off","aria-label":t("imp.units")});q.value=r.q!=null?String(r.q).replace(".",loc().startsWith("en")?".":","):"";q.oninput=()=>{const v=PyParse.num?PyParse.num(q.value):+q.value.replace(",",".");r.q=q.value===""||!isFinite(v)?null:v;$("impSave").textContent=t("imp.save",{n:rows.filter(r=>r.q>0).length});$("impSave").disabled=!rows.some(r=>r.q>0)};
+      const sel=el("select",{"aria-label":t("port.what")});ALL.filter(s=>!["^VIX","BZ=F"].includes(s)).forEach(s=>sel.append(el("option",{value:s},`${lab(s)} · ${nm(s)}`)));sel.value=r.s;sel.onchange=()=>{r.s=sel.value;total()};
+      const q=el("input",{type:"text",inputmode:"decimal",placeholder:"0",autocomplete:"off","aria-label":t("imp.units")});q.value=r.q!=null?String(r.q).replace(".",loc().startsWith("en")?".":","):"";q.oninput=()=>{const v=PyParse.num?PyParse.num(q.value):+q.value.replace(",",".");r.q=q.value===""||!isFinite(v)?null:v;$("impSave").textContent=t("imp.save",{n:rows.filter(r=>r.q>0).length});$("impSave").disabled=!rows.some(r=>r.q>0);total()};
       const px=el("input",{type:"text",inputmode:"decimal",placeholder:"—",autocomplete:"off","aria-label":t("imp.cost")});px.value=r.px!=null?String(r.px).replace(".",loc().startsWith("en")?".":","):"";px.oninput=()=>{const v=PyParse.num?PyParse.num(px.value):+px.value.replace(",",".");r.px=px.value===""||!isFinite(v)?null:v};
       const ac=el("input",{type:"text",placeholder:t("imp.where"),"aria-label":t("imp.where"),list:"impApps"});ac.value=r.acct||"";ac.oninput=()=>r.acct=ac.value;
       const del=el("button",{class:"ob",type:"button","aria-label":t("mkt.del")},"✕");del.onclick=()=>{rows.splice(i,1);drawRows()};
       const lbls=[["port.what",sel],["imp.units",q],["imp.cost",px],["imp.where",ac]].map(([k,inp])=>{const f=el("label",{class:"field"}),full=t(k),m=full.match(/\s*\(([^)]*)\)\s*$/);if(m&&!inp.value)inp.placeholder=m[1];f.append(el("span",{title:full},m?full.slice(0,m.index):full),inp);return f});
       row.append(...lbls,del);box.append(row)});
-    $("impSave").textContent=t("imp.save",{n:rows.filter(r=>r.q>0).length});$("impSave").disabled=!rows.some(r=>r.q>0)}
+    $("impSave").textContent=t("imp.save",{n:rows.filter(r=>r.q>0).length});$("impSave").disabled=!rows.some(r=>r.q>0);total()}
+  // Suma de lo detectado: si no coincide con lo que dice tu app, falta algo
+  function total(){const e=$("impTotal"),v=rows.reduce((a,r)=>a+(r.q>0&&D.precios[r.s]?r.q*D.precios[r.s].precio:0),0);e.hidden=!rows.length;if(!rows.length)return;
+    e.innerHTML="";e.append(el("b",{},t("imp.total",{v:money(v*fxNow())})),document.createTextNode(" "+t("imp.totalHint")))}
   function save(){const ok=rows.filter(r=>r.q>0&&D.precios[r.s]);const today=new Date(END).toISOString().slice(0,10);
     ok.forEach(r=>holdings.push({id:Math.random().toString(36).slice(2,9),s:r.s,q:r.q,px:r.px||null,d:today,acct:r.acct||"",fx:fxAt(today)}));
     saveHoldings();toast(t("imp.saved",{n:ok.length}));close();if(VIEW==="portfolio")rPortfolio();else location.hash="#portfolio"}
