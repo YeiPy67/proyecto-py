@@ -8,7 +8,7 @@ Lee precios de app/data/mercado.json y las suscripciones de la tabla "push" de S
 Habla con Supabase por la API (funciones bot_* de supabase/bot.sql), igual que la app.
 Secretos (variables de entorno en GitHub Actions; en este PC se leen de ~/.config/proyecto-py/):
   PY_BOT_CLAVE  llave del bot      VAPID_PRIVADA  llave privada de notificaciones
-Necesita: pip install pywebpush
+Necesita: pip install pywebpush   ·   Prueba: avisos.py --prueba (manda un aviso a todos)
 """
 import json
 import os
@@ -108,6 +108,14 @@ def main():
             print("avisos: error", type(e).__name__, flush=True)
         return False
 
+    if "--prueba" in sys.argv:  # manda una notificación de prueba a todas las suscripciones
+        for fila in filas:
+            lang = fila[3] if fila[3] in TXT["resumen_t"] else "en"
+            if mandar(fila, {"title": "Proyecto Py", "body": {"es": "¡Las notificaciones funcionan! 🎉", "en": "Notifications work! 🎉",
+                             "pt": "As notificações funcionam! 🎉", "fr": "Les notifications fonctionnent ! 🎉",
+                             "de": "Benachrichtigungen funktionieren! 🎉"}[lang], "url": APP_URL, "tag": "prueba"}):
+                enviados += 1
+        return print(f"prueba: {enviados} de {len(filas)} enviadas")
     for fila in filas:
         endpoint, _, _, lang, zona, alertas, resumen, seguidas, ultimo = fila
         lang = lang if lang in ("es", "en", "pt", "fr", "de") else "en"
