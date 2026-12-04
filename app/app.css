@@ -1354,7 +1354,7 @@ html,body{overflow-x:clip}
 .imp-dup-o span{display:grid;gap:1px}.imp-dup-o small{font-size:.74rem}
 
 /* ===== v12: Tu análisis ===== */
-.an-home{padding:16px 18px;display:grid;gap:10px;border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line))}
+.an-home{padding:16px 18px;display:grid;gap:10px}
 .an-h{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .pill-auto{font-size:.66rem;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent);font-weight:600}
 .an-lead{margin:0;font-size:1.05rem;font-weight:650;line-height:1.35;letter-spacing:-.01em}
@@ -1370,9 +1370,36 @@ html,body{overflow-x:clip}
 .an-block{display:grid;gap:8px;padding:12px 0;border-top:1px solid var(--line)}
 .an-co{all:unset;cursor:pointer;display:grid;gap:3px;padding:8px 0;border-bottom:1px solid var(--line)}
 .an-co p{margin:0}.an-co-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.an-cta{all:unset;cursor:pointer;display:grid;gap:2px;padding:12px 14px;margin:0 0 10px;border-radius:14px;border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line));background:var(--surface)}
+.an-cta{all:unset;cursor:pointer;display:grid;gap:2px;padding:12px 14px;margin:0 0 10px;border-radius:14px;border:1px solid var(--line);background:var(--surface)}
 .an-cta b{font-size:.8rem;color:var(--accent)}.an-cta span{font-size:.88rem;line-height:1.35}
 
 .acct-wall{position:fixed;inset:0;z-index:115;display:grid;place-items:center;padding:16px;background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(14px)}
 .aw-box{width:min(420px,100%);display:grid;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 24px 60px rgba(0,0,0,.25)}
 .aw-box h2{margin:0;font-size:1.3rem}.aw-box p{margin:0}.aw-logo{width:44px;height:44px;border-radius:12px;background:var(--fg);color:var(--bg);display:grid;place-items:center;font-size:1.4rem;font-weight:700}
+
+/* El diccionario ya no flota en la esquina: está en Más › Aprender (en la bienvenida sigue visible) */
+body:not(:has(.wel)) .glos-btn{display:none!important}
+
+/* ===== v13: reparto en inicio y editar cartera ===== */
+.hp-card{padding:16px 18px;display:grid;gap:10px}
+.hp-h{display:flex;justify-content:space-between;align-items:center}
+.hp-x{all:unset;cursor:pointer;width:28px;height:28px;display:grid;place-items:center;border-radius:8px;color:var(--muted);font-size:.8rem}.hp-x:hover{background:var(--sunk);color:var(--fg)}
+.hp-row{display:grid;grid-template-columns:130px 1fr;gap:16px;align-items:center}
+.hp-donut{width:130px;height:130px}
+.hp-legend{display:grid;gap:4px}
+.hp-it{display:grid;grid-template-columns:10px 1fr auto;gap:8px;align-items:center;font-size:.86rem;color:var(--fg);text-decoration:none;padding:3px 0}
+.hp-it i{width:10px;height:10px;border-radius:3px}.hp-it b{font-variant-numeric:tabular-nums;font-weight:600}
+a.hp-it:hover .hp-n{text-decoration:underline}
+.hold-btns{gap:8px;flex-wrap:wrap;margin-top:6px}
+.co-yours.none{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.co-yours.none p{margin:0}
+.hold-sheet .seg{margin:8px 0 12px}
+.hold-lot{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 0;border-top:1px solid var(--line)}.hold-lot>.note,.hold-lot>.btn{grid-column:1/-1}.hold-lot>.btn{justify-self:start}
+.port-tr{cursor:pointer}.port-tr:hover td{background:var(--sunk)}
+@media (max-width:360px){.hp-row{grid-template-columns:100px 1fr}.hp-donut{width:100px;height:100px}}
+
+.br-card{display:grid;gap:6px;padding:12px;border:1px solid var(--line);border-radius:14px}
+.br-top{display:flex;justify-content:space-between;align-items:center;gap:8px}.br-top b{font-size:1rem}
+.br-labels{display:flex;gap:4px;flex-wrap:wrap}.br-lab{font-size:.64rem;padding:2px 7px;border-radius:999px;background:var(--sunk);color:var(--muted);font-weight:600}.br-lab.spon{background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent)}
+.br-tags{display:flex;gap:6px;flex-wrap:wrap}.br-tags span{font-size:.72rem;padding:2px 8px;border-radius:8px;border:1px solid var(--line);color:var(--muted)}
+.br-card .btn{justify-self:start}.an-block h3 .pill-auto{margin-left:8px;vertical-align:middle}
+.hold-sheet .stack>.btn.sm{justify-self:start}

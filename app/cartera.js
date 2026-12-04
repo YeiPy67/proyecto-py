@@ -1,0 +1,146 @@
+"use strict";
+/* Proyecto Py — cartera: reparto en el Inicio (se puede ocultar) y editar lo que tienes de cada empresa
+   (compré más, vendí, corregir). Usa los globales de app.js en tiempo de ejecución. */
+
+/* ---------- Reparto (torta) ---------- */
+function splitData(){const tt=totals(),by={};holdings.forEach(h=>{const p=D.precios[h.s];if(p)by[h.s]=(by[h.s]||0)+h.q*p.precio});if(tt.cashUSD)by.__cash=tt.cashUSD;
+  return{ent:Object.entries(by).sort((a,b)=>b[1]-a[1]),tot:tt.totalUSD}}
+function donutSvg(ent,tot,size=150){const R=size*.39,cx=size/2,cy=size/2,C=2*Math.PI*R,sw=size*.13,svg=sv("svg",{viewBox:`0 0 ${size} ${size}`,class:"hp-donut","aria-hidden":"true"});let off=0;
+  svg.append(sv("circle",{cx,cy,r:R,fill:"none",stroke:"var(--sunk)","stroke-width":sw}));
+  ent.forEach(([s,v],i)=>{const len=C*v/tot;svg.append(sv("circle",{cx,cy,r:R,fill:"none",stroke:`var(${PAL[i%PAL.length]})`,"stroke-width":sw,"stroke-dasharray":`${Math.max(0,len-1.5)} ${C}`,"stroke-dashoffset":String(-off),transform:`rotate(-90 ${cx} ${cy})`}));off+=len});return svg}
+function homePie(){if(!store.get("homePie",true)||!hasAny())return null;const {ent,tot}=splitData();if(!ent.length||!tot)return null;
+  const c=el("section",{class:"card hp-card",id:"homePie"}),hd=el("div",{class:"hp-h"}),x=el("button",{type:"button",class:"hp-x","aria-label":t("hp.hide"),title:t("hp.hide")},"✕");
+  x.onclick=()=>{store.set("homePie",false);c.remove();toast(t("hp.hidden"))};hd.append(el("span",{class:"lbl"},t("hp.title")),x);c.append(hd);
+  const row=el("div",{class:"hp-row"}),lg=el("div",{class:"hp-legend"});
+  ent.slice(0,6).forEach(([s,v],i)=>{const it=el(s==="__cash"?"span":"a",{class:"hp-it",...(s==="__cash"?{}:{href:"#market?"+encodeURIComponent(s)})});
+    it.append(el("i",{style:`background:var(${PAL[i%PAL.length]})`}),el("span",{class:"hp-n"},s==="__cash"?t("port.cashL"):lab(s)),el("b",{},fix(v/tot*100,0)+" %"));lg.append(it)});
+  if(ent.length>6){const rest=ent.slice(6).reduce((a,x)=>a+x[1],0);const it=el("span",{class:"hp-it"});it.append(el("i",{style:"background:var(--line)"}),el("span",{class:"hp-n"},t("hp.rest",{n:ent.length-6})),el("b",{},fix(rest/tot*100,0)+" %"));lg.append(it)}
+  row.append(donutSvg(ent,tot),lg);c.append(row);const a=el("a",{class:"more-link",href:"#portfolio"},t("home.detail")+" ›");c.append(a);return c}
+
+/* ---------- Editar lo que tienes ---------- */
+const accts=()=>[...new Set([...holdings.map(h=>h.acct),...cash.map(c=>c.acct||c.name)].filter(Boolean))];
+const toCashCur=(usd,c)=>c.cur&&c.cur!=="USD"&&D.fx?.[c.cur]?usd*D.fx[c.cur].precio:usd;
+function cashOf(acct){return cash.find(c=>(c.acct||c.name)===acct)}
+function holdSheet(s,mode){const p=D.precios[s],fx=fxNow(),today=new Date(END).toISOString().slice(0,10);
+  sheet((sh,close)=>{sh.classList.add("hold-sheet");
+    const tabs=el("div",{class:"seg"}),body=el("div",{class:"stack"});
+    const M=[["buy","hold.buy"],["sell","hold.sell"],["edit","hold.edit"]];
+    sh.append(el("h2",{},nm(s)),el("p",{class:"small muted"},t("hold.now",{p:money(p.precio*fx),q:ownQty(s).toLocaleString(loc(),{maximumFractionDigits:6})})),tabs,body);
+    const draw=m=>{mode=m;tabs.innerHTML="";M.forEach(([k,l])=>{const b=el("button",{type:"button","aria-pressed":String(k===m)},t(l));b.onclick=()=>draw(k);if(k!=="buy"&&!ownQty(s))b.disabled=true;tabs.append(b)});body.innerHTML="";
+      if(m==="edit")return drawEdit();
+      const amt=el("input",{type:"text",inputmode:"decimal",placeholder:"0",id:"hAmt"}),px=el("input",{type:"text",inputmode:"decimal",placeholder:money(p.precio*fx),id:"hPx"});
+      const f1=el("label",{class:"field"});f1.append(el("span",{},t(m==="buy"?"hold.amtBuy":"hold.amtSell",{c:CUR})),amt);
+      const f2=el("label",{class:"field"});f2.append(el("span",{},t("hold.px",{c:CUR})),px);
+      const ac=el("select",{});const list=accts();const def=holdings.find(h=>h.s===s)?.acct||list[0]||"";
+      [...new Set([def,...list])].filter(x=>x!=null).forEach(a=>ac.append(el("option",{value:a},a||"—")));ac.append(el("option",{value:"__new"},t("hold.newAcct")));ac.value=def;
+      const f3=el("label",{class:"field"});f3.append(el("span",{},t("hold.acct")),ac);
+      const useCash=el("input",{type:"checkbox"}),lc=el("label",{class:"check"});lc.append(useCash,el("span",{},t(m==="buy"?"hold.fromCash":"hold.toCash")));
+      const syncCash=()=>{const c=cashOf(ac.value);lc.hidden=!c;useCash.checked=!!c};ac.onchange=()=>{if(ac.value==="__new"){const n=prompt(t("hold.newAcct"));if(n){ac.append(el("option",{value:n},n));ac.value=n}else ac.value=def}syncCash()};syncCash();
+      const all=el("button",{type:"button",class:"btn sm"},t("hold.all"));all.onclick=()=>{amt.value=Math.round(ownQty(s)*p.precio*fx*100)/100};
+      const info=el("p",{class:"note"}),go=el("button",{class:"btn pri",type:"button"},t(m==="buy"?"hold.saveBuy":"hold.saveSell"));
+      const num=v=>PyParse?.num?PyParse.num(v):+String(v).replace(/[^\d.,-]/g,"").replace(",",".");
+      const calc=()=>{const a=num(amt.value),pr=num(px.value)||p.precio*fx;if(!(a>0)){info.textContent="";return null}const q=a/pr;info.textContent=t("hold.equals",{q:q.toLocaleString(loc(),{maximumFractionDigits:6}),s:lab(s)});return{a,pr,q}};
+      amt.oninput=px.oninput=calc;
+      go.onclick=()=>{const r=calc();if(!r){amt.focus();return}const acct=ac.value==="__new"?"":ac.value,usdAmt=r.a/fx,pxUSD=r.pr/fx;
+        if(m==="buy"){holdings.push({id:Math.random().toString(36).slice(2,9),s,q:r.q,px:pxUSD,d:today,acct,fx:fxAt(today)});
+          if(useCash.checked&&!lc.hidden){const c=cashOf(acct);c.amt=Math.max(0,c.amt-toCashCur(usdAmt,c))}}
+        else{let left=Math.min(r.q,ownQty(s));const lots=holdings.filter(h=>h.s===s).sort((a,b)=>(a.acct===acct?-1:1)-(b.acct===acct?-1:1)||(a.d||"").localeCompare(b.d||""));
+          for(const h of lots){if(left<=1e-12)break;const take=Math.min(h.q,left);h.q-=take;left-=take}holdings=holdings.filter(h=>h.q>1e-9);
+          if(useCash.checked&&!lc.hidden){const c=cashOf(acct);c.amt+=toCashCur(usdAmt,c)}}
+        saveHoldings();PyMedir.ev(m==="buy"?"compra":"venta",s);close();toast(t(m==="buy"?"hold.savedBuy":"hold.savedSell"));route()};
+      const g=el("div",{class:"sm-fields"});g.append(f1,f2);body.append(g);if(m==="sell")body.append(all);body.append(f3,lc,info,go,el("p",{class:"note"},t("hold.note")))};
+    const drawEdit=()=>{const lots=holdings.filter(h=>h.s===s);if(!lots.length){body.append(el("p",{class:"note"},t("hold.none")));return}
+      lots.forEach(h=>{const r=el("div",{class:"hold-lot"}),q=el("input",{type:"text",inputmode:"decimal",value:String(h.q)}),pr=el("input",{type:"text",inputmode:"decimal",value:h.px?String(Math.round(h.px*100)/100):"",placeholder:t("port.noCost")}),
+        ac=el("input",{type:"text",value:h.acct||"",placeholder:t("hold.acct")}),del=el("button",{type:"button",class:"btn sm danger"},t("mkt.del"));
+        const lab2=(k,i)=>{const l=el("label",{class:"field"});l.append(el("span",{},k),i);return l};
+        r.append(el("span",{class:"note"},(h.d||"")),lab2(t("co.qty"),q),lab2(t("hold.pxUSD"),pr),lab2(t("hold.acct"),ac),del);
+        const upd=()=>{const nq=+q.value.replace(",","."),np=+pr.value.replace(",",".");if(nq>0)h.q=nq;h.px=np>0?np:null;h.acct=ac.value.trim();saveHoldings()};q.onchange=pr.onchange=ac.onchange=()=>{upd();toast(t("t.saved"))};
+        del.onclick=()=>{if(!confirm(t("hold.delQ")))return;holdings=holdings.filter(o=>o.id!==h.id);saveHoldings();body.innerHTML="";drawEdit();route()};body.append(r)});
+      const ok=el("button",{class:"btn pri",type:"button"},t("hold.done"));ok.onclick=()=>{close();route()};body.append(ok)};
+    draw(mode||"buy")})}
+
+Object.assign(TXT,{
+"hp.title":["Cómo está repartido tu dinero","How your money is split","Como seu dinheiro está dividido","Répartition de votre argent","So ist dein Geld verteilt"],
+"hp.hide":["Ocultar del inicio","Hide from home","Ocultar do início","Masquer de l'accueil","Auf Start ausblenden"],
+"hp.hidden":["Oculto. Puedes volver a mostrarlo en Ajustes.","Hidden. You can show it again in Settings.","Oculto. Você pode mostrar de novo em Ajustes.","Masqué. Réaffichable dans Réglages.","Ausgeblendet. In den Einstellungen wieder einblendbar."],
+"hp.show":["Mostrar el reparto de tu dinero en el inicio","Show your money split on home","Mostrar a divisão do dinheiro no início","Afficher la répartition sur l'accueil","Verteilung auf Start anzeigen"],
+"hp.rest":["{n} más","{n} more","mais {n}","{n} autres","{n} weitere"],
+"hold.buy":["Compré más","I bought more","Comprei mais","J'ai acheté","Nachgekauft"],
+"hold.sell":["Vendí","I sold","Vendi","J'ai vendu","Verkauft"],
+"hold.edit":["Corregir","Fix","Corrigir","Corriger","Korrigieren"],
+"hold.now":["Precio hoy {p} · tienes {q}","Price today {p} · you have {q}","Preço hoje {p} · você tem {q}","Prix {p} · vous avez {q}","Kurs heute {p} · du hast {q}"],
+"hold.amtBuy":["¿Cuánto dinero pusiste? ({c})","How much did you put in? ({c})","Quanto você colocou? ({c})","Combien avez-vous mis ? ({c})","Wie viel hast du investiert? ({c})"],
+"hold.amtSell":["¿Por cuánto vendiste? ({c})","How much did you sell? ({c})","Quanto você vendeu? ({c})","Pour combien avez-vous vendu ? ({c})","Für wie viel verkauft? ({c})"],
+"hold.px":["Precio por unidad ({c}, opcional)","Price per unit ({c}, optional)","Preço por unidade ({c}, opcional)","Prix unitaire ({c}, facultatif)","Preis pro Stück ({c}, optional)"],
+"hold.pxUSD":["Precio de compra (US$)","Purchase price (US$)","Preço de compra (US$)","Prix d'achat ($US)","Kaufpreis (US$)"],
+"hold.acct":["¿En qué app o bróker?","Which app or broker?","Em qual app ou corretora?","Quelle app ou quel courtier ?","Welche App / welcher Broker?"],
+"hold.newAcct":["Otra app…","Other app…","Outro app…","Autre app…","Andere App…"],
+"hold.fromCash":["Descontarlo de mi efectivo en esa app","Take it from my cash in that app","Descontar do meu saldo nesse app","Le déduire de mes liquidités dans cette app","Von meinem Guthaben in der App abziehen"],
+"hold.toCash":["Sumarlo a mi efectivo en esa app","Add it to my cash in that app","Somar ao meu saldo nesse app","L'ajouter à mes liquidités dans cette app","Zu meinem Guthaben in der App hinzufügen"],
+"hold.all":["Vendí todo","I sold everything","Vendi tudo","Tout vendu","Alles verkauft"],
+"hold.equals":["Son unas {q} unidades de {s}.","That's about {q} units of {s}.","São cerca de {q} unidades de {s}.","Environ {q} unités de {s}.","Etwa {q} Anteile von {s}."],
+"hold.saveBuy":["Guardar compra","Save purchase","Salvar compra","Enregistrer l'achat","Kauf speichern"],
+"hold.saveSell":["Guardar venta","Save sale","Salvar venda","Enregistrer la vente","Verkauf speichern"],
+"hold.savedBuy":["Compra anotada.","Purchase saved.","Compra anotada.","Achat enregistré.","Kauf gespeichert."],
+"hold.savedSell":["Venta anotada.","Sale saved.","Venda anotada.","Vente enregistrée.","Verkauf gespeichert."],
+"hold.note":["Solo se anota aquí: Py no compra ni vende nada en tu bróker.","This only records it here: Py doesn't buy or sell anything at your broker.","Só anota aqui: o Py não compra nem vende nada na sua corretora.","Simple note : Py n'achète ni ne vend rien chez votre courtier.","Nur eine Notiz: Py kauft oder verkauft nichts bei deinem Broker."],
+"hold.none":["No tienes esta empresa anotada.","You don't have this company recorded.","Você não tem esta empresa anotada.","Cette entreprise n'est pas enregistrée.","Dieses Unternehmen ist nicht eingetragen."],
+"hold.delQ":["¿Borrar esta compra?","Delete this purchase?","Apagar esta compra?","Supprimer cet achat ?","Diesen Kauf löschen?"],
+"hold.done":["Listo","Done","Pronto","Terminé","Fertig"],
+"co.haveIt":["Ya tengo de esta","I already own this","Já tenho desta","J'en possède déjà","Habe ich schon"],
+"co.notOwn":["No la tienes anotada en tu cartera.","Not in your portfolio yet.","Não está na sua carteira.","Pas encore dans votre portefeuille.","Noch nicht in deinem Depot."],
+"hold.btn":["Compré · Vendí · Corregir","Bought · Sold · Fix","Comprei · Vendi · Corrigir","Achat · Vente · Corriger","Kauf · Verkauf · Korrektur"]
+});
+
+/* ---------- Dónde invertir (brókers por perfil, con enlaces de afiliado declarados) ----------
+   Los enlaces salen de PY_CONFIG.afiliados; si están vacíos se usa la web oficial sin comisión.
+   "patrocinado: true" en config marca un bróker como pagado (se muestra la etiqueta). */
+const BROKERS=[
+  {id:"hapi",n:"Hapi",web:"https://hapi.trade",perfil:"start",tags:["br.t.frac","br.t.latam","br.t.noMin"]},
+  {id:"ibkr",n:"Interactive Brokers",web:"https://www.interactivebrokers.com",perfil:"more",tags:["br.t.cheap","br.t.world","br.t.pro"]},
+  {id:"etoro",n:"eToro",web:"https://www.etoro.com",perfil:"more",tags:["br.t.frac","br.t.easy","br.t.copy"]},
+  {id:"binance",n:"Binance",web:"https://www.binance.com",perfil:"crypto",tags:["br.t.crypto","br.t.big"]}];
+function openBrokers(){PyMedir.ev("brokers","abrir");const A=(window.PY_CONFIG||{}).afiliados||{};
+  sheet((s,close)=>{s.append(el("h2",{},t("br.title")),el("p",{class:"sm-disc top"},t("br.disc")));
+    const amt=totals().totalUSD,plan=anPlan(),pm=planMonthly()/fxNow();
+    const mine=amt>5000||pm>300?"more":"start";
+    [["start","br.p.start","br.p.startS"],["more","br.p.more","br.p.moreS"],["crypto","br.p.crypto","br.p.cryptoS"]].forEach(([k,h,sub])=>{
+      const c=el("div",{class:"an-block"});const hd=el("h3",{},t(h));if(k===mine)hd.append(el("span",{class:"pill-auto"},t("br.forYou")));c.append(hd,el("p",{class:"small muted"},t(sub)));
+      BROKERS.filter(b=>b.perfil===k).forEach(b=>{const cfg=A[b.id]||{},url=typeof cfg==="string"?cfg:cfg.url,aff=!!url,spon=!!cfg.patrocinado;
+        const card=el("div",{class:"br-card"}),top=el("div",{class:"br-top"});top.append(el("b",{},b.n));
+        const lb=el("span",{class:"br-labels"});if(spon)lb.append(el("span",{class:"br-lab spon"},t("br.spon")));if(aff)lb.append(el("span",{class:"br-lab"},t("br.aff")));top.append(lb);
+        card.append(top,el("p",{class:"small"},t("br.d."+b.id)));const tg=el("div",{class:"br-tags"});b.tags.forEach(x=>tg.append(el("span",{},t(x))));card.append(tg);
+        const go=el("a",{class:"btn sm",href:url||b.web,target:"_blank",rel:"noopener sponsored"},t("br.open",{n:b.n})+" ↗");go.onclick=()=>PyMedir.ev("broker_clic",b.id);card.append(go);c.append(card)});
+      s.append(c)});
+    s.append(el("p",{class:"sm-disc"},t("br.disc2")))})}
+Object.assign(TXT,{
+"br.title":["Dónde invertir","Where to invest","Onde investir","Où investir","Wo investieren"],
+"br.menu":["Apps y brókers según tu perfil","Apps and brokers for your profile","Apps e corretoras para seu perfil","Apps et courtiers selon votre profil","Apps und Broker nach Profil"],
+"br.disc":["Información general, no una recomendación personal. Algunos enlaces son de afiliado: si abres una cuenta con ellos, Py puede recibir una comisión sin costo para ti. Antes de abrir una cuenta, revisa que el bróker esté autorizado en tu país.","General information, not a personal recommendation. Some links are affiliate links: if you open an account through them, Py may earn a commission at no cost to you. Before opening an account, check the broker is authorized in your country.","Informação geral, não uma recomendação pessoal. Alguns links são de afiliado: se abrir conta por eles, o Py pode receber comissão sem custo para você. Verifique se a corretora é autorizada no seu país.","Information générale, pas une recommandation personnelle. Certains liens sont affiliés : Py peut toucher une commission sans frais pour vous. Vérifiez que le courtier est autorisé dans votre pays.","Allgemeine Information, keine persönliche Empfehlung. Manche Links sind Affiliate-Links: Py kann eine Provision erhalten, ohne Kosten für dich. Prüfe, ob der Broker in deinem Land zugelassen ist."],
+"br.disc2":["Las condiciones (costos, mínimos, promociones) cambian: confírmalas en la web de cada bróker. Invertir tiene riesgos.","Conditions (fees, minimums, promotions) change: confirm them on each broker's site. Investing involves risk.","As condições mudam: confirme no site de cada corretora. Investir tem riscos.","Les conditions changent : vérifiez-les sur le site de chaque courtier. Investir comporte des risques.","Konditionen ändern sich: auf der Website des Brokers prüfen. Geldanlage ist riskant."],
+"br.forYou":["para tu perfil","for your profile","para seu perfil","pour votre profil","für dein Profil"],
+"br.spon":["Patrocinado","Sponsored","Patrocinado","Sponsorisé","Gesponsert"],
+"br.aff":["Enlace de afiliado","Affiliate link","Link de afiliado","Lien affilié","Affiliate-Link"],
+"br.open":["Ir a {n}","Go to {n}","Ir para {n}","Aller sur {n}","Zu {n}"],
+"br.p.start":["Empiezo con poco","Starting small","Começando com pouco","Je commence petit","Ich fange klein an"],
+"br.p.startS":["Montos pequeños, de vez en cuando, desde el celular.","Small amounts, now and then, from your phone.","Valores pequenos, de vez em quando, pelo celular.","Petits montants, de temps en temps, depuis le mobile.","Kleine Beträge ab und zu, per Handy."],
+"br.p.more":["Invierto más y más seguido","Investing more, more often","Invisto mais e com frequência","J'investis plus et plus souvent","Ich investiere mehr und öfter"],
+"br.p.moreS":["Montos más grandes o muchas operaciones: importan los costos y la variedad de mercados.","Bigger amounts or many trades: costs and market range matter.","Valores maiores ou muitas operações: custos e variedade de mercados importam.","Montants plus élevés ou nombreuses opérations : coûts et choix de marchés comptent.","Größere Beträge oder viele Trades: Kosten und Marktauswahl zählen."],
+"br.p.crypto":["Solo cripto","Crypto only","Só cripto","Crypto uniquement","Nur Krypto"],
+"br.p.cryptoS":["Para comprar Bitcoin y otras criptomonedas. Se mueven mucho más que las acciones.","To buy Bitcoin and other cryptos. They move much more than stocks.","Para comprar Bitcoin e outras criptos. Oscilam muito mais que ações.","Pour acheter du Bitcoin et d'autres cryptos. Bien plus volatiles que les actions.","Für Bitcoin und andere Kryptos. Schwanken viel stärker als Aktien."],
+"br.d.hapi":["App latinoamericana para comprar acciones y fondos de EE. UU. por fracciones, desde montos muy pequeños.","Latin American app to buy fractional US stocks and funds from very small amounts.","App latino-americano para comprar frações de ações e fundos dos EUA com valores bem pequenos.","App latino-américaine pour acheter des fractions d'actions et fonds US dès de petits montants.","Lateinamerikanische App für US-Aktien und -Fonds in Bruchteilen ab sehr kleinen Beträgen."],
+"br.d.ibkr":["Bróker internacional grande, con costos bajos y acceso a muchas bolsas del mundo. Pensado para quien invierte más.","Large international broker with low costs and access to many world exchanges. Suited to bigger investors.","Grande corretora internacional, custos baixos e acesso a muitas bolsas. Para quem investe mais.","Grand courtier international, frais bas et accès à de nombreuses bourses. Pour investisseurs plus importants.","Großer internationaler Broker, niedrige Kosten, viele Börsen weltweit. Für größere Anleger."],
+"br.d.etoro":["Plataforma internacional fácil de usar, con acciones por fracciones y la opción de ver lo que hacen otros inversores.","Easy international platform with fractional shares and the option to see what other investors do.","Plataforma internacional fácil, com frações de ações e a opção de ver outros investidores.","Plateforme internationale simple, actions fractionnées et possibilité de voir d'autres investisseurs.","Einfache internationale Plattform mit Bruchteilsaktien und Einblick in andere Anleger."],
+"br.d.binance":["La plataforma de cripto más grande del mundo. Muchas monedas y costos bajos; revisa si está habilitada en tu país.","World's largest crypto exchange. Many coins and low fees; check it is available in your country.","A maior plataforma de cripto do mundo. Muitas moedas e taxas baixas; verifique se está disponível no seu país.","Plus grande plateforme crypto au monde. Nombreuses cryptos, frais bas ; vérifiez sa disponibilité.","Größte Krypto-Börse der Welt. Viele Coins, niedrige Gebühren; Verfügbarkeit im Land prüfen."],
+"br.t.frac":["Fracciones","Fractions","Frações","Fractions","Bruchteile"],
+"br.t.latam":["Para Latinoamérica","For Latin America","Para a América Latina","Pour l'Amérique latine","Für Lateinamerika"],
+"br.t.noMin":["Sin mínimo alto","No high minimum","Sem mínimo alto","Pas de minimum élevé","Kein hohes Minimum"],
+"br.t.cheap":["Costos bajos","Low costs","Custos baixos","Frais bas","Niedrige Kosten"],
+"br.t.world":["Muchos mercados","Many markets","Muitos mercados","Nombreux marchés","Viele Märkte"],
+"br.t.pro":["Más completo","More complete","Mais completo","Plus complet","Umfangreicher"],
+"br.t.easy":["Fácil","Easy","Fácil","Simple","Einfach"],
+"br.t.copy":["Ver a otros inversores","See other investors","Ver outros investidores","Voir d'autres investisseurs","Andere Anleger sehen"],
+"br.t.crypto":["Cripto","Crypto","Cripto","Crypto","Krypto"],
+"br.t.big":["Muy grande","Very large","Muito grande","Très grand","Sehr groß"],
+"co.where":["¿Dónde comprarla?","Where to buy it?","Onde comprar?","Où l'acheter ?","Wo kaufen?"]
+});

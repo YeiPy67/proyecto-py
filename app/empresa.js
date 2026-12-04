@@ -118,7 +118,10 @@ function coRender(s){const p=D.precios[s],own=ownQty(s);
     const known=hs.filter(h=>h.px),cost=known.reduce((a,h)=>a+h.q*h.px,0),vk=known.reduce((a,h)=>a+h.q,0)*p.precio;
     if(known.length){const gn=vk-cost;k(t("co.gain"),(gn>=0?"+":"−")+money(Math.abs(gn)*fxNow())+" · "+pctf(gn/cost*100),gn>=0?"up":"dn")}
     c.append(el("h3",{},t("co.yours")),g);if(!known.length)c.append(el("p",{class:"note"},t("co.noCost")));
-    const ab=el("button",{class:"btn sm",type:"button"},"＋ "+t("co.log"));ab.onclick=()=>PyImport.open("menu");c.append(ab);body.append(c)}
+    const br=el("div",{class:"row hold-btns"});[["buy","＋ ","hold.buy"],["sell","− ","hold.sell"],["edit","✎ ","hold.edit"]].forEach(([m,ic,l])=>{const b=el("button",{class:"btn sm"+(m==="buy"?" pri":""),type:"button"},ic+t(l));b.onclick=()=>holdSheet(s,m);br.append(b)});
+    c.append(br);body.append(c)}
+  else{const c=el("section",{class:"card pad co-yours none"}),b=el("button",{class:"btn sm",type:"button"},"＋ "+t("co.haveIt"));b.onclick=()=>holdSheet(s,"buy");
+    const w=el("button",{class:"btn sm",type:"button"},t("co.where")+" ↗");w.onclick=()=>openBrokers();const r=el("div",{class:"row"});r.append(b,w);c.append(el("p",{class:"small muted"},t("co.notOwn")),r);body.append(c)}
   // Noticias
   {const c=el("section",{class:"card co-news"}),ns=newsOf(s);c.append(el("h3",{class:"pad-h"},t("co.news")));
     const br=brOf(s);if(br){const b=el("div",{class:"ai-brief in"});b.append(el("span",{class:"lbl"},"✦ "+t("news.ai")),el("p",{class:"small"},br));c.append(b)}

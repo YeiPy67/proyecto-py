@@ -151,6 +151,6 @@ const PyGlos=(()=>{const SHOTQ=/[?&]shot=/.test(location.search);
     new MutationObserver(()=>{clearTimeout(timer);timer=setTimeout(scan,600)}).observe(document.body,{childList:true,subtree:true,characterData:true});
     setTimeout(scan,SHOTQ?150:800)}
   const label=()=>{if(btn){btn.querySelector(".glos-l").textContent=t("glos.btn");btn.setAttribute("aria-label",t("glos.title"))}};
-  return{init,label,scan,reset:()=>{seen=[];fresh.clear();store.del("glos");show()}};
+  return{init,label,scan,open,reset:()=>{seen=[];fresh.clear();store.del("glos");show()}};
 })();
 PyGlos.init();

@@ -5,6 +5,18 @@
    "no voy a meter más" / "aún no sé") cambia las ideas. */
 const PLANES=["more","hold","unsure"];
 function anPlan(){return store.get("plan",null)}
+/* Aporte del plan "more": {f:"week"|"2w"|"month", a: monto en la moneda de la app} */
+const PLAN_F={week:52/12,"2w":26/12,month:1};
+function planAmt(){return store.get("planC",null)}
+function planMonthly(){const p=planAmt();return anPlan()==="more"&&p?.a?p.a*(PLAN_F[p.f]||1):0}
+function planForm(after){const p=planAmt()||{f:"month",a:null},box=el("div",{class:"an-plan"});
+  box.append(el("b",{},t("an.howOften")));const sf=el("div",{class:"seg wrap"});
+  [["week","an.f.week"],["2w","an.f.2w"],["month","an.f.month"]].forEach(([k,l])=>{const b=el("button",{type:"button","aria-pressed":String(p.f===k)},t(l));b.onclick=()=>{p.f=k;store.set("planC",p);sf.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)))};sf.append(b)});
+  box.append(sf,el("b",{},t("an.howMuch")));const fx=fxNow(),nice=v=>{const x=v*fx;return fx===1?v:+Number(x).toPrecision(2)},m0=v=>new Intl.NumberFormat(loc(),{style:"currency",currency:CUR,maximumFractionDigits:0}).format(v);
+  const ch=el("div",{class:"chips"}),inp=el("input",{type:"text",inputmode:"decimal",placeholder:t("an.other"),class:"an-amt"});
+  [20,50,100,250].map(nice).forEach(v=>{const b=el("button",{type:"button",class:"chip","aria-pressed":String(p.a===v)},m0(v));b.onclick=()=>{p.a=v;store.set("planC",p);PyMedir.ev("plan_monto",String(v));after()};ch.append(b)});
+  inp.onchange=()=>{const v=PyParse?.num?PyParse.num(inp.value):+inp.value.replace(/[^\d.,]/g,"").replace(",",".");if(v>0){p.a=v;store.set("planC",p);after()}};
+  ch.append(inp);box.append(ch,el("p",{class:"note"},t("an.planNote")));return box}
 const pctChg=(sr,n)=>{if(!sr||sr.length<=n)return null;const a=sr[sr.length-1-n][1],b=sr.at(-1)[1];return a?(b/a-1)*100:null};
 function anSym(s){const p=D.precios[s];if(!p)return null;const sr=serie(s);
   const w=pctChg(sr,5),m=pctChg(sr,21),y=pctChg(sr,250);
@@ -43,8 +55,9 @@ function anIdeas(){const plan=anPlan(),own=ownSyms(),first=own[0]||mySyms()[0]||
   const A=mySyms().map(anSym).filter(Boolean);
   const volat=A.filter(a=>a.vol).sort((a,b)=>b.vol-a.vol)[0];
   const nextEv=A.filter(a=>a.ev).sort((a,b)=>a.evIn-b.evIn)[0];
-  if(plan==="more"){
-    ideas.push({k:"an.i.dca",v:{s:lab(first)},go:"#what?"+first,btn:"an.b.sim"});
+  if(plan==="more"){const pa=planAmt();
+    if(pa?.a){const y=planMonthly()*12;ideas.push({k:"an.i.dcaAmt",v:{a:money(pa.a),f:t("an.f."+pa.f).toLowerCase(),s:lab(first),y:money(y)},go:"#what?"+first,btn:"an.b.sim",pre:()=>{if(SM){SM.c=planMonthly();SM.h=12}else store.set("sm",Object.assign(store.get("sm",{}),{c:planMonthly(),h:12}))}})}
+    else ideas.push({k:"an.i.dca",v:{s:lab(first)},go:"#what?"+first,btn:"an.b.sim"});
     if(nextEv)ideas.push({k:"an.i.evMore",v:{s:lab(nextEv.s),d:fD(nextEv.ev.f,{day:"numeric",month:"long"})},go:"#dates",btn:"an.b.dates"});
     if(own.length===1)ideas.push({k:"an.i.compare",v:{s:lab(first)},go:"#search",btn:"an.b.search"});
     ideas.push({k:"an.i.long",go:"#sim",btn:"an.b.long"})}
@@ -62,14 +75,15 @@ const goTo=h=>{document.querySelector(".sheet-wrap .sheet-x, .sheet-wrap [data-c
 function homeAnalysis(){if(!mySyms().length)return null;const ins=anInsights();const c=el("section",{class:"card an-home",id:"homeAn"});
   const hd=el("div",{class:"an-h"});hd.append(el("span",{class:"lbl"},"∂ "+t("an.title")),el("span",{class:"pill-auto"},t("an.auto")));c.append(hd);
   const top=ins[0];c.append(el("p",{class:"an-lead"+(top?.cls?" "+top.cls:"")},top?t(top.k,top.v):t("an.calm")));
-  const ul=el("ul",{class:"an-list"});ins.slice(1,4).forEach(i=>{const li=el("li",{});const b=el("button",{type:"button"});b.append(el("span",{class:"an-ic "+(i.cls||"")},i.ic),el("span",{},t(i.k,i.v)));
+  const ul=el("ul",{class:"an-list"});ins.slice(1,3).forEach(i=>{const li=el("li",{});const b=el("button",{type:"button"});b.append(el("span",{class:"an-ic "+(i.cls||"")},i.ic),el("span",{},t(i.k,i.v)));
     if(i.go)b.onclick=()=>location.hash=i.go;li.append(b);ul.append(li)});if(ul.children.length)c.append(ul);
   // plan
   const plan=anPlan();
   if(!plan){const q=el("div",{class:"an-plan"});q.append(el("b",{},t("an.planQ")));const r=el("div",{class:"seg wrap"});
     PLANES.forEach(k=>{const b=el("button",{type:"button"},t("an.plan."+k));b.onclick=()=>{store.set("plan",k);PyMedir.ev("plan",k);rHome()};r.append(b)});q.append(r);c.append(q)}
+  else if(plan==="more"&&!planAmt()?.a)c.append(planForm(()=>rHome()));
   else{const id=anIdeas()[0];if(id){const box=el("div",{class:"an-idea"});box.append(el("small",{class:"lbl"},t("an.try")),el("p",{},t(id.k,id.v||{})));
-      const b=el("button",{class:"btn sm",type:"button"},t(id.btn)+" ›");b.onclick=()=>location.hash=id.go;box.append(b);c.append(box)}}
+      const b=el("button",{class:"btn sm",type:"button"},t(id.btn)+" ›");b.onclick=()=>{id.pre?.();location.hash=id.go};box.append(b);c.append(box)}}
   const f=el("div",{class:"an-foot"}),all=el("button",{class:"btn pri sm",type:"button"},t("an.open"));all.onclick=()=>openAnalysis();
   f.append(all,el("span",{class:"note"},t("an.notAdvice")));c.append(f);return c}
 
@@ -82,7 +96,8 @@ function openAnalysis(focus){PyMedir.ev("analisis",focus||"");sheet((s,close)=>{
   // 2) Tu plan e ideas
   {const c=el("div",{class:"an-block"});c.append(el("h3",{},t("an.planT")));const r=el("div",{class:"seg wrap"});const plan=anPlan();
     PLANES.forEach(k=>{const b=el("button",{type:"button","aria-pressed":String(plan===k)},t("an.plan."+k));if(plan===k)b.classList.add("on");b.onclick=()=>{store.set("plan",k);close();setTimeout(()=>{openAnalysis();if(VIEW==="home")rHome()},250)};r.append(b)});c.append(r);
-    if(plan)anIdeas().forEach(id=>{const box=el("div",{class:"an-idea"});box.append(el("p",{},t(id.k,id.v||{})));const b=el("button",{class:"btn sm",type:"button"},t(id.btn)+" ›");b.onclick=()=>{close();setTimeout(()=>location.hash=id.go,200)};box.append(b);c.append(box)});
+    if(plan==="more"){const pa=planAmt();if(pa?.a){const r2=el("p",{class:"small"});r2.append(t("an.planIs",{a:money(pa.a),f:t("an.f."+pa.f).toLowerCase()})+" ");const ch=el("button",{class:"btn sm",type:"button"},t("an.change"));ch.onclick=()=>{store.set("planC",{f:pa.f,a:null});close();setTimeout(()=>openAnalysis(),250)};r2.append(ch);c.append(r2)}else c.append(planForm(()=>{close();setTimeout(()=>{openAnalysis();if(VIEW==="home")rHome()},250)}))}
+    if(plan)anIdeas().forEach(id=>{const box=el("div",{class:"an-idea"});box.append(el("p",{},t(id.k,id.v||{})));const b=el("button",{class:"btn sm",type:"button"},t(id.btn)+" ›");b.onclick=()=>{id.pre?.();close();setTimeout(()=>location.hash=id.go,200)};box.append(b);c.append(box)});
     else c.append(el("p",{class:"note"},t("an.planHint")));s.append(c)}
   // 3) Empresa por empresa
   {const c=el("div",{class:"an-block"});c.append(el("h3",{},t("an.each")));
@@ -161,4 +176,18 @@ Object.assign(TXT,{
 "an.f.news":["{n} noticias en 3 días ({p} buenas, {q} malas)","{n} news in 3 days ({p} good, {q} bad)","{n} notícias em 3 dias ({p} boas, {q} ruins)","{n} actualités en 3 jours ({p} bonnes, {q} mauvaises)","{n} News in 3 Tagen ({p} gut, {q} schlecht)"],
 "an.f.ev":["{e} {d}","{e} {d}","{e} {d}","{e} {d}","{e} {d}"],
 "an.f.div":["dividendo ~{x} % al año","dividend ~{x}% a year","dividendo ~{x}% ao ano","dividende ~{x} %/an","Dividende ~{x} % p. a."]
+});
+
+Object.assign(TXT,{
+"more.glosS":["Las palabras que viste, explicadas","Words you have seen, explained","As palavras que você viu, explicadas","Les mots rencontrés, expliqués","Gesehene Begriffe, erklärt"],
+"an.howOften":["¿Cada cuánto?","How often?","Com que frequência?","À quelle fréquence ?","Wie oft?"],
+"an.howMuch":["¿Cuánto cada vez?","How much each time?","Quanto cada vez?","Combien à chaque fois ?","Wie viel jedes Mal?"],
+"an.f.week":["Cada semana","Every week","Toda semana","Chaque semaine","Jede Woche"],
+"an.f.2w":["Cada 15 días","Every 2 weeks","A cada 15 dias","Toutes les 2 semaines","Alle 2 Wochen"],
+"an.f.month":["Cada mes","Every month","Todo mês","Chaque mois","Jeden Monat"],
+"an.other":["Otro monto","Other amount","Outro valor","Autre montant","Anderer Betrag"],
+"an.planNote":["Es solo para simular y darte ideas; no movemos dinero.","Only used to simulate and give ideas; we never move money.","Só para simular e dar ideias; não movemos dinheiro.","Uniquement pour simuler ; nous ne déplaçons jamais d'argent.","Nur zum Simulieren; wir bewegen kein Geld."],
+"an.planIs":["Tu plan: {a} {f}.","Your plan: {a} {f}.","Seu plano: {a} {f}.","Votre plan : {a} {f}.","Dein Plan: {a} {f}."],
+"an.change":["Cambiar","Change","Mudar","Modifier","Ändern"],
+"an.i.dcaAmt":["Si metes {a} {f} en {s}, en un año habrás puesto {y}. Mira qué podría pasar si va mal, normal o bien.","If you add {a} {f} to {s}, in a year you'll have put in {y}. See what could happen if it goes badly, normally or well.","Se colocar {a} {f} em {s}, em um ano terá colocado {y}. Veja o que poderia acontecer.","Si vous versez {a} {f} sur {s}, en un an vous aurez mis {y}. Voyez ce qui pourrait arriver.","Wenn du {a} {f} in {s} steckst, hast du in einem Jahr {y} eingezahlt. Sieh, was passieren könnte."]
 });

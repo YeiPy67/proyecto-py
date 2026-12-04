@@ -5,9 +5,10 @@
 - Resumen diario: de lunes a viernes, después del cierre de Wall Street, una vez por día en su hora local.
 
 Lee precios de app/data/mercado.json y las suscripciones de la tabla "push" de Supabase.
+Habla con Supabase por la API (funciones bot_* de supabase/bot.sql), igual que la app.
 Secretos (variables de entorno en GitHub Actions; en este PC se leen de ~/.config/proyecto-py/):
-  SUPABASE_DB_CLAVE  contraseña de la base      VAPID_PRIVADA  llave privada de notificaciones
-Necesita: pip install pg8000 pywebpush
+  PY_BOT_CLAVE  llave del bot      VAPID_PRIVADA  llave privada de notificaciones
+Necesita: pip install pywebpush
 """
 import json
 import os
@@ -18,8 +19,21 @@ from zoneinfo import ZoneInfo
 
 RAIZ = Path(__file__).resolve().parent.parent
 APP_URL = "https://yeipy67.github.io/proyecto-py/"
-REF = "gijkojbqenhwaqzsnhzo"
-HOSTS = ["aws-1-us-east-1.pooler.supabase.com", "aws-0-us-east-1.pooler.supabase.com"]
+import re
+import urllib.request
+
+CONFIG_JS = (Path(__file__).resolve().parent.parent / "app/config.js").read_text(encoding="utf-8")
+SB_URL = re.search(r'supabaseUrl:\s*"([^"]+)"', CONFIG_JS).group(1)
+SB_KEY = re.search(r'supabaseKey:\s*"([^"]+)"', CONFIG_JS).group(1)
+
+
+def rpc(nombre, **args):
+    req = urllib.request.Request(SB_URL + "/rest/v1/rpc/" + nombre, data=json.dumps(args).encode(),
+                                 headers={"apikey": SB_KEY, "Authorization": "Bearer " + SB_KEY,
+                                          "Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        cuerpo = r.read()
+    return json.loads(cuerpo) if cuerpo.strip() else None
 CONF = Path.home() / ".config/proyecto-py"
 
 TXT = {
@@ -59,26 +73,20 @@ def etiqueta(s):
 
 
 def main():
-    clave, vapid = secreto("SUPABASE_DB_CLAVE", "clave-supabase.txt"), secreto("VAPID_PRIVADA", "vapid-privada.txt")
+    clave, vapid = secreto("PY_BOT_CLAVE", "bot-clave.txt"), secreto("VAPID_PRIVADA", "vapid-privada.txt")
     if not clave or not vapid:
         print("avisos: faltan secretos; no se envía nada")
         return
-    import pg8000.native
     from pywebpush import WebPushException, webpush
 
     precios = json.loads((RAIZ / "app/data/mercado.json").read_text(encoding="utf-8"))["precios"]
-    con = None
-    for h in HOSTS:
-        try:
-            con = pg8000.native.Connection(user="postgres." + REF, password=clave, host=h, port=5432,
-                                           database="postgres", ssl_context=True, timeout=20)
-            break
-        except Exception as e:  # noqa: BLE001
-            print("avisos: sin conexión por", h, type(e).__name__, flush=True)
-    if con is None:
+    try:
+        filas = [(f["endpoint"], f["p256dh"], f["auth"], f.get("idioma") or "en", f.get("zona") or "", f.get("alertas") or {},
+                  f.get("resumen"), f.get("seguidas") or [],
+                  datetime.fromisoformat(f["ultimo_envio"]) if f.get("ultimo_envio") else None) for f in rpc("bot_push_lista", p=clave)]
+    except Exception as e:  # noqa: BLE001
+        print("avisos: no se pudo leer la lista:", type(e).__name__, flush=True)
         return
-    filas = con.run("select endpoint, p256dh, auth, coalesce(idioma,'en'), coalesce(zona,''), alertas, resumen, "
-                    "seguidas, ultimo_envio from push")
     ahora = datetime.now(timezone.utc)
     ny = ahora.astimezone(ZoneInfo("America/New_York"))
     cerrado_hoy = ny.weekday() < 5 and (ny.hour, ny.minute) >= (16, 20)
@@ -92,7 +100,7 @@ def main():
             return True
         except WebPushException as e:
             if e.response is not None and e.response.status_code in (404, 410):
-                con.run("delete from push where endpoint = :e", e=fila[0])
+                rpc("bot_push_borrar", p=clave, p_endpoint=fila[0])
                 borrados += 1
             else:
                 print("avisos: error", e.response.status_code if e.response is not None else e, flush=True)
@@ -119,8 +127,7 @@ def main():
                                  "url": APP_URL + "#market?" + s, "tag": "alerta-" + s}):
                     enviados += 1
                     quitar.append(s)
-        for s in quitar:
-            con.run("update push set alertas = alertas - :s where endpoint = :e", s=s, e=endpoint)
+        mandado_resumen = False
         # 2) resumen diario
         if resumen and cerrado_hoy and seguidas:
             try:
@@ -134,7 +141,9 @@ def main():
                                          "body": " · ".join(f"{etiqueta(s)} {pct(c, lang)}" for s, c in mov),
                                          "url": APP_URL, "tag": "resumen"}):
                     enviados += 1
-                    con.run("update push set ultimo_envio = now() where endpoint = :e", e=endpoint)
+                    mandado_resumen = True
+        if quitar or mandado_resumen:
+            rpc("bot_push_hecho", p=clave, p_endpoint=endpoint, p_quitar=quitar, p_resumen=mandado_resumen)
     print(f"avisos: {len(filas)} suscripciones, {enviados} enviados, {borrados} vencidas borradas", flush=True)
 
 

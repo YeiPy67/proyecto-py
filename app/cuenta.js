@@ -45,7 +45,7 @@ const PyCuenta=(()=>{
     const r2=el("div",{class:"row"}),sy=el("button",{class:"btn",type:"button"},"⟳ "+t("acc.sync")),out=el("button",{class:"btn danger",type:"button"},t("acc.out"));
     sy.onclick=push;out.onclick=async()=>{await sb.auth.signOut();user=null;draw()};r2.append(sy,out);c.append(who,st,r2)}
   /* Cuenta obligatoria: si PY_CONFIG.cuentaObligatoria es true, después de la bienvenida se pide crear cuenta. */
-  function muro(){const w=$("acctWall");if(!CFG.cuentaObligatoria||!ready||(typeof SHOT!=="undefined"&&SHOT)){w?.remove();return}
+  function muro(){const w=$("acctWall");if(!CFG.cuentaObligatoria||!ready||(typeof IS_SHOT!=="undefined"&&IS_SHOT)){w?.remove();return}
     if(user||!store.get("onboarded")){w?.remove();return}if(w)return;
     const o=el("div",{id:"acctWall",class:"acct-wall",role:"dialog","aria-modal":"true"}),b=el("div",{class:"aw-box"});
     b.append(el("div",{class:"aw-logo"},"π"),el("h2",{},t("aw.title")),el("p",{class:"muted"},t("aw.sub")));

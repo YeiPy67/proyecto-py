@@ -11,7 +11,7 @@
      AdSense › Privacidad y mensajes › Europa. Ese aviso aparece solo allá; en el resto vale el de Py. */
 const PyAnuncios=(()=>{
   const A=(window.PY_CONFIG||{}).adsense||{};let cargado=false;
-  const real=()=>{try{return !!A.client&&!SHOT&&!premium}catch(e){return false}};
+  const real=()=>{try{return !!A.client&&!IS_SHOT&&!premium}catch(e){return false}};
   function cargar(){if(cargado||!real())return;cargado=true;window.adsbygoogle=window.adsbygoogle||[];
     window.adsbygoogle.requestNonPersonalizedAds=PyMedir.consent()?.ads?0:1;
     const s=document.createElement("script");s.async=true;s.crossOrigin="anonymous";

@@ -13,7 +13,7 @@ const PyMedir=(()=>{
   const gpc=!!navigator.globalPrivacyControl;
   const consent=()=>store.get("consent",null);           // {stats:bool, ads:bool, fecha}
   const on=()=>!!(consent()?.stats&&CFG.supabaseUrl&&!SHOT_SAFE());
-  function SHOT_SAFE(){try{return typeof SHOT!=="undefined"&&SHOT}catch(e){return false}}
+  function SHOT_SAFE(){return typeof IS_SHOT!=="undefined"&&IS_SHOT}
   const sesion=uuid();let cola=[],timer=null,ultimaVista="",reciente=[];
   const disp=()=>{const w=Math.min(screen.width,screen.height);return w<600?"movil":w<1000?"tablet":"pc"};
   const instalada=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
@@ -37,7 +37,7 @@ const PyMedir=(()=>{
       if(!r.ok)return false;ls.del("aid");return true}catch(e){return false}}
 
   /* ---- Aviso la primera vez (después de la bienvenida y del recorrido) ---- */
-  const ocupado=()=>[...document.querySelectorAll(".wel,#onb,.sheet-wrap,#inter,.vid-full,.tour")].some(e=>e.offsetParent!==null&&!e.hidden);
+  const ocupado=()=>[...document.querySelectorAll(".wel,#onb,.sheet-wrap,#inter,.vid-full,.tour")].some(e=>e.getClientRects().length&&!e.hidden);
   let esperando=false;
   function quizas(){if(consent()||esperando)return;const fz=new URLSearchParams(location.search).has("consent");if(SHOT_SAFE()&&!fz)return;if(!store.get("onboarded")&&!fz)return;if(fz){aviso();$("consent").classList.add("on");return}
     esperando=true;let n=0;const t0=setInterval(()=>{if(++n>120){clearInterval(t0);esperando=false;return}if(ocupado())return;clearInterval(t0);esperando=false;if(!consent())aviso()},1000)}

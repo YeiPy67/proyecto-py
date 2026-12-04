@@ -11,6 +11,9 @@ window.PY_CONFIG = {
   cuentaObligatoria: false,
   legal: { responsable: "", ciudad: "Colombia", correo: "" },
   /* Anuncios reales: vacío = marcadores "67". Ej.: client "ca-pub-123...", slots {normal:"111", noticias:"222", lateral:"333"} */
+  /* Enlaces de afiliado/referido por bróker: "" = web oficial sin comisión. Ej.: hapi: "https://…tu-enlace…",
+     o { url: "…", patrocinado: true } si te pagan por aparecer. */
+  afiliados: { hapi: "", ibkr: "", etoro: "", binance: "" },
   adsense: { client: "", slots: {} },
   /* Llave pública para notificaciones push (la privada está solo en el bot, como secreto). */
   vapidPublic: "BBdDCstfKqXBp40m7aX2hUeJIxucXlpLkSPPQBatmyhjbHFr1TdREaPV52scPmCEElaobCLtLFOkkwVjCLA2OPM"
