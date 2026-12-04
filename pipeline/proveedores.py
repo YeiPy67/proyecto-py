@@ -210,6 +210,9 @@ def limpiar(t):
     t = re.sub(r"([(])\s+", r"\1", t)
     t = re.sub(r"\b([A-Z]) & ([A-Z])\b", r"\1&\2", t)
     t = re.sub(r"\s+-\s+", " - ", t)
+    t = re.sub(r"(\d), (\d{3})\b", r"\1,\2", t)
+    # guion de palabra compuesta separado ("class - action" -> "class-action")
+    t = re.sub(r"(?<=(\w)) - (?=(\w))", lambda m: "-" if m.group(1).islower() or m.group(2).islower() else m.group(0), t)
     t = re.sub(r"(\w) ' (\w)", r"\1'\2", t)
     return re.sub(r"\s{2,}", " ", t).strip()
 

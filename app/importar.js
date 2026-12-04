@@ -111,9 +111,18 @@ const PyImport=(()=>{
       row.append(...lbls,del);box.append(row)});
     $("impSave").textContent=t("imp.save",{n:rows.filter(r=>r.q>0).length});$("impSave").disabled=!rows.some(r=>r.q>0);total()}
   // Suma de lo detectado: si no coincide con lo que dice tu app, falta algo
-  function total(){const e=$("impTotal"),v=rows.reduce((a,r)=>a+(r.q>0&&D.precios[r.s]?r.q*D.precios[r.s].precio:0),0);e.hidden=!rows.length;if(!rows.length)return;
+  /* Si ya tenías alguno de estos activos, se pregunta: la captura muestra tu TOTAL, así que lo normal es reemplazar. */
+  let dupMode="replace";
+  const same=(h,r)=>h.s===r.s&&(!r.acct||!h.acct||h.acct===r.acct);
+  function dupBox(){let b=$("impDup");const d=rows.filter(r=>r.q>0&&holdings.some(h=>same(h,r)));
+    if(!b){b=el("div",{id:"impDup",class:"imp-dup"});$("impTotal").after(b)}b.innerHTML="";b.hidden=!d.length;if(!d.length)return;
+    b.append(el("b",{},t("imp.dupT",{s:[...new Set(d.map(r=>lab(r.s)))].join(", ")})));
+    [["replace","imp.dupR","imp.dupRs"],["add","imp.dupA","imp.dupAs"]].forEach(([k,a,s])=>{const l=el("label",{class:"imp-dup-o"}),i=el("input",{type:"radio",name:"impDupM",value:k});i.checked=dupMode===k;i.onchange=()=>dupMode=k;
+      const x=el("span",{});x.append(el("b",{},t(a)),el("small",{class:"muted"},t(s)));l.append(i,x);b.append(l)})}
+  function total(){dupBox();const e=$("impTotal"),v=rows.reduce((a,r)=>a+(r.q>0&&D.precios[r.s]?r.q*D.precios[r.s].precio:0),0);e.hidden=!rows.length;if(!rows.length)return;
     e.innerHTML="";e.append(el("b",{},t("imp.total",{v:money(v*fxNow())})),document.createTextNode(" "+t("imp.totalHint")))}
   function save(){const ok=rows.filter(r=>r.q>0&&D.precios[r.s]);PyMedir.ev("importar",String(ok.length));const today=new Date(END).toISOString().slice(0,10);
+    if(dupMode==="replace")ok.forEach(r=>{const old=holdings.filter(h=>same(h,r));if(!r.px&&old.length){const q=old.reduce((a,h)=>a+h.q,0),c=old.reduce((a,h)=>a+(h.px?h.q*h.px:0),0);if(c&&old.every(h=>h.px))r.px=c/q}if(!r.acct&&old.length===1)r.acct=old[0].acct;holdings=holdings.filter(h=>!same(h,r))});
     ok.forEach(r=>holdings.push({id:Math.random().toString(36).slice(2,9),s:r.s,q:r.q,px:r.px||null,d:today,acct:r.acct||"",fx:fxAt(today)}));
     saveHoldings();toast(t("imp.saved",{n:ok.length}));close();if(VIEW==="portfolio")rPortfolio();else location.hash="#portfolio"}
   function init(){

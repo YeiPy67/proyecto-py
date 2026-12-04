@@ -1,0 +1,228 @@
+#!/usr/bin/env python3
+"""Proyecto Py: traduce los titulares de app/data/noticias.json a los 5 idiomas de la app.
+
+Cada noticia queda con "tr": {"es": "...", "pt": "...", ...} (sin su idioma original).
+Lo ya traducido se reutiliza: solo se traducen titulares nuevos.
+
+Motor (pipeline/config.json -> "traductor"):
+  "opus"   -> modelos libres Opus-MT (Helsinki-NLP, Apache-2.0 / CC-BY 4.0): gratis, corren en el bot,
+              uso comercial permitido citando la fuente. Buena calidad, no perfecta.
+  "deepl"  -> DeepL API (clave en DEEPL_KEY; el plan Free da 500 000 caracteres al mes). Mejor calidad.
+  "ninguno"-> no traduce.
+Necesita: pip install ctranslate2 sentencepiece (solo para opus).
+"""
+import json
+import os
+import re
+import sys
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+RAIZ = Path(__file__).resolve().parent.parent
+RUTA = RAIZ / "app" / "data" / "noticias.json"
+CONFIG = json.loads((Path(__file__).resolve().parent / "config.json").read_text(encoding="utf-8"))
+MODELOS = Path(os.environ.get("MODELOS_DIR", Path.home() / ".cache/proyecto-py/opus"))
+LANGS = ["es", "en", "pt", "fr", "de"]
+GDELT = {"Spanish": "es", "English": "en", "Portuguese": "pt", "French": "fr", "German": "de"}
+# Nombres que el traductor no debe tocar (se protegen y luego se devuelven tal cual).
+NOMBRES = ["Anthropic", "OpenAI", "Nvidia", "Alphabet", "Google", "YouTube", "Gemini", "Meta Platforms", "Meta",
+           "Facebook", "Instagram", "WhatsApp", "Apple", "iPhone", "Amazon", "AWS", "Microsoft", "Azure", "Tesla",
+           "Netflix", "Broadcom", "Palantir", "Oracle", "Salesforce", "Adobe", "Intel", "Uber", "Airbnb", "Shopify",
+           "Spotify", "PayPal", "Alibaba", "Coinbase", "Robinhood", "MicroStrategy", "Strategy", "Berkshire Hathaway",
+           "Mastercard", "Visa", "JPMorgan", "Goldman Sachs", "Bank of America", "Walmart", "Costco", "McDonald's",
+           "PepsiCo", "Coca-Cola", "Procter & Gamble", "Johnson & Johnson", "Eli Lilly", "UnitedHealth", "Disney",
+           "Nike", "Starbucks", "Boeing", "Exxon", "Chevron", "Petrobras", "Vale", "Itaú", "Galicia", "YPF",
+           "MercadoLibre", "Mercado Libre", "Nubank", "Ecopetrol", "Bancolombia", "TSMC", "ASML", "AMD",
+           "Wall Street", "Nasdaq", "S&P 500", "Dow Jones", "Bitcoin", "Ethereum", "Solana", "XRP", "Dogecoin",
+           "Cardano", "Fed", "SEC", "FBI", "IPO", "ETF", "Vanguard", "BlackRock", "iShares", "Jensen Huang", "Huang",
+           "Elon Musk", "Musk", "Zuckerberg", "Jeff Bezos", "Bezos", "Tim Cook", "Sam Altman", "Dario Amodei",
+           "Warren Buffett", "Claude", "ChatGPT", "Copilot", "Blackwell"]
+_PAT = [(re.compile(r"(?<![\w-])" + re.escape(n) + r"(?![\w-])"), n) for n in sorted(NOMBRES, key=len, reverse=True)]
+
+
+def proteger(t):
+    """Cambia cada nombre por una marca en MAYÚSCULAS (el modelo las copia) y recuerda cómo volver."""
+    vuelta = {}
+    for p, n in _PAT:
+        if p.search(t):
+            marca = re.sub(r"[^A-Za-z0-9]", "", n).upper() or n
+            if marca == n:  # ya está en mayúsculas (AMD, SEC...)
+                continue
+            t = p.sub(marca, t)
+            vuelta[marca] = n
+    return t, vuelta
+
+
+def devolver(t, vuelta):
+    import difflib
+    for marca, n in vuelta.items():
+        t = re.sub(r"\b" + re.escape(marca) + r"\b", n, t)
+        if n in t:
+            continue
+        # A veces el traductor cambia una letra de la marca ("ANTROPIC"): se busca la más parecida.
+        for w in set(re.findall(r"\b[A-ZÁÉÍÓÚÑÄÖÜ]{3,}\b", t)):
+            if difflib.SequenceMatcher(None, w, marca).ratio() >= 0.75:
+                t = re.sub(r"\b" + re.escape(w) + r"\b", n, t)
+    return t
+
+
+def guiones(t):
+    """GDELT separa los guiones de palabras compuestas ("class - action"): se vuelven a unir
+    cuando al menos un lado está en minúscula (si no, suele ser un guion de verdad entre frases)."""
+    return re.sub(r"(?<=(\w)) - (?=(\w))", lambda m: "-" if m.group(1).islower() or m.group(2).islower() else m.group(0), t)
+
+
+def caso_frase(t, comunes):
+    """Los titulares en inglés suelen ir Con Cada Palabra En Mayúscula y eso confunde al traductor:
+    se pasan a minúscula las palabras comunes (las que aparecen en minúscula en otros titulares)."""
+    w = t.split(" ")
+    if sum(1 for x in w if x[:1].isupper()) <= len(w) * 0.5:
+        return t
+    out = []
+    for i, x in enumerate(w):
+        core = re.sub(r"[^A-Za-z]", "", x)
+        previa = out[-1] if out else ""
+        if (i > 0 and core[:1].isupper() and not core.isupper() and core.lower() in comunes
+                and not previa.endswith((":", "?", "!", "-", "|"))):
+            x = x.replace(core, core.lower(), 1)
+        out.append(x)
+    return " ".join(out)
+
+
+# ---------------- Motores ----------------
+
+class Opus:
+    """Modelos Opus-MT de la Universidad de Helsinki (Apache-2.0 / CC-BY 4.0), convertidos a CTranslate2.
+    Corren en la CPU del bot, gratis y sin enviar nada a nadie."""
+    REPO = {"en_es": ("ooeoeo/opus-mt-tc-big-en-es-ct2-float16", ""),
+            "en_pt": ("ooeoeo/opus-mt-tc-big-en-pt-ct2-float16", ">>por<<"),
+            "en_fr": ("ooeoeo/opus-mt-tc-big-en-fr-ct2-float16", ""),
+            "en_de": ("ooeoeo/opus-mt-en-de-ct2-float16", ""),
+            "es_en": ("ooeoeo/opus-mt-es-en-ct2-float16", ""),
+            "fr_en": ("ooeoeo/opus-mt-tc-big-fr-en-ct2-float16", ""),
+            "de_en": ("ooeoeo/opus-mt-de-en-ct2-float16", "")}
+    ARCHIVOS = ["model.bin", "config.json", "shared_vocabulary.json", "source.spm", "target.spm"]
+
+    def __init__(self):
+        import ctranslate2  # noqa: F401
+        import sentencepiece  # noqa: F401
+        self.cache = {}
+
+    def _modelo(self, par):
+        if par in self.cache:
+            return self.cache[par]
+        if par not in self.REPO:
+            raise LookupError("sin modelo " + par)
+        import ctranslate2
+        import sentencepiece as spm
+        repo, marca = self.REPO[par]
+        d = MODELOS / par
+        d.mkdir(parents=True, exist_ok=True)
+        for f in self.ARCHIVOS:
+            if not (d / f).exists():
+                print("descargando", repo, f, flush=True)
+                url = "https://huggingface.co/%s/resolve/main/%s" % (repo, f)
+                tmp = d / (f + ".part")
+                with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "proyecto-py"}), timeout=600) as r, open(tmp, "wb") as o:
+                    while True:
+                        b = r.read(1 << 20)
+                        if not b:
+                            break
+                        o.write(b)
+                tmp.rename(d / f)
+        m = (ctranslate2.Translator(str(d), device="cpu", compute_type="int8", inter_threads=2),
+             spm.SentencePieceProcessor(model_file=str(d / "source.spm")),
+             spm.SentencePieceProcessor(model_file=str(d / "target.spm")), marca)
+        self.cache[par] = m
+        return m
+
+    def traducir(self, textos, de, a):
+        if not textos:
+            return []
+        if de != "en" and a != "en":  # sin modelo directo: se pasa por el inglés
+            return self.traducir(self.traducir(textos, de, "en"), "en", a)
+        tr, src, dst, marca = self._modelo(de + "_" + a)
+        toks = [([marca] if marca else []) + src.encode(t, out_type=str) + ["</s>"] for t in textos]
+        r = tr.translate_batch(toks, beam_size=4, max_batch_size=16,
+                               max_decoding_length=160, repetition_penalty=1.1, no_repeat_ngram_size=4)
+        return [dst.decode(x.hypotheses[0]).replace("⁇", "–").strip() for x in r]
+
+
+class DeepL:
+    DEST = {"es": "ES", "en": "EN-US", "pt": "PT-BR", "fr": "FR", "de": "DE"}
+
+    def __init__(self):
+        self.k = os.environ.get("DEEPL_KEY", "").strip()
+        if not self.k:
+            raise LookupError("falta DEEPL_KEY")
+        self.url = "https://api-free.deepl.com/v2/translate" if self.k.endswith(":fx") else "https://api.deepl.com/v2/translate"
+
+    def traducir(self, textos, de, a):
+        out = []
+        for i in range(0, len(textos), 40):
+            cuerpo = urllib.parse.urlencode([("text", t) for t in textos[i:i + 40]]
+                                            + [("source_lang", de.upper()), ("target_lang", self.DEST[a])]).encode()
+            req = urllib.request.Request(self.url, data=cuerpo, headers={"Authorization": "DeepL-Auth-Key " + self.k})
+            out += [x["text"] for x in json.loads(urllib.request.urlopen(req, timeout=60).read())["translations"]]
+        return out
+
+
+def main():
+    motor_nombre = CONFIG.get("traductor", "argos")
+    if motor_nombre == "ninguno":
+        return
+    try:
+        motor = DeepL() if motor_nombre == "deepl" else Opus()
+    except Exception as e:  # sin motor: se deja todo como está
+        print("traductor no disponible:", e, flush=True)
+        return
+    datos = json.loads(RUTA.read_text(encoding="utf-8"))
+    todas = [n for v in datos.get("temas", {}).values() for n in v]
+    # Traducciones ya hechas (por titular), para no repetir.
+    hechas = {n["t"]: n["tr"] for n in todas if n.get("tr")}
+    previas_path = RAIZ / "pipeline" / ".traducciones.json"
+    try:
+        hechas = {**json.loads(previas_path.read_text(encoding="utf-8")), **hechas}
+    except (OSError, ValueError):
+        pass
+    comunes = {w.lower() for n in todas if GDELT.get(n.get("l")) == "en"
+               for w in re.findall(r"(?<![.:?!] )\b[a-z][a-z']+\b", n["t"])}
+    comunes |= set("the a an and or of to in on for with at by from as is are was be has have will after over "
+                   "into than this that its it new how why what who stock stocks shares market price says report".split())
+    pendientes = {}  # (de, a) -> [titular]
+    for n in todas:
+        de = GDELT.get(n.get("l"))
+        if not de:
+            continue
+        ya = hechas.get(n["t"], {})
+        for a in LANGS:
+            if a != de and a not in ya:
+                pendientes.setdefault((de, a), []).append(n["t"])
+    total = 0
+    for (de, a), titulos in pendientes.items():
+        titulos = list(dict.fromkeys(titulos))
+        titulos_l = [re.sub(r"(\d), (\d{3})\b", r"\1,\2", t) for t in titulos]
+        prep = [proteger(caso_frase(guiones(t), comunes) if de == "en" else guiones(t)) for t in titulos_l]
+        try:
+            res = motor.traducir([p for p, _ in prep], de, a)
+        except Exception as e:
+            print("traducir", de, a, e, flush=True)
+            continue
+        for t, (_, vuelta), r in zip(titulos, prep, res):
+            if r:
+                hechas.setdefault(t, {})[a] = devolver(r, vuelta)
+                total += 1
+    vivos = {n["t"] for n in todas}
+    for n in todas:
+        if n["t"] in hechas:
+            n["tr"] = {k: v for k, v in hechas[n["t"]].items() if k != GDELT.get(n.get("l"))}
+    datos["traductor"] = motor_nombre
+    RUTA.write_text(json.dumps(datos, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    # Guarda solo lo que sigue en uso (para no crecer sin fin).
+    previas_path.write_text(json.dumps({k: v for k, v in hechas.items() if k in vivos}, ensure_ascii=False), encoding="utf-8")
+    print(total, "traducciones nuevas con", motor_nombre, flush=True)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

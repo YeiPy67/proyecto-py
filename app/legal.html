@@ -43,140 +43,299 @@ a{color:var(--fg)}
   <nav class="toc" id="toc"></nav>
 </header>
 <main id="doc"></main>
+<script src="config.js"></script>
 <script>
 "use strict";
-const UPD={es:"Última actualización: 3 de diciembre de 2026",en:"Last updated: December 3, 2026",pt:"Última atualização: 3 de dezembro de 2026"};
-const CONTACT='<a href="https://github.com/YeiPy67/proyecto-py/issues">github.com/YeiPy67/proyecto-py/issues</a>';
+/* Textos legales de Proyecto Py en 5 idiomas. Los datos del responsable salen de config.js (PY_CONFIG.legal). */
+const L=(window.PY_CONFIG||{}).legal||{};
+const CTF={es:"el formulario de contacto de la app (Ajustes › Contacto)",en:"the in-app contact form (Settings › Contact)",pt:"o formulário de contato do app (Ajustes › Contato)",fr:"le formulaire de contact de l'app (Réglages › Contact)",de:"das Kontaktformular in der App (Einstellungen › Kontakt)"};
+let GH='';
+let MAIL="";
+const WHO=L.responsable||"";
+const CITY=L.ciudad||"Colombia";
+const GADS='<a href="https://policies.google.com/technologies/partner-sites">policies.google.com/technologies/partner-sites</a>';
+const ADSET='<a href="https://adssettings.google.com">adssettings.google.com</a>';
+const AAI='<a href="https://optout.aboutads.info">optout.aboutads.info</a>';
+const YOC='<a href="https://www.youronlinechoices.eu">youronlinechoices.eu</a>';
 const DOC={
-es:{toc:["Términos de uso","Privacidad","Cookies y permisos"],html:`
-<h1>Términos, privacidad y cookies</h1><p class="upd">${UPD.es}</p>
-<p class="note"><b>Lo esencial:</b> Proyecto Py es una herramienta para ver y ordenar tu propio dinero y las noticias de las empresas que eliges. <b>No es un bróker, no maneja tu dinero y no da consejos de inversión.</b> Lo que guardas queda en tu aparato. Las estadísticas de uso son anónimas, opcionales y nunca incluyen tus montos.</p>
+/* ============================== ESPAÑOL ============================== */
+es:{upd:"Vigente desde el 3 de diciembre de 2026",toc:["Términos","Privacidad","Cookies y anuncios","Responsable"],who:WHO||"El creador de Proyecto Py (persona natural)",html:W=>`
+<h1>Términos, privacidad y cookies</h1><p class="upd">${W.upd}</p>
+<p class="note"><b>Resumen:</b> Py te ayuda a ver tu propio dinero y las noticias de las empresas que eliges. <b>No es un bróker, no toca tu dinero y no da consejos de inversión.</b> Lo que anotas queda en tu aparato. Lo opcional (estadísticas y anuncios personalizados) solo se activa si aceptas, y puedes cambiarlo cuando quieras en Ajustes › Privacidad.</p>
 
 <h2 id="terminos">1. Términos de <em>uso</em></h2>
-<h3>1.1 Qué es Proyecto Py</h3>
-<p>Proyecto Py ("Py", "la app") es una aplicación web gratuita que te permite anotar tus inversiones, ver precios, noticias, fechas importantes y simulaciones. Al usarla aceptas estos términos. Si no estás de acuerdo, no la uses.</p>
-<h3>1.2 No es asesoría financiera ni un bróker</h3>
-<ul><li>Py <b>no compra ni vende</b> nada, no recibe ni guarda dinero y no está conectada a tu cuenta de ningún bróker.</li>
-<li>Nada de lo que muestra (precios, noticias, resúmenes, tono de una noticia, simulaciones, lecciones) es una recomendación de comprar, vender o mantener un activo, ni asesoría financiera, legal o tributaria personalizada.</li>
-<li>Invertir tiene riesgos: puedes perder parte o todo tu dinero. Las ganancias pasadas no garantizan las futuras. Antes de decidir, infórmate y, si lo necesitas, consulta a un profesional autorizado en tu país.</li></ul>
-<h3>1.3 Simulaciones</h3>
-<p>Las simulaciones ("si va mal / lo más común / si va bien", "¿y si sube o baja?", el efecto de una noticia) son cálculos con datos históricos y supuestos simples. <b>No son predicciones.</b> El tono de las noticias lo estima la app por palabras clave y puede equivocarse. Cada persona interpreta los resultados bajo su propia responsabilidad.</p>
-<h3>1.4 Datos de terceros</h3>
-<p>Los precios, tipos de cambio y noticias vienen de fuentes externas (se citan en Ajustes › Fuentes de datos). Pueden llegar con retraso, estar incompletos o tener errores. Py no garantiza su exactitud. Las noticias pertenecen a sus medios: Py solo muestra el título y el enlace, y te da enlaces para comprobarlas.</p>
-<h3>1.5 Tus datos y tu cuenta</h3>
-<p>Eres responsable de lo que anotas. La cuenta es opcional y sirve para tener tus datos en varios aparatos. Cuida el acceso a tu correo. Puedes exportar o borrar tus datos desde Ajustes en cualquier momento.</p>
-<h3>1.6 Uso permitido</h3>
-<p>No uses Py para actividades ilegales, para atacar o sobrecargar el servicio, para copiar sus datos de forma masiva ni para hacerte pasar por otra persona.</p>
-<h3>1.7 Premium y anuncios</h3>
-<p>Hoy Py está en fase de prueba: las funciones premium y los espacios de anuncios son demostraciones y <b>no se cobra nada</b>. Si en el futuro hay pagos o anuncios reales, se avisará antes y se actualizarán estos términos.</p>
-<h3>1.8 Propiedad</h3>
-<p>El diseño, el código, los textos y la marca de Py pertenecen a su creador. Las marcas y logotipos de las empresas que aparecen pertenecen a sus dueños y se usan solo para identificarlas.</p>
-<h3>1.9 Responsabilidad</h3>
-<p>Py se ofrece "tal cual", sin garantías. En la medida que permite la ley, su creador no responde por pérdidas derivadas de decisiones de inversión, de errores en los datos o de que el servicio no esté disponible. Nada de esto limita los derechos que te da la ley de protección al consumidor de tu país.</p>
-<h3>1.10 Edad</h3><p>Debes tener al menos 18 años, o la mayoría de edad de tu país, para usar Py.</p>
-<h3>1.11 Cambios y ley aplicable</h3>
-<p>Estos términos pueden cambiar; la fecha de arriba indica la última versión y los cambios importantes se avisarán en la app. Se rigen por las leyes de Colombia, sin perjuicio de las normas obligatorias de tu país de residencia.</p>
+<h3>1.1 Aceptación</h3><p>Proyecto Py ("Py", "la app") es un servicio web gratuito con funciones opcionales de pago. Al usarlo aceptas estos términos y la política de privacidad. Si no estás de acuerdo, no lo uses.</p>
+<h3>1.2 Qué no es Py</h3><ul>
+<li>Py <b>no es un bróker, banco, asesor ni gestor</b>: no compra ni vende activos, no recibe ni custodia dinero y no se conecta a tu cuenta de inversión.</li>
+<li>Nada de lo que muestra (precios, noticias, traducciones, resúmenes, tono de noticias, simulaciones, lecciones, anuncios) es una recomendación personalizada de comprar, vender o mantener un activo, ni asesoría financiera, legal o tributaria.</li>
+<li>Invertir tiene riesgos: puedes perder parte o todo lo invertido. Rentabilidades pasadas no garantizan las futuras. Antes de decidir, infórmate y, si lo necesitas, consulta a un profesional autorizado en tu país.</li></ul>
+<h3>1.3 Simulaciones</h3><p>Las simulaciones se calculan con datos históricos y supuestos simples. <b>No son predicciones ni promesas.</b> El tono de una noticia lo estima la app por palabras clave y puede equivocarse. Cada persona interpreta los resultados bajo su propia responsabilidad.</p>
+<h3>1.4 Datos, noticias y traducciones de terceros</h3><p>Precios, tipos de cambio y noticias vienen de fuentes externas citadas en Ajustes › Fuentes de datos. Pueden llegar con retraso, estar incompletos o tener errores. Los titulares se traducen de forma automática y la traducción puede ser imprecisa: siempre puedes ver el título original. Las noticias pertenecen a sus medios; Py solo muestra el título y el enlace.</p>
+<h3>1.5 Tu cuenta</h3><p>La cuenta es opcional y sirve para usar tus datos en varios aparatos. Eres responsable de lo que anotas y de cuidar el acceso a tu correo. Puedes exportar o borrar tus datos en Ajustes en cualquier momento.</p>
+<h3>1.6 Uso permitido</h3><p>No uses Py para actividades ilegales, para atacar, sobrecargar o copiar masivamente el servicio, para hacer clic de forma fraudulenta en anuncios ni para hacerte pasar por otra persona. Podemos suspender el acceso a quien incumpla.</p>
+<h3>1.7 Anuncios</h3><p>Py es gratis porque muestra anuncios. Los anuncios siempre van marcados como "Anuncio", los eligen terceros (como Google) y no son recomendaciones de Py. Lo que se anuncia es responsabilidad del anunciante. Con Premium no ves anuncios.</p>
+<h3>1.8 Enlaces de afiliados</h3><p>Algunos enlaces a brókers o servicios pueden ser de afiliado: si abres una cuenta desde ellos, Py puede recibir una comisión sin costo extra para ti. Estos enlaces se marcan como tales y no cambian la información que muestra la app.</p>
+<h3>1.9 Premium y pagos</h3><p>Mientras Py esté en fase de prueba, Premium es una demostración y <b>no se cobra nada</b>. Cuando haya pagos reales: el precio, la moneda y la frecuencia se mostrarán antes de pagar; la suscripción se renueva sola hasta que la canceles, y puedes cancelarla en cualquier momento (sigue activa hasta el fin del periodo pagado). Los pagos los procesa una empresa de pagos externa; Py no ve ni guarda los datos completos de tu tarjeta. Tienes el derecho de retracto o desistimiento que te dé la ley de tu país (por ejemplo, 5 días hábiles en Colombia o 14 días en la Unión Europea, salvo que pidas empezar a usarlo de inmediato y aceptes perder ese derecho).</p>
+<h3>1.10 Propiedad</h3><p>El diseño, el código, los textos, el video y la marca de Py pertenecen a su creador. Los nombres y logotipos de empresas pertenecen a sus dueños y se usan solo para identificarlas.</p>
+<h3>1.11 Disponibilidad y cambios del servicio</h3><p>Py puede cambiar, pausarse o dejar de funcionar. Intentaremos avisar con tiempo de cambios importantes y darte la opción de exportar tus datos.</p>
+<h3>1.12 Responsabilidad</h3><p>Py se ofrece "tal cual", sin garantías. En la medida que permite la ley, su creador no responde por pérdidas derivadas de decisiones de inversión, errores en datos o traducciones, ni interrupciones del servicio. Nada de esto limita los derechos irrenunciables que te dan las leyes de protección al consumidor de tu país.</p>
+<h3>1.13 Edad</h3><p>Debes tener al menos 18 años o la mayoría de edad de tu país.</p>
+<h3>1.14 Cambios, ley aplicable y contacto</h3><p>Podemos actualizar estos términos; la fecha de arriba indica la versión vigente y los cambios importantes se avisarán en la app. Se rigen por las leyes de Colombia, sin perjuicio de las normas obligatorias de tu país de residencia. Contacto: ${MAIL}.</p>
 
-<h2 id="privacidad">2. <em>Privacidad</em></h2>
-<h3>2.1 Quién es responsable</h3>
-<p>El responsable del tratamiento es el creador de Proyecto Py, persona natural con domicilio en Colombia. Contacto para cualquier pregunta o solicitud sobre tus datos: ${CONTACT}.</p>
-<h3>2.2 Qué datos y para qué</h3>
+<h2 id="privacidad">2. Política de <em>privacidad</em> y tratamiento de datos</h2>
+<h3>2.1 Responsable</h3><p>${W.who}, ${CITY}. Contacto para cualquier pregunta o solicitud sobre tus datos: ${MAIL}. Esta política cumple la Ley 1581 de 2012 y el Decreto 1377 de 2013 de Colombia, el Reglamento General de Protección de Datos europeo (RGPD), la LGPD de Brasil y las leyes de privacidad de California y otros estados de EE.&nbsp;UU.</p>
+<h3>2.2 Qué datos, para qué y con qué base</h3>
 <div class="wrap"><table><tr><th>Dato</th><th>Dónde queda</th><th>Para qué</th><th>Base</th></tr>
 <tr><td>Tus compras, efectivo, empresas que sigues, ajustes, idioma y moneda</td><td>Solo en tu aparato</td><td>Que la app funcione</td><td>Necesario para darte el servicio</td></tr>
-<tr><td>Correo y una copia de lo anterior (solo si creas cuenta)</td><td>Supabase (servidores en EE.&nbsp;UU.)</td><td>Iniciar sesión y sincronizar tus aparatos</td><td>Contrato: lo pides tú</td></tr>
-<tr><td>Pantallazos de tu cartera (lector)</td><td>Se leen en tu propio aparato; la imagen no se sube</td><td>Anotar tus inversiones más rápido</td><td>Lo pides tú</td></tr>
-<tr><td>Estadísticas de uso: pantallas y funciones usadas, empresa abierta, idioma, tipo de aparato, zona horaria, si la app está instalada y un identificador aleatorio</td><td>Supabase (EE.&nbsp;UU.)</td><td>Saber qué se usa y mejorar la app</td><td><b>Solo con tu consentimiento</b></td></tr></table></div>
-<p>Las estadísticas <b>nunca</b> incluyen montos, cantidades, precios de compra, tu correo ni tu nombre, y el identificador aleatorio no se une a tu cuenta. En Ajustes › Privacidad puedes ver exactamente qué se envía.</p>
-<h3>2.3 Lo que no hacemos</h3>
-<ul><li><b>No vendemos tus datos personales</b> ni los compartimos para que otros te hagan publicidad.</li>
-<li>Podemos publicar o compartir estadísticas <b>agregadas y anónimas</b> (por ejemplo, "la empresa más seguida en la app este mes") que no permiten identificar a nadie.</li>
-<li>Si algún día quisiéramos usar datos para algo distinto, te pediríamos un permiso nuevo y aparte.</li></ul>
-<h3>2.4 Servicios que intervienen</h3>
-<p>GitHub Pages (aloja la app; puede registrar tu dirección IP por seguridad), Supabase (cuentas y estadísticas), jsDelivr (entrega algunas librerías), Google Fonts (tipografía), Coinbase (precios de criptomonedas en vivo) y los proveedores de datos citados en la app. Algunos están fuera de tu país; se usan con las garantías que ofrecen sus propias políticas.</p>
-<h3>2.5 Cuánto tiempo</h3>
-<p>Los datos de tu aparato quedan hasta que los borras. La cuenta, hasta que la eliminas. Las estadísticas se borran a los 13 meses como máximo, o antes si lo pides.</p>
-<h3>2.6 Tus derechos</h3>
-<p>Puedes conocer, actualizar, corregir y borrar tus datos, retirar tu consentimiento y oponerte a su uso (Ley 1581 de 2012 de Colombia, RGPD europeo, LGPD de Brasil, leyes de California y otras). Desde Ajustes puedes exportar o borrar tus datos, apagar las estadísticas y borrar las ya enviadas. Para lo demás, escríbenos en ${CONTACT}. También puedes reclamar ante la autoridad de tu país (en Colombia, la Superintendencia de Industria y Comercio).</p>
-<h3>2.7 Menores y seguridad</h3>
-<p>Py no está dirigida a menores de 18 años. Las conexiones van cifradas (HTTPS) y la base de datos solo deja a cada persona ver su propia fila.</p>
+<tr><td>Correo y copia de lo anterior (solo con cuenta)</td><td>Supabase (EE.&nbsp;UU.)</td><td>Iniciar sesión y sincronizar</td><td>Contrato y tu autorización al crear la cuenta</td></tr>
+<tr><td>Pantallazos de tu cartera</td><td>Se leen en tu aparato; no se suben</td><td>Anotar tus inversiones más rápido</td><td>Lo pides tú</td></tr>
+<tr><td>Estadísticas de uso: pantallas y funciones, empresa abierta, idioma, tipo de aparato, zona horaria, si está instalada y un identificador aleatorio</td><td>Supabase (EE.&nbsp;UU.)</td><td>Saber qué se usa y mejorar la app</td><td><b>Tu consentimiento</b></td></tr>
+<tr><td>Datos para anuncios (cuando haya anuncios reales): identificadores de publicidad, dirección IP, tipo de navegador, páginas vistas</td><td>Google y sus socios</td><td>Mostrar y medir anuncios; personalizarlos solo si aceptas</td><td>Tu consentimiento (personalizados); interés legítimo para anuncios no personalizados, conteo y prevención de fraude</td></tr>
+<tr><td>Datos de pago (cuando haya Premium de pago)</td><td>La empresa de pagos</td><td>Cobrar y cumplir obligaciones tributarias</td><td>Contrato y obligación legal</td></tr></table></div>
+<p><b>Correos de novedades:</b> si creas cuenta, guardamos tu correo, nombre (si lo pones), idioma, moneda y zona horaria en tu perfil. Solo te enviamos novedades, resúmenes u ofertas si marcas la casilla "Quiero recibir novedades por correo" (base: tu consentimiento). Cada correo trae un enlace para darte de baja, y también puedes desmarcarla en Ajustes. Los correos necesarios del servicio (enlace para entrar, avisos legales o de seguridad) no requieren esa casilla.</p>
+<p>Las estadísticas <b>nunca</b> incluyen montos, cantidades, precios de compra, correo ni nombre, y el identificador aleatorio no se une a tu cuenta. En Ajustes › Privacidad puedes ver exactamente qué se envía.</p>
+<h3>2.3 Venta de datos</h3><ul><li><b>No vendemos tus datos personales.</b></li><li>Podemos publicar, compartir o comercializar <b>estadísticas agregadas y anónimas</b> que no permiten identificar a nadie (por ejemplo, "las empresas más seguidas en la app este mes").</li><li>Si alguna vez quisiéramos usar tus datos para otra finalidad, te pediríamos una autorización nueva y aparte.</li></ul>
+<h3>2.4 Con quién se comparten</h3><p>Solo con proveedores que nos ayudan a prestar el servicio: GitHub Pages (aloja la app y puede registrar tu IP por seguridad), Supabase (cuentas y estadísticas), jsDelivr (librerías), Google Fonts (tipografía), Coinbase (precios de cripto en vivo), Google AdSense y sus socios (anuncios, cuando estén activos), la empresa de pagos (cuando haya pagos) y autoridades cuando la ley lo exija. Algunos están fuera de tu país (sobre todo en EE.&nbsp;UU.); usamos proveedores con garantías como cláusulas contractuales tipo.</p>
+<h3>2.5 Cuánto tiempo</h3><p>Datos del aparato: hasta que los borras. Cuenta: hasta que la eliminas. Estadísticas: máximo 13 meses. Datos de pago: lo que exija la ley tributaria. La base de datos estará vigente mientras exista Py.</p>
+<h3>2.6 Tus derechos</h3><p>Puedes conocer, actualizar, corregir y suprimir tus datos, pedir prueba de tu autorización, saber cómo se usan, revocar tu consentimiento, oponerte, pedir una copia portable y no ser objeto de decisiones automatizadas con efectos legales. Desde Ajustes puedes exportar o borrar tus datos, apagar estadísticas y anuncios personalizados y borrar las estadísticas ya enviadas.</p>
+<h3>2.7 Cómo ejercerlos (Colombia y demás países)</h3><p>Escribe a ${MAIL} indicando qué pides. Las <b>consultas</b> se responden en máximo 10 días hábiles (prorrogables 5 más avisándote) y los <b>reclamos</b> en máximo 15 días hábiles (prorrogables 8 más). En la Unión Europea y Brasil respondemos en máximo un mes. Si no quedas satisfecho, puedes acudir a la autoridad de tu país: en Colombia, la Superintendencia de Industria y Comercio (sic.gov.co).</p>
+<h3>2.8 Residentes de EE.&nbsp;UU. (California y otros estados)</h3><p>No vendemos datos personales. Mostrar anuncios personalizados puede considerarse "compartir" datos: puedes impedirlo apagando "Anuncios personalizados" en Ajustes › Privacidad, y respetamos la señal Global Privacy Control como una solicitud de no vender ni compartir. No te discriminamos por ejercer tus derechos.</p>
+<h3>2.9 Menores</h3><p>Py no está dirigida a menores de 18 años y no recogemos a sabiendas datos de menores. Si crees que un menor nos dio datos, escríbenos y los borraremos.</p>
+<h3>2.10 Seguridad</h3><p>Las conexiones van cifradas (HTTPS), la base de datos solo deja a cada persona ver su propia fila y las estadísticas no pueden leerse con la clave pública. Ningún sistema es 100&nbsp;% seguro: si hubiera una brecha que te afecte, te avisaremos y avisaremos a la autoridad cuando la ley lo pida.</p>
+<h3>2.11 Cambios</h3><p>Si cambiamos esta política de forma importante, lo avisaremos en la app antes de que aplique.</p>
 
-<h2 id="cookies">3. Cookies y <em>permisos</em></h2>
-<p><b>Py no usa cookies.</b> Usa el almacenamiento de tu navegador, que funciona parecido pero no viaja con cada visita:</p>
-<div class="wrap"><table><tr><th>Nombre</th><th>Tipo</th><th>Para qué</th></tr>
-<tr><td><code>py.*</code></td><td>Necesario</td><td>Tus compras, ajustes, empresas seguidas y elecciones de privacidad</td></tr>
-<tr><td><code>sb-*</code></td><td>Necesario (solo con cuenta)</td><td>Mantener tu sesión iniciada</td></tr>
-<tr><td>Caché de la app</td><td>Necesario</td><td>Que abra rápido y funcione sin internet</td></tr>
-<tr><td><code>pya.aid</code></td><td>Estadísticas (opcional)</td><td>Identificador aleatorio para contar visitas sin saber quién eres. Se borra si apagas las estadísticas</td></tr></table></div>
-<p>La primera vez te preguntamos si aceptas las estadísticas; "Aceptar" y "Rechazar" tienen el mismo peso y nada opcional se activa sin tu permiso. Si tu navegador envía la señal <i>Global Privacy Control</i>, lo opcional empieza apagado. Puedes cambiar tu elección en cualquier momento en Ajustes › Privacidad.</p>
-<p>Si en el futuro se muestran anuncios reales, solo serán personalizados si enciendes "Anuncios personalizados".</p>`},
+<h2 id="cookies">3. Cookies, almacenamiento y <em>anuncios</em></h2>
+<p><b>Qué son:</b> las cookies y el almacenamiento del navegador son pequeños archivos que una página guarda en tu aparato para recordar cosas (tu sesión, tus ajustes) o, en el caso de la publicidad, para reconocer tu navegador.</p>
+<p><b>Hoy Py no usa cookies propias.</b> Usa el almacenamiento del navegador:</p>
+<div class="wrap"><table><tr><th>Nombre</th><th>Tipo</th><th>Para qué</th><th>Dura</th></tr>
+<tr><td><code>py.*</code></td><td>Necesario</td><td>Tus compras, ajustes, empresas seguidas y elecciones de privacidad</td><td>Hasta que lo borres</td></tr>
+<tr><td><code>sb-*</code></td><td>Necesario (con cuenta)</td><td>Mantener tu sesión</td><td>Hasta cerrar sesión</td></tr>
+<tr><td>Caché de la app</td><td>Necesario</td><td>Abrir rápido y funcionar sin internet</td><td>Hasta la siguiente versión</td></tr>
+<tr><td><code>pya.aid</code></td><td>Estadísticas (opcional)</td><td>Identificador aleatorio para contar visitas sin saber quién eres</td><td>Hasta que apagues las estadísticas</td></tr></table></div>
+<p><b>Cuando haya anuncios reales</b>, Google y sus socios podrán usar cookies (por ejemplo <code>__gads</code>, <code>__gpi</code>, <code>IDE</code>) o identificadores similares para mostrarte anuncios, limitar cuántas veces ves el mismo, medir resultados y evitar fraude. Proveedores externos, incluido Google, usan cookies para mostrar anuncios según tus visitas anteriores a esta y otras webs. Las cookies de publicidad de Google permiten que Google y sus socios muestren anuncios según esas visitas. Más información en ${GADS}. Puedes desactivar la publicidad personalizada en ${ADSET}, ${AAI} o ${YOC}.</p>
+<p><b>Tu elección:</b> la primera vez te preguntamos; "Aceptar" y "Rechazar" tienen el mismo peso y nada opcional se activa sin tu permiso. Si rechazas, puedes seguir viendo anuncios, pero no personalizados. En la Unión Europea, el Reino Unido y Suiza verás además el aviso certificado de Google (marco IAB TCF), donde puedes elegir por cada socio. Respetamos la señal Global Privacy Control. Cambia tu elección cuando quieras en Ajustes › Privacidad.</p>
 
-en:{toc:["Terms of use","Privacy","Cookies & permissions"],html:`
-<h1>Terms, privacy and cookies</h1><p class="upd">${UPD.en}</p>
-<p class="note"><b>The essentials:</b> Proyecto Py is a tool to see and organize your own money and the news about the companies you choose. <b>It is not a broker, it does not handle your money and it does not give investment advice.</b> What you save stays on your device. Usage statistics are anonymous, optional and never include your amounts.</p>
+<h2 id="responsable">4. <em>Responsable</em> e identificación</h2>
+<p>${W.who}<br>${CITY}<br>Contacto: ${MAIL}</p>
+<p class="muted">Py no está registrado como entidad financiera ni supervisado por autoridades financieras porque no presta servicios de inversión, asesoría ni custodia.</p>`},
+
+/* ============================== ENGLISH ============================== */
+en:{upd:"Effective December 3, 2026",toc:["Terms","Privacy","Cookies & ads","Who we are"],who:WHO||"The creator of Proyecto Py (an individual)",html:W=>`
+<h1>Terms, privacy and cookies</h1><p class="upd">${W.upd}</p>
+<p class="note"><b>Summary:</b> Py helps you see your own money and the news about the companies you choose. <b>It is not a broker, never touches your money and does not give investment advice.</b> What you record stays on your device. Optional items (statistics and personalized ads) are only enabled if you agree, and you can change that anytime in Settings › Privacy.</p>
 <h2 id="terminos">1. Terms of <em>use</em></h2>
-<h3>1.1 What Proyecto Py is</h3><p>Proyecto Py ("Py", "the app") is a free web app to record your investments and see prices, news, key dates and simulations. By using it you accept these terms. If you don't agree, don't use it.</p>
-<h3>1.2 Not financial advice, not a broker</h3><ul><li>Py <b>does not buy or sell</b> anything, does not receive or hold money and is not connected to any broker account.</li><li>Nothing it shows (prices, news, summaries, news tone, simulations, lessons) is a recommendation to buy, sell or hold any asset, nor personalized financial, legal or tax advice.</li><li>Investing involves risk: you can lose part or all of your money. Past returns do not guarantee future ones. Do your own research and, if needed, consult a licensed professional in your country.</li></ul>
-<h3>1.3 Simulations</h3><p>Simulations ("if it goes badly / most common / if it goes well", "what if it rises or falls?", the effect of a news item) are calculations based on historical data and simple assumptions. <b>They are not predictions.</b> News tone is estimated from keywords and can be wrong. Everyone interprets the results on their own responsibility.</p>
-<h3>1.4 Third-party data</h3><p>Prices, exchange rates and news come from external sources (credited in Settings › Data sources). They may be delayed, incomplete or wrong. Py does not guarantee their accuracy. News belongs to its publishers: Py only shows the headline and link, plus links to verify it.</p>
-<h3>1.5 Your data and account</h3><p>You are responsible for what you record. The account is optional and lets you use your data on several devices. Protect access to your email. You can export or delete your data in Settings at any time.</p>
-<h3>1.6 Acceptable use</h3><p>Do not use Py for illegal activities, to attack or overload the service, to scrape its data in bulk or to impersonate anyone.</p>
-<h3>1.7 Premium and ads</h3><p>Py is currently in a test phase: premium features and ad slots are demonstrations and <b>nothing is charged</b>. If real payments or ads are introduced, you will be told beforehand and these terms will be updated.</p>
-<h3>1.8 Ownership</h3><p>Py's design, code, texts and brand belong to its creator. Company names and logos belong to their owners and are used only to identify them.</p>
-<h3>1.9 Liability</h3><p>Py is provided "as is", without warranties. To the extent permitted by law, its creator is not liable for losses resulting from investment decisions, data errors or service unavailability. Nothing here limits your rights under the consumer protection law of your country.</p>
-<h3>1.10 Age</h3><p>You must be at least 18, or the age of majority in your country, to use Py.</p>
-<h3>1.11 Changes and governing law</h3><p>These terms may change; the date above shows the latest version and important changes will be announced in the app. They are governed by the laws of Colombia, without prejudice to the mandatory rules of your country of residence.</p>
-<h2 id="privacidad">2. <em>Privacy</em></h2>
-<h3>2.1 Who is responsible</h3><p>The data controller is the creator of Proyecto Py, an individual based in Colombia. Contact for any question or request about your data: ${CONTACT}.</p>
-<h3>2.2 What data and why</h3>
-<div class="wrap"><table><tr><th>Data</th><th>Where it stays</th><th>Purpose</th><th>Basis</th></tr>
-<tr><td>Your purchases, cash, followed companies, settings, language and currency</td><td>Only on your device</td><td>Making the app work</td><td>Necessary to provide the service</td></tr>
-<tr><td>Email and a copy of the above (only if you create an account)</td><td>Supabase (servers in the US)</td><td>Sign-in and syncing your devices</td><td>Contract: you request it</td></tr>
-<tr><td>Portfolio screenshots (reader)</td><td>Read on your own device; the image is not uploaded</td><td>Recording your investments faster</td><td>You request it</td></tr>
-<tr><td>Usage statistics: screens and features used, company opened, language, device type, time zone, whether installed and a random identifier</td><td>Supabase (US)</td><td>Knowing what is used and improving the app</td><td><b>Only with your consent</b></td></tr></table></div>
-<p>Statistics <b>never</b> include amounts, quantities, purchase prices, your email or your name, and the random identifier is not linked to your account. In Settings › Privacy you can see exactly what is sent.</p>
-<h3>2.3 What we don't do</h3><ul><li><b>We do not sell your personal data</b> or share it so others can advertise to you.</li><li>We may publish or share <b>aggregated, anonymous</b> statistics (e.g. "the most followed company this month") that cannot identify anyone.</li><li>If we ever wanted to use data for something else, we would ask you for a new, separate permission.</li></ul>
-<h3>2.4 Services involved</h3><p>GitHub Pages (hosts the app; may log your IP address for security), Supabase (accounts and statistics), jsDelivr (delivers some libraries), Google Fonts (typography), Coinbase (live crypto prices) and the data providers credited in the app. Some are outside your country and are used under the safeguards of their own policies.</p>
-<h3>2.5 How long</h3><p>Data on your device stays until you delete it. Your account, until you delete it. Statistics are deleted after 13 months at most, or sooner on request.</p>
-<h3>2.6 Your rights</h3><p>You can access, update, correct and delete your data, withdraw consent and object to its use (Colombian Law 1581 of 2012, EU GDPR, Brazil's LGPD, California law and others). In Settings you can export or delete your data, turn statistics off and delete those already sent. For anything else, write to ${CONTACT}. You may also complain to your country's authority.</p>
-<h3>2.7 Minors and security</h3><p>Py is not intended for people under 18. Connections are encrypted (HTTPS) and the database only lets each person see their own row.</p>
-<h2 id="cookies">3. Cookies and <em>permissions</em></h2>
-<p><b>Py uses no cookies.</b> It uses your browser's storage, which works similarly but is not sent with every visit:</p>
-<div class="wrap"><table><tr><th>Name</th><th>Type</th><th>Purpose</th></tr>
-<tr><td><code>py.*</code></td><td>Necessary</td><td>Your purchases, settings, followed companies and privacy choices</td></tr>
-<tr><td><code>sb-*</code></td><td>Necessary (account only)</td><td>Keeping you signed in</td></tr>
-<tr><td>App cache</td><td>Necessary</td><td>Fast start and offline use</td></tr>
-<tr><td><code>pya.aid</code></td><td>Statistics (optional)</td><td>Random identifier to count visits without knowing who you are. Deleted if you turn statistics off</td></tr></table></div>
-<p>The first time, we ask whether you accept statistics; "Accept" and "Decline" carry the same weight and nothing optional is enabled without your permission. If your browser sends the <i>Global Privacy Control</i> signal, optional items start off. You can change your choice anytime in Settings › Privacy.</p>
-<p>If real ads are shown in the future, they will only be personalized if you turn on "Personalized ads".</p>`},
+<h3>1.1 Acceptance</h3><p>Proyecto Py ("Py", "the app") is a free web service with optional paid features. By using it you accept these terms and the privacy policy. If you don't agree, don't use it.</p>
+<h3>1.2 What Py is not</h3><ul><li>Py is <b>not a broker, bank, adviser or manager</b>: it does not buy or sell assets, does not receive or hold money and does not connect to your investment account.</li><li>Nothing it shows (prices, news, translations, summaries, news tone, simulations, lessons, ads) is a personalized recommendation to buy, sell or hold any asset, nor financial, legal or tax advice.</li><li>Investing involves risk: you may lose some or all of your money. Past returns do not guarantee future ones. Do your own research and, if needed, consult a licensed professional in your country.</li></ul>
+<h3>1.3 Simulations</h3><p>Simulations use historical data and simple assumptions. <b>They are not predictions or promises.</b> News tone is estimated from keywords and can be wrong. Everyone interprets the results on their own responsibility.</p>
+<h3>1.4 Third-party data, news and translations</h3><p>Prices, exchange rates and news come from external sources credited in Settings › Data sources. They may be delayed, incomplete or wrong. Headlines are machine-translated and translations may be inaccurate; you can always see the original headline. News belongs to its publishers; Py only shows the headline and link.</p>
+<h3>1.5 Your account</h3><p>The account is optional and lets you use your data on several devices. You are responsible for what you record and for protecting access to your email. You can export or delete your data in Settings at any time.</p>
+<h3>1.6 Acceptable use</h3><p>Do not use Py for illegal activities, to attack, overload or scrape the service, to click ads fraudulently or to impersonate anyone. We may suspend access for anyone who breaches these rules.</p>
+<h3>1.7 Ads</h3><p>Py is free because it shows ads. Ads are always labeled "Ad", are chosen by third parties (such as Google) and are not recommendations by Py. Advertisers are responsible for what they advertise. Premium removes ads.</p>
+<h3>1.8 Affiliate links</h3><p>Some links to brokers or services may be affiliate links: if you open an account through them, Py may earn a commission at no extra cost to you. Such links are labeled and do not change the information the app shows.</p>
+<h3>1.9 Premium and payments</h3><p>While Py is in its test phase, Premium is a demonstration and <b>nothing is charged</b>. Once real payments exist: price, currency and billing period will be shown before you pay; subscriptions renew automatically until cancelled, and you can cancel anytime (access continues until the end of the paid period). Payments are processed by an external payment company; Py never sees or stores your full card details. You keep any right of withdrawal your law gives you (e.g. 14 days in the European Union, unless you ask to start immediately and accept losing that right).</p>
+<h3>1.10 Ownership</h3><p>Py's design, code, texts, video and brand belong to its creator. Company names and logos belong to their owners and are used only to identify them.</p>
+<h3>1.11 Availability</h3><p>Py may change, pause or stop. We will try to give notice of important changes and let you export your data.</p>
+<h3>1.12 Liability</h3><p>Py is provided "as is", without warranties. To the extent permitted by law, its creator is not liable for losses resulting from investment decisions, data or translation errors, or service interruptions. Nothing here limits your non-waivable consumer rights.</p>
+<h3>1.13 Age</h3><p>You must be at least 18 or the age of majority in your country.</p>
+<h3>1.14 Changes, governing law and contact</h3><p>We may update these terms; the date above shows the current version and important changes will be announced in the app. They are governed by the laws of Colombia, without prejudice to the mandatory rules of your country of residence. Contact: ${MAIL}.</p>
+<h2 id="privacidad">2. <em>Privacy</em> policy</h2>
+<h3>2.1 Controller</h3><p>${W.who}, ${CITY}. Contact for any question or request about your data: ${MAIL}. This policy is designed to comply with Colombian Law 1581 of 2012 and Decree 1377 of 2013, the EU GDPR, Brazil's LGPD and the privacy laws of California and other US states.</p>
+<h3>2.2 What data, why and on what basis</h3>
+<div class="wrap"><table><tr><th>Data</th><th>Where</th><th>Purpose</th><th>Basis</th></tr>
+<tr><td>Your purchases, cash, followed companies, settings, language and currency</td><td>Only on your device</td><td>Making the app work</td><td>Necessary for the service</td></tr>
+<tr><td>Email and a copy of the above (account only)</td><td>Supabase (US)</td><td>Sign-in and sync</td><td>Contract and your authorization when creating the account</td></tr>
+<tr><td>Portfolio screenshots</td><td>Read on your device; not uploaded</td><td>Recording investments faster</td><td>You request it</td></tr>
+<tr><td>Usage statistics: screens and features, company opened, language, device type, time zone, whether installed and a random identifier</td><td>Supabase (US)</td><td>Knowing what is used and improving the app</td><td><b>Your consent</b></td></tr>
+<tr><td>Ad data (once real ads run): advertising identifiers, IP address, browser type, pages viewed</td><td>Google and its partners</td><td>Showing and measuring ads; personalizing them only if you agree</td><td>Consent (personalized); legitimate interest for non-personalized ads, measurement and fraud prevention</td></tr>
+<tr><td>Payment data (once paid Premium exists)</td><td>The payment company</td><td>Charging and tax obligations</td><td>Contract and legal obligation</td></tr></table></div>
+<p><b>News emails:</b> if you create an account, we store your email, name (if given), language, currency and time zone in your profile. We only send news, summaries or offers if you tick "Send me news by email" (basis: your consent). Every email has an unsubscribe link, and you can untick it in Settings. Service emails (sign-in link, legal or security notices) don't require that box.</p>
+<p>Statistics <b>never</b> include amounts, quantities, purchase prices, email or name, and the random identifier is not linked to your account. In Settings › Privacy you can see exactly what is sent.</p>
+<h3>2.3 Sale of data</h3><ul><li><b>We do not sell your personal data.</b></li><li>We may publish, share or commercialize <b>aggregated, anonymous statistics</b> that cannot identify anyone (e.g. "the most followed companies this month").</li><li>If we ever wanted to use your data for another purpose, we would ask for a new, separate authorization.</li></ul>
+<h3>2.4 Who we share it with</h3><p>Only providers that help us run the service: GitHub Pages (hosting; may log your IP for security), Supabase (accounts and statistics), jsDelivr (libraries), Google Fonts (typography), Coinbase (live crypto prices), Google AdSense and its partners (ads, once active), the payment company (once payments exist) and authorities when required by law. Some are outside your country (mainly the US); we use providers offering safeguards such as standard contractual clauses.</p>
+<h3>2.5 Retention</h3><p>Device data: until you delete it. Account: until you delete it. Statistics: 13 months at most. Payment data: as long as tax law requires.</p>
+<h3>2.6 Your rights</h3><p>You can access, update, correct and delete your data, request proof of your authorization, learn how it is used, withdraw consent, object, obtain a portable copy and not be subject to automated decisions with legal effects. In Settings you can export or delete your data, turn off statistics and personalized ads and delete statistics already sent.</p>
+<h3>2.7 How to exercise them</h3><p>Write to ${MAIL}. We reply within one month (EU/UK/Brazil); under Colombian law, queries within 10 business days and claims within 15 business days. You may also complain to your data protection authority.</p>
+<h3>2.8 US residents (California and other states)</h3><p>We do not sell personal data. Personalized advertising may count as "sharing": you can opt out by turning off "Personalized ads" in Settings › Privacy, and we honor the Global Privacy Control signal as an opt-out of sale and sharing. We will not discriminate against you for exercising your rights.</p>
+<h3>2.9 Children</h3><p>Py is not directed to people under 18 and we do not knowingly collect children's data. If you believe a minor gave us data, contact us and we will delete it.</p>
+<h3>2.10 Security</h3><p>Connections are encrypted (HTTPS), the database only lets each person see their own row and statistics cannot be read with the public key. No system is 100% secure: if a breach affects you, we will notify you and the authority when required.</p>
+<h3>2.11 Changes</h3><p>If we change this policy materially, we will announce it in the app before it applies.</p>
+<h2 id="cookies">3. Cookies, storage and <em>ads</em></h2>
+<p><b>What they are:</b> cookies and browser storage are small files a website saves on your device to remember things (your session, your settings) or, for advertising, to recognize your browser.</p>
+<p><b>Today Py sets no cookies of its own.</b> It uses browser storage:</p>
+<div class="wrap"><table><tr><th>Name</th><th>Type</th><th>Purpose</th><th>Lasts</th></tr>
+<tr><td><code>py.*</code></td><td>Necessary</td><td>Your purchases, settings, followed companies and privacy choices</td><td>Until you delete it</td></tr>
+<tr><td><code>sb-*</code></td><td>Necessary (account)</td><td>Keeping you signed in</td><td>Until sign-out</td></tr>
+<tr><td>App cache</td><td>Necessary</td><td>Fast start and offline use</td><td>Until next version</td></tr>
+<tr><td><code>pya.aid</code></td><td>Statistics (optional)</td><td>Random identifier to count visits without knowing who you are</td><td>Until you turn statistics off</td></tr></table></div>
+<p><b>Once real ads run</b>, Google and its partners may use cookies (e.g. <code>__gads</code>, <code>__gpi</code>, <code>IDE</code>) or similar identifiers to show ads, cap how often you see them, measure results and prevent fraud. Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this and other websites. Google's use of advertising cookies enables it and its partners to serve ads based on those visits. More at ${GADS}. You can opt out of personalized advertising at ${ADSET}, ${AAI} or ${YOC}.</p>
+<p><b>Your choice:</b> we ask the first time; "Accept" and "Decline" carry equal weight and nothing optional is enabled without permission. If you decline, you may still see ads, but not personalized ones. In the EU, UK and Switzerland you will also see Google's certified consent message (IAB TCF), where you can choose per partner. We honor Global Privacy Control. Change your choice anytime in Settings › Privacy.</p>
+<h2 id="responsable">4. <em>Who we are</em></h2>
+<p>${W.who}<br>${CITY}<br>Contact: ${MAIL}</p>
+<p class="muted">Py is not registered as or supervised as a financial institution because it provides no investment, advisory or custody services.</p>`},
 
-pt:{toc:["Termos de uso","Privacidade","Cookies e permissões"],html:`
-<h1>Termos, privacidade e cookies</h1><p class="upd">${UPD.pt}</p>
-<p class="note"><b>O essencial:</b> o Proyecto Py é uma ferramenta para ver e organizar seu próprio dinheiro e as notícias das empresas que você escolhe. <b>Não é uma corretora, não movimenta seu dinheiro e não dá recomendações de investimento.</b> O que você salva fica no seu aparelho. As estatísticas de uso são anônimas, opcionais e nunca incluem seus valores.</p>
+/* ============================== PORTUGUÊS ============================== */
+pt:{upd:"Em vigor desde 3 de dezembro de 2026",toc:["Termos","Privacidade","Cookies e anúncios","Responsável"],who:WHO||"O criador do Proyecto Py (pessoa física)",html:W=>`
+<h1>Termos, privacidade e cookies</h1><p class="upd">${W.upd}</p>
+<p class="note"><b>Resumo:</b> o Py ajuda você a ver seu próprio dinheiro e as notícias das empresas que escolhe. <b>Não é corretora, não toca no seu dinheiro e não dá recomendações de investimento.</b> O que você anota fica no seu aparelho. O opcional (estatísticas e anúncios personalizados) só é ativado se você aceitar, e pode mudar quando quiser em Ajustes › Privacidade.</p>
 <h2 id="terminos">1. Termos de <em>uso</em></h2>
-<h3>1.1 O que é</h3><p>O Proyecto Py ("Py") é um app web gratuito para anotar seus investimentos e ver preços, notícias, datas e simulações. Ao usá-lo você aceita estes termos.</p>
-<h3>1.2 Não é recomendação nem corretora</h3><ul><li>O Py <b>não compra nem vende</b> nada, não recebe nem guarda dinheiro e não se conecta à sua corretora.</li><li>Nada do que mostra é recomendação de comprar, vender ou manter um ativo, nem assessoria financeira, jurídica ou tributária.</li><li>Investir tem riscos: você pode perder parte ou todo o seu dinheiro. Rentabilidade passada não garante a futura.</li></ul>
-<h3>1.3 Simulações</h3><p>As simulações usam dados históricos e suposições simples. <b>Não são previsões.</b> O tom das notícias é estimado por palavras-chave e pode errar. Cada pessoa interpreta os resultados sob sua responsabilidade.</p>
-<h3>1.4 Dados de terceiros</h3><p>Preços, câmbio e notícias vêm de fontes externas (citadas em Ajustes › Fontes de dados) e podem atrasar ou conter erros.</p>
-<h3>1.5 Premium, anúncios e responsabilidade</h3><p>O Py está em fase de teste: premium e anúncios são demonstrações e <b>nada é cobrado</b>. O app é oferecido "como está"; na medida permitida por lei, o criador não responde por perdas de decisões de investimento ou erros de dados, sem limitar seus direitos de consumidor. Idade mínima: 18 anos. Regido pelas leis da Colômbia, sem prejuízo das normas obrigatórias do seu país.</p>
-<h2 id="privacidad">2. <em>Privacidade</em></h2>
-<p><b>Responsável:</b> o criador do Proyecto Py, pessoa física na Colômbia. Contato: ${CONTACT}.</p>
-<ul><li><b>No seu aparelho:</b> compras, ajustes, empresas seguidas — para o app funcionar.</li><li><b>Com conta (opcional):</b> e-mail e cópia dos seus dados no Supabase (EUA) para sincronizar.</li><li><b>Capturas de tela:</b> lidas no seu próprio aparelho; a imagem não é enviada.</li><li><b>Estatísticas (só com consentimento):</b> telas e funções usadas, empresa aberta, idioma, tipo de aparelho, fuso e um identificador aleatório. <b>Nunca</b> valores, quantidades, e-mail ou nome.</li></ul>
-<p><b>Não vendemos seus dados pessoais.</b> Podemos compartilhar estatísticas agregadas e anônimas. Estatísticas são apagadas em no máximo 13 meses. Seus direitos (LGPD, RGPD, Lei 1581 da Colômbia): acesso, correção, exclusão, revogação do consentimento — em Ajustes ou pelo contato acima. Serviços envolvidos: GitHub Pages, Supabase, jsDelivr, Google Fonts, Coinbase e os provedores de dados citados.</p>
-<h2 id="cookies">3. Cookies e <em>permissões</em></h2>
-<p><b>O Py não usa cookies.</b> Usa o armazenamento do navegador: <code>py.*</code> (necessário: seus dados e escolhas), <code>sb-*</code> (necessário com conta: sessão), cache do app (necessário) e <code>pya.aid</code> (opcional: identificador aleatório das estatísticas, apagado se você desligá-las). "Aceitar" e "Recusar" têm o mesmo peso; respeitamos o sinal <i>Global Privacy Control</i>. Mude quando quiser em Ajustes › Privacidade.</p>`}
+<h3>1.1 Aceitação</h3><p>O Proyecto Py ("Py", "o app") é um serviço web gratuito com funções pagas opcionais. Ao usá-lo você aceita estes termos e a política de privacidade. Se não concordar, não use.</p>
+<h3>1.2 O que o Py não é</h3><ul><li>O Py <b>não é corretora, banco, consultor nem gestor</b>: não compra nem vende ativos, não recebe nem guarda dinheiro e não se conecta à sua conta de investimentos.</li><li>Nada do que mostra (preços, notícias, traduções, resumos, tom das notícias, simulações, lições, anúncios) é recomendação personalizada de comprar, vender ou manter um ativo, nem assessoria financeira, jurídica ou tributária.</li><li>Investir tem riscos: você pode perder parte ou todo o valor investido. Rentabilidade passada não garante a futura. Informe-se e, se precisar, consulte um profissional autorizado no seu país.</li></ul>
+<h3>1.3 Simulações</h3><p>As simulações usam dados históricos e suposições simples. <b>Não são previsões nem promessas.</b> O tom das notícias é estimado por palavras-chave e pode errar. Cada pessoa interpreta os resultados sob sua responsabilidade.</p>
+<h3>1.4 Dados, notícias e traduções de terceiros</h3><p>Preços, câmbio e notícias vêm de fontes externas citadas em Ajustes › Fontes de dados e podem atrasar, estar incompletos ou ter erros. Os títulos são traduzidos automaticamente e a tradução pode ser imprecisa; você sempre pode ver o título original. As notícias pertencem aos seus veículos; o Py mostra só o título e o link.</p>
+<h3>1.5 Sua conta</h3><p>A conta é opcional e serve para usar seus dados em vários aparelhos. Você é responsável pelo que anota e por proteger o acesso ao seu e-mail. Pode exportar ou apagar seus dados em Ajustes a qualquer momento.</p>
+<h3>1.6 Uso permitido</h3><p>Não use o Py para atividades ilegais, para atacar, sobrecarregar ou copiar o serviço em massa, para clicar em anúncios de forma fraudulenta nem para se passar por outra pessoa. Podemos suspender quem descumprir.</p>
+<h3>1.7 Anúncios</h3><p>O Py é gratuito porque mostra anúncios. Eles são sempre marcados como "Anúncio", são escolhidos por terceiros (como o Google) e não são recomendações do Py. O anunciante é responsável pelo que anuncia. Com Premium você não vê anúncios.</p>
+<h3>1.8 Links de afiliados</h3><p>Alguns links para corretoras ou serviços podem ser de afiliado: se você abrir uma conta por eles, o Py pode receber uma comissão sem custo extra para você. Esses links são identificados e não mudam as informações do app.</p>
+<h3>1.9 Premium e pagamentos</h3><p>Enquanto o Py estiver em teste, o Premium é uma demonstração e <b>nada é cobrado</b>. Quando houver pagamentos reais: preço, moeda e periodicidade serão mostrados antes de pagar; a assinatura renova automaticamente até você cancelar, e pode cancelar a qualquer momento (continua ativa até o fim do período pago). Os pagamentos são processados por uma empresa externa; o Py não vê nem guarda os dados completos do seu cartão. Você mantém o direito de arrependimento previsto em lei (no Brasil, 7 dias, art. 49 do CDC).</p>
+<h3>1.10 Propriedade</h3><p>Design, código, textos, vídeo e marca do Py pertencem ao seu criador. Nomes e logotipos de empresas pertencem aos seus donos e são usados só para identificá-las.</p>
+<h3>1.11 Disponibilidade</h3><p>O Py pode mudar, pausar ou parar. Tentaremos avisar mudanças importantes com antecedência e permitir exportar seus dados.</p>
+<h3>1.12 Responsabilidade</h3><p>O Py é oferecido "como está", sem garantias. Na medida permitida por lei, o criador não responde por perdas decorrentes de decisões de investimento, erros de dados ou traduções, nem interrupções. Nada aqui limita seus direitos irrenunciáveis de consumidor.</p>
+<h3>1.13 Idade</h3><p>Você deve ter pelo menos 18 anos ou a maioridade do seu país.</p>
+<h3>1.14 Mudanças, lei aplicável e contato</h3><p>Podemos atualizar estes termos; a data acima indica a versão vigente e mudanças importantes serão avisadas no app. Regidos pelas leis da Colômbia, sem prejuízo das normas obrigatórias do seu país. Contato: ${MAIL}.</p>
+<h2 id="privacidad">2. Política de <em>privacidade</em></h2>
+<h3>2.1 Controlador</h3><p>${W.who}, ${CITY}. Contato para qualquer pedido sobre seus dados (inclusive como encarregado/DPO): ${MAIL}. Esta política segue a LGPD, o RGPD europeu, a Lei 1581 de 2012 da Colômbia e as leis de privacidade dos EUA.</p>
+<h3>2.2 Quais dados, para quê e com qual base</h3>
+<div class="wrap"><table><tr><th>Dado</th><th>Onde fica</th><th>Para quê</th><th>Base</th></tr>
+<tr><td>Suas compras, saldo, empresas seguidas, ajustes, idioma e moeda</td><td>Só no seu aparelho</td><td>Fazer o app funcionar</td><td>Necessário para o serviço</td></tr>
+<tr><td>E-mail e cópia do acima (só com conta)</td><td>Supabase (EUA)</td><td>Login e sincronização</td><td>Execução de contrato</td></tr>
+<tr><td>Capturas de tela da carteira</td><td>Lidas no seu aparelho; não são enviadas</td><td>Anotar investimentos mais rápido</td><td>Você pede</td></tr>
+<tr><td>Estatísticas de uso: telas e funções, empresa aberta, idioma, tipo de aparelho, fuso, se está instalado e um identificador aleatório</td><td>Supabase (EUA)</td><td>Saber o que é usado e melhorar o app</td><td><b>Consentimento</b></td></tr>
+<tr><td>Dados de anúncios (quando houver anúncios reais): identificadores de publicidade, IP, navegador, páginas vistas</td><td>Google e parceiros</td><td>Mostrar e medir anúncios; personalizar só se você aceitar</td><td>Consentimento (personalizados); legítimo interesse (não personalizados, medição e antifraude)</td></tr>
+<tr><td>Dados de pagamento (quando houver Premium pago)</td><td>A empresa de pagamentos</td><td>Cobrar e cumprir obrigações fiscais</td><td>Contrato e obrigação legal</td></tr></table></div>
+<p><b>E-mails de novidades:</b> se você criar conta, guardamos e-mail, nome (se informado), idioma, moeda e fuso no seu perfil. Só enviamos novidades, resumos ou ofertas se você marcar "Quero receber novidades por e-mail" (base: consentimento). Todo e-mail tem link para cancelar, e você pode desmarcar em Ajustes. E-mails do serviço (link de acesso, avisos legais ou de segurança) não dependem disso.</p>
+<p>As estatísticas <b>nunca</b> incluem valores, quantidades, preços de compra, e-mail ou nome, e o identificador aleatório não é ligado à sua conta. Em Ajustes › Privacidade você vê exatamente o que é enviado.</p>
+<h3>2.3 Venda de dados</h3><ul><li><b>Não vendemos seus dados pessoais.</b></li><li>Podemos publicar, compartilhar ou comercializar <b>estatísticas agregadas e anônimas</b> que não identificam ninguém.</li><li>Para qualquer outra finalidade, pediríamos um consentimento novo e separado.</li></ul>
+<h3>2.4 Compartilhamento</h3><p>Só com fornecedores do serviço: GitHub Pages (hospedagem; pode registrar seu IP por segurança), Supabase, jsDelivr, Google Fonts, Coinbase, Google AdSense e parceiros (quando houver anúncios), a empresa de pagamentos e autoridades quando a lei exigir. Alguns ficam fora do seu país (principalmente EUA), com garantias como cláusulas contratuais padrão.</p>
+<h3>2.5 Por quanto tempo</h3><p>Dados do aparelho e conta: até você apagar. Estatísticas: no máximo 13 meses. Pagamentos: o que a lei fiscal exigir.</p>
+<h3>2.6 Seus direitos</h3><p>Confirmação, acesso, correção, anonimização, bloqueio ou eliminação, portabilidade, informação sobre compartilhamento, revogação do consentimento e oposição (art. 18 da LGPD). Em Ajustes você exporta ou apaga seus dados, desliga estatísticas e anúncios personalizados e apaga as estatísticas enviadas. Para o resto, escreva para ${MAIL}; respondemos em até 15 dias. Você também pode reclamar à ANPD.</p>
+<h3>2.7 Menores e segurança</h3><p>O Py não é dirigido a menores de 18 anos. As conexões são criptografadas (HTTPS) e cada pessoa só vê a própria linha no banco de dados. Em caso de incidente que afete você, avisaremos você e a autoridade quando exigido.</p>
+<h2 id="cookies">3. Cookies, armazenamento e <em>anúncios</em></h2>
+<p><b>O que são:</b> pequenos arquivos que um site guarda no seu aparelho para lembrar coisas (sessão, ajustes) ou, na publicidade, reconhecer seu navegador.</p>
+<p><b>Hoje o Py não usa cookies próprios.</b> Usa o armazenamento do navegador:</p>
+<div class="wrap"><table><tr><th>Nome</th><th>Tipo</th><th>Para quê</th><th>Duração</th></tr>
+<tr><td><code>py.*</code></td><td>Necessário</td><td>Compras, ajustes, empresas seguidas e escolhas de privacidade</td><td>Até você apagar</td></tr>
+<tr><td><code>sb-*</code></td><td>Necessário (conta)</td><td>Manter o login</td><td>Até sair</td></tr>
+<tr><td>Cache do app</td><td>Necessário</td><td>Abrir rápido e funcionar offline</td><td>Até a próxima versão</td></tr>
+<tr><td><code>pya.aid</code></td><td>Estatísticas (opcional)</td><td>Identificador aleatório para contar visitas sem saber quem você é</td><td>Até desligar as estatísticas</td></tr></table></div>
+<p><b>Quando houver anúncios reais</b>, o Google e parceiros poderão usar cookies (ex.: <code>__gads</code>, <code>__gpi</code>, <code>IDE</code>) ou identificadores semelhantes para mostrar anúncios, limitar repetições, medir resultados e evitar fraude. Fornecedores terceiros, incluindo o Google, usam cookies para veicular anúncios com base em visitas anteriores a este e a outros sites. Saiba mais em ${GADS}. Desative a publicidade personalizada em ${ADSET} ou ${YOC}.</p>
+<p><b>Sua escolha:</b> perguntamos na primeira vez; "Aceitar" e "Recusar" têm o mesmo peso e nada opcional é ativado sem permissão. Se recusar, ainda pode ver anúncios, mas não personalizados. Na União Europeia, Reino Unido e Suíça você verá também a mensagem certificada do Google (IAB TCF). Respeitamos o Global Privacy Control. Mude quando quiser em Ajustes › Privacidade.</p>
+<h2 id="responsable">4. <em>Responsável</em></h2>
+<p>${W.who}<br>${CITY}<br>Contato: ${MAIL}</p>
+<p class="muted">O Py não é instituição financeira nem é supervisionado por autoridades financeiras, pois não presta serviços de investimento, consultoria ou custódia.</p>`},
+
+/* ============================== FRANÇAIS ============================== */
+fr:{upd:"En vigueur depuis le 3 décembre 2026",toc:["Conditions","Confidentialité","Cookies et publicité","Mentions légales"],who:WHO||"Le créateur de Proyecto Py (personne physique)",html:W=>`
+<h1>Conditions, confidentialité et cookies</h1><p class="upd">${W.upd}</p>
+<p class="note"><b>En bref :</b> Py vous aide à suivre votre propre argent et l'actualité des entreprises que vous choisissez. <b>Ce n'est pas un courtier, il ne touche pas à votre argent et ne donne pas de conseils en investissement.</b> Ce que vous saisissez reste sur votre appareil. L'optionnel (statistiques et publicité personnalisée) n'est activé qu'avec votre accord, modifiable à tout moment dans Réglages › Confidentialité.</p>
+<h2 id="terminos">1. Conditions d'<em>utilisation</em></h2>
+<h3>1.1 Acceptation</h3><p>Proyecto Py (« Py », « l'app ») est un service web gratuit avec des fonctions payantes optionnelles. En l'utilisant, vous acceptez ces conditions et la politique de confidentialité. Sinon, ne l'utilisez pas.</p>
+<h3>1.2 Ce que Py n'est pas</h3><ul><li>Py <b>n'est ni courtier, ni banque, ni conseiller, ni gestionnaire</b> : il n'achète ni ne vend d'actifs, ne reçoit ni ne conserve d'argent et ne se connecte pas à votre compte-titres.</li><li>Rien de ce qu'il affiche (cours, actualités, traductions, résumés, tonalité, simulations, leçons, publicités) n'est une recommandation personnalisée d'acheter, vendre ou conserver un actif, ni un conseil financier, juridique ou fiscal.</li><li>Investir comporte des risques : vous pouvez perdre tout ou partie de votre capital. Les performances passées ne préjugent pas des performances futures. Renseignez-vous et, si besoin, consultez un professionnel agréé dans votre pays.</li></ul>
+<h3>1.3 Simulations</h3><p>Les simulations reposent sur des données historiques et des hypothèses simples. <b>Ce ne sont ni des prévisions ni des promesses.</b> La tonalité d'une actualité est estimée par mots-clés et peut être fausse. Chacun interprète les résultats sous sa propre responsabilité.</p>
+<h3>1.4 Données, actualités et traductions de tiers</h3><p>Cours, taux de change et actualités proviennent de sources externes citées dans Réglages › Sources des données ; ils peuvent être retardés, incomplets ou erronés. Les titres sont traduits automatiquement et la traduction peut être imprécise ; le titre original reste toujours consultable. Les articles appartiennent à leurs éditeurs ; Py n'affiche que le titre et le lien.</p>
+<h3>1.5 Votre compte</h3><p>Le compte est facultatif et permet d'utiliser vos données sur plusieurs appareils. Vous êtes responsable de vos saisies et de la protection de votre e-mail. Vous pouvez exporter ou supprimer vos données dans Réglages à tout moment.</p>
+<h3>1.6 Utilisation autorisée</h3><p>N'utilisez pas Py à des fins illégales, pour attaquer, surcharger ou aspirer le service, pour cliquer frauduleusement sur des publicités ou pour usurper une identité. Nous pouvons suspendre l'accès en cas de manquement.</p>
+<h3>1.7 Publicité</h3><p>Py est gratuit grâce à la publicité. Les annonces sont toujours signalées « Publicité », sont choisies par des tiers (comme Google) et ne sont pas des recommandations de Py. L'annonceur est responsable de son contenu. Premium supprime la publicité.</p>
+<h3>1.8 Liens d'affiliation</h3><p>Certains liens vers des courtiers ou services peuvent être affiliés : si vous ouvrez un compte via ces liens, Py peut percevoir une commission sans frais supplémentaires pour vous. Ils sont signalés et ne modifient pas les informations affichées.</p>
+<h3>1.9 Premium et paiements</h3><p>Pendant la phase de test, Premium est une démonstration et <b>rien n'est facturé</b>. Lorsque des paiements existeront : prix, devise et périodicité seront affichés avant paiement ; l'abonnement se renouvelle automatiquement jusqu'à résiliation, possible à tout moment (accès maintenu jusqu'à la fin de la période payée). Les paiements sont traités par un prestataire externe ; Py ne voit ni ne conserve vos données de carte complètes. Vous disposez d'un droit de rétractation de 14 jours, sauf si vous demandez une exécution immédiate et renoncez expressément à ce droit.</p>
+<h3>1.10 Propriété</h3><p>Le design, le code, les textes, la vidéo et la marque de Py appartiennent à son créateur. Les noms et logos d'entreprises appartiennent à leurs titulaires et ne servent qu'à les identifier.</p>
+<h3>1.11 Disponibilité</h3><p>Py peut évoluer, être suspendu ou arrêté. Nous essaierons de prévenir des changements importants et de permettre l'export de vos données.</p>
+<h3>1.12 Responsabilité</h3><p>Py est fourni « en l'état », sans garantie. Dans les limites permises par la loi, son créateur n'est pas responsable des pertes liées à des décisions d'investissement, à des erreurs de données ou de traduction, ni aux interruptions. Rien ici ne limite vos droits impératifs de consommateur.</p>
+<h3>1.13 Âge</h3><p>Vous devez avoir au moins 18 ans ou l'âge de la majorité dans votre pays.</p>
+<h3>1.14 Modifications, droit applicable et contact</h3><p>Ces conditions peuvent évoluer ; la date ci-dessus indique la version en vigueur et les changements importants seront annoncés dans l'app. Droit applicable : colombien, sans préjudice des règles impératives de votre pays de résidence. Vous pouvez recourir gratuitement à un médiateur de la consommation ou à la plateforme européenne de règlement en ligne des litiges. Contact : ${MAIL}.</p>
+<h2 id="privacidad">2. Politique de <em>confidentialité</em></h2>
+<h3>2.1 Responsable du traitement</h3><p>${W.who}, ${CITY}. Contact pour toute demande relative à vos données : ${MAIL}. Cette politique vise le RGPD, la loi colombienne 1581 de 2012, la LGPD brésilienne et les lois américaines sur la vie privée.</p>
+<h3>2.2 Données, finalités et bases légales</h3>
+<div class="wrap"><table><tr><th>Données</th><th>Où</th><th>Finalité</th><th>Base légale</th></tr>
+<tr><td>Vos achats, liquidités, entreprises suivies, réglages, langue et devise</td><td>Uniquement sur votre appareil</td><td>Faire fonctionner l'app</td><td>Nécessaire au service</td></tr>
+<tr><td>E-mail et copie des données ci-dessus (avec compte)</td><td>Supabase (États-Unis)</td><td>Connexion et synchronisation</td><td>Exécution du contrat</td></tr>
+<tr><td>Captures d'écran du portefeuille</td><td>Lues sur votre appareil ; non envoyées</td><td>Saisir vos placements plus vite</td><td>Votre demande</td></tr>
+<tr><td>Statistiques d'usage : écrans et fonctions, entreprise ouverte, langue, type d'appareil, fuseau horaire, installation et identifiant aléatoire</td><td>Supabase (États-Unis)</td><td>Savoir ce qui est utilisé et améliorer l'app</td><td><b>Consentement</b></td></tr>
+<tr><td>Données publicitaires (quand la publicité réelle sera active) : identifiants publicitaires, adresse IP, navigateur, pages vues</td><td>Google et ses partenaires</td><td>Afficher et mesurer les annonces ; les personnaliser seulement si vous acceptez</td><td>Consentement (personnalisées) ; intérêt légitime (non personnalisées, mesure, lutte contre la fraude)</td></tr>
+<tr><td>Données de paiement (avec Premium payant)</td><td>Le prestataire de paiement</td><td>Facturer et obligations fiscales</td><td>Contrat et obligation légale</td></tr></table></div>
+<p><b>E-mails d'information :</b> avec un compte, nous conservons votre e-mail, nom (si indiqué), langue, devise et fuseau horaire. Nous n'envoyons nouveautés, résumés ou offres que si vous cochez « Je veux recevoir les nouveautés par e-mail » (base : consentement). Chaque e-mail contient un lien de désinscription ; vous pouvez aussi décocher dans Réglages. Les e-mails de service (lien de connexion, avis légaux ou de sécurité) n'en dépendent pas.</p>
+<p>Les statistiques n'incluent <b>jamais</b> de montants, quantités, prix d'achat, e-mail ni nom, et l'identifiant aléatoire n'est pas lié à votre compte. Réglages › Confidentialité montre exactement ce qui est envoyé.</p>
+<h3>2.3 Vente de données</h3><ul><li><b>Nous ne vendons pas vos données personnelles.</b></li><li>Nous pouvons publier, partager ou commercialiser des <b>statistiques agrégées et anonymes</b> ne permettant d'identifier personne.</li><li>Pour toute autre finalité, nous demanderions un nouveau consentement distinct.</li></ul>
+<h3>2.4 Destinataires et transferts</h3><p>Uniquement nos prestataires : GitHub Pages (hébergement ; peut journaliser votre IP pour la sécurité), Supabase, jsDelivr, Google Fonts, Coinbase, Google AdSense et ses partenaires (publicité, une fois active), le prestataire de paiement, et les autorités si la loi l'exige. Certains sont hors de l'UE (principalement aux États-Unis) ; les transferts reposent sur des garanties telles que les clauses contractuelles types ou le Data Privacy Framework.</p>
+<h3>2.5 Durées de conservation</h3><p>Données de l'appareil et compte : jusqu'à suppression. Statistiques : 13 mois maximum. Paiements : durée légale.</p>
+<h3>2.6 Vos droits</h3><p>Accès, rectification, effacement, limitation, portabilité, opposition, retrait du consentement à tout moment et directives post-mortem. Dans Réglages, vous pouvez exporter ou supprimer vos données, couper statistiques et publicité personnalisée et effacer les statistiques envoyées. Sinon, écrivez à ${MAIL} ; réponse sous un mois. Vous pouvez saisir la CNIL (cnil.fr) ou votre autorité de contrôle.</p>
+<h3>2.7 Mineurs et sécurité</h3><p>Py ne s'adresse pas aux moins de 18 ans. Les connexions sont chiffrées (HTTPS) et chaque personne ne voit que sa propre ligne en base. En cas de violation vous concernant, nous vous informerons ainsi que l'autorité lorsque requis.</p>
+<h2 id="cookies">3. Cookies, stockage et <em>publicité</em></h2>
+<p><b>Définition :</b> petits fichiers qu'un site enregistre sur votre appareil pour se souvenir de choses (session, réglages) ou, pour la publicité, reconnaître votre navigateur.</p>
+<p><b>Aujourd'hui, Py ne dépose aucun cookie propre.</b> Il utilise le stockage du navigateur :</p>
+<div class="wrap"><table><tr><th>Nom</th><th>Type</th><th>Finalité</th><th>Durée</th></tr>
+<tr><td><code>py.*</code></td><td>Nécessaire</td><td>Achats, réglages, entreprises suivies et choix de confidentialité</td><td>Jusqu'à suppression</td></tr>
+<tr><td><code>sb-*</code></td><td>Nécessaire (compte)</td><td>Rester connecté</td><td>Jusqu'à déconnexion</td></tr>
+<tr><td>Cache de l'app</td><td>Nécessaire</td><td>Démarrage rapide et hors ligne</td><td>Jusqu'à la version suivante</td></tr>
+<tr><td><code>pya.aid</code></td><td>Statistiques (optionnel)</td><td>Identifiant aléatoire pour compter les visites sans savoir qui vous êtes</td><td>Jusqu'à désactivation</td></tr></table></div>
+<p><b>Quand la publicité réelle sera active</b>, Google et ses partenaires pourront utiliser des cookies (ex. <code>__gads</code>, <code>__gpi</code>, <code>IDE</code>) ou des identifiants similaires pour afficher des annonces, limiter leur répétition, mesurer les résultats et prévenir la fraude. Des fournisseurs tiers, dont Google, utilisent des cookies pour diffuser des annonces en fonction de vos visites antérieures sur ce site et d'autres. En savoir plus : ${GADS}. Désactivez la publicité personnalisée sur ${ADSET} ou ${YOC}.</p>
+<p><b>Votre choix :</b> nous vous demandons la première fois ; « Accepter » et « Refuser » ont le même poids et rien d'optionnel n'est activé sans votre accord. En cas de refus, vous pouvez voir des publicités non personnalisées. Dans l'UE, au Royaume-Uni et en Suisse, le message de consentement certifié de Google (IAB TCF) s'affichera aussi, avec un choix par partenaire. Votre choix est conservé au maximum 13 mois. Nous respectons le signal Global Privacy Control. Modifiable dans Réglages › Confidentialité.</p>
+<h2 id="responsable">4. <em>Mentions légales</em></h2>
+<p>Éditeur et directeur de la publication : ${W.who}<br>${CITY}<br>Contact : ${MAIL}<br>Hébergeur : GitHub, Inc., 88 Colin P Kelly Jr St, San Francisco, CA 94107, États-Unis.</p>
+<p class="muted">Py n'est ni un établissement financier ni un conseiller en investissements financiers enregistré, car il ne fournit aucun service d'investissement, de conseil ou de conservation.</p>`},
+
+/* ============================== DEUTSCH ============================== */
+de:{upd:"Gültig ab 3. Dezember 2026",toc:["Nutzungsbedingungen","Datenschutz","Cookies & Werbung","Impressum"],who:WHO||"Der Ersteller von Proyecto Py (Privatperson)",html:W=>`
+<h1>Nutzungsbedingungen, Datenschutz und Cookies</h1><p class="upd">${W.upd}</p>
+<p class="note"><b>Kurz gesagt:</b> Py hilft dir, dein eigenes Geld und die News zu den Unternehmen zu verfolgen, die du auswählst. <b>Py ist kein Broker, berührt dein Geld nicht und gibt keine Anlageberatung.</b> Was du einträgst, bleibt auf deinem Gerät. Optionales (Statistik und personalisierte Werbung) wird nur mit deiner Einwilligung aktiviert, jederzeit änderbar unter Einstellungen › Datenschutz.</p>
+<h2 id="terminos">1. <em>Nutzungsbedingungen</em></h2>
+<h3>1.1 Geltung</h3><p>Proyecto Py („Py“, „die App“) ist ein kostenloser Webdienst mit optionalen kostenpflichtigen Funktionen. Mit der Nutzung akzeptierst du diese Bedingungen und die Datenschutzerklärung. Andernfalls nutze die App nicht.</p>
+<h3>1.2 Was Py nicht ist</h3><ul><li>Py ist <b>kein Broker, keine Bank, kein Anlageberater und kein Vermögensverwalter</b>: Py kauft oder verkauft keine Wertpapiere, nimmt kein Geld entgegen, verwahrt nichts und verbindet sich nicht mit deinem Depot.</li><li>Nichts, was Py anzeigt (Kurse, News, Übersetzungen, Zusammenfassungen, Stimmung, Simulationen, Lektionen, Werbung), ist eine persönliche Empfehlung zum Kauf, Verkauf oder Halten oder eine Finanz-, Rechts- oder Steuerberatung.</li><li>Geldanlage ist mit Risiken verbunden: Du kannst einen Teil oder alles verlieren. Vergangene Renditen sind kein verlässlicher Indikator für künftige. Informiere dich und wende dich bei Bedarf an eine zugelassene Fachperson.</li></ul>
+<h3>1.3 Simulationen</h3><p>Simulationen beruhen auf historischen Daten und einfachen Annahmen. <b>Sie sind keine Prognosen und keine Versprechen.</b> Die Stimmung einer Nachricht wird anhand von Schlüsselwörtern geschätzt und kann falsch sein. Jede Person interpretiert die Ergebnisse eigenverantwortlich.</p>
+<h3>1.4 Daten, News und Übersetzungen Dritter</h3><p>Kurse, Wechselkurse und News stammen aus externen Quellen (siehe Einstellungen › Datenquellen) und können verzögert, unvollständig oder fehlerhaft sein. Schlagzeilen werden maschinell übersetzt und können ungenau sein; der Originaltitel ist immer abrufbar. Artikel gehören ihren Verlagen; Py zeigt nur Titel und Link.</p>
+<h3>1.5 Dein Konto</h3><p>Das Konto ist freiwillig und dient der Nutzung auf mehreren Geräten. Du bist für deine Eingaben und den Schutz deines E-Mail-Zugangs verantwortlich. Du kannst deine Daten jederzeit in den Einstellungen exportieren oder löschen.</p>
+<h3>1.6 Zulässige Nutzung</h3><p>Nutze Py nicht für rechtswidrige Zwecke, Angriffe, Überlastung oder massenhaftes Auslesen, betrügerische Klicks auf Werbung oder um dich als jemand anderes auszugeben. Bei Verstößen können wir den Zugang sperren.</p>
+<h3>1.7 Werbung</h3><p>Py ist kostenlos, weil Werbung angezeigt wird. Werbung ist stets als „Anzeige“ gekennzeichnet, wird von Dritten (z. B. Google) ausgewählt und ist keine Empfehlung von Py. Für den Inhalt sind die Werbenden verantwortlich. Mit Premium entfällt die Werbung.</p>
+<h3>1.8 Affiliate-Links</h3><p>Manche Links zu Brokern oder Diensten können Affiliate-Links sein: Eröffnest du darüber ein Konto, kann Py eine Provision erhalten, ohne Mehrkosten für dich. Solche Links sind gekennzeichnet und ändern die angezeigten Informationen nicht.</p>
+<h3>1.9 Premium und Zahlungen</h3><p>Solange Py in der Testphase ist, ist Premium eine Demonstration und <b>es wird nichts berechnet</b>. Sobald es echte Zahlungen gibt: Preis, Währung und Laufzeit werden vor der Zahlung angezeigt; das Abo verlängert sich automatisch bis zur Kündigung, die jederzeit möglich ist (Zugang bis Ende des bezahlten Zeitraums). Zahlungen wickelt ein externer Zahlungsdienst ab; Py sieht und speichert keine vollständigen Kartendaten. Du hast ein 14-tägiges Widerrufsrecht, es sei denn, du verlangst ausdrücklich den sofortigen Beginn und bestätigst, dass du dein Widerrufsrecht damit verlierst.</p>
+<h3>1.10 Rechte</h3><p>Design, Code, Texte, Video und Marke von Py gehören dem Ersteller. Namen und Logos von Unternehmen gehören ihren Inhabern und dienen nur der Kennzeichnung.</p>
+<h3>1.11 Verfügbarkeit</h3><p>Py kann sich ändern, pausieren oder eingestellt werden. Wir bemühen uns, wichtige Änderungen rechtzeitig anzukündigen und den Export deiner Daten zu ermöglichen.</p>
+<h3>1.12 Haftung</h3><p>Py wird ohne Gewähr bereitgestellt. Soweit gesetzlich zulässig, haftet der Ersteller nicht für Verluste aus Anlageentscheidungen, Daten- oder Übersetzungsfehlern oder Ausfällen. Unberührt bleibt die Haftung für Vorsatz und grobe Fahrlässigkeit, für Schäden an Leben, Körper oder Gesundheit sowie deine zwingenden Verbraucherrechte.</p>
+<h3>1.13 Alter</h3><p>Du musst mindestens 18 Jahre alt bzw. in deinem Land volljährig sein.</p>
+<h3>1.14 Änderungen, anwendbares Recht und Kontakt</h3><p>Wir können diese Bedingungen anpassen; das Datum oben zeigt die gültige Fassung, wesentliche Änderungen kündigen wir in der App an. Es gilt kolumbianisches Recht, unbeschadet zwingender Vorschriften deines Wohnsitzstaates. Wir sind nicht verpflichtet und nicht bereit, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen. Kontakt: ${MAIL}.</p>
+<h2 id="privacidad">2. <em>Datenschutzerklärung</em></h2>
+<h3>2.1 Verantwortlicher</h3><p>${W.who}, ${CITY}. Kontakt für alle Anfragen zu deinen Daten: ${MAIL}. Diese Erklärung orientiert sich an der DSGVO, dem TDDDG, dem kolumbianischen Gesetz 1581/2012, der brasilianischen LGPD und US-Datenschutzgesetzen.</p>
+<h3>2.2 Daten, Zwecke und Rechtsgrundlagen</h3>
+<div class="wrap"><table><tr><th>Daten</th><th>Speicherort</th><th>Zweck</th><th>Rechtsgrundlage</th></tr>
+<tr><td>Deine Käufe, Bargeld, verfolgte Unternehmen, Einstellungen, Sprache und Währung</td><td>Nur auf deinem Gerät</td><td>Funktion der App</td><td>Art. 6 Abs. 1 lit. b DSGVO; § 25 Abs. 2 TDDDG</td></tr>
+<tr><td>E-Mail und Kopie obiger Daten (nur mit Konto)</td><td>Supabase (USA)</td><td>Anmeldung und Synchronisierung</td><td>Art. 6 Abs. 1 lit. b DSGVO</td></tr>
+<tr><td>Screenshots deines Depots</td><td>Auf deinem Gerät gelesen; kein Upload</td><td>Schnelleres Erfassen</td><td>Deine Anfrage</td></tr>
+<tr><td>Nutzungsstatistik: Ansichten und Funktionen, geöffnetes Unternehmen, Sprache, Gerätetyp, Zeitzone, Installation und eine Zufalls-ID</td><td>Supabase (USA)</td><td>Verstehen, was genutzt wird, und Verbesserung</td><td><b>Einwilligung</b> (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG)</td></tr>
+<tr><td>Werbedaten (sobald echte Werbung läuft): Werbe-IDs, IP-Adresse, Browsertyp, aufgerufene Seiten</td><td>Google und Partner</td><td>Werbung anzeigen und messen; Personalisierung nur mit Einwilligung</td><td>Einwilligung (personalisiert); berechtigtes Interesse (nicht personalisiert, Messung, Betrugsschutz)</td></tr>
+<tr><td>Zahlungsdaten (bei kostenpflichtigem Premium)</td><td>Zahlungsdienstleister</td><td>Abrechnung und steuerliche Pflichten</td><td>Art. 6 Abs. 1 lit. b und c DSGVO</td></tr></table></div>
+<p><b>Newsletter:</b> Mit Konto speichern wir E-Mail, Namen (falls angegeben), Sprache, Währung und Zeitzone in deinem Profil. Neuigkeiten, Zusammenfassungen oder Angebote senden wir nur, wenn du „Neuigkeiten per E-Mail erhalten“ ankreuzt (Einwilligung, Double-Opt-in über den Anmeldelink). Jede E-Mail enthält einen Abmeldelink; du kannst das Häkchen auch in den Einstellungen entfernen. Dienst-E-Mails (Anmeldelink, rechtliche oder Sicherheitshinweise) sind davon unabhängig.</p>
+<p>Die Statistik enthält <b>nie</b> Beträge, Stückzahlen, Kaufpreise, E-Mail oder Namen; die Zufalls-ID ist nicht mit deinem Konto verknüpft. Unter Einstellungen › Datenschutz siehst du genau, was gesendet wird.</p>
+<h3>2.3 Verkauf von Daten</h3><ul><li><b>Wir verkaufen keine personenbezogenen Daten.</b></li><li>Wir können <b>aggregierte, anonyme Statistiken</b> veröffentlichen, teilen oder vermarkten, die niemanden identifizieren.</li><li>Für andere Zwecke würden wir eine neue, gesonderte Einwilligung einholen.</li></ul>
+<h3>2.4 Empfänger und Drittlandübermittlung</h3><p>Nur Auftragsverarbeiter und Dienstleister: GitHub Pages (Hosting; kann IP-Adressen zur Sicherheit protokollieren), Supabase, jsDelivr, Google Fonts, Coinbase, Google AdSense und Partner (Werbung, sobald aktiv), der Zahlungsdienst sowie Behörden, wenn gesetzlich vorgeschrieben. Teilweise erfolgt eine Übermittlung in die USA auf Grundlage des EU-US Data Privacy Framework oder von Standardvertragsklauseln.</p>
+<h3>2.5 Speicherdauer</h3><p>Gerätedaten und Konto: bis zur Löschung. Statistik: höchstens 13 Monate. Zahlungsdaten: gesetzliche Aufbewahrungsfristen.</p>
+<h3>2.6 Deine Rechte</h3><p>Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit, Widerspruch (Art. 21 DSGVO) und Widerruf einer Einwilligung jederzeit mit Wirkung für die Zukunft. In den Einstellungen kannst du Daten exportieren oder löschen, Statistik und personalisierte Werbung abschalten und gesendete Statistik löschen. Ansonsten schreibe an ${MAIL}; Antwort innerhalb eines Monats. Du kannst dich bei einer Datenschutz-Aufsichtsbehörde beschweren.</p>
+<h3>2.7 Minderjährige und Sicherheit</h3><p>Py richtet sich nicht an Personen unter 18 Jahren. Verbindungen sind verschlüsselt (HTTPS), und jede Person sieht in der Datenbank nur ihre eigene Zeile. Bei einer Datenpanne, die dich betrifft, informieren wir dich und die Behörde, soweit erforderlich.</p>
+<h2 id="cookies">3. Cookies, Speicher und <em>Werbung</em></h2>
+<p><b>Was das ist:</b> kleine Dateien, die eine Website auf deinem Gerät speichert, um sich Dinge zu merken (Sitzung, Einstellungen) oder – bei Werbung – deinen Browser wiederzuerkennen.</p>
+<p><b>Py setzt derzeit keine eigenen Cookies.</b> Genutzt wird der Browserspeicher:</p>
+<div class="wrap"><table><tr><th>Name</th><th>Art</th><th>Zweck</th><th>Dauer</th></tr>
+<tr><td><code>py.*</code></td><td>Notwendig</td><td>Käufe, Einstellungen, verfolgte Unternehmen und Datenschutzentscheidungen</td><td>Bis zur Löschung</td></tr>
+<tr><td><code>sb-*</code></td><td>Notwendig (Konto)</td><td>Angemeldet bleiben</td><td>Bis zur Abmeldung</td></tr>
+<tr><td>App-Cache</td><td>Notwendig</td><td>Schneller Start und Offline-Nutzung</td><td>Bis zur nächsten Version</td></tr>
+<tr><td><code>pya.aid</code></td><td>Statistik (optional)</td><td>Zufalls-ID, um Besuche zu zählen, ohne zu wissen, wer du bist</td><td>Bis zum Abschalten</td></tr></table></div>
+<p><b>Sobald echte Werbung läuft</b>, können Google und Partner Cookies (z. B. <code>__gads</code>, <code>__gpi</code>, <code>IDE</code>) oder ähnliche Kennungen nutzen, um Anzeigen auszuliefern, die Häufigkeit zu begrenzen, Ergebnisse zu messen und Betrug zu verhindern. Drittanbieter, einschließlich Google, verwenden Cookies, um Anzeigen auf Grundlage früherer Besuche auf dieser und anderen Websites zu schalten. Mehr unter ${GADS}. Personalisierte Werbung kannst du unter ${ADSET} oder ${YOC} deaktivieren.</p>
+<p><b>Deine Wahl:</b> Beim ersten Besuch fragen wir nach; „Akzeptieren“ und „Ablehnen“ sind gleichwertig, und nichts Optionales wird ohne Einwilligung aktiviert. Bei Ablehnung kannst du weiterhin nicht personalisierte Werbung sehen. In der EU, im Vereinigten Königreich und in der Schweiz erscheint zusätzlich Googles zertifizierte Einwilligungsabfrage (IAB TCF) mit Auswahl pro Partner. Wir beachten das Global-Privacy-Control-Signal. Änderung jederzeit unter Einstellungen › Datenschutz.</p>
+<h2 id="responsable">4. <em>Impressum</em></h2>
+<p>Angaben gemäß § 5 DDG:<br>${W.who}<br>${CITY}<br>E-Mail: ${MAIL}</p>
+<p>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV: ${W.who}, ${CITY}.</p>
+<p class="muted">Py ist kein Finanzinstitut und unterliegt keiner Finanzaufsicht, da keine Anlage-, Beratungs- oder Verwahrdienstleistungen erbracht werden.</p>`}
 };
-const NOTE={fr:"Cette page n'est pas encore traduite en français : voici la version anglaise.",de:"Diese Seite ist noch nicht auf Deutsch übersetzt: hier die englische Fassung."};
 let lang;try{lang=JSON.parse(localStorage.getItem("py.lang")||"null")}catch(e){}
 const q=new URLSearchParams(location.search).get("lang");if(q)lang=q;
 if(!lang)lang=(navigator.language||"en").slice(0,2);
-if(!["es","en","pt","fr","de"].includes(lang))lang="en";
+if(!DOC[lang])lang="en";
 try{const th=JSON.parse(localStorage.getItem("py.theme")||"null");if(th==="light"||th==="dark")document.documentElement.dataset.theme=th}catch(e){}
-function draw(){const d=DOC[lang]||DOC.en;document.documentElement.lang=lang;
-  document.getElementById("doc").innerHTML=(NOTE[lang]?`<p class="note">${NOTE[lang]}</p>`:"")+d.html;
-  document.getElementById("toc").innerHTML=["terminos","privacidad","cookies"].map((id,i)=>`<a href="#${id}">${d.toc[i]}</a>`).join("");
-  document.title=d.toc[0]+" · Proyecto Py";document.getElementById("lang").value=lang;
+const BACK={es:"Volver a Py",en:"Back to Py",pt:"Voltar ao Py",fr:"Retour à Py",de:"Zurück zu Py"};
+function draw(){const d=DOC[lang];GH=`<a href="./#settings?contacto">${CTF[lang]}</a>`;MAIL=L.correo?`<a href="mailto:${L.correo}">${L.correo}</a> · ${GH}`:GH;document.documentElement.lang=lang;
+  document.getElementById("doc").innerHTML=d.html(d);
+  document.getElementById("toc").innerHTML=["terminos","privacidad","cookies","responsable"].map((id,i)=>`<a href="#${id}">${d.toc[i]}</a>`).join("");
+  document.title=d.toc[0]+" · Proyecto Py";document.getElementById("lang").value=lang;document.getElementById("back").setAttribute("aria-label",BACK[lang]);
   if(location.hash){const t=document.getElementById(location.hash.slice(1));if(t)setTimeout(()=>t.scrollIntoView(),0)}}
-document.getElementById("lang").onchange=e=>{lang=e.target.value;draw()};
+document.getElementById("lang").onchange=e=>{lang=e.target.value;try{localStorage.setItem("py.lang",JSON.stringify(lang))}catch(x){}draw()};
 draw();
 </script>
 </body>

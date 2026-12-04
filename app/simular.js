@@ -110,7 +110,7 @@ function rWhat(){const st=SM||(SM=Object.assign({s:null,h:12,amt:null,c:0,mv:0},
     const ns=newsOf(s).slice(0,5),wm=weekMoves(s),res=el("p",{class:"sm-out pad-h",hidden:""});
     if(!ns.length)c.append(el("p",{class:"note pad-h"},t("sm.noNews")));
     ns.forEach((n,i)=>{const tn=toneOf(n.t),row=el("div",{class:"sm-n"}),tx=el("button",{type:"button",class:"sm-nt"});
-      tx.append(el("span",{class:"sm-tone "+(tn>0?"up":tn<0?"dn":"")},tn>0?"▲ "+t("sm.pos"):tn<0?"▼ "+t("sm.neg"):"• "+t("sm.neu")),el("span",{class:"tt"},n.t),el("span",{class:"mt"},n.f+" · "+ago(n)));tx.onclick=()=>newsSheet(n);row.append(tx);
+      tx.append(el("span",{class:"sm-tone "+(tn>0?"up":tn<0?"dn":"")},tn>0?"▲ "+t("sm.pos"):tn<0?"▼ "+t("sm.neg"):"• "+t("sm.neu")),el("span",{class:"tt"},nT(n)),el("span",{class:"mt"},n.f+" · "+ago(n)+(nTr(n)?" · "+t("tr.short"):"")));tx.onclick=()=>newsSheet(n);row.append(tx);
       if(tn&&wm){const b=el("button",{type:"button",class:"btn sm"},t("sm.tryNews"));b.onclick=()=>{const x=tn>0?wm[1]:wm[0],v=P0*(1+x);res.hidden=false;res.innerHTML="";
           res.append(document.createTextNode(t(tn>0?"sm.newsUp":"sm.newsDn",{s:nm(s),x:pctf(x*100),a:money(P0),b:money(v)})));if(tot)res.append(el("span",{class:"note sm-port"},t("sm.port",{a:money(tot),b:money(port(v))})));
           c.querySelectorAll(".sm-n").forEach(e=>e.classList.toggle("on",e===row));res.scrollIntoView({block:"nearest",behavior:"smooth"})};row.append(b)}

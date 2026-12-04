@@ -41,6 +41,15 @@ jobs:
           git diff --cached --quiet && exit 0
           git commit -m "Precios actualizados"
           for i in 1 2 3; do git pull --rebase -X theirs && git push && break; sleep 5; done
+      - name: Notificaciones (alertas de precio y resumen diario)
+        if: github.event_name != 'push'
+        continue-on-error: true
+        env:
+          SUPABASE_DB_CLAVE: ${{ secrets.SUPABASE_DB_CLAVE }}
+          VAPID_PRIVADA: ${{ secrets.VAPID_PRIVADA }}
+        run: |
+          [ -n "$SUPABASE_DB_CLAVE" ] || { echo "sin secretos de avisos"; exit 0; }
+          pip install -q pg8000 pywebpush && python3 pipeline/avisos.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -66,12 +66,18 @@ Object.assign(TXT,{
 
 /* Noticias de una empresa: en tu idioma o en inglés, las más nuevas primero */
 const nDate=n=>n.d?Date.UTC(+n.d.slice(0,4),+n.d.slice(4,6)-1,+n.d.slice(6,8),+n.d.slice(9,11)||0,+n.d.slice(11,13)||0):0;
-function newsOf(s){return(NEWS.temas[s]||[]).map(n=>({...n,k:s})).filter(n=>/^https?:\/\//.test(n.u)&&(n.l===GDELT_LANG[LANG]||n.l==="English")).sort((a,b)=>nDate(b)-nDate(a))}
+/* Idioma de cada titular: se muestra traducido al idioma de la app si el bot lo tradujo. */
+const LCODE={Spanish:"es",English:"en",Portuguese:"pt",French:"fr",German:"de"};
+const nSrc=n=>LCODE[n.l]||"";
+const nTr=n=>nSrc(n)!==LANG&&!!n.tr?.[LANG];
+const nT=n=>nTr(n)?n.tr[LANG]:n.t;
+const nOk=n=>nSrc(n)===LANG||nTr(n)||(nSrc(n)==="en"&&!NEWS?.traductor);
+function newsOf(s){return(NEWS.temas[s]||[]).map(n=>({...n,k:s})).filter(n=>/^https?:\/\//.test(n.u)&&nOk(n)).sort((a,b)=>nDate(b)-nDate(a))}
 function ago(n){const ms=Date.now()-nDate(n),rt=new Intl.RelativeTimeFormat(loc(),{numeric:"auto",style:"short"});
   if(ms<36e5)return rt.format(-Math.max(1,Math.round(ms/6e4)),"minute");if(ms<864e5)return rt.format(-Math.round(ms/36e5),"hour");if(ms<7*864e5)return rt.format(-Math.round(ms/864e5),"day");
   return fT(nDate(n),{day:"numeric",month:"short"})}
 function newsRow(n){const a=el("button",{class:"ni",type:"button"}),tx=el("div",{class:"ni-tx"});
-  tx.append(el("span",{class:"tt"},n.t),el("span",{class:"mt"},`${n.f} · ${ago(n)}`));
+  tx.append(el("span",{class:"tt"},nT(n)),el("span",{class:"mt"},`${n.f} · ${ago(n)}`+(nTr(n)?" · "+t("tr.short"):"")));
   const tag=n.k==="MERCADO"?"WALL ST":n.k==="MUNDO"?"ECON":lab(n.k);a.append(el("span",{class:"tg"},tag),tx,el("span",{class:"chev"},"›"));a.onclick=()=>newsSheet(n);return a}
 
 /* "Comprobar": dónde ir a confirmar una noticia */
@@ -88,7 +94,7 @@ function verifyBox(n){const q=encodeURIComponent(n.t.replace(/\s+-\s+.*$/,"").sl
 const ownQty=s=>holdings.filter(h=>h.s===s).reduce((a,h)=>a+h.q,0);
 function coRow(s,o={}){const p=D.precios[s],r=el("div",{class:"co-row"+(o.own?" own":"")}),b=el("button",{class:"co-main",type:"button"});
   const tx=el("span",{class:"co-tx"});tx.append(el("b",{},nm(s)));
-  if(o.headline){const n=newsOf(s)[0];tx.append(el("span",{class:"co-nw"},n?n.t:t("home.noNews")))}else tx.append(el("span",{class:"note"},lab(s)+" · "+t("cat."+(INFO[s]?.[1]||"funds"))));
+  if(o.headline){const n=newsOf(s)[0];tx.append(el("span",{class:"co-nw"},n?nT(n):t("home.noNews")))}else tx.append(el("span",{class:"note"},lab(s)+" · "+t("cat."+(INFO[s]?.[1]||"funds"))));
   const rt=el("span",{class:"co-rt"});
   if(o.own){const v=ownQty(s)*p.precio*fxNow();rt.append(el("b",{"data-roll":""},money(v)))}else rt.append(el("b",{"data-live":s},fmtPx(s,p.precio)+(unitOf(s)==="USD"?" US$":"")));
   const c=chg(p.cambio);c.dataset.live=s;c.dataset.kind="chg";rt.append(c);
@@ -177,4 +183,9 @@ const inDays=n=>new Intl.RelativeTimeFormat(loc(),{numeric:"auto"}).format(Math.
 Object.assign(TXT,{
 "imp.total":["Detecté {v} en total.","I found {v} in total.","Detectei {v} no total.","J’ai détecté {v} au total.","Erkannt: {v} insgesamt."],
 "imp.totalHint":["Si tu app dice otra cifra, falta algo: agrégalo con «＋ Agregar fila».","If your app shows a different amount, something is missing: add it with “＋ Add row”.","Se o seu app mostra outro valor, falta algo: adicione com “＋ Adicionar linha”.","Si votre app affiche un autre montant, il manque quelque chose : ajoutez-le avec « ＋ Ajouter une ligne ».","Zeigt Ihre App einen anderen Betrag, fehlt etwas: mit „＋ Zeile hinzufügen“ ergänzen."]
+});
+
+Object.assign(TXT,{
+"tr.short":["traducida","translated","traduzida","traduit","übersetzt"],
+"tr.note":["Traducción automática · ver el título original","Machine translation · see original headline","Tradução automática · ver o título original","Traduction automatique · voir le titre original","Maschinelle Übersetzung · Originaltitel anzeigen"]
 });

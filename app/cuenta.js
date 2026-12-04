@@ -9,9 +9,13 @@ const PyCuenta=(()=>{
   const dump=()=>{const o={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith("py.")&&k!=="py.lastSync")o[k]=localStorage.getItem(k)}return o};
   async function load(){if(window.supabase)return;await new Promise((ok,ko)=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js";s.onload=ok;s.onerror=ko;document.head.append(s)})}
   async function init(){if(!ready)return;try{await load();sb=window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseKey);
-      const {data}=await sb.auth.getSession();user=data.session?.user||null;if(user)await pull();
-      sb.auth.onAuthStateChange(async(ev,session)=>{const was=user;user=session?.user||null;if(user&&!was)await pull();if(VIEW==="settings")draw()});}
-    catch(e){console.warn("cuenta",e)}}
+      const {data}=await sb.auth.getSession();user=data.session?.user||null;if(user){await pull();perfil()}
+      sb.auth.onAuthStateChange(async(ev,session)=>{const was=user;user=session?.user||null;if(user&&!was){await pull();perfil()}if(VIEW==="settings")draw();muro()});}
+    catch(e){console.warn("cuenta",e)}muro()}
+  async function perfil(){if(!sb||!user)return;const prof=store.get("profile",{}),mk=store.get("mkt",null);
+    const row={user_id:user.id,correo:user.email||null,nombre:(prof.name||"").slice(0,60)||null,idioma:LANG,moneda:CUR,zona:(Intl.DateTimeFormat().resolvedOptions().timeZone||"").slice(0,40),actualizado:new Date().toISOString()};
+    if(mk){row.acepta_correos=!!mk.on;row.acepta_fecha=mk.fecha}
+    try{await sb.from("perfiles").upsert(row)}catch(e){}}
   async function pull(){const {data,error}=await sb.from("datos").select("datos,actualizado").eq("user_id",user.id).maybeSingle();if(error)throw error;
     if(data&&(!lastSync||data.actualizado>lastSync)&&Object.keys(data.datos||{}).length){applying=true;Object.entries(data.datos).forEach(([k,v])=>localStorage.setItem(k,v));
       lastSync=data.actualizado;store.set("lastSync",lastSync);location.reload();return}
@@ -27,15 +31,30 @@ const PyCuenta=(()=>{
     nameIn.onchange=()=>{prof.name=nameIn.value.trim();store.set("profile",prof);changed()};
     const av=el("div",{class:"avatars"});AVATARS.forEach(a=>{const b=el("button",{type:"button",class:"sym-tile"+(a===prof.avatar?" on":""),"aria-pressed":String(a===prof.avatar)},a);b.onclick=()=>{prof.avatar=a;store.set("profile",prof);changed();draw()};av.append(b)});
     row.append(nameIn);c.append(row,av);
+    {const mk=store.get("mkt",null),l=el("label",{class:"pv-row"}),i=el("input",{type:"checkbox"});i.checked=!!mk?.on;
+      i.onchange=()=>{store.set("mkt",{on:i.checked,fecha:new Date().toISOString()});perfil();PyMedir.ev("correos",i.checked?"si":"no")};
+      const tx=el("span",{});tx.append(el("b",{},t("acc.mkt")),el("small",{class:"muted"},t("acc.mktS")));l.append(i,tx);c.append(l)}
     if(!ready){c.append(el("p",{class:"note"},t("acc.notReady")));return}
     if(!user){const em=el("input",{type:"email",placeholder:t("acc.email"),"aria-label":t("acc.email"),autocomplete:"email"}),send=el("button",{class:"btn pri",type:"button"},t("acc.send")),msg=el("p",{class:"small muted"});
       send.onclick=async()=>{if(!em.value.includes("@"))return;send.disabled=true;const {error}=await sb.auth.signInWithOtp({email:em.value.trim(),options:{emailRedirectTo:location.origin+location.pathname}});
         msg.textContent=error?t("acc.err",{m:error.message}):t("acc.sent");send.disabled=false};
       const g=el("button",{class:"btn",type:"button"},"G  "+t("acc.google"));g.onclick=()=>sb.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname}});
-      const f=el("div",{class:"stack"});f.append(em,send);if(CFG.googleLogin)f.append(el("div",{class:"note center"},t("acc.or")),g);f.append(msg);c.append(f);return}
+      const f=el("div",{class:"stack"}),au=el("p",{class:"note"});au.append(t("acc.auth1")+" ",el("a",{href:"legal.html#terminos"},t("pv.terms"))," "+t("acc.auth2")+" ",el("a",{href:"legal.html#privacidad"},t("pv.policy")),".");f.append(em,send,au);if(CFG.googleLogin)f.append(el("div",{class:"note center"},t("acc.or")),g);f.append(msg);c.append(f);return}
     const who=el("div",{class:"row"});who.append(el("span",{class:"sym-tile"},prof.avatar||"∑"),el("span",{class:"small"},t("acc.signedAs",{e:user.email||""})));
     const st=el("p",{class:"note"},lastSync?t("acc.synced",{t:new Date(lastSync).toLocaleString(loc(),{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"})}):"");
     const r2=el("div",{class:"row"}),sy=el("button",{class:"btn",type:"button"},"⟳ "+t("acc.sync")),out=el("button",{class:"btn danger",type:"button"},t("acc.out"));
     sy.onclick=push;out.onclick=async()=>{await sb.auth.signOut();user=null;draw()};r2.append(sy,out);c.append(who,st,r2)}
-  return{init,draw,changed,ready:()=>ready,user:()=>user};
+  /* Cuenta obligatoria: si PY_CONFIG.cuentaObligatoria es true, después de la bienvenida se pide crear cuenta. */
+  function muro(){const w=$("acctWall");if(!CFG.cuentaObligatoria||!ready||(typeof SHOT!=="undefined"&&SHOT)){w?.remove();return}
+    if(user||!store.get("onboarded")){w?.remove();return}if(w)return;
+    const o=el("div",{id:"acctWall",class:"acct-wall",role:"dialog","aria-modal":"true"}),b=el("div",{class:"aw-box"});
+    b.append(el("div",{class:"aw-logo"},"π"),el("h2",{},t("aw.title")),el("p",{class:"muted"},t("aw.sub")));
+    const em=el("input",{type:"email",placeholder:t("acc.email"),autocomplete:"email"}),send=el("button",{class:"btn pri",type:"button"},t("acc.send")),msg=el("p",{class:"small muted"});
+    const mk=el("label",{class:"pv-row"}),mi=el("input",{type:"checkbox"});const mt=el("span",{});mt.append(el("b",{},t("acc.mkt")),el("small",{class:"muted"},t("acc.mktS")));mk.append(mi,mt);
+    send.onclick=async()=>{if(!em.value.includes("@"))return;send.disabled=true;store.set("mkt",{on:mi.checked,fecha:new Date().toISOString()});
+      const {error}=await sb.auth.signInWithOtp({email:em.value.trim(),options:{emailRedirectTo:location.origin+location.pathname}});msg.textContent=error?t("acc.err",{m:error.message}):t("acc.sent");send.disabled=false};
+    const au=el("p",{class:"note"});au.append(t("acc.auth1")+" ",el("a",{href:"legal.html#terminos"},t("pv.terms"))," "+t("acc.auth2")+" ",el("a",{href:"legal.html#privacidad"},t("pv.policy")),".");
+    b.append(em,send);if(CFG.googleLogin){const g=el("button",{class:"btn",type:"button"},"G  "+t("acc.google"));g.onclick=()=>sb.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname}});b.append(el("div",{class:"note center"},t("acc.or")),g)}
+    b.append(mk,msg,au);o.append(b);document.body.append(o)}
+  return{init,draw,changed,muro,ready:()=>ready,user:()=>user};
 })();

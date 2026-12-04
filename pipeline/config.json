@@ -24,5 +24,7 @@
   "noticias_max_minutos": 15,
   "noticias_api_clave_env": "NOTICIAS_API_KEY",
   "ia_resumenes": "manual",
-  "ia_importar": "local"
+  "ia_importar": "local",
+  "_ayuda_traductor": "Traducción de titulares: opus (gratis, libre, corre en el bot) o deepl (clave DEEPL_KEY, mejor calidad) o ninguno.",
+  "traductor": "opus"
 }

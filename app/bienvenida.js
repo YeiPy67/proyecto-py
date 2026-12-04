@@ -50,7 +50,7 @@ function welcome(done,startAt=0){
         const sk=btn(t("imp.skip"),"wel-link");sk.onclick=next;s.append(box,sk)}}
     if(k==="ready"){const ck=sv("svg",{viewBox:"0 0 80 80",class:"wel-check"});ck.append(sv("circle",{cx:40,cy:40,r:36,fill:"none",stroke:"rgba(255,255,255,.25)","stroke-width":"4"}),sv("path",{d:"M24 41l11 11 22-24",fill:"none",stroke:"#fff","stroke-width":"6","stroke-linecap":"round","stroke-linejoin":"round",class:"ck"}));
       s.append(ck,el("h2",{class:"wel-dot"},prof.name?t("wel.readyName",{n:prof.name}):t("wel.ready")));const b=btn(t("wel.enter"));b.onclick=()=>finish("");s.append(b)}}
-  function finish(action){store.set("onboarded",true);if(!store.get("cur"))store.set("cur",CUR);if(!store.get("nivel"))store.set("nivel","mid");w.classList.add("bye");setTimeout(()=>w.remove(),700);
+  function finish(action){store.set("onboarded",true);setTimeout(()=>window.PyCuenta?.muro?.(),900);if(!store.get("cur"))store.set("cur",CUR);if(!store.get("nivel"))store.set("nivel","mid");w.classList.add("bye");setTimeout(()=>w.remove(),700);
     done(action)}
   go(startAt)}
 

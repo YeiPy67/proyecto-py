@@ -42,10 +42,10 @@ const PyMedir=(()=>{
   function quizas(){if(consent()||esperando)return;const fz=new URLSearchParams(location.search).has("consent");if(SHOT_SAFE()&&!fz)return;if(!store.get("onboarded")&&!fz)return;if(fz){aviso();$("consent").classList.add("on");return}
     esperando=true;let n=0;const t0=setInterval(()=>{if(++n>120){clearInterval(t0);esperando=false;return}if(ocupado())return;clearInterval(t0);esperando=false;if(!consent())aviso()},1000)}
   function aviso(){if($("consent"))return;const b=el("div",{class:"consent",id:"consent",role:"dialog","aria-labelledby":"consentT"});
-    b.append(el("b",{id:"consentT"},t("pv.askT")),el("p",{class:"small"},t(gpc?"pv.askGpc":"pv.ask")));
+    const conAds=!!CFG.adsense?.client;b.append(el("b",{id:"consentT"},t("pv.askT")),el("p",{class:"small"},t(gpc?"pv.askGpc":conAds?"pv.askAds":"pv.ask")));
     const r=el("div",{class:"row"}),si=el("button",{class:"btn sm eq",type:"button"},t("pv.yes")),no=el("button",{class:"btn sm eq",type:"button"},t("pv.no")),el2=el("button",{class:"btn sm",type:"button"},t("pv.choose"));
     const cerrar=()=>{b.classList.add("bye");setTimeout(()=>b.remove(),300)};
-    si.onclick=()=>{guardar({stats:true,ads:false});cerrar();toast(t("pv.thanks"))};
+    si.onclick=()=>{guardar({stats:true,ads:conAds});cerrar();toast(t("pv.thanks"))};
     no.onclick=()=>{guardar({stats:false,ads:false});cerrar()};
     el2.onclick=()=>{cerrar();location.hash="#settings";setTimeout(()=>$("privCard")?.scrollIntoView({behavior:"smooth",block:"center"}),350)};
     r.append(si,no,el2);b.append(r,el("a",{class:"small",href:"legal.html#privacidad"},t("pv.policy")));document.body.append(b);requestAnimationFrame(()=>b.classList.add("on"))}
@@ -70,6 +70,7 @@ const PyMedir=(()=>{
 Object.assign(TXT,{
 "pv.askT":["¿Nos ayudas a mejorar Py?","Help us improve Py?","Ajuda a melhorar o Py?","Vous nous aidez à améliorer Py ?","Hilfst du, Py zu verbessern?"],
 "pv.ask":["Si aceptas, contamos de forma anónima qué pantallas y funciones se usan. Nunca tus montos, tus inversiones, tu correo ni tu nombre. Puedes cambiarlo cuando quieras en Ajustes.","If you agree, we anonymously count which screens and features are used. Never your amounts, investments, email or name. You can change it anytime in Settings.","Se aceitar, contamos de forma anônima quais telas e funções são usadas. Nunca seus valores, investimentos, e-mail ou nome. Pode mudar quando quiser em Ajustes.","Si vous acceptez, nous comptons anonymement les écrans et fonctions utilisés. Jamais vos montants, placements, e-mail ou nom. Modifiable à tout moment dans Réglages.","Wenn du zustimmst, zählen wir anonym, welche Ansichten und Funktionen genutzt werden. Nie Beträge, Anlagen, E-Mail oder Name. Jederzeit in den Einstellungen änderbar."],
+"pv.askAds":["Si aceptas, contamos de forma anónima qué pantallas se usan y los anuncios que ves (que mantienen Py gratis) se eligen según tus intereses. Nunca tus montos, inversiones, correo ni nombre. Si rechazas, igual ves anuncios, pero genéricos. Cámbialo cuando quieras en Ajustes.","If you agree, we anonymously count which screens are used and the ads you see (which keep Py free) are chosen by your interests. Never your amounts, investments, email or name. If you decline, you still see ads, but generic ones. Change it anytime in Settings.","Se aceitar, contamos de forma anônima as telas usadas e os anúncios que você vê (que mantêm o Py grátis) são escolhidos pelos seus interesses. Nunca seus valores, investimentos, e-mail ou nome. Se recusar, ainda verá anúncios, mas genéricos. Mude quando quiser em Ajustes.","Si vous acceptez, nous comptons anonymement les écrans utilisés et les publicités (qui gardent Py gratuit) sont choisies selon vos intérêts. Jamais vos montants, placements, e-mail ou nom. Si vous refusez, vous verrez des publicités génériques. Modifiable dans Réglages.","Wenn du zustimmst, zählen wir anonym die genutzten Ansichten und die Werbung (die Py kostenlos hält) wird nach deinen Interessen gewählt. Nie Beträge, Anlagen, E-Mail oder Name. Lehnst du ab, siehst du allgemeine Werbung. Jederzeit in den Einstellungen änderbar."],
 "pv.askGpc":["Tu navegador pide no compartir datos (GPC), así que todo está apagado. Si igual quieres ayudar, puedes aceptar: contamos de forma anónima qué pantallas se usan, nunca tus montos ni tus datos.","Your browser asks not to share data (GPC), so everything is off. If you still want to help, you can agree: we anonymously count which screens are used, never your amounts or details.","Seu navegador pede para não compartilhar dados (GPC), então tudo está desligado. Se ainda quiser ajudar, pode aceitar: contamos de forma anônima as telas usadas, nunca seus valores.","Votre navigateur demande de ne pas partager de données (GPC) : tout est désactivé. Vous pouvez quand même accepter : comptage anonyme des écrans, jamais vos montants.","Dein Browser bittet, keine Daten zu teilen (GPC), daher ist alles aus. Du kannst trotzdem zustimmen: anonyme Zählung der Ansichten, nie deine Beträge."],
 "pv.yes":["Aceptar","Accept","Aceitar","Accepter","Akzeptieren"],
 "pv.no":["Rechazar","Decline","Recusar","Refuser","Ablehnen"],
@@ -79,6 +80,13 @@ Object.assign(TXT,{
 "pv.terms":["Términos de uso","Terms of use","Termos de uso","Conditions d'utilisation","Nutzungsbedingungen"],
 "pv.cookiesL":["Cookies y permisos","Cookies & permissions","Cookies e permissões","Cookies et autorisations","Cookies & Berechtigungen"],
 "pv.legalShort":["Términos y privacidad","Terms & privacy","Termos e privacidade","Conditions et confidentialité","AGB & Datenschutz"],
+"acc.auth1":["Al crear tu cuenta aceptas los","By creating an account you accept the","Ao criar sua conta você aceita os","En créant un compte, vous acceptez les","Mit dem Konto akzeptierst du die"],
+"acc.auth2":["y autorizas el uso de tu correo como explica la","and authorize the use of your email as described in the","e autoriza o uso do seu e-mail conforme a","et autorisez l'usage de votre e-mail selon la","und erlaubst die Nutzung deiner E-Mail gemäß der"],
+"imp.dupT":["Ya tenías anotado: {s}","You already had: {s}","Você já tinha: {s}","Vous aviez déjà : {s}","Bereits eingetragen: {s}"],
+"imp.dupR":["Reemplazar con lo de la captura","Replace with the screenshot","Substituir pelo da captura","Remplacer par la capture","Durch Screenshot ersetzen"],
+"imp.dupRs":["Lo normal: la captura muestra lo que tienes hoy en total.","Usual choice: the screenshot shows your total today.","O normal: a captura mostra seu total hoje.","Le plus courant : la capture montre votre total actuel.","Üblich: Der Screenshot zeigt deinen heutigen Gesamtbestand."],
+"imp.dupA":["Sumar como compra nueva","Add as a new purchase","Somar como nova compra","Ajouter comme nouvel achat","Als neuen Kauf hinzufügen"],
+"imp.dupAs":["Solo si compraste más y la captura muestra solo esa compra.","Only if you bought more and the screenshot shows just that purchase.","Só se comprou mais e a captura mostra só essa compra.","Seulement si la capture ne montre que ce nouvel achat.","Nur wenn der Screenshot nur diesen Zukauf zeigt."],
 "pv.title":["Privacidad","Privacy","Privacidade","Confidentialité","Datenschutz"],
 "pv.noCookies":["Py no usa cookies. Lo tuyo se guarda en este dispositivo (y en tu cuenta, si inicias sesión). Tú decides lo opcional:","Py uses no cookies. Your things are stored on this device (and in your account, if you sign in). You decide the optional parts:","O Py não usa cookies. Suas coisas ficam neste aparelho (e na sua conta, se entrar). Você decide o opcional:","Py n'utilise pas de cookies. Vos données restent sur cet appareil (et dans votre compte si vous êtes connecté). Vous choisissez l'optionnel :","Py nutzt keine Cookies. Deine Daten bleiben auf diesem Gerät (und in deinem Konto, wenn angemeldet). Optionales entscheidest du:"],
 "pv.need":["Necesario","Necessary","Necessário","Nécessaire","Notwendig"],
@@ -94,4 +102,37 @@ Object.assign(TXT,{
 "pv.del":["Borrar mis datos de uso","Delete my usage data","Apagar meus dados de uso","Supprimer mes données d'utilisation","Meine Nutzungsdaten löschen"],
 "pv.deleted":["Listo: se borraron.","Done: deleted.","Pronto: apagados.","C'est fait : supprimées.","Erledigt: gelöscht."],
 "pv.delErr":["No se pudo borrar ahora. Inténtalo con internet.","Couldn't delete now. Try again online.","Não foi possível apagar agora. Tente com internet.","Suppression impossible. Réessayez en ligne.","Löschen fehlgeschlagen. Versuche es online erneut."]
+});
+
+/* ---- Contacto sin correo: los mensajes llegan a la tabla "mensajes" (se leen con pipeline/estadisticas.py) ---- */
+function openContact(){sheet((s,close)=>{s.append(el("h2",{},t("ct.title")),el("p",{class:"small muted"},t("ct.sub")));
+  const tp=el("select",{"aria-label":t("ct.type")});["soporte","privacidad","idea","otro"].forEach(k=>tp.append(el("option",{value:k},t("ct.t."+k))));
+  const em=el("input",{type:"email",placeholder:t("ct.mail"),autocomplete:"email",maxlength:"120"});const u=window.PyCuenta?.user?.();if(u?.email)em.value=u.email;
+  const tx=el("textarea",{rows:"5",maxlength:"3000",placeholder:t("ct.text")});const go=el("button",{class:"btn pri",type:"button"},t("ct.send")),st=el("p",{class:"small muted"});
+  go.onclick=async()=>{const txt=tx.value.trim();if(txt.length<3){tx.focus();return}go.disabled=true;const C=window.PY_CONFIG||{};
+    try{const r=await fetch(C.supabaseUrl+"/rest/v1/mensajes",{method:"POST",headers:{apikey:C.supabaseKey,Authorization:"Bearer "+C.supabaseKey,"Content-Type":"application/json",Prefer:"return=minimal"},
+      body:JSON.stringify({tipo:tp.value,correo:em.value.trim()||null,texto:txt,idioma:LANG})});if(!r.ok)throw 0;close();toast(t("ct.ok"))}
+    catch(e){st.textContent=t("ct.err");go.disabled=false}};
+  const f=el("div",{class:"stack"});f.append(tp,em,tx,go,st,el("p",{class:"note"},t("ct.priv")));s.append(f)})}
+Object.assign(TXT,{
+"acc.mkt":["Quiero recibir novedades por correo","Send me news by email","Quero receber novidades por e-mail","Je veux recevoir les nouveautés par e-mail","Neuigkeiten per E-Mail erhalten"],
+"acc.mktS":["Funciones nuevas, resúmenes y ofertas de Py. Puedes darte de baja cuando quieras.","New features, summaries and Py offers. Unsubscribe anytime.","Novas funções, resumos e ofertas do Py. Cancele quando quiser.","Nouvelles fonctions, résumés et offres de Py. Désinscription à tout moment.","Neue Funktionen, Zusammenfassungen und Angebote von Py. Jederzeit abbestellbar."],
+"aw.title":["Crea tu cuenta gratis","Create your free account","Crie sua conta grátis","Créez votre compte gratuit","Erstelle dein kostenloses Konto"],
+"aw.sub":["Así no pierdes nada si cambias de celular y ves lo mismo en el computador. Solo necesitas tu correo: te llega un enlace para entrar, sin contraseña.","So you never lose anything when you change phones and see the same on your computer. Just your email: you get a sign-in link, no password.","Assim você não perde nada ao trocar de celular e vê o mesmo no computador. Só seu e-mail: chega um link para entrar, sem senha.","Vous ne perdez rien en changeant de téléphone et retrouvez tout sur ordinateur. Juste votre e-mail : un lien de connexion, sans mot de passe.","So verlierst du nichts beim Handywechsel und siehst alles auch am Computer. Nur deine E-Mail: Du bekommst einen Anmeldelink, ohne Passwort."],
+"ct.title":["Escríbenos","Contact us","Fale conosco","Nous écrire","Schreib uns"],
+"ct.sub":["Dudas, ideas, problemas o solicitudes sobre tus datos. Te respondemos al correo que pongas.","Questions, ideas, problems or requests about your data. We reply to the email you enter.","Dúvidas, ideias, problemas ou pedidos sobre seus dados. Respondemos no e-mail informado.","Questions, idées, problèmes ou demandes sur vos données. Réponse à l'e-mail indiqué.","Fragen, Ideen, Probleme oder Anfragen zu deinen Daten. Wir antworten an die angegebene E-Mail."],
+"ct.type":["Tipo","Type","Tipo","Type","Art"],
+"ct.t.soporte":["Ayuda con la app","Help with the app","Ajuda com o app","Aide avec l'app","Hilfe zur App"],
+"ct.t.privacidad":["Mis datos (ver, corregir o borrar)","My data (access, fix or delete)","Meus dados (ver, corrigir ou apagar)","Mes données (accès, rectification, suppression)","Meine Daten (Auskunft, Korrektur, Löschung)"],
+"ct.t.idea":["Idea o sugerencia","Idea or suggestion","Ideia ou sugestão","Idée ou suggestion","Idee oder Vorschlag"],
+"ct.t.otro":["Otra cosa","Something else","Outra coisa","Autre chose","Sonstiges"],
+"ct.mail":["Tu correo (para responderte)","Your email (so we can reply)","Seu e-mail (para responder)","Votre e-mail (pour vous répondre)","Deine E-Mail (für die Antwort)"],
+"ct.text":["Escribe tu mensaje…","Write your message…","Escreva sua mensagem…","Votre message…","Deine Nachricht…"],
+"ct.send":["Enviar","Send","Enviar","Envoyer","Senden"],
+"ct.ok":["Mensaje enviado. ¡Gracias!","Message sent. Thanks!","Mensagem enviada. Obrigado!","Message envoyé. Merci !","Nachricht gesendet. Danke!"],
+"ct.err":["No se pudo enviar. Revisa tu internet e inténtalo de nuevo.","Couldn't send. Check your connection and try again.","Não foi possível enviar. Verifique a internet.","Envoi impossible. Vérifiez votre connexion.","Senden fehlgeschlagen. Prüfe deine Verbindung."],
+"ct.priv":["Usamos tu correo solo para responder este mensaje.","We use your email only to reply to this message.","Usamos seu e-mail só para responder esta mensagem.","Votre e-mail sert uniquement à vous répondre.","Wir nutzen deine E-Mail nur für die Antwort."],
+"ct.card":["Contacto","Contact","Contato","Contact","Kontakt"],
+"ct.cardS":["¿Algo no funciona o quieres pedir algo sobre tus datos?","Something not working, or a request about your data?","Algo não funciona ou quer pedir algo sobre seus dados?","Un souci ou une demande sur vos données ?","Funktioniert etwas nicht oder hast du eine Datenanfrage?"],
+"ct.form":["formulario de contacto","contact form","formulário de contato","formulaire de contact","Kontaktformular"]
 });
