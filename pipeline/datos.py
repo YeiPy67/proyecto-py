@@ -11,7 +11,7 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
-from proveedores import NOTICIAS as PROV_NOTICIAS, PRECIOS as PROV_PRECIOS, limpiar  # noqa: F401
+from proveedores import MENCION, NOTICIAS as PROV_NOTICIAS, limpiar, precio  # noqa: F401
 
 RAIZ = Path(__file__).resolve().parent.parent
 SALIDA = RAIZ / "app" / "data"
@@ -58,24 +58,35 @@ def filtrar(clave, lista):
 
 
 def precios():
-    fuente = PROV_PRECIOS[CONFIG["precios"]]
+    """Cada activo sale del proveedor elegido en config.json para su tipo; si falla, del respaldo."""
+    try:
+        previo = json.loads((SALIDA / "mercado.json").read_text(encoding="utf-8")).get("precios", {})
+    except (OSError, ValueError):
+        previo = {}
+    pausas = CONFIG.get("pausas", {})
     out = {"generado": datetime.now(timezone.utc).isoformat(timespec="minutes"), "fuente": CONFIG["precios"],
-           "precios": {}, "fx": {}}
+           "precios": {}, "fx": {}, "fuentes": {}}
+    usados = set()
     for s in SIMBOLOS:
         try:
-            out["precios"][s] = fuente(s)
+            d, quien = precio(s, CONFIG, pausas)
+            if d["nombre"] in (s, None) or quien != "yahoo":
+                d["nombre"] = (previo.get(s) or {}).get("nombre") or d["nombre"]
+            out["precios"][s] = d
+            out["fuentes"][s] = quien
+            usados.add(quien)
         except Exception as e:
             print("precio", s, e, flush=True)
-        time.sleep(0.7)
     for cod, s in MONEDAS.items():
         try:
-            d = fuente(s)
+            d, quien = precio(s, CONFIG, pausas)
             out["fx"][cod] = {"precio": d["precio"], "cambio": d["cambio"], "serie": d["serie"]}
+            usados.add(quien)
         except Exception as e:
             print("fx", cod, e, flush=True)
-        time.sleep(0.7)
+    out["menciones"] = sorted(MENCION[x] for x in usados)
     (SALIDA / "mercado.json").write_text(json.dumps(out, separators=(",", ":")), encoding="utf-8")
-    print(len(out["precios"]), "símbolos,", len(out["fx"]), "monedas", flush=True)
+    print(len(out["precios"]), "símbolos,", len(out["fx"]), "monedas; fuentes:", ", ".join(out["menciones"]), flush=True)
     return out["generado"]
 
 

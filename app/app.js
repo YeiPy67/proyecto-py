@@ -89,7 +89,7 @@ let watch=store.get("watch");if(!Array.isArray(watch)){watch=[...new Set([...(cu
 const ownSyms=()=>[...new Set(holdings.map(b=>b.s))].filter(s=>D.precios[s]);
 const mySyms=()=>[...new Set([...ownSyms(),...watch])].filter(s=>D.precios[s]);
 const isWatched=s=>watch.includes(s);
-function toggleWatch(s,on=!isWatched(s)){watch=watch.filter(x=>x!==s);if(on)watch.unshift(s);store.set("watch",watch);toast(on?t("co.followed",{s:lab(s)}):t("co.unfollowed",{s:lab(s)}))}
+function toggleWatch(s,on=!isWatched(s)){watch=watch.filter(x=>x!==s);if(on)watch.unshift(s);store.set("watch",watch);PyMedir.ev(on?"seguir":"dejar",s);toast(on?t("co.followed",{s:lab(s)}):t("co.unfollowed",{s:lab(s)}))}
 
 /* ---------- Tema ---------- */
 function applyTheme(){const th=store.get("theme","system");if(th==="system")document.documentElement.removeAttribute("data-theme");else document.documentElement.setAttribute("data-theme",th)}
@@ -178,7 +178,7 @@ const miniSpark=(s,w=300,h=70)=>{const sr=serie(s).slice(-66),ys=sr.map(q=>q[1])
   const c=up?"var(--up)":"var(--down)",d="M"+pts.map(p=>p.map(v=>v.toFixed(1)).join(",")).join("L");
   g.append(sv("path",{d:d+`L${w-4},${h}L4,${h}Z`,fill:c,opacity:".12",class:"area-in"}));const ln=sv("path",{d,fill:"none",stroke:c,"stroke-width":"2.2","stroke-linejoin":"round"});g.append(ln);
   requestAnimationFrame(()=>{try{ln.style.setProperty("--len",ln.getTotalLength());ln.classList.add("draw")}catch(e){}});return g};
-function newsSheet(n){sheet((s,close)=>{const k=n.k==="MERCADO"?"VOO":n.k;
+function newsSheet(n){PyMedir.ev("noticia",n.k+" "+(n.f||""));sheet((s,close)=>{const k=n.k==="MERCADO"?"VOO":n.k;
   const tag=el("span",{class:"tags"});tag.append(el("span",{class:"tag"},n.k==="MERCADO"?"WALL ST":n.k==="MUNDO"?"ECON":lab(n.k)),el("span",{class:"tag"},n.l||""));
   const ds=n.d?`${n.d.slice(0,4)}-${n.d.slice(4,6)}-${n.d.slice(6,8)}`:"";
   s.append(tag,el("h2",{},n.t),el("div",{class:"meta"},`${n.f} · ${ds?fD(ds,{day:"numeric",month:"long"}):""} ${n.d?n.d.slice(9,11)+":"+n.d.slice(11,13):""}`));
@@ -220,7 +220,7 @@ function route(){const hs=(location.hash||"#home").slice(1).split("?");VIEW=hs[0
   document.querySelectorAll("#sidenav a").forEach(a=>a.classList.toggle("on",a.dataset.v===VIEW));
   const inTabs=NAV.some(n=>n[0]===VIEW);document.querySelectorAll("#tabs a").forEach(a=>a.classList.toggle("on",a.dataset.v===VIEW||a.dataset.v===TAB_OF[VIEW]||(a.dataset.v==="more"&&!inTabs&&MORE_OF.has(VIEW))));
   ROUTE_T=performance.now();render();window.scrollTo(0,0);
-  const v=$("v-"+VIEW);[...v.children].forEach((c,i)=>c.style.setProperty("--i",Math.min(i,8)));v.classList.remove("enter");void v.offsetWidth;v.classList.add("enter");moveInd();PyTour.maybe(VIEW)}
+  const v=$("v-"+VIEW);[...v.children].forEach((c,i)=>c.style.setProperty("--i",Math.min(i,8)));v.classList.remove("enter");void v.offsetWidth;v.classList.add("enter");moveInd();PyTour.maybe(VIEW);PyMedir.vista(VIEW,ROUTE_ARG);PyMedir.quizas()}
 function moveInd(){const tb=$("tabs"),a=tb.querySelector("a.on"),ind=tb.querySelector(".ind");if(!a||!ind)return;ind.style.width=(a.offsetWidth-12)+"px";ind.style.transform=`translateX(${a.offsetLeft+6}px)`}
 addEventListener("resize",()=>moveInd());
 addEventListener("hashchange",route);
@@ -538,13 +538,14 @@ $("stepForm").addEventListener("submit",e=>{e.preventDefault();const v=$("stepNe
 $("stepsReset").addEventListener("click",e=>confirmBtn(e.currentTarget,()=>{steps=null;store.del("steps");rSteps()}));
 
 /* ---------- Premium y ajustes ---------- */
+function srcText(){const m=D?.menciones;const p=document.querySelector('[data-t="set.srcTxt"]');if(!p||!m?.length)return;p.textContent=t("set.srcDyn",{m:m.join(", ")})}
 function rPremium(){$("prState").textContent=premium?"★ "+t("pr.active"):""}
 const CURS=[["USD","US$"],["EUR","€"],["GBP","£"],["MXN","MX$"],["BRL","R$"],["COP","COL$"],["ARS","AR$"],["CLP","CL$"],["PEN","S/"],["CAD","CA$"],["JPY","¥"]].filter(c=>c[0]==="USD"||D?.fx?.[c[0]]);
 function rSettings(){
   const sl=$("setLang");sl.innerHTML="";LANGS.forEach(([c,n])=>{const b=el("button",{type:"button","aria-pressed":String(c===LANG)},n);b.addEventListener("click",()=>setLang(c));sl.append(b)});
   const sc=$("setCur");sc.innerHTML="";CURS.forEach(([c,s])=>sc.append(el("option",{value:c},`${c} · ${s}`)));sc.value=CUR;
   const st=$("setTheme");st.innerHTML="";[["system","set.system"],["light","set.light"],["dark","set.dark"]].forEach(([k,l])=>{const b=el("button",{type:"button","aria-pressed":String(store.get("theme","system")===k)},t(l));b.addEventListener("click",()=>{store.set("theme",k);applyTheme();rSettings()});st.append(b)});
-  $("setDemo").checked=premium;PyCuenta.draw();
+  $("setDemo").checked=premium;PyCuenta.draw();PyMedir.draw();srcText();
   const lc=$("setLevel");lc.innerHTML="";LEVELS.forEach(([id,ic,k])=>{const b=el("button",{type:"button","aria-pressed":String(level()===id)},ic+" "+t(k));b.onclick=()=>{store.set("nivel",id);buildNav();rSettings();moveInd();toast(t("t.saved"))};lc.append(b)})}
 function setLang(c){LANG=c;store.set("lang",c);applyI18n();buildNav();header();route()}
 $("setCur").addEventListener("change",e=>{CUR=e.target.value;store.set("cur",CUR);rSim.init=false;store.del("sim");header();toast(t("t.saved"))});

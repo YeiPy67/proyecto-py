@@ -1,6 +1,24 @@
 {
   "_ayuda": "Elige de dónde salen los datos. Hoy todo es gratis. Para cambiar de proveedor en el futuro, agrega su función en pipeline/proveedores.py y pon aquí su nombre.",
+  "_ayuda_precios": "Hoy todo usa fuentes gratis. Para pasar a una de pago: crea la cuenta, guarda su clave como secreto de GitHub (TWELVEDATA_KEY, EODHD_KEY, MARKETSTACK_KEY o COINGECKO_KEY) y cambia aquí el nombre del proveedor de ese tipo. Si falla, se usa el respaldo en orden.",
   "precios": "yahoo",
+  "precios_por_tipo": {
+    "acciones": "yahoo",
+    "cripto": "yahoo",
+    "monedas": "frankfurter",
+    "indices": "yahoo"
+  },
+  "respaldo": [
+    "yahoo"
+  ],
+  "pausas": {
+    "yahoo": 0.7,
+    "twelvedata": 8,
+    "coingecko": 3,
+    "frankfurter": 0.3,
+    "eodhd": 0.3,
+    "marketstack": 0.3
+  },
   "noticias": "gdelt",
   "gdelt_pausa_segundos": 30,
   "noticias_max_minutos": 15,

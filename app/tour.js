@@ -37,7 +37,7 @@ const PyTour=(()=>{
   let o=null,steps=[],i=0,view="",retry=0;
   const vis=e=>e&&e.getClientRects().length&&getComputedStyle(e).visibility!=="hidden";
   const find=sel=>{const q=typeof sel==="function"?sel():sel;return[...document.querySelectorAll(q)].find(vis)};
-  const blocked=()=>[...document.querySelectorAll(".wel,#onb,.sheet-wrap,#inter,.vid-full")].some(e=>vis(e)&&!e.hidden);
+  const blocked=()=>[...document.querySelectorAll(".wel,#onb,.sheet-wrap,#inter,.vid-full,#consent")].some(e=>vis(e)&&!e.hidden);
   function maybe(v){clearTimeout(retry);if(o||done()[v]||!STEPS[v])return;const Q=new URLSearchParams(location.search);if(Q.has("shot")&&!Q.has("tour"))return;
     retry=setTimeout(()=>{if(VIEW!==v)return;if(blocked())return maybe(v);start(v)},Q.has("shot")?50:700)}
   function start(v){view=v;steps=STEPS[v].map(([s,k])=>({e:find(s),k})).filter(x=>x.e);if(!steps.length)return;i=0;
@@ -60,7 +60,7 @@ const PyTour=(()=>{
     const px=Math.min(W-pw-12,Math.max(12,x+w/2-pw/2));p.style.left=px+"px";p.style.top=(below?y+h+14:y-ph-14)+"px";p.classList.toggle("up",!below);
     o.querySelector(".tour-arr").style.left=Math.min(pw-22,Math.max(14,x+w/2-px-8))+"px"}
   function next(){if(!o)return;if(i<steps.length-1){i++;show()}else end()}
-  function end(){if(!o)return;const d=done();d[view]=true;store.set("tourDone",d);const x=o;o=null;x.classList.remove("on");setTimeout(()=>x.remove(),300);
+  function end(){if(!o)return;PyMedir.ev("recorrido",view+" "+(i+1)+"/"+steps.length);const d=done();d[view]=true;store.set("tourDone",d);const x=o;o=null;x.classList.remove("on");setTimeout(()=>x.remove(),300);
     removeEventListener("keydown",key);removeEventListener("resize",place);removeEventListener("scroll",place)}
   function reset(){store.del("tourDone");if(VIEW==="home")maybe("home")}
   return{maybe,reset,start}})();

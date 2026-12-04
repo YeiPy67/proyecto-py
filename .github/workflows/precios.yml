@@ -25,6 +25,11 @@ jobs:
       - name: Precios
         if: github.event_name != 'push'
         run: python3 pipeline/datos.py --solo-precios
+        env:  # claves de proveedores de pago (vacías mientras se usan los gratis)
+          TWELVEDATA_KEY: ${{ secrets.TWELVEDATA_KEY }}
+          EODHD_KEY: ${{ secrets.EODHD_KEY }}
+          MARKETSTACK_KEY: ${{ secrets.MARKETSTACK_KEY }}
+          COINGECKO_KEY: ${{ secrets.COINGECKO_KEY }}
       - name: Contenido y calendarios
         run: python3 pipeline/armar.py
       - name: Guardar datos

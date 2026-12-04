@@ -113,7 +113,7 @@ const PyImport=(()=>{
   // Suma de lo detectado: si no coincide con lo que dice tu app, falta algo
   function total(){const e=$("impTotal"),v=rows.reduce((a,r)=>a+(r.q>0&&D.precios[r.s]?r.q*D.precios[r.s].precio:0),0);e.hidden=!rows.length;if(!rows.length)return;
     e.innerHTML="";e.append(el("b",{},t("imp.total",{v:money(v*fxNow())})),document.createTextNode(" "+t("imp.totalHint")))}
-  function save(){const ok=rows.filter(r=>r.q>0&&D.precios[r.s]);const today=new Date(END).toISOString().slice(0,10);
+  function save(){const ok=rows.filter(r=>r.q>0&&D.precios[r.s]);PyMedir.ev("importar",String(ok.length));const today=new Date(END).toISOString().slice(0,10);
     ok.forEach(r=>holdings.push({id:Math.random().toString(36).slice(2,9),s:r.s,q:r.q,px:r.px||null,d:today,acct:r.acct||"",fx:fxAt(today)}));
     saveHoldings();toast(t("imp.saved",{n:ok.length}));close();if(VIEW==="portfolio")rPortfolio();else location.hash="#portfolio"}
   function init(){

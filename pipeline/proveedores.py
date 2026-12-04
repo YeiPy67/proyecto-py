@@ -60,7 +60,146 @@ def precios_yahoo(s):
             "min52": m.get("fiftyTwoWeekLow"), "serie": sr, "div12": div12}
 
 
-PRECIOS = {"yahoo": precios_yahoo}
+def _clave(env):
+    k = os.environ.get(env, "").strip()
+    if not k:
+        raise LookupError("falta la variable " + env)
+    return k
+
+
+def _armar(s, nombre, puntos, divs=()):
+    """puntos: [(\"AAAA-MM-DD\", cierre)] en cualquier orden; divs: [(\"AAAA-MM-DD\", monto)]."""
+    puntos = sorted((d[:10], float(c)) for d, c in puntos if c not in (None, ""))
+    if len(puntos) < 2:
+        raise RuntimeError("sin datos para " + s)
+    puntos = puntos[-5 * 252:]
+    p = [(d, round(c, 4 if c < 10 else 2)) for d, c in puntos]
+    serie = [list(x) for x in p[:-DIARIOS][::5] + p[-DIARIOS:]]
+    ult, ant = puntos[-1][1], puntos[-2][1]
+    anio = [c for _, c in puntos[-252:]]
+    desde = datetime.fromtimestamp(time.time() - 365 * 86400, timezone.utc).strftime("%Y-%m-%d")
+    return {"nombre": nombre or s, "precio": ult, "cambio": round((ult / ant - 1) * 100, 2) if ant else 0,
+            "max52": max(anio), "min52": min(anio), "serie": serie,
+            "div12": round(sum(float(m) for d, m in divs if d[:10] >= desde), 4)}
+
+
+def _desde(anos=5):
+    return datetime.fromtimestamp(time.time() - anos * 365.25 * 86400, timezone.utc).strftime("%Y-%m-%d")
+
+
+def precios_twelvedata(s):
+    """Twelve Data. Gratis: 800 consultas/día, solo uso personal. Pago (plan Business) para uso comercial."""
+    k = _clave("TWELVEDATA_KEY")
+    r = json.loads(pedir("https://api.twelvedata.com/time_series?interval=1day&outputsize=1300&symbol="
+                         + urllib.parse.quote(s.replace("-USD", "/USD") if s.endswith("-USD") else s.replace("-", "."))
+                         + "&apikey=" + k, intentos=2))
+    if r.get("status") == "error":
+        raise RuntimeError(r.get("message", "error"))
+    return _armar(s, None, [(v["datetime"], v["close"]) for v in r.get("values", [])])
+
+
+def precios_eodhd(s):
+    """EODHD. Cierre diario de casi todas las bolsas; plan comercial aparte. Clave en EODHD_KEY."""
+    k = _clave("EODHD_KEY")
+    cod = (s.replace("-USD", "-USD.CC") if s.endswith("-USD") else s.replace(".", "-") + ".US")
+    base = "https://eodhd.com/api/%s/" + urllib.parse.quote(cod) + "?fmt=json&api_token=" + k + "&from=" + _desde()
+    eod = json.loads(pedir(base % "eod", intentos=2))
+    try:
+        divs = [(d["date"], d["value"]) for d in json.loads(pedir(base % "div", intentos=1))]
+    except Exception:
+        divs = []
+    return _armar(s, None, [(d["date"], d.get("adjusted_close") or d["close"]) for d in eod], divs)
+
+
+def precios_marketstack(s):
+    """Marketstack. El plan más barato (unos 10 USD/mes) ya dice "uso comercial". Clave en MARKETSTACK_KEY."""
+    k = _clave("MARKETSTACK_KEY")
+    url = ("https://api.marketstack.com/v2/eod?limit=1000&access_key=" + k + "&symbols="
+           + urllib.parse.quote(s.replace("-", ".")) + "&date_from=" + _desde())
+    puntos, divs, off = [], [], 0
+    while True:
+        r = json.loads(pedir(url + "&offset=%d" % off, intentos=2))
+        if "error" in r:
+            raise RuntimeError(r["error"].get("message", "error"))
+        for d in r.get("data", []):
+            puntos.append((d["date"], d.get("adj_close") or d["close"]))
+            if d.get("dividend"):
+                divs.append((d["date"], d["dividend"]))
+        pag = r.get("pagination", {})
+        off += pag.get("count", 0)
+        if not pag.get("count") or off >= pag.get("total", 0):
+            break
+    return _armar(s, None, puntos, divs)
+
+
+CRIPTO_ID = {"BTC": "bitcoin", "ETH": "ethereum", "SOL": "solana", "XRP": "ripple", "DOGE": "dogecoin",
+             "ADA": "cardano", "BNB": "binancecoin"}
+
+
+def precios_coingecko(s):
+    """CoinGecko. Gratis (Demo) con mención obligatoria, 1 año de historia; uso comercial desde el plan Basic.
+    Clave opcional en COINGECKO_KEY (sin ella usa el acceso libre, más lento)."""
+    cid = CRIPTO_ID.get(s.replace("-USD", ""))
+    if not cid:
+        raise LookupError("cripto sin id: " + s)
+    k = os.environ.get("COINGECKO_KEY", "").strip()
+    url = ("https://api.coingecko.com/api/v3/coins/" + cid + "/market_chart?vs_currency=usd&days=365&interval=daily"
+           + ("&x_cg_demo_api_key=" + k if k else ""))
+    r = json.loads(pedir(url, intentos=2, espera=20))
+    dias = {}
+    for t, c in r.get("prices", []):
+        dias[datetime.fromtimestamp(t / 1000, timezone.utc).strftime("%Y-%m-%d")] = c
+    return _armar(s, cid.capitalize(), list(dias.items()))
+
+
+def precios_frankfurter(s):
+    """Tipos de cambio de referencia del Banco Central Europeo, vía Frankfurter. Gratis y abiertos (citar al BCE).
+    Solo monedas que publica el BCE: EUR, GBP, MXN, BRL, CAD, JPY... (no COP, ARS, CLP, PEN)."""
+    m = re.fullmatch(r"([A-Z]{3})=X", s)
+    if not m:
+        raise LookupError("no es moneda: " + s)
+    cod = m.group(1)
+    url = "https://api.frankfurter.app/" + _desde() + "..?from=USD&to=" + cod
+    r = json.loads(pedir(url, intentos=2))
+    puntos = [(d, v[cod]) for d, v in r.get("rates", {}).items() if cod in v]
+    if not puntos:
+        raise LookupError("el BCE no publica " + cod)
+    return _armar(s, "USD/" + cod, puntos)
+
+
+PRECIOS = {"yahoo": precios_yahoo, "twelvedata": precios_twelvedata, "eodhd": precios_eodhd,
+           "marketstack": precios_marketstack, "coingecko": precios_coingecko, "frankfurter": precios_frankfurter}
+
+# Mención que la app muestra para cada fuente (algunas la exigen).
+MENCION = {"yahoo": "Yahoo Finance", "twelvedata": "Twelve Data", "eodhd": "EODHD", "marketstack": "Marketstack",
+           "coingecko": "CoinGecko", "frankfurter": "Banco Central Europeo (Frankfurter)"}
+
+
+def tipo(s):
+    if s.endswith("-USD"):
+        return "cripto"
+    if s.endswith("=X"):
+        return "monedas"
+    if s.startswith("^") or s.endswith("=F"):
+        return "indices"
+    return "acciones"
+
+
+def precio(s, config, pausas=None):
+    """Prueba en orden: el proveedor elegido para ese tipo de activo y luego los de respaldo.
+    Devuelve (datos, nombre_del_proveedor)."""
+    elegido = config.get("precios_por_tipo", {}).get(tipo(s)) or config.get("precios", "yahoo")
+    orden = [elegido] + [x for x in config.get("respaldo", ["yahoo"]) if x != elegido]
+    errores = []
+    for nombre in orden:
+        try:
+            datos = PRECIOS[nombre](s)
+            if pausas is not None:
+                time.sleep(pausas.get(nombre, 0.7))
+            return datos, nombre
+        except Exception as e:
+            errores.append("%s: %s" % (nombre, e))
+    raise RuntimeError("; ".join(errores))
 
 
 # ---------------- Noticias ----------------

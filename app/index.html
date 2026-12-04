@@ -249,14 +249,15 @@
           <div class="card pad stack"><label class="check"><input type="checkbox" id="setHide"> <span data-t="money.hide"></span> <kbd class="kbd">O</kbd></label><label class="check"><input type="checkbox" id="setDemo"> <span data-t="set.demo"></span></label></div>
           <div class="card pad stack"><span class="lbl" data-t="set.data"></span><p class="small muted" data-t="set.dataSub"></p><div class="row"><button class="btn" id="expBtn" type="button" data-t="set.export"></button><label class="btn" for="impFile" data-t="set.import"></label><input type="file" id="impFile" accept="application/json" hidden><button class="btn danger" id="wipeBtn" type="button" data-t="set.wipe"></button></div></div>
           <div class="card pad stack" id="acctCard"></div>
+          <div class="card pad stack" id="privCard"></div>
           <div class="card pad stack"><span class="lbl" data-t="set.install"></span><p class="small muted" data-t="set.installTxt"></p><button class="btn" id="installBtn" type="button" hidden data-t="set.install"></button></div>
           <a class="card pad stack brand-link" href="marca.html"><span class="lbl" data-t="set.brand"></span><span class="wordmark">Proyecto <em>Py</em> · π</span></a>
           <div class="card pad stack"><span class="lbl" data-t="set.src"></span><p class="small muted" data-t="set.srcTxt"></p></div>
-          <div class="card pad stack wide"><span class="lbl" data-t="set.legal"></span><p class="small" data-t="set.legalTxt"></p></div>
+          <div class="card pad stack wide"><span class="lbl" data-t="set.legal"></span><p class="small" data-t="set.legalTxt"></p><div class="row small"><a href="legal.html#terminos" data-t="pv.terms"></a><a href="legal.html#privacidad" data-t="pv.policy"></a><a href="legal.html#cookies" data-t="pv.cookiesL"></a></div></div>
         </div>
       </section>
     </main>
-    <footer class="disc"><span data-t="app.notShort"></span> · <span data-t="disc.short"></span></footer>
+    <footer class="disc"><span data-t="app.notShort"></span> · <span data-t="disc.short"></span> · <a href="legal.html" data-t="pv.legalShort"></a></footer>
   </div>
 
   <nav class="tabs" id="tabs" aria-label="Menú"></nav>
@@ -349,6 +350,7 @@
 <script src="empresa.js"></script>
 <script src="tour.js"></script>
 <script src="simular.js"></script>
+<script src="medicion.js"></script>
 <script src="app.js"></script>
 <script src="bienvenida.js"></script>
 <script src="cuenta.js"></script>
