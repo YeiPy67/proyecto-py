@@ -18,10 +18,14 @@ const PyAvisos=(()=>{
     Object.entries(typeof alerts!=="undefined"?alerts:{}).forEach(([k,v])=>{if(v&&D?.precios?.[k])al[k]={precio:+v,desde:D.precios[k].precio}});
     await rpc("guardar_push",{p_endpoint:j.endpoint,p_p256dh:j.keys.p256dh,p_auth:j.keys.auth,p_idioma:LANG,p_zona:Intl.DateTimeFormat().resolvedOptions().timeZone||"",
       p_alertas:al,p_resumen:st().resumen!==false,p_seguidas:mySyms().slice(0,40)})}
-  async function activar(){if(!soporta())return"no";if(ios&&!inst())return"ios";
-    const p=await Notification.requestPermission();if(p!=="granted")return"denied";
-    const reg=await navigator.serviceWorker.ready;const s=await reg.pushManager.getSubscription()||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(KEY)});
-    try{await enviar(s)}catch(e){return"err"}store.set("push",Object.assign(st(),{on:true}));PyMedir.ev("avisos","on");return"ok"}
+  async function activar(){const fallo=(c,d)=>{PyMedir.ev("avisos_err",(c+" "+(d||"")).slice(0,60));return c};
+    try{if(!soporta())return fallo("no",["sw"in navigator,"PushManager"in window,"Notification"in window].join("/"));if(ios&&!inst())return fallo("ios");
+      const p=await Notification.requestPermission();if(p!=="granted")return fallo("denied",p);
+      const reg=await navigator.serviceWorker.ready;let s=await reg.pushManager.getSubscription();
+      if(!s)try{s=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(KEY)})}catch(e){return fallo("err","sub "+(e.name||"")+" "+(e.message||""))}
+      try{await enviar(s)}catch(e){return fallo("err","guardar "+(e.message||""))}
+      store.set("push",Object.assign(st(),{on:true}));PyMedir.ev("avisos","on");return"ok"}
+    catch(e){return fallo("err",(e.name||"")+" "+(e.message||""))}}
   async function desactivar(){try{const s=await sub();if(s){await rpc("borrar_push",{p_endpoint:s.endpoint}).catch(()=>{});await s.unsubscribe()}}catch(e){}
     store.set("push",Object.assign(st(),{on:false}));PyMedir.ev("avisos","off")}
   let t0;function cambio(){if(!st().on)return;clearTimeout(t0);t0=setTimeout(()=>enviar().catch(()=>{}),2500)}
@@ -32,6 +36,7 @@ const PyAvisos=(()=>{
     if(!soporta()){c.append(el("p",{class:"note"},t(KEY?"push.no":"push.soon")));return}
     if(ios&&!inst()){c.append(el("p",{class:"note"},t("push.ios")));return}
     const on=s.on&&Notification.permission==="granted";
+    if(s.on&&!on)c.append(el("p",{class:"note"},t("push.lost")));
     const b=el("button",{class:"btn "+(on?"":"pri"),type:"button"},on?t("push.off"):t("push.on"));
     b.onclick=async()=>{b.disabled=true;if(on)await desactivar();else msg(await activar());b.disabled=false;draw()};
     c.append(b);
@@ -52,6 +57,7 @@ Object.assign(TXT,{
 "push.no":["Este navegador no permite notificaciones.","This browser doesn't support notifications.","Este navegador não permite notificações.","Ce navigateur ne gère pas les notifications.","Dieser Browser unterstützt keine Benachrichtigungen."],
 "push.soon":["Muy pronto.","Coming soon.","Em breve.","Bientôt.","Demnächst."],
 "push.err":["No se pudo activar ahora. Inténtalo más tarde.","Couldn't turn on now. Try later.","Não foi possível ativar agora. Tente mais tarde.","Activation impossible pour l'instant. Réessayez plus tard.","Gerade nicht möglich. Später erneut versuchen."],
+"push.lost":["Las notificaciones se desactivaron en el navegador. Vuelve a activarlas.","Notifications were turned off in the browser. Turn them on again.","As notificações foram desativadas no navegador. Ative de novo.","Les notifications ont été désactivées dans le navigateur. Réactivez-les.","Benachrichtigungen wurden im Browser deaktiviert. Bitte erneut aktivieren."],
 "push.daily":["Resumen diario","Daily summary","Resumo diário","Résumé quotidien","Tägliche Übersicht"],
 "push.dailyS":["Una vez al día, después del cierre: cómo les fue a tus empresas.","Once a day, after the close: how your companies did.","Uma vez por dia, após o fechamento: como foram suas empresas.","Une fois par jour, après la clôture : comment vont vos entreprises.","Einmal täglich nach Börsenschluss: wie es deinen Unternehmen ging."],
 "push.alertsHint":["Las alertas de precio se ponen en la página de cada empresa.","Price alerts are set on each company's page.","Os alertas de preço ficam na página de cada empresa.","Les alertes de prix se règlent sur la page de chaque entreprise.","Kursalarme stellst du auf der Seite jedes Unternehmens ein."],
