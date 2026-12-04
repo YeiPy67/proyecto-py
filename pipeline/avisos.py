@@ -96,7 +96,7 @@ def main():
         nonlocal borrados
         try:
             webpush({"endpoint": fila[0], "keys": {"p256dh": fila[1], "auth": fila[2]}}, json.dumps(datos, ensure_ascii=False),
-                    vapid_private_key=vapid, vapid_claims={"sub": APP_URL}, ttl=6 * 3600, timeout=15)
+                    vapid_private_key=vapid, vapid_claims={"sub": "https://yeipy67.github.io"}, ttl=6 * 3600, timeout=15)
             return True
         except WebPushException as e:
             if e.response is not None and e.response.status_code in (404, 410):
