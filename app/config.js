@@ -4,11 +4,11 @@
 window.PY_CONFIG = {
   supabaseUrl: "https://gijkojbqenhwaqzsnhzo.supabase.co",
   supabaseKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdpamtvamJxZW5od2FxenNuaHpvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUyMzA1NjQsImV4cCI6MjExMDgwNjU2NH0.ovjFm3z-fmULsbqFIkUCBSAfQ7biZP6Usl_SuiXF380",
-  googleLogin: false,
+  googleLogin: true,
   finnhubKey: "",
   /* Datos legales que muestra legal.html (obligatorios antes de cobrar o poner anuncios reales). */
   /* true = hay que crear cuenta para usar la app (después de la bienvenida). Ver explicación en el informe. */
-  cuentaObligatoria: false,
+  cuentaObligatoria: true,
   legal: { responsable: "", ciudad: "Colombia", correo: "" },
   /* Anuncios reales: vacío = marcadores "67". Ej.: client "ca-pub-123...", slots {normal:"111", noticias:"222", lateral:"333"} */
   /* Enlaces de afiliado/referido por bróker: "" = web oficial sin comisión. Ej.: hapi: "https://…tu-enlace…",

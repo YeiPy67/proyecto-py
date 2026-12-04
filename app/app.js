@@ -251,7 +251,7 @@ $("phClose").addEventListener("click",()=>$("phModal").hidden=true);
    después de 4 cambios de pantalla y sin recorrido, aviso u hoja abiertos. */
 let navCount=0;
 function interMaybe(){if(premium||IS_SHOT||++navCount<4||store.get("visits",0)<3)return;const last=store.get("interAt",0);if(Date.now()-last<864e5)return;
-  if(!store.get("consent")||document.querySelector(".tour,.sheet-wrap,#consent,.wel")||!store.get("tourDone",{}).home)return;store.set("interAt",Date.now());interstitial()}
+  if(!store.get("consent")||document.querySelector(".tour,.sheet-wrap,#consent,.wel,#acctWall")||!store.get("tourDone",{}).home)return;store.set("interAt",Date.now());interstitial()}
 function interstitial(){if(premium||PyAnuncios.real())return;const o=$("inter"),b=$("interClose");o.hidden=false;let n=3;b.disabled=true;b.textContent=t("ad.closeIn",{n});
   const iv=setInterval(()=>{n--;if(n>0)b.textContent=t("ad.closeIn",{n});else{clearInterval(iv);b.disabled=false;b.textContent=t("ad.close")}},1000)}
 $("interClose").addEventListener("click",()=>$("inter").hidden=true);

@@ -37,7 +37,7 @@ const PyTour=(()=>{
   let o=null,steps=[],i=0,view="",retry=0;
   const vis=e=>e&&e.getClientRects().length&&getComputedStyle(e).visibility!=="hidden";
   const find=sel=>{const q=typeof sel==="function"?sel():sel;return[...document.querySelectorAll(q)].find(vis)};
-  const blocked=()=>[...document.querySelectorAll(".wel,#onb,.sheet-wrap,#inter,.vid-full,#consent")].some(e=>vis(e)&&!e.hidden);
+  const blocked=()=>[...document.querySelectorAll(".wel,#onb,.sheet-wrap,#inter,.vid-full,#consent,#acctWall")].some(e=>vis(e)&&!e.hidden);
   function maybe(v){clearTimeout(retry);if(o||done()[v]||!STEPS[v])return;const Q=new URLSearchParams(location.search);if(Q.has("shot")&&!Q.has("tour"))return;
     retry=setTimeout(()=>{if(VIEW!==v)return;if(blocked())return maybe(v);start(v)},Q.has("shot")?50:700)}
   function start(v){view=v;steps=STEPS[v].map(([s,k])=>({e:find(s),k})).filter(x=>x.e);if(!steps.length)return;i=0;

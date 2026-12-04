@@ -1403,3 +1403,6 @@ a.hp-it:hover .hp-n{text-decoration:underline}
 .br-tags{display:flex;gap:6px;flex-wrap:wrap}.br-tags span{font-size:.72rem;padding:2px 8px;border-radius:8px;border:1px solid var(--line);color:var(--muted)}
 .br-card .btn{justify-self:start}.an-block h3 .pill-auto{margin-left:8px;vertical-align:middle}
 .hold-sheet .stack>.btn.sm{justify-self:start}
+
+.g-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-weight:600;padding:10px 14px}
+.g-btn svg{background:#fff;border-radius:50%;padding:2px;box-sizing:content-box}

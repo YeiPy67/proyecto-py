@@ -37,7 +37,7 @@ const PyMedir=(()=>{
       if(!r.ok)return false;ls.del("aid");return true}catch(e){return false}}
 
   /* ---- Aviso la primera vez (después de la bienvenida y del recorrido) ---- */
-  const ocupado=()=>[...document.querySelectorAll(".wel,#onb,.sheet-wrap,#inter,.vid-full,.tour")].some(e=>e.getClientRects().length&&!e.hidden);
+  const ocupado=()=>[...document.querySelectorAll(".wel,#onb,.sheet-wrap,#inter,.vid-full,.tour,#acctWall")].some(e=>e.getClientRects().length&&!e.hidden);
   let esperando=false;
   function quizas(){if(consent()||esperando)return;const fz=new URLSearchParams(location.search).has("consent");if(SHOT_SAFE()&&!fz)return;if(!store.get("onboarded")&&!fz)return;if(fz){aviso();$("consent").classList.add("on");return}
     esperando=true;let n=0;const t0=setInterval(()=>{if(++n>120){clearInterval(t0);esperando=false;return}if(ocupado())return;clearInterval(t0);esperando=false;if(!consent())aviso()},1000)}
@@ -117,8 +117,9 @@ function openContact(){sheet((s,close)=>{s.append(el("h2",{},t("ct.title")),el("
 Object.assign(TXT,{
 "acc.mkt":["Quiero recibir novedades por correo","Send me news by email","Quero receber novidades por e-mail","Je veux recevoir les nouveautés par e-mail","Neuigkeiten per E-Mail erhalten"],
 "acc.mktS":["Funciones nuevas, resúmenes y ofertas de Py. Puedes darte de baja cuando quieras.","New features, summaries and Py offers. Unsubscribe anytime.","Novas funções, resumos e ofertas do Py. Cancele quando quiser.","Nouvelles fonctions, résumés et offres de Py. Désinscription à tout moment.","Neue Funktionen, Zusammenfassungen und Angebote von Py. Jederzeit abbestellbar."],
+"acc.orMail":["o con tu correo","or with your email","ou com seu e-mail","ou avec votre e-mail","oder mit deiner E-Mail"],
 "aw.title":["Crea tu cuenta gratis","Create your free account","Crie sua conta grátis","Créez votre compte gratuit","Erstelle dein kostenloses Konto"],
-"aw.sub":["Así no pierdes nada si cambias de celular y ves lo mismo en el computador. Solo necesitas tu correo: te llega un enlace para entrar, sin contraseña.","So you never lose anything when you change phones and see the same on your computer. Just your email: you get a sign-in link, no password.","Assim você não perde nada ao trocar de celular e vê o mesmo no computador. Só seu e-mail: chega um link para entrar, sem senha.","Vous ne perdez rien en changeant de téléphone et retrouvez tout sur ordinateur. Juste votre e-mail : un lien de connexion, sans mot de passe.","So verlierst du nichts beim Handywechsel und siehst alles auch am Computer. Nur deine E-Mail: Du bekommst einen Anmeldelink, ohne Passwort."],
+"aw.sub":["Así no pierdes nada si cambias de celular y ves lo mismo en el computador. Entra con Google en un toque, sin contraseña.","So you never lose anything when you change phones and see the same on your computer. Just your email: you get a sign-in link, no password.","Assim você não perde nada ao trocar de celular e vê o mesmo no computador. Só seu e-mail: chega um link para entrar, sem senha.","Vous ne perdez rien en changeant de téléphone et retrouvez tout sur ordinateur. Juste votre e-mail : un lien de connexion, sans mot de passe.","So verlierst du nichts beim Handywechsel und siehst alles auch am Computer. Nur deine E-Mail: Du bekommst einen Anmeldelink, ohne Passwort."],
 "ct.title":["Escríbenos","Contact us","Fale conosco","Nous écrire","Schreib uns"],
 "ct.sub":["Dudas, ideas, problemas o solicitudes sobre tus datos. Te respondemos al correo que pongas.","Questions, ideas, problems or requests about your data. We reply to the email you enter.","Dúvidas, ideias, problemas ou pedidos sobre seus dados. Respondemos no e-mail informado.","Questions, idées, problèmes ou demandes sur vos données. Réponse à l'e-mail indiqué.","Fragen, Ideen, Probleme oder Anfragen zu deinen Daten. Wir antworten an die angegebene E-Mail."],
 "ct.type":["Tipo","Type","Tipo","Type","Art"],
