@@ -1,9 +1,17 @@
 /* Proyecto Py — textos v2: identidad "no somos bróker", importar, ahorro, dividendos y Aprende. Orden: es, en, pt, fr, de */
 Object.assign(window.TXT,{
+"t.undo":["Deshacer","Undo","Desfazer","Annuler","Rückgängig"],"t.deleted":["Borrado","Deleted","Apagado","Supprimé","Gelöscht"],
+"home.30d":["30 días","30 days","30 dias","30 jours","30 Tage"],
+"dt.pastN":["Ya pasaron ({n})","Already happened ({n})","Já passaram ({n})","Déjà passées ({n})","Schon vorbei ({n})"],
+"mk.openXS":["Abierto","Open","Aberto","Ouvert","Offen"],"mk.closedXS":["Cerrado","Closed","Fechado","Fermé","Geschlossen"],
+"more.share":["Compartir Py","Share Py","Compartilhar o Py","Partager Py","Py teilen"],
+"more.shareS":["Pásasela a alguien que esté empezando","Send it to someone who's starting out","Mande para alguém que está começando","Envoyez-la à quelqu'un qui débute","Schick sie jemandem, der gerade anfängt"],
+"share.txt":["Py: mira todo tu dinero invertido en un solo lugar, con noticias explicadas en simple. Gratis.","Py: see all your invested money in one place, with news explained simply. Free.","Py: veja todo o seu dinheiro investido em um só lugar, com notícias explicadas de forma simples. Grátis.","Py : tout votre argent investi au même endroit, avec l'actualité expliquée simplement. Gratuit.","Py: dein ganzes angelegtes Geld an einem Ort, mit einfach erklärten News. Kostenlos."],
+"share.copied":["Enlace copiado","Link copied","Link copiado","Lien copié","Link kopiert"],
 "home.why":["Hoy, sobre todo por {s}","Today, mostly because of {s}","Hoje, principalmente por {s}","Aujourd'hui, surtout à cause de {s}","Heute vor allem wegen {s}"],
 "px.post":["Después del cierre (como en tu bróker). Cierre oficial: {c} ({x}).","After hours (like your broker). Official close: {c} ({x}).","Após o fechamento (como na sua corretora). Fechamento oficial: {c} ({x}).","Après la clôture (comme votre courtier). Clôture officielle : {c} ({x}).","Nachbörslich (wie bei deinem Broker). Offizieller Schluss: {c} ({x})."],
 "px.pre":["Antes de abrir (como en tu bróker). Cierre anterior: {c}.","Pre-market (like your broker). Previous close: {c}.","Pré-mercado (como na sua corretora). Fechamento anterior: {c}.","Avant l'ouverture (comme votre courtier). Clôture précédente : {c}.","Vorbörslich (wie bei deinem Broker). Letzter Schluss: {c}."],
-"px.extShort":["con precio fuera de horario","with after-hours prices","com preço fora do horário","avec cours hors séance","mit außerbörslichen Kursen"],
+"px.extShort":["fuera de horario","after hours","fora do horário","hors séance","außerbörslich"],
 "app.tag":["Tu copiloto financiero","Your money copilot","Seu copiloto financeiro","Votre copilote financier","Ihr Geld-Copilot"],
 "app.not":["Py no es un bróker: no compra ni vende nada. Junta lo que tienes en cualquier app, te explica qué le pasa y te avisa.","Py is not a broker: it doesn’t buy or sell anything. It brings together what you own in any app, explains what’s happening and keeps you posted.","O Py não é uma corretora: não compra nem vende nada. Junta o que você tem em qualquer app, explica o que acontece e te avisa.","Py n’est pas un courtier : il n’achète ni ne vend rien. Il rassemble ce que vous avez dans n’importe quelle appli, vous explique ce qui se passe et vous prévient.","Py ist kein Broker: Es kauft und verkauft nichts. Es bündelt, was Sie in jeder App besitzen, erklärt, was passiert, und hält Sie auf dem Laufenden."],
 "app.notShort":["No somos un bróker","We’re not a broker","Não somos corretora","Nous ne sommes pas un courtier","Wir sind kein Broker"],

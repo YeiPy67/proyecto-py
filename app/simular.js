@@ -155,6 +155,8 @@ function simSheet(s,o){o=o||{};const p=D.precios[s];if(!p)return;PyMedir.ev("sim
     // 2) ¿Cuánto se mueve?
     const scG=el("div",{class:"sx-sc"}),rng=el("input",{type:"range",min:"0",max:"60",step:"0.5","aria-label":t("sx.custom")}),rv=el("b",{class:"sm-mv"});
     ["day","strong","week","month"].forEach(k=>{const b=el("button",{type:"button",class:"sx-opt","data-k":k});b.append(el("span",{},t("sx."+k)),el("b",{}));b.onclick=()=>{st.sc=k;st.x=null;draw()};scG.append(b)});
+    if(Math.abs(p.cambio)>=1){const b=el("button",{type:"button",class:"sx-opt sx-today"});b.append(el("span",{},t("sx.today")),el("b",{},pctf(p.cambio)));
+      b.onclick=()=>{st.sc="custom";st.dir=p.cambio<0?-1:1;st.x=p.cambio/100;draw()};scG.prepend(b)}
     rng.oninput=()=>{st.sc="custom";st.x=st.dir*(+rng.value)/100;draw()};
     const rr=el("div",{class:"sm-rt sx-rng"});rr.append(el("span",{class:"note"},t("sx.custom")),rng,rv);
     sh.append(el("span",{class:"lbl sx-l"},t("sx.how")),scG,rr);
@@ -173,7 +175,7 @@ function simSheet(s,o){o=o||{};const p=D.precios[s];if(!p)return;PyMedir.ev("sim
     sh.append(act,el("p",{class:"sm-disc"},t("sx.disc")));
     const sgn=(v,f)=>(v>=0?"+":"−")+f(Math.abs(v));
     function draw(){dirSeg.querySelectorAll("button").forEach((b,i)=>b.setAttribute("aria-pressed",String((i?-1:1)===st.dir)));
-      scG.querySelectorAll(".sx-opt").forEach(b=>{const k=b.dataset.k,v=M[k][st.dir>0?1:0];b.querySelector("b").textContent=sgn(v*100,x=>fix(x,1)+" %");b.setAttribute("aria-pressed",String(st.sc===k))});
+      {const td=scG.querySelector(".sx-today");if(td)td.setAttribute("aria-pressed",String(st.sc==="custom"&&st.x!=null&&Math.abs(st.x-p.cambio/100)<1e-9))}scG.querySelectorAll(".sx-opt[data-k]").forEach(b=>{const k=b.dataset.k,v=M[k][st.dir>0?1:0];b.querySelector("b").textContent=sgn(v*100,x=>fix(x,1)+" %");b.setAttribute("aria-pressed",String(st.sc===k))});
       const x=st.sc==="custom"?(st.x==null?st.dir*Math.abs(M.week[st.dir>0?1:0]):st.x):M[st.sc][st.dir>0?1:0];
       rng.value=String(Math.abs(x)*100);rv.textContent=sgn(x*100,v=>fix(v,1)+" %");rv.className="sm-mv "+(x>=0?"up":"dn");
       actSeg.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.k===st.act)));exF.hidden=st.act!=="buy";
@@ -197,6 +199,7 @@ Object.assign(TXT,{
 "sx.dir":["Si por esto…","If because of this…","Se por isso…","Si à cause de ça…","Wenn deshalb…"],
 "sx.up":["sube","it rises","sobe","ça monte","steigt"],"sx.dn":["baja","it falls","cai","ça baisse","fällt"],
 "sx.how":["¿Cuánto se mueve?","How much does it move?","Quanto se move?","De combien ?","Wie stark?"],
+"sx.today":["Lo de hoy","Today's move","O de hoje","Celui d'aujourd'hui","Heutige Bewegung"],
 "sx.day":["Un día normal","A normal day","Um dia normal","Un jour normal","Ein normaler Tag"],
 "sx.strong":["Un día fuerte","A big day","Um dia forte","Une grosse journée","Ein starker Tag"],
 "sx.week":["Una semana fuerte","A big week","Uma semana forte","Une grosse semaine","Eine starke Woche"],

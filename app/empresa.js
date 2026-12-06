@@ -161,7 +161,7 @@ addEventListener("hashchange",e=>{coRender.from=/#(home|search|news|portfolio)/.
 /* Buscar: escribe un nombre o mira las listas; ＋ para seguir */
 function rSearch(){const box=$("srBody"),q=$("sq").value.trim().toLowerCase();box.innerHTML="";const redo=()=>rSearch();
   if(!rSearch.init){rSearch.init=true;$("sq").addEventListener("input",redo)}
-  if(q){const hits=ALL.filter(s=>D.precios[s]&&(s.toLowerCase().includes(q)||nm(s).toLowerCase().includes(q)||lab(s).toLowerCase().includes(q)));
+  if(q){const N=x=>String(x||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f\s.\-]/g,""),qq=N(q);const hits=ALL.filter(s=>D.precios[s]&&[s,nm(s),lab(s),D.precios[s].nombre].some(x=>N(x).includes(qq)));
     const c=el("section",{class:"card co-list"});hits.forEach(s=>c.append(coRow(s,{toggle:1,after:redo})));if(!hits.length)c.append(el("p",{class:"note pad-h"},t("srch.none",{n:ALL.filter(s=>D.precios[s]).length})));box.append(c);return}
   const sec=(title,syms)=>{const sy=syms.filter(s=>D.precios[s]);if(!sy.length)return;box.append(el("h3",{class:"sec-h"},title));const c=el("section",{class:"card co-list"});sy.forEach(s=>c.append(coRow(s,{toggle:1,after:redo})));box.append(c)};
   sec(t("srch.following"),watch);PRESETS.filter(p=>p.id!=="mine").forEach(p=>sec(t(p.k),p.syms()));rollIn(box)}

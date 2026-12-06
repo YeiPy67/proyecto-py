@@ -102,7 +102,10 @@ const PyImport=(()=>{
     try{rec.start();listening=true;$("impMic").textContent="⏹ "+t("imp.stop");$("impMic").classList.add("rec")}catch(e){$("impNoVoice").hidden=false}}
   function stopVoice(){listening=false;try{rec&&rec.stop()}catch(e){}const b=$("impMic");if(b){b.innerHTML=ICON.mic+" "+t("imp.listen");b.classList.remove("rec")}}
   // Revisión
-  function review(text,mode,app){rows=PyParse.parse(text||"",mode,priceOf);SRC=mode;dupMode=mode!=="photo"&&/compr|bought|buy|achet|kauf|gekauft/i.test(text||"")?"add":"replace";if(app)rows.forEach(r=>{if(!r.acct)r.acct=app});
+  function review(text,mode,app){rows=PyParse.parse(text||"",mode,priceOf);
+    if(mode!=="photo"){const ac=[...new Set(rows.map(r=>r.acct).filter(Boolean))];if(ac.length===1)rows.forEach(r=>{if(!r.acct)r.acct=ac[0]});
+      const sold=/(?<!\p{L})(vend[ií]|vendo|sold|sell|vendu|verkauft|vendi)(?!\p{L})/iu.test(text||"");if(sold)rows=rows.filter(r=>r.q>0);
+      const hint=sold?"imp.sellHint":/(?<!\p{L})(pesos|cop|efectivo|ahorro|cash|cajita|bolsillo)(?!\p{L})/iu.test(text||"")?"imp.cashHint":"";if(hint)setTimeout(()=>toast(t(hint)),400)}SRC=mode;dupMode=mode!=="photo"&&/compr|bought|buy|achet|kauf|gekauft/i.test(text||"")?"add":"replace";if(app)rows.forEach(r=>{if(!r.acct)r.acct=app});
     $("impRaw").textContent=text.trim();show("review");drawRows()}
   function drawRows(){const box=$("impRows");box.innerHTML="";
     $("impNone").hidden=!!rows.length;

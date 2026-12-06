@@ -36,7 +36,7 @@ function holdSheet(s,mode){const p=D.precios[s],fx=fxNow(),today=todayISO();
       [...new Set([def,...list])].filter(x=>x!=null).forEach(a=>ac.append(el("option",{value:a},a||"—")));ac.append(el("option",{value:"__new"},t("hold.newAcct")));ac.value=def;
       const f3=el("label",{class:"field"});f3.append(el("span",{},t("hold.acct")),ac);
       const useCash=el("input",{type:"checkbox"}),lc=el("label",{class:"check"});lc.append(useCash,el("span",{},t(m==="buy"?"hold.fromCash":"hold.toCash")));
-      const syncCash=()=>{const c=cashOf(ac.value);lc.hidden=!c;useCash.checked=!!c};ac.onchange=()=>{if(ac.value==="__new"){const n=prompt(t("hold.newAcct"));if(n){ac.append(el("option",{value:n},n));ac.value=n}else ac.value=def}syncCash()};syncCash();
+      const syncCash=()=>{const c=cashOf(ac.value);lc.hidden=m!=="sell"&&!c;useCash.checked=m==="sell"||!!c};ac.onchange=()=>{if(ac.value==="__new"){const n=prompt(t("hold.newAcct"));if(n){ac.append(el("option",{value:n},n));ac.value=n}else ac.value=def}syncCash()};syncCash();
       const all=el("button",{type:"button",class:"btn sm"},t("hold.all"));all.onclick=()=>{amt.value=Math.round(ownQty(s)*p.precio*fx*100)/100};
       const info=el("p",{class:"note"}),go=el("button",{class:"btn pri",type:"button"},t(m==="buy"?"hold.saveBuy":"hold.saveSell"));
       const num=v=>PyParse?.num?PyParse.num(v):+String(v).replace(/[^\d.,-]/g,"").replace(",",".");
@@ -48,7 +48,7 @@ function holdSheet(s,mode){const p=D.precios[s],fx=fxNow(),today=todayISO();
           if(useCash.checked&&!lc.hidden){const c=cashOf(acct);c.amt=Math.max(0,c.amt-toCashCur(usdAmt,c))}}
         else{let left=Math.min(r.q,ownQty(s));const lots=holdings.filter(h=>h.s===s).sort((a,b)=>(a.acct===acct?-1:1)-(b.acct===acct?-1:1)||(a.d||"").localeCompare(b.d||""));
           for(const h of lots){if(left<=1e-12)break;const take=Math.min(h.q,left);h.q-=take;left-=take}holdings=holdings.filter(h=>h.q>1e-9);
-          if(useCash.checked&&!lc.hidden){const c=cashOf(acct);c.amt+=toCashCur(usdAmt,c)}}
+          if(useCash.checked){let c=cashOf(acct);if(!c){c={id:Math.random().toString(36).slice(2,9),name:acct||t("port.cashL"),amt:0,cur:CUR,rate:0,acct};cash.push(c)}c.amt+=toCashCur(usdAmt,c)}}
         saveHoldings();PyMedir.ev(m==="buy"?"compra":"venta",s);close();toast(t(m==="buy"?"hold.savedBuy":"hold.savedSell"));route()};
       const g=el("div",{class:"sm-fields"});g.append(f1,f2);body.append(g);if(m==="sell")body.append(all);body.append(f3,lc,info,go,el("p",{class:"note"},t("hold.note")))};
     const drawEdit=()=>{const lots=holdings.filter(h=>h.s===s);if(!lots.length){body.append(el("p",{class:"note"},t("hold.none")));return}

@@ -1107,7 +1107,7 @@ details[open]>summary::after{transform:rotate(45deg)}
 @media (min-width:1100px){#v-portfolio .donutcard .lbl{text-align:left!important;justify-self:start}}
 /* ======================= v8: el verde vuelve, pero solo para los datos ======================= */
 /* La interfaz sigue en negro, blanco y rojo. Verde = el precio subió; rojo = bajó. */
-:root{--up:#12a150;--up-soft:#e5f6ec}
+:root{--up:#0b7d3e;--up-soft:#e5f6ec}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--up:#30d158;--up-soft:#0c2a17}}
 :root[data-theme="dark"]{--up:#30d158;--up-soft:#0c2a17}
 .mark.up{color:var(--up)}
@@ -1651,3 +1651,22 @@ button.an-lead:hover{text-decoration:underline;text-underline-offset:3px}
 .note.err{color:var(--down);font-weight:600}
 .acct-wall p.small:empty{display:none}
 @media (max-width:400px){.sheet .x{width:36px;height:36px;border-radius:50%;opacity:.92}}
+.c-dot{cursor:pointer}
+/* ronda 3 de diseño */
+.sym-tile.tick,.sym-tile.tick.up,.sym-tile.tick.dn,.imp-ic.tick.dn{color:var(--fg)!important;background:var(--sunk)!important;border-color:var(--line)!important}
+.disc{color:var(--muted)}
+.an-foot .note,.side-not{display:none}
+#helloDate{display:none}
+.hello h1{font-size:clamp(1.5rem,6vw,2rem)}
+:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+.c-dot:focus-visible circle:last-child{stroke:var(--fg);stroke-width:3}
+.ev-past{margin-top:10px}.ev-past summary{cursor:pointer;padding:10px 4px;color:var(--muted);font-size:.9rem;list-style:none}.ev-past summary::-webkit-details-marker{display:none}.ev-past summary::before{content:"› ";display:inline-block;transition:transform .2s}.ev-past[open] summary::before{transform:rotate(90deg)}
+.card.pr-hero p{color:var(--muted)!important}
+.wel-input:focus{border-color:#fff!important}
+.logo{box-shadow:none!important}
+.wel-card.on,.wel-opt.on{border-color:var(--fg)!important;background:var(--sunk)!important}
+.sym-tile.on,.sym-tile[aria-pressed="true"]{background:var(--fg)!important;color:var(--bg)!important;border-color:var(--fg)!important;box-shadow:none!important}
+.sidenav a.on{box-shadow:inset 3px 0 0 var(--red)!important}
+.tip-card{border-left-color:var(--red)!important}
+.row.nowrap{flex-wrap:nowrap;gap:8px}
+.t-undo{margin-left:10px;background:none;border:0;color:inherit;font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;pointer-events:auto}#toast{pointer-events:auto}
