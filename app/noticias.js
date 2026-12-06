@@ -24,6 +24,30 @@ function homeStories(){const own=ownSyms(),mine=[...new Set([...own,...mySyms()]
   const hd=el("div",{class:"st-hd"});hd.append(el("h2",{},t("st.today")),el("a",{class:"more-link",href:"#news"},t("st.all")+" ›"));c.append(hd);
   const list=el("div",{class:"st-list"});pick.slice(0,4).forEach(n=>list.append(storyCard(n,true)));c.append(list);return c}
 
+/* "Cómo te afecta": lo que tienes, lo de hoy, cuánto pesa y una semana muy buena / muy mala. */
+function youBox(s){const p=D.precios[s],fx=fxNow(),c=el("div",{class:"ss-box you"});c.append(el("span",{class:"ss-lbl"},t("st.you")));const q=ownQty(s);
+  if(q>0){const v=q*p.precio,day=v*p.cambio/(100+p.cambio),tot=totals().totalUSD,sh2=tot?v/tot*100:0;
+    const g=el("div",{class:"ss-kpis"});const k=(l,val,cls)=>{const d=el("div");d.append(el("span",{class:"lbl"},l),el("b",{class:cls||""},val));g.append(d)};
+    k(t("st.youHave"),money(v*fx));k(t("st.youToday"),(day>=0?"+":"−")+money(Math.abs(day)*fx),day>=0?"up":"dn");k(t("st.youShare"),fix(sh2,0)+" %");c.append(g);
+    const wm=weekMoves(s);if(wm){const r=el("div",{class:"ss-scen"});[[wm[1],"st.ifGood","up"],[wm[0],"st.ifBad","dn"]].forEach(([m,l,cls])=>{const d=el("div",{class:"ss-sc "+cls});
+        d.append(el("span",{},t(l)),el("b",{},(m>=0?"+":"−")+money(Math.abs(v*m)*fx)),el("small",{class:"note"},t("st.yourTotal",{v:money((tot+v*m)*fx)})));r.append(d)});c.append(r)}}
+  else{c.append(el("p",{},t("st.notOwn",{s:nm(s)})));const r=el("div",{class:"row"});
+    const f=el("button",{class:"btn sm",type:"button"},isWatched(s)?"✓ "+t("co.following"):"＋ "+t("co.follow"));f.onclick=()=>{toggleWatch(s);f.textContent=isWatched(s)?"✓ "+t("co.following"):"＋ "+t("co.follow")};r.append(f);c.append(r)}
+  return c}
+
+/* Isla de una empresa: cuánto se movió y sus titulares más nuevos (cada uno se abre). */
+function coNewsIsla(s,n){const p=D.precios[s],ns=newsOf(s).slice(0,n||3);if(!p||!ns.length)return null;
+  const c=el("div",{class:"cn-isla"}),hd=el("button",{type:"button",class:"cn-hd"});
+  hd.append(el("span",{class:"st-tile "+(p.cambio>=0?"up":"dn")},lab(s).slice(0,4)),el("b",{class:"cn-who"},nm(s)),el("span",{class:"st-chg "+(p.cambio>=0?"up":"dn"),"data-live":s,"data-kind":"arrow"},(p.cambio>=0?"▲ ":"▼ ")+fix(Math.abs(p.cambio),1)+" %"));
+  hd.onclick=()=>location.hash="#market?"+encodeURIComponent(s);c.append(hd);
+  ns.forEach(x=>{const tn=toneOf(x.t),b=el("button",{type:"button",class:"cn-n"});b.append(el("i",{class:"st-dot "+toneTxt(tn)}),el("span",{class:"cn-t"},nT(x)),el("small",{class:"note"},ago(x)));b.onclick=()=>newsSheet(x);c.append(b)});
+  return c}
+/* Inicio (computador): noticias por empresa para llenar la columna derecha. */
+function homeByCo(){if(!NEWS?.temas)return null;const own=ownSyms(),mine=[...new Set([...own,...mySyms()])];
+  const items=mine.map(s=>coNewsIsla(s,2)).filter(Boolean).slice(0,6);if(!items.length)return null;
+  const c=el("section",{class:"cn-home desk-only",id:"homeByCo"}),hd=el("div",{class:"st-hd"});hd.append(el("h2",{},t("st.byCo")),el("a",{class:"more-link",href:"#news"},t("st.all")+" ›"));
+  const g=el("div",{class:"cn-grid"});items.forEach(x=>g.append(x));c.append(hd,g);return c}
+
 /* La historia completa (reemplaza la hoja anterior de noticia). */
 function newsSheet(n){PyMedir.ev("noticia",n.k+" "+(n.f||""));const s=nKey(n),p=s&&D.precios[s],tn=toneOf(n.t),fx=fxNow();
   sheet((sh,close)=>{sh.classList.add("story-sheet");
@@ -45,18 +69,10 @@ function newsSheet(n){PyMedir.ev("noticia",n.k+" "+(n.f||""));const s=nKey(n),p=
       if(same.length)c.append(el("p",{class:"note"},t("st.others",{n:same.length,p:pos,q:neg})));
       c.append(el("small",{class:"note"},t("st.maybe")));sh.append(c)}
     // 3) Cómo te afecta
-    if(s){const c=el("div",{class:"ss-box you"});c.append(el("span",{class:"ss-lbl"},t("st.you")));const q=ownQty(s);
-      if(q>0){const v=q*p.precio,day=v*p.cambio/(100+p.cambio),tot=totals().totalUSD,sh2=tot?v/tot*100:0;
-        const g=el("div",{class:"ss-kpis"});const k=(l,val,cls)=>{const d=el("div");d.append(el("span",{class:"lbl"},l),el("b",{class:cls||""},val));g.append(d)};
-        k(t("st.youHave"),money(v*fx));k(t("st.youToday"),(day>=0?"+":"−")+money(Math.abs(day)*fx),day>=0?"up":"dn");k(t("st.youShare"),fix(sh2,0)+" %");c.append(g);
-        const wm=weekMoves(s);if(wm){const r=el("div",{class:"ss-scen"});[[wm[1],"st.ifGood","up"],[wm[0],"st.ifBad","dn"]].forEach(([m,l,cls])=>{const d=el("div",{class:"ss-sc "+cls});
-            d.append(el("span",{},t(l)),el("b",{},(m>=0?"+":"−")+money(Math.abs(v*m)*fx)),el("small",{class:"note"},t("st.yourTotal",{v:money((tot+v*m)*fx)})));r.append(d)});c.append(r)}}
-      else{c.append(el("p",{},t("st.notOwn",{s:nm(s)})));const r=el("div",{class:"row"});
-        const f=el("button",{class:"btn sm",type:"button"},isWatched(s)?"✓ "+t("co.following"):"＋ "+t("co.follow"));f.onclick=()=>{toggleWatch(s);f.textContent=isWatched(s)?"✓ "+t("co.following"):"＋ "+t("co.follow")};r.append(f);c.append(r)}
-      sh.append(c)}
+    if(s)sh.append(youBox(s));
     // 4) Acciones
     {const r=el("div",{class:"ss-act"});if(/^https?:\/\//.test(n.u))r.append(el("a",{class:"btn pri",href:n.u,target:"_blank",rel:"noopener"},t("st.read")+" ↗"));
-      if(s){const sim=el("button",{class:"btn",type:"button"},"∫ "+t("st.sim"));sim.onclick=()=>{close();setTimeout(()=>location.hash="#what?"+encodeURIComponent(s),220)};r.append(sim);
+      if(s){const sim=el("button",{class:"btn",type:"button"},"∫ "+t("st.sim"));sim.onclick=()=>simSheet(s,{n});r.append(sim);
         const co=el("button",{class:"btn",type:"button"},t("st.company"));co.onclick=()=>{close();setTimeout(()=>location.hash="#market?"+encodeURIComponent(s),220)};r.append(co)}
       sh.append(r)}
     // 5) Plegado: título original, comprobar y relacionadas
@@ -70,6 +86,7 @@ function newsSheet(n){PyMedir.ev("noticia",n.k+" "+(n.f||""));const s=nKey(n),p=
 
 Object.assign(TXT,{
 "st.today":["Lo último de lo tuyo", "Latest on your companies", "O mais recente do que é seu", "Le plus récent chez vous", "Neuestes zu deinen Werten"],
+"st.byCo":["Noticias de tus empresas","News on your companies","Notícias das suas empresas","Actualités de vos entreprises","News zu deinen Unternehmen"],
 "st.all":["Todas","All","Todas","Toutes","Alle"],
 "st.market":["Wall Street","Wall Street","Wall Street","Wall Street","Wall Street"],
 "st.world":["Economía mundial","World economy","Economia mundial","Économie mondiale","Weltwirtschaft"],

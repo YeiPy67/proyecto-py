@@ -37,17 +37,17 @@ function anInsights(){const out=[],syms=mySyms(),A=syms.map(anSym).filter(Boolea
   // cartera: concentración y día
   if(holdings.length&&tt.investUSD>0){const by={};holdings.forEach(h=>{const p=D.precios[h.s];if(p)by[h.s]=(by[h.s]||0)+h.q*p.precio});
     const top=Object.entries(by).sort((a,b)=>b[1]-a[1])[0],sh=top[1]/(tt.totalUSD||tt.investUSD)*100;
-    if(sh>=50)out.push({w:60+sh/5,ic:"∑",k:"an.conc",v:{s:lab(top[0]),x:fix(sh,0)},go:"#what?"+top[0]});
+    if(sh>=50)out.push({w:60+sh/5,ic:"∑",k:"an.conc",v:{s:lab(top[0]),x:fix(sh,0)},go:"#what?"+top[0],s:top[0]});
     const cr=Object.entries(by).filter(([s])=>/-USD$/.test(s)).reduce((a,x)=>a+x[1],0)/(tt.totalUSD||1)*100;
     if(cr>=25)out.push({w:45,ic:"₿",k:"an.crypto",v:{x:fix(cr,0)}});
     if(tt.cashUSD>0&&tt.cashUSD/tt.totalUSD>.4)out.push({w:40,ic:"0",k:"an.cash",v:{x:fix(tt.cashUSD/tt.totalUSD*100,0)}})}
   A.forEach(a=>{const L=lab(a.s),base=a.own?8:0;
-    if(Math.abs(a.day)>=3)out.push({w:50+Math.abs(a.day)*3+base,ic:a.day>0?"▲":"▼",cls:a.day>0?"up":"dn",k:a.day>0?"an.bigUp":"an.bigDn",v:{s:L,x:fix(Math.abs(a.day),1)},go:"#market?"+a.s});
-    if(a.w!=null&&Math.abs(a.w)>=7)out.push({w:38+Math.abs(a.w)+base,ic:a.w>0?"▲":"▼",cls:a.w>0?"up":"dn",k:a.w>0?"an.wUp":"an.wDn",v:{s:L,x:fix(Math.abs(a.w),1)},go:"#market?"+a.s});
-    if(a.rng!=null&&a.rng>=.95)out.push({w:36+base,ic:"⌃",k:"an.high",v:{s:L},go:"#market?"+a.s});
-    if(a.rng!=null&&a.rng<=.05)out.push({w:36+base,ic:"⌄",k:"an.low",v:{s:L},go:"#market?"+a.s});
-    if(a.ev&&a.evIn<=14)out.push({w:52-a.evIn+base+(a.ev.imp?6:0),ic:"Δt",k:"an.ev",v:{s:L,e:a.ev.t[LANG],d:inDays(a.evIn)},go:"#dates"});
-    if(a.news>=3&&(a.pos>=2*a.neg+2||a.neg>=2*a.pos+2))out.push({w:30+a.news+base,ic:"≈",cls:a.pos>a.neg?"up":"dn",k:a.pos>a.neg?"an.nPos":"an.nNeg",v:{s:L,n:a.news},go:"#news?"+a.s})});
+    if(Math.abs(a.day)>=3)out.push({w:50+Math.abs(a.day)*3+base,ic:a.day>0?"▲":"▼",cls:a.day>0?"up":"dn",k:a.day>0?"an.bigUp":"an.bigDn",v:{s:L,x:fix(Math.abs(a.day),1)},go:"#market?"+a.s,s:a.s,mv:a.day/100});
+    if(a.w!=null&&Math.abs(a.w)>=7)out.push({w:38+Math.abs(a.w)+base,ic:a.w>0?"▲":"▼",cls:a.w>0?"up":"dn",k:a.w>0?"an.wUp":"an.wDn",v:{s:L,x:fix(Math.abs(a.w),1)},go:"#market?"+a.s,s:a.s,mv:a.w/100,wk:1});
+    if(a.rng!=null&&a.rng>=.95)out.push({w:36+base,ic:"⌃",k:"an.high",v:{s:L},go:"#market?"+a.s,s:a.s});
+    if(a.rng!=null&&a.rng<=.05)out.push({w:36+base,ic:"⌄",k:"an.low",v:{s:L},go:"#market?"+a.s,s:a.s});
+    if(a.ev&&a.evIn<=14)out.push({w:52-a.evIn+base+(a.ev.imp?6:0),ic:"Δt",k:"an.ev",v:{s:L,e:a.ev.t[LANG],d:inDays(a.evIn)},go:"#dates",s:a.s});
+    if(a.news>=3&&(a.pos>=2*a.neg+2||a.neg>=2*a.pos+2))out.push({w:30+a.news+base,ic:"≈",cls:a.pos>a.neg?"up":"dn",k:a.pos>a.neg?"an.nPos":"an.nNeg",v:{s:L,n:a.news},go:"#news?"+a.s,s:a.s})});
   return out.sort((a,b)=>b.w-a.w)}
 
 /* Ideas para probar según el plan (nunca "compra/vende"). */
@@ -74,9 +74,9 @@ const goTo=h=>{document.querySelector(".sheet-wrap .sheet-x, .sheet-wrap [data-c
 /* Tarjeta del Inicio */
 function homeAnalysis(){if(!mySyms().length)return null;const ins=anInsights();const c=el("section",{class:"card an-home",id:"homeAn"});
   const hd=el("div",{class:"an-h"});hd.append(el("span",{class:"lbl"},"∂ "+t("an.title")),el("span",{class:"pill-auto"},t("an.auto")));c.append(hd);
-  const top=ins[0];c.append(el("p",{class:"an-lead"+(top?.cls?" "+top.cls:"")},top?t(top.k,top.v):t("an.calm")));
+  const top=ins[0];{const ld=el(top?"button":"p",{class:"an-lead"+(top?.cls?" "+top.cls:""),...(top?{type:"button"}:{})},top?t(top.k,top.v)+" ›":t("an.calm"));if(top)ld.onclick=()=>insightSheet(top);c.append(ld)}
   const ul=el("ul",{class:"an-list"});ins.slice(1,2).forEach(i=>{const li=el("li",{});const b=el("button",{type:"button"});b.append(el("span",{class:"an-ic "+(i.cls||"")},i.ic),el("span",{},t(i.k,i.v)));
-    if(i.go)b.onclick=()=>location.hash=i.go;li.append(b);ul.append(li)});if(ul.children.length)c.append(ul);
+    b.onclick=()=>insightSheet(i);li.append(b);ul.append(li)});if(ul.children.length)c.append(ul);
   // plan
   const plan=anPlan();
   if(!plan||(plan==="more"&&!planAmt()?.a)){const q=el("button",{type:"button",class:"an-ask"});q.append(el("span",{},t("an.planQ")),el("b",{},"›"));q.onclick=()=>openAnalysis("plan");c.append(q)}
@@ -85,43 +85,89 @@ function homeAnalysis(){if(!mySyms().length)return null;const ins=anInsights();c
   const f=el("div",{class:"an-foot"}),all=el("button",{class:"btn pri sm",type:"button"},t("an.open"));all.onclick=()=>openAnalysis();
   f.append(all,el("span",{class:"note"},t("an.notAdvice")));c.append(f);return c}
 
-/* Hoja completa */
-function openAnalysis(focus){PyMedir.ev("analisis",focus||"");sheet((s,close)=>{s.classList.add("an-sheet");
-  s.append(el("h2",{},"∂ "+t("an.title")),el("p",{class:"sm-disc first"},t("an.disc")));
-  // 1) Lo más importante
-  const ins=anInsights();if(ins.length){const c=el("div",{class:"an-block"});c.append(el("h3",{},t("an.top")));const ul=el("ul",{class:"an-list"});
-    ins.slice(0,6).forEach(i=>{const b=el("button",{type:"button"});b.append(el("span",{class:"an-ic "+(i.cls||"")},i.ic),el("span",{},t(i.k,i.v)));if(i.go)b.onclick=()=>{close();setTimeout(()=>location.hash=i.go,200)};const li=el("li");li.append(b);ul.append(li)});c.append(ul);s.append(c)}
-  // 2) Tu plan e ideas
-  {const today=new Date(new Date().toDateString()),evs=(EV||[]).filter(e=>new Date(e.f+"T12:00")>=today).slice(0,3);
-    if(evs.length){const c=el("div",{class:"an-block"});c.append(el("h3",{},t("an.dates")));evs.forEach(e=>{const n=Math.round((new Date(e.f+"T12:00")-today)/864e5),b=el("button",{type:"button",class:"an-ev"});
-      b.append(el("span",{class:"an-ic"},"Δt"),el("span",{},e.t[LANG]),el("small",{class:"note"},inDays(n)));b.onclick=()=>{close();setTimeout(()=>location.hash="#dates",200)};c.append(b)});s.append(c)}}
-  {const c=el("div",{class:"an-block",id:"anPlanBlk"});c.append(el("h3",{},t("an.planT")));const r=el("div",{class:"seg wrap"});const plan=anPlan();
-    PLANES.forEach(k=>{const b=el("button",{type:"button","aria-pressed":String(plan===k)},t("an.plan."+k));if(plan===k)b.classList.add("on");b.onclick=()=>{store.set("plan",k);close();setTimeout(()=>{openAnalysis();if(VIEW==="home")rHome()},250)};r.append(b)});c.append(r);
-    if(plan==="more"){const pa=planAmt();if(pa?.a){const r2=el("p",{class:"small"});r2.append(t("an.planIs",{a:money(pa.a),f:t("an.f."+pa.f).toLowerCase()})+" ");const ch=el("button",{class:"btn sm",type:"button"},t("an.change"));ch.onclick=()=>{store.set("planC",{f:pa.f,a:null});close();setTimeout(()=>openAnalysis(),250)};r2.append(ch);c.append(r2)}else c.append(planForm(()=>{close();setTimeout(()=>{openAnalysis();if(VIEW==="home")rHome()},250)}))}
-    if(plan)anIdeas().forEach(id=>{const box=el("div",{class:"an-idea"});box.append(el("p",{},t(id.k,id.v||{})));const b=el("button",{class:"btn sm",type:"button"},t(id.btn)+" ›");b.onclick=()=>{id.pre?.();close();setTimeout(()=>location.hash=id.go,200)};box.append(b);c.append(box)});
-    else c.append(el("p",{class:"note"},t("an.planHint")));s.append(c)}
-  // 3) Empresa por empresa
-  {const c=el("div",{class:"an-block"});c.append(el("h3",{},t("an.each")));
+/* "Ver análisis completo" lleva a la página (antes era una ventana). */
+function openAnalysis(focus){PyMedir.ev("analisis",focus||"");const go=()=>{if(focus==="plan")$("anPlanBlk")?.scrollIntoView({behavior:"smooth",block:"start"});else scrollTo({top:0,behavior:"smooth"})};
+  if(VIEW!=="analysis"){location.hash="#analysis";setTimeout(go,450)}else go()}
+
+/* Explicación de un punto: qué pasó, por qué pudo pasar (mercado + noticias + fechas), cómo te afecta y simular. */
+function insightSheet(i){if(!i.s||!D.precios[i.s]){if(i.go)location.hash=i.go;return}
+  const s=i.s,p=D.precios[s],a=anSym(s);PyMedir.ev("insight",i.k);
+  sheet((sh,close)=>{sh.classList.add("story-sheet","ins-sheet");
+    const hd=el("div",{class:"ss-hd"});hd.append(el("span",{class:"st-tile "+(p.cambio>=0?"up":"dn")},lab(s).slice(0,4)));
+    const who=el("div",{class:"stack0"});who.append(el("b",{},nm(s)),el("span",{class:"note"},"∂ "+t("an.title")));hd.append(who,el("span",{class:"ss-chg "+(p.cambio>=0?"up":"dn")},(p.cambio>=0?"▲ ":"▼ ")+fix(Math.abs(p.cambio),1)+" %"));
+    sh.append(hd,el("h2",{class:"ss-h"},t(i.k,i.v)));
+    const ch=el("div",{class:"an-chips"}),chip=(x,cls)=>ch.append(el("span",{class:"an-chip "+(cls||"")},x));
+    chip(t("in.d",{x:pctf(a.day)}),a.day>=0?"up":"dn");if(a.w!=null)chip(t("an.f.w",{x:pctf(a.w)}),a.w>=0?"up":"dn");if(a.m!=null)chip(t("an.f.m",{x:pctf(a.m)}),a.m>=0?"up":"dn");if(a.y!=null)chip(t("an.f.y",{x:pctf(a.y)}),a.y>=0?"up":"dn");sh.append(ch);
+    // ¿Por qué pudo pasar?
+    {const c=el("div",{class:"ss-box why"});c.append(el("span",{class:"ss-lbl"},t("in.why")));
+      if(s!=="VOO"&&D.precios.VOO){const wk=!!i.wk,x=wk?a.w:a.day,m=wk?pctChg(serie("VOO"),5):D.precios.VOO.cambio;
+        if(x!=null&&m!=null){const same=Math.sign(x)===Math.sign(m)&&Math.abs(m)>=Math.abs(x)*.45;c.append(el("p",{class:"ss-big"},t(same?"in.mkt":"in.own",{s:nm(s),m:pctf(m),p:t(wk?"in.pW":"in.pD")})))}}
+      const ns=newsOf(s).filter(n=>Date.now()-nDate(n)<4*864e5);
+      if(ns.length){const pos=ns.filter(n=>toneOf(n.t)>0).length,neg=ns.filter(n=>toneOf(n.t)<0).length;
+        c.append(el("p",{},t(pos>=neg+2?"in.nPos":neg>=pos+2?"in.nNeg":"in.nMix",{n:ns.length,p:pos,q:neg,s:nm(s)})));
+        const g=el("div",{class:"ins-news"});ns.slice(0,3).forEach(n=>g.append(storyCard(n,false)));c.append(g)}
+      else c.append(el("p",{},t("in.noNews",{s:nm(s)})));
+      if(a.ev)c.append(el("p",{class:"note"},"Δt "+t("an.f.ev",{e:a.ev.t[LANG],d:inDays(a.evIn)})));
+      c.append(el("small",{class:"note"},t("st.maybe")));sh.append(c)}
+    sh.append(youBox(s));
+    {const r=el("div",{class:"ss-act"}),sim=el("button",{class:"btn pri",type:"button"},"∫ "+t("in.sim"));sim.onclick=()=>simSheet(s,{move:i.mv!=null?i.mv:null});
+      const co=el("button",{class:"btn",type:"button"},t("st.company"));co.onclick=()=>{close();setTimeout(()=>location.hash="#market?"+encodeURIComponent(s),220)};r.append(sim,co);sh.append(r)}
+    sh.append(el("p",{class:"sm-disc"},t("st.disc")))})}
+
+/* Bloque del plan (se vuelve a dibujar en su sitio) */
+function anPlanBlock(redo){const c=el("section",{class:"card pad an-block",id:"anPlanBlk"});c.append(el("h3",{},t("an.planT")));const r=el("div",{class:"seg wrap"});const plan=anPlan();
+  PLANES.forEach(k=>{const b=el("button",{type:"button","aria-pressed":String(plan===k)},t("an.plan."+k));if(plan===k)b.classList.add("on");b.onclick=()=>{store.set("plan",k);redo()};r.append(b)});c.append(r);
+  if(plan==="more"){const pa=planAmt();if(pa?.a){const r2=el("p",{class:"small"});r2.append(t("an.planIs",{a:money(pa.a),f:t("an.f."+pa.f).toLowerCase()})+" ");const ch=el("button",{class:"btn sm",type:"button"},t("an.change"));ch.onclick=()=>{store.set("planC",{f:pa.f,a:null});redo()};r2.append(ch);c.append(r2)}else c.append(planForm(redo))}
+  if(plan)anIdeas().forEach(id=>{const box=el("div",{class:"an-idea"});box.append(el("p",{},t(id.k,id.v||{})));const b=el("button",{class:"btn sm",type:"button"},t(id.btn)+" ›");b.onclick=()=>{id.pre?.();location.hash=id.go};box.append(b);c.append(box)});
+  else c.append(el("p",{class:"note"},t("an.planHint")));return c}
+
+/* Página "Tu análisis": islas de lo más importante, noticias por empresa, fechas, plan y empresa por empresa. */
+function anPage(){const box=$("anLive");if(!box)return;box.innerHTML="";const redo=()=>{const y=scrollY;anPage();scrollTo(0,y)};
+  if(!mySyms().length){const c=el("section",{class:"card pad"});c.append(el("p",{},t("an.empty")));const b=el("a",{class:"btn pri",href:"#search"},t("home.addMore"));c.append(b);box.append(c);return}
+  // 1) Lo más importante: islas
+  {const ins=anInsights().slice(0,6),sec=el("section",{class:"an-sec"});sec.append(el("h2",{class:"an-h2"},t("an.top")));
+    if(!ins.length)sec.append(el("p",{class:"card pad"},t("an.calm")));
+    const g=el("div",{class:"an-islas"});ins.forEach((i,n)=>{const b=el("button",{type:"button",class:"an-isla "+(i.cls||"")+(n===0?" first":"")});
+      const top=el("span",{class:"ai-top"});top.append(el("span",{class:"an-ic "+(i.cls||"")},i.ic));if(i.s)top.append(el("span",{class:"ai-sym"},nm(i.s)));
+      b.append(top,el("span",{class:"ai-t"},t(i.k,i.v)),el("span",{class:"ai-go"},t(i.s?"in.tap":"an.b.see")+" ›"));b.onclick=()=>insightSheet(i);g.append(b)});
+    sec.append(g);box.append(sec)}
+  // 2) Noticias de tus empresas
+  {const own=ownSyms(),mine=[...new Set([...own,...mySyms()])],items=mine.map(s=>coNewsIsla(s,3)).filter(Boolean);
+    if(items.length){const sec=el("section",{class:"an-sec"}),hd=el("div",{class:"st-hd"});hd.append(el("h2",{class:"an-h2"},t("st.byCo")),el("a",{class:"more-link",href:"#news"},t("st.all")+" ›"));
+      const g=el("div",{class:"cn-grid"});items.forEach(x=>g.append(x));sec.append(hd,g);box.append(sec)}}
+  // 3) Fechas y plan, lado a lado
+  {const row=el("div",{class:"an-2col"}),today=new Date(new Date().toDateString()),evs=(EV||[]).filter(e=>new Date(e.f+"T12:00")>=today).slice(0,4);
+    const c=el("section",{class:"card pad an-block"});c.append(el("h3",{},t("an.dates")));
+    if(!evs.length)c.append(el("p",{class:"note"},"—"));
+    evs.forEach(e=>{const n=Math.round((new Date(e.f+"T12:00")-today)/864e5),b=el("a",{class:"an-ev",href:"#dates"});b.append(el("span",{class:"an-ic"},"Δt"),el("span",{},e.t[LANG]),el("small",{class:"note"},inDays(n)));c.append(b)});
+    row.append(c,anPlanBlock(redo));box.append(row)}
+  // 4) Empresa por empresa
+  {const sec=el("section",{class:"an-sec"});sec.append(el("h2",{class:"an-h2"},t("an.each")));const g=el("div",{class:"an-cos"});
     mySyms().map(anSym).filter(Boolean).sort((a,b)=>(b.own-a.own)||Math.abs(b.day)-Math.abs(a.day)).forEach(a=>{
-      const row=el("div",{class:"an-co",role:"button",tabindex:"0"});const top=el("div",{class:"an-co-top"});
-      top.append(el("b",{},lab(a.s)),el("span",{class:"chg "+(a.day>=0?"up":"dn")},pctf(a.day)));row.append(top);
-      const chips=el("div",{class:"an-chips"});const chip=(txt,cls)=>chips.append(el("span",{class:"an-chip "+(cls||"")},txt));
-      if(a.w!=null)chip(t("an.f.w",{x:pctf(a.w)}),a.w>=0?"up":"dn");if(a.m!=null)chip(t("an.f.m",{x:pctf(a.m)}),a.m>=0?"up":"dn");if(a.vol)chip(t(a.vol>60?"an.f.vHi":a.vol>30?"an.f.vMid":"an.f.vLo"));row.append(chips);
-      const facts=[];if(a.y!=null)facts.push(t("an.f.y",{x:pctf(a.y)}));
-      if(a.rng!=null)facts.push(t("an.f.rng",{x:fix(a.rng*100,0)}));
-      if(a.trend!=null)facts.push(t(a.trend>3?"an.f.tUp":a.trend<-3?"an.f.tDn":"an.f.tFlat"));
-      if(a.news)facts.push(t("an.f.news",{n:a.news,p:a.pos,q:a.neg}));
-      if(a.ev)facts.push(t("an.f.ev",{e:a.ev.t[LANG],d:inDays(a.evIn)}));
-      if(a.dy>=.5)facts.push(t("an.f.div",{x:fix(a.dy,1)}));
-      const more=el("details",{class:"an-det"});more.append(el("summary",{},t("an.more")),el("p",{class:"small"},facts.join(" · ")));const br=brOf(a.s);if(br)more.append(el("p",{class:"small muted"},"✎ "+br));
-      more.onclick=e=>e.stopPropagation();row.append(more);
-      row.onclick=()=>{close();setTimeout(()=>location.hash="#market?"+a.s,200)};c.append(row)});s.append(c)}
-  // 4) El mercado esta semana (análisis escrito) si está al día
-  if(AN&&(Date.now()-T(AN.fecha_iso))/864e5<=7){const c=el("div",{class:"an-block"});c.append(el("h3",{},t("an.week")),el("p",{},AN.titular[LANG]));const b=el("a",{class:"btn sm",href:"#analysis"},t("an.readWeek")+" ›");b.onclick=()=>close();c.append(b);s.append(c)}
-  s.append(el("p",{class:"sm-disc"},t("an.disc2")));
-  if(focus==="plan")setTimeout(()=>$("anPlanBlk")?.scrollIntoView({behavior:"smooth",block:"start"}),350)})}
+      const row=el("button",{type:"button",class:"an-co card"});const top=el("span",{class:"an-co-top"});
+      top.append(el("span",{class:"st-tile "+(a.day>=0?"up":"dn")},lab(a.s).slice(0,4)),el("b",{},nm(a.s)),el("span",{class:"chg "+(a.day>=0?"up":"dn")},pctf(a.day)));row.append(top);
+      const chips=el("span",{class:"an-chips"});const chip=(txt,cls)=>chips.append(el("span",{class:"an-chip "+(cls||"")},txt));
+      if(a.w!=null)chip(t("an.f.w",{x:pctf(a.w)}),a.w>=0?"up":"dn");if(a.m!=null)chip(t("an.f.m",{x:pctf(a.m)}),a.m>=0?"up":"dn");if(a.y!=null)chip(t("an.f.y",{x:pctf(a.y)}),a.y>=0?"up":"dn");if(a.vol)chip(t(a.vol>60?"an.f.vHi":a.vol>30?"an.f.vMid":"an.f.vLo"));row.append(chips);
+      const facts=[];if(a.rng!=null)facts.push(t("an.f.rng",{x:fix(a.rng*100,0)}));if(a.trend!=null)facts.push(t(a.trend>3?"an.f.tUp":a.trend<-3?"an.f.tDn":"an.f.tFlat"));if(a.news)facts.push(t("an.f.news",{n:a.news,p:a.pos,q:a.neg}));if(a.dy>=.5)facts.push(t("an.f.div",{x:fix(a.dy,1)}));
+      if(facts.length)row.append(el("span",{class:"note an-co-f"},facts.join(" · ")));
+      row.onclick=()=>insightSheet({s:a.s,k:"in.co",v:{s:nm(a.s)},mv:a.day/100});g.append(row)});
+    sec.append(g);box.append(sec)}}
 
 Object.assign(TXT,{
+"in.d":["Hoy {x}","Today {x}","Hoje {x}","Aujourd'hui {x}","Heute {x}"],
+"in.why":["¿Por qué pudo pasar?","Why might it have happened?","Por que pode ter acontecido?","Pourquoi ?","Warum könnte das passiert sein?"],
+"in.pD":["hoy","today","hoje","aujourd'hui","heute"],"in.pW":["esta semana","this week","esta semana","cette semaine","diese Woche"],
+"in.mkt":["Todo el mercado se movió parecido {p} (S&P 500: {m}). No es solo {s}: es el ánimo general.","The whole market moved similarly {p} (S&P 500: {m}). It's not just {s}: it's the general mood.","Todo o mercado se moveu parecido {p} (S&P 500: {m}). Não é só {s}: é o clima geral.","Tout le marché a bougé pareil {p} (S&P 500 : {m}). Ce n'est pas que {s}.","Der ganze Markt bewegte sich {p} ähnlich (S&P 500: {m}). Nicht nur {s}: die allgemeine Stimmung."],
+"in.own":["El mercado en general hizo {m} {p}. El movimiento es sobre todo de {s}: algo propio de la empresa.","The overall market did {m} {p}. The move is mostly {s}'s own.","O mercado em geral fez {m} {p}. O movimento é sobretudo de {s}.","Le marché a fait {m} {p}. Le mouvement est surtout propre à {s}.","Der Gesamtmarkt machte {m} {p}. Die Bewegung kommt vor allem von {s} selbst."],
+"in.nPos":["De {s} hay {n} noticias de estos días: {p} parecen buenas y {q} malas. Pesan más las buenas.","{n} recent news items on {s}: {p} look good, {q} bad. The good ones weigh more.","Há {n} notícias de {s}: {p} boas e {q} ruins. Pesam mais as boas.","{n} actualités sur {s} : {p} bonnes, {q} mauvaises. Les bonnes dominent.","{n} aktuelle News zu {s}: {p} gut, {q} schlecht. Die guten überwiegen."],
+"in.nNeg":["De {s} hay {n} noticias de estos días: {p} parecen buenas y {q} malas. Pesan más las malas.","{n} recent news items on {s}: {p} look good, {q} bad. The bad ones weigh more.","Há {n} notícias de {s}: {p} boas e {q} ruins. Pesam mais as ruins.","{n} actualités sur {s} : {p} bonnes, {q} mauvaises. Les mauvaises dominent.","{n} aktuelle News zu {s}: {p} gut, {q} schlecht. Die schlechten überwiegen."],
+"in.nMix":["De {s} hay {n} noticias de estos días, sin un tono claro. Tócalas para ver de qué tratan.","{n} recent news items on {s}, with no clear tone. Tap them to see what they're about.","Há {n} notícias de {s}, sem tom claro. Toque para ver.","{n} actualités sur {s}, sans ton net. Touchez pour lire.","{n} aktuelle News zu {s}, ohne klare Richtung. Antippen zum Lesen."],
+"in.noNews":["No hay noticias recientes de {s}: puede ser el ánimo del mercado o algo que aún no sale en noticias.","No recent news on {s}: it may be the market mood or something not yet reported.","Sem notícias recentes de {s}: pode ser o clima do mercado.","Pas d'actualité récente sur {s} : peut-être l'humeur du marché.","Keine aktuellen News zu {s}: vielleicht die Marktstimmung."],
+"in.sim":["Simular esto","Simulate this","Simular isto","Simuler ceci","Simulieren"],
+"in.tap":["¿Por qué?","Why?","Por quê?","Pourquoi ?","Warum?"],
+"in.co":["Así va {s}","How {s} is doing","Como vai {s}","Où en est {s}","So läuft {s}"],
+"an.wkT":["El mercado, en resumen semanal","The market, weekly recap","O mercado, resumo semanal","Le marché, bilan de la semaine","Der Markt im Wochenrückblick"],
+"an.empty":["Anota lo que tienes o sigue empresas y aquí verás tu análisis.","Log what you own or follow companies to see your analysis here.","Anote o que tem ou siga empresas para ver sua análise aqui.","Notez vos avoirs ou suivez des entreprises pour voir votre analyse.","Erfasse Bestände oder folge Unternehmen, um hier deine Analyse zu sehen."],
 "an.title":["Tu análisis","Your analysis","Sua análise","Votre analyse","Deine Analyse"],
 "an.auto":["automático · hoy","automatic · today","automática · hoje","automatique · aujourd'hui","automatisch · heute"],
 "an.calm":["Día tranquilo para lo tuyo: nada fuera de lo normal en tus empresas.","A quiet day for you: nothing unusual in your companies.","Dia tranquilo: nada fora do normal nas suas empresas.","Journée calme : rien d'inhabituel pour vos entreprises.","Ruhiger Tag: nichts Ungewöhnliches bei deinen Unternehmen."],

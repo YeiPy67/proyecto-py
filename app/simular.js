@@ -55,9 +55,9 @@ const toneOf=tt=>{const p=TONE_POS.test(tt),n=TONE_NEG.test(tt);return p&&!n?1:n
 const pct=(a,q)=>{const s=[...a].sort((x,y)=>x-y),i=(s.length-1)*q,lo=Math.floor(i),hi=Math.ceil(i);return s[lo]+(s[hi]-s[lo])*(i-lo)};
 function histRange(s,h){
   const long=typeof HIST!=="undefined"&&HIST&&HIST[s]&&HIST[s].length>h+60?HIST[s]:null;
-  if(h>=12&&long){const v=long.map(p=>p[1]),r=[];for(let i=0;i+h<v.length;i++)r.push(v[i+h]/v[i]-1);return{p:[pct(r,.1),pct(r,.5),pct(r,.9)],from:long[0][0].slice(0,4),kind:"hist"}}
+  if(h>=12&&long){const v=long.map(p=>p[1]),r=[];for(let i=0;i+h<v.length;i++)r.push(v[i+h]/v[i]-1);return{p:[pct(r,.1),pct(r,.5),pct(r,.9)],from:long[0][0].slice(0,4),kind:"hist",all:r}}
   const sr=serie(s),d=Math.round(h*21);
-  if(sr.length>d+120){const r=[];for(let i=0;i+d<sr.length;i++)r.push(sr[i+d][1]/sr[i][1]-1);return{p:[pct(r,.1),pct(r,.5),pct(r,.9)],from:sr[0][0].slice(0,4),kind:"hist"}}
+  if(sr.length>d+120){const r=[];for(let i=0;i+d<sr.length;i++)r.push(sr[i+d][1]/sr[i][1]-1);return{p:[pct(r,.1),pct(r,.5),pct(r,.9)],from:sr[0][0].slice(0,4),kind:"hist",all:r}}
   if(sr.length<5)return null;
   if(sr.length<40){/* poca historia (p. ej. recién salida a bolsa): estimación con su volatilidad, al menos ~55 % al año */
     const lr=[];for(let i=1;i<sr.length;i++)lr.push(Math.log(sr[i][1]/sr[i-1][1]));const mu=lr.reduce((a,b)=>a+b,0)/lr.length;
@@ -72,13 +72,13 @@ function weekMoves(s){const sr=serie(s);if(sr.length<5)return null;
 function grow2(P0,C,h,R){const g=Math.pow(1+R,1/h)-1;return{end:P0*(1+R)+(Math.abs(g)<1e-9?C*h:C*(Math.pow(1+g,h)-1)/g),path:m=>P0*Math.pow(1+g,m)+(Math.abs(g)<1e-9?C*m:C*(Math.pow(1+g,m)-1)/g)}}
 
 let SM=null;
-function rWhat(soft){const st=SM||(SM=Object.assign({s:null,h:12,amt:null,c:null,mv:0},store.get("sm",{})));
+function rWhat(soft){const st=SM||(SM=Object.assign({s:null,h:12,amt:null,c:null,mv:0,cmp:""},store.get("sm",{})));
   /* La empresa de la dirección (#what?NVDA) se aplica una sola vez; después mandan los botones. */
   const a=decodeURIComponent((ROUTE_ARG||"").split("&")[0]||"");if(a&&D.precios[a]&&a!==rWhat.arg){rWhat.arg=a;if(a!==st.s){st.s=a;st.amt=null;st.mv=0}}
   if(st.c==null){const pl=typeof planMonthly==="function"?planMonthly():0;st.c=pl||0}
   const y0=soft?scrollY:null;
   const opts=[...new Set([...ownSyms(),...mySyms()])];if(!st.s||!D.precios[st.s])st.s=opts.sort((x,y)=>ownQty(y)*D.precios[y].precio-ownQty(x)*D.precios[x].precio)[0]||"VOO";
-  const s=st.s,p=D.precios[s],fx=fxNow(),own=ownQty(s)*p.precio*fx,box=$("whatBody");box.style.minHeight=box.offsetHeight+"px";box.innerHTML="";const save=()=>store.set("sm",{s:st.s,h:st.h,c:st.c});
+  const s=st.s,p=D.precios[s],fx=fxNow(),own=ownQty(s)*p.precio*fx,box=$("whatBody");box.style.minHeight=box.offsetHeight+"px";box.innerHTML="";const L=el("div",{class:"sm-col sm-l"}),R=el("div",{class:"sm-col sm-r"});box.append(L,R);const save=()=>store.set("sm",{s:st.s,h:st.h,c:st.c,cmp:st.cmp});
   const pick=x=>{st.s=x;st.amt=null;st.mv=0;save();rWhat.arg=x;ROUTE_ARG=x;history.replaceState(null,"","#what?"+encodeURIComponent(x));rWhat(true)};
   const P0=st.amt!=null?st.amt:own||Number((1000*fx).toPrecision(1)),C=st.c||0,h=st.h;
   // 1) Qué simular
@@ -89,23 +89,25 @@ function rWhat(soft){const st=SM||(SM=Object.assign({s:null,h:12,amt:null,c:null
     const f1=el("label",{class:"field"});f1.append(el("span",{},t("sm.amt")));const i1=el("input",{id:"smAmt"});f1.append(i1);
     const f2=el("label",{class:"field"});f2.append(el("span",{},t("sm.monthly")));const i2=el("input",{id:"smC"});f2.append(i2);
     const g=el("div",{class:"sm-fields"});g.append(f1,f2);c.append(g,el("p",{class:"note sm-hint"},own?t("sm.amtHint",{v:money(own)}):t("sm.amtNone")));
-    c.append(el("span",{class:"lbl"},t("sm.time")));const seg=el("div",{class:"seg sm-seg"});SM_H.forEach(x=>{const b=el("button",{type:"button","aria-pressed":String(x===h)},t("sm.h"+x));b.onclick=()=>{if(x!==st.h){st.h=x;save();rWhat(true)}};seg.append(b)});c.append(seg);box.append(c);
+    c.append(el("span",{class:"lbl"},t("sm.time")));const seg=el("div",{class:"seg sm-seg"});SM_H.forEach(x=>{const b=el("button",{type:"button","aria-pressed":String(x===h)},t("sm.h"+x));b.onclick=()=>{if(x!==st.h){st.h=x;save();rWhat(true)}};seg.append(b)});c.append(seg);
+    c.append(el("span",{class:"lbl"},t("sm.cmp")));const cs=el("div",{class:"chips sm-cmp"});[["",t("sm.cmpNo")],["VOO","S&P 500"],["CASH",t("sm.cmpCash")],["BTC-USD","Bitcoin"]].filter(([k])=>k!==s).forEach(([k,l])=>{const b=el("button",{type:"button",class:"chip","aria-pressed":String((st.cmp||"")===k)},l);b.onclick=()=>{st.cmp=k;save();rWhat(true)};cs.append(b)});c.append(cs);L.append(c);
     requestAnimationFrame(()=>{moneyInput("smAmt");moneyInput("smC");i1.value=Math.round(P0).toLocaleString(loc());i2.value=C?Math.round(C).toLocaleString(loc()):"";
       i1.addEventListener("change",()=>{st.amt=numVal("smAmt");rWhat(true)});i2.addEventListener("change",()=>{st.c=numVal("smC")||0;save();rWhat(true)})})}
   // 2) Posibles resultados
   const tot=hasAny()?totals().totalUSD*fx:0,port=v=>tot-own+v;
   {const c=el("section",{class:"card pad sm-res"});c.append(el("h3",{},t("sm.results")+" · "+nm(s)+" · "+t("sm.h"+h)));const rg=histRange(s,h);
     if(!rg)c.append(el("p",{class:"note"},t("sm.noData",{s:nm(s)})));
-    else{const sc=rg.p.map(R=>grow2(P0,C,h,R)),inv=P0+C*h;
+    else{const sc=rg.p.map(R=>grow2(P0,C,h,R)),inv=P0+C*h,cmp=st.cmp&&st.cmp!==s?st.cmp:"",rgC=cmp==="CASH"?{p:[0,0,0]}:cmp&&D.precios[cmp]?histRange(cmp,h):null,scC=rgC?grow2(P0,C,h,rgC.p[1]):null,cmpN=cmp==="CASH"?t("sm.cmpCash"):cmp==="VOO"?"S&P 500":cmp?nm(cmp):"";
       const bx=el("div",{class:"chartbox",id:"smBox"});bx.append(sv("svg",{class:"big",id:"smChart"}),el("div",{class:"tip",id:"smTip",hidden:""}));c.append(bx);
       const tiles=el("div",{class:"sm-tiles"});[["bad","dn"],["mid",""],["good","up"]].forEach(([k,cls],i)=>{const v=sc[i].end,d=v-inv,tl=el("div",{class:"sm-tile "+k});
         tl.append(el("span",{class:"lbl"},t("sm."+k)),el("b",{"data-roll":""},money(v)),el("span",{class:"chg "+(d>=0?"up":"dn")},(d>=0?"+":"−")+money(Math.abs(d))+" · "+pctf(rg.p[i]*100)),el("span",{class:"note"},t("sm."+k+"S")));
         if(tot)tl.append(el("span",{class:"note sm-port"},t("sm.port",{a:short(tot),b:short(port(v))})));tiles.append(tl)});
-      c.append(tiles,el("p",{class:"note sm-basis"},t("sm.put",{v:money(inv)})+" · "+(rg.kind==="hist"?t("sm.basis",{h:t("sm.h"+h),s:nm(s),d:rg.from}):rg.kind==="short"?t("sm.short",{s:nm(s),n:rg.n}):t("sm.model",{s:nm(s)}))));
+      c.append(tiles);if(scC){const q=el("p",{class:"sm-cmpline"}),d2=sc[1].end-scC.end;q.append(el("span",{class:"lbl"},t("sm.vs",{c:cmpN})),el("b",{},money(scC.end)),el("span",{class:"chg "+(d2>=0?"up":"dn")},t(d2>=0?"sm.cmpMore":"sm.cmpLess",{v:money(Math.abs(d2)),s:nm(s)})));c.append(q)}
+      c.append(el("p",{class:"note sm-basis"},t("sm.put",{v:money(inv)})+" · "+(rg.kind==="hist"?t("sm.basis",{h:t("sm.h"+h),s:nm(s),d:rg.from}):rg.kind==="short"?t("sm.short",{s:nm(s),n:rg.n}):t("sm.model",{s:nm(s)}))));
       requestAnimationFrame(()=>{const now=END,mo=30.44*864e5,pts=k=>Array.from({length:h+1},(_,m)=>[now+m*mo,sc[k].path(m)]);
-        chart("smChart","smBox","smTip",{h:200,anim:true,lines:[{name:t("sm.good"),pts:pts(2),c:"var(--up)",w:2,dash:"6 4",end:"▲"},{name:t("sm.mid"),pts:pts(1),c:"var(--fg)",w:2.6},{name:t("sm.bad"),pts:pts(0),c:"var(--red)",w:2,dash:"6 4",end:"▼"}],
+        chart("smChart","smBox","smTip",{h:200,anim:true,lines:[{name:t("sm.good"),pts:pts(2),c:"var(--up)",w:2,dash:"6 4",end:"▲"},{name:t("sm.mid"),pts:pts(1),c:"var(--fg)",w:2.6},{name:t("sm.bad"),pts:pts(0),c:"var(--red)",w:2,dash:"6 4",end:"▼"}].concat(scC?[{name:cmpN,pts:Array.from({length:h+1},(_,m)=>[now+m*mo,scC.path(m)]),c:"var(--muted)",w:1.6,dash:"2 4"}]:[]),
           refs:[{v:P0,label:t("sm.today")+" "+short(P0),c:"var(--muted)"}],yfmt:v=>short(v),xfmt:timeFmt,tipx:timeTip,tipy:(l,q)=>money(q[1])})})}
-    box.append(c)}
+    R.append(c);R.append(smStats(s,h,rg))}
   // 3) ¿Y si sube o baja?
   {const c=el("section",{class:"card pad sm-slide"});c.append(el("h3",{},t("sm.slide")),el("p",{class:"note"},t("sm.slideS")));
     const out=el("p",{class:"sm-out"}),r=el("input",{type:"range",min:"-60",max:"100",step:"1",value:String(st.mv||0),"aria-label":t("sm.slide")}),val=el("b",{class:"sm-mv"});
@@ -113,22 +115,139 @@ function rWhat(soft){const st=SM||(SM=Object.assign({s:null,h:12,amt:null,c:null
       out.append(document.createTextNode(t("sm.ifMove",{s:nm(s),v:t(x>=0?"sm.up":"sm.down"),x:Math.abs(x)+" %",a:money(P0),b:money(b)})));
       if(tot)out.append(el("span",{class:"note sm-port"},t("sm.port",{a:money(tot),b:money(port(b))})))};
     r.oninput=draw;const q=el("div",{class:"sm-quick"});[-30,-10,10,30].forEach(x=>{const b=el("button",{type:"button",class:"btn sm"},(x>0?"+":"−")+Math.abs(x)+" %");b.onclick=()=>{r.value=x;draw()};q.append(b)});
-    const top=el("div",{class:"sm-rt"});top.append(r,val);c.append(top,q,out);draw();box.append(c)}
-  // 4) Noticias que podrían moverla
-  {const c=el("section",{class:"card sm-news"});c.append(el("h3",{class:"pad-h"},t("sm.news")),el("p",{class:"note pad-h sm-newsS"},t("sm.newsS")));
-    const ns=newsOf(s).slice(0,5),wm=weekMoves(s),res=el("p",{class:"sm-out pad-h",hidden:""});
-    if(!ns.length)c.append(el("p",{class:"note pad-h"},t("sm.noNews")));
-    ns.forEach((n,i)=>{const tn=toneOf(n.t),row=el("div",{class:"sm-n"}),tx=el("button",{type:"button",class:"sm-nt"});
-      tx.append(el("span",{class:"sm-tone "+(tn>0?"up":tn<0?"dn":"")},tn>0?"▲ "+t("sm.pos"):tn<0?"▼ "+t("sm.neg"):"• "+t("sm.neu")),el("span",{class:"tt"},nT(n)),el("span",{class:"mt"},n.f+" · "+ago(n)+(nTr(n)?" · "+t("tr.short"):"")));tx.onclick=()=>newsSheet(n);row.append(tx);
-      if(tn&&wm){const b=el("button",{type:"button",class:"btn sm"},t("sm.tryNews"));b.onclick=()=>{const x=tn>0?wm[1]:wm[0],v=P0*(1+x);res.hidden=false;res.innerHTML="";
-          res.append(document.createTextNode(t(tn>0?"sm.newsUp":"sm.newsDn",{s:nm(s),x:pctf(x*100),a:money(P0),b:money(v)})));if(tot)res.append(el("span",{class:"note sm-port"},t("sm.port",{a:money(tot),b:money(port(v))})));
-          c.querySelectorAll(".sm-n").forEach(e=>e.classList.toggle("on",e===row));res.scrollIntoView({block:"nearest",behavior:"smooth"})};row.append(b)}
-      c.append(row)});
-    c.append(res);box.append(c)}
+    const top=el("div",{class:"sm-rt"});top.append(r,val);c.append(top,q,out);draw();L.append(c)}
+  // 4) Noticias que podrían moverla: cada una es una isla y "Simular" abre su propia ventana
+  {const c=el("section",{class:"card pad sm-news"});c.append(el("h3",{},t("sm.news")),el("p",{class:"note sm-newsS"},t("sm.newsS")));
+    const ns=newsOf(s).slice(0,4);if(!ns.length)c.append(el("p",{class:"note"},t("sm.noNews")));
+    const g=el("div",{class:"sm-nlist"});ns.forEach(n=>{const w=el("div",{class:"sm-n2"}),b=el("button",{type:"button",class:"btn sm"},"∫ "+t("sx.title"));b.onclick=()=>simSheet(s,{n});w.append(storyCard(n,false),b);g.append(w)});
+    c.append(g);R.append(c)}
   box.append(el("p",{class:"sm-disc"},"⚠ "+t("sm.disc")));
   if(!HIST&&st.h>=12)loadHist().then(x=>x&&VIEW==="what"&&rWhat(true));
   box.style.minHeight="";if(soft)scrollTo(0,y0);else rollIn(box)}
 
 Object.assign(TXT,{
 "sm.short":["{s} tiene muy poca historia ({n} días en bolsa): es una estimación aproximada con lo poco que se ha movido. Tómala con mucha cautela.","{s} has very little history ({n} trading days): this is a rough estimate from how little it has moved. Take it with great caution.","{s} tem pouquíssima história ({n} dias na bolsa): é uma estimativa aproximada. Use com muita cautela.","{s} a très peu d'historique ({n} jours de cotation) : estimation approximative. À prendre avec beaucoup de prudence.","{s} hat sehr wenig Historie ({n} Handelstage): grobe Schätzung. Mit großer Vorsicht betrachten."]
+});
+
+/* ---------- Ventana "Simular esta noticia": aparte del simulador completo ---------- */
+/* Movimientos típicos de una empresa: [bajada, subida] para un día normal, un día fuerte, una semana y un mes fuertes. */
+function movesOf(s){const sr=serie(s),win=d=>{const r=[];for(let i=0;i+d<sr.length;i++)r.push(sr[i+d][1]/sr[i][1]-1);return r};
+  if(sr.length<10)return{day:[-.015,.015],strong:[-.05,.05],week:[-.1,.1],month:[-.2,.2],w:{}};
+  const r1=win(1),a1=r1.map(Math.abs),w={1:r1,5:win(5),21:sr.length>60?win(21):null};
+  const wk=weekMoves(s)||[-.1,.1],mo=w[21]?[pct(w[21],.05),pct(w[21],.95)]:[wk[0]*2,wk[1]*2];
+  const md=pct(a1,.5),st=pct(a1,.9);return{day:[-md,md],strong:[-st,st],week:wk,month:mo,w}}
+const SX_H={day:1,strong:1,week:5,month:21,custom:5};
+function simSheet(s,o){o=o||{};const p=D.precios[s];if(!p)return;PyMedir.ev("sim_hoja",s);
+  const fx=fxNow(),own=ownQty(s)*p.precio*fx,tot=hasAny()?totals().totalUSD*fx:0,M=movesOf(s),MV=s!=="VOO"&&D.precios.VOO?movesOf("VOO"):null,tn=o.n?toneOf(o.n.t):0;
+  const nice=v=>Number(Number(v).toPrecision(2));
+  const st={dir:tn<0||(o.move||0)<0?-1:1,sc:o.move!=null?"custom":"week",x:o.move!=null?o.move:null,amt:own?Math.round(own*100)/100:nice(100*fx),act:"keep",extra:nice(50*fx)};
+  sheet((sh,close)=>{sh.classList.add("sim-sheet");
+    const hd=el("div",{class:"ss-hd"});hd.append(el("span",{class:"st-tile "+(p.cambio>=0?"up":"dn")},lab(s).slice(0,4)));
+    const who=el("div",{class:"stack0"});who.append(el("span",{class:"lbl"},"∫ "+t(o.n?"sx.title":"sx.title2")),el("b",{},nm(s)));hd.append(who,el("span",{class:"ss-chg "+(p.cambio>=0?"up":"dn")},(p.cambio>=0?"▲ ":"▼ ")+fix(Math.abs(p.cambio),1)+" %"));sh.append(hd);
+    if(o.n){const q=el("div",{class:"sx-news"});q.append(el("i",{class:"st-dot "+toneTxt(tn)}),el("span",{},nT(o.n)));sh.append(q)}
+    // 1) ¿Sube o baja?
+    const dirSeg=el("div",{class:"seg sx-dir"});[[1,"▲ "+t("sx.up")],[-1,"▼ "+t("sx.dn")]].forEach(([d,l])=>{const b=el("button",{type:"button","aria-pressed":String(st.dir===d)},l);
+      b.onclick=()=>{st.dir=d;if(st.sc==="custom"&&st.x!=null)st.x=Math.abs(st.x)*d;draw()};dirSeg.append(b)});
+    sh.append(el("span",{class:"lbl sx-l"},t("sx.dir")),dirSeg);
+    // 2) ¿Cuánto se mueve?
+    const scG=el("div",{class:"sx-sc"}),rng=el("input",{type:"range",min:"0",max:"60",step:"0.5","aria-label":t("sx.custom")}),rv=el("b",{class:"sm-mv"});
+    ["day","strong","week","month"].forEach(k=>{const b=el("button",{type:"button",class:"sx-opt","data-k":k});b.append(el("span",{},t("sx."+k)),el("b",{}));b.onclick=()=>{st.sc=k;st.x=null;draw()};scG.append(b)});
+    rng.oninput=()=>{st.sc="custom";st.x=st.dir*(+rng.value)/100;draw()};
+    const rr=el("div",{class:"sm-rt sx-rng"});rr.append(el("span",{class:"note"},t("sx.custom")),rng,rv);
+    sh.append(el("span",{class:"lbl sx-l"},t("sx.how")),scG,rr);
+    // 3) ¿Qué harías?
+    const actSeg=el("div",{class:"seg wrap sx-act"});["keep","buy","half","all"].forEach(k=>{const b=el("button",{type:"button","data-k":k},t("sx."+k));b.onclick=()=>{st.act=k;draw()};actSeg.append(b)});
+    const amtF=el("label",{class:"field"});amtF.append(el("span",{},t("sx.amt",{s:nm(s)})));const ia=el("input",{type:"text",inputmode:"decimal",id:"sxAmt"});amtF.append(ia);
+    const exF=el("label",{class:"field"});exF.append(el("span",{},t("sx.extra")));const ie=el("input",{type:"text",inputmode:"decimal",id:"sxEx"});exF.append(ie);
+    const flds=el("div",{class:"sm-fields"});flds.append(amtF,exF);
+    sh.append(el("span",{class:"lbl sx-l"},t("sx.actQ")),actSeg,flds);
+    const fmtN=v=>v.toLocaleString(loc(),{maximumFractionDigits:2});ia.value=fmtN(st.amt);ie.value=fmtN(st.extra);
+    ia.onchange=()=>{st.amt=Math.max(0,numVal("sxAmt"));draw()};ie.onchange=()=>{st.extra=Math.max(0,numVal("sxEx"));draw()};
+    // 4) Resultado
+    const out=el("div",{class:"sx-res",id:"sxRes","aria-live":"polite"});sh.append(out);
+    const act=el("div",{class:"ss-act"}),full=el("button",{class:"btn pri",type:"button"},t("sx.full")+" ›");full.onclick=()=>{close();setTimeout(()=>location.hash="#what?"+encodeURIComponent(s),220)};act.append(full);
+    if(o.n&&/^https?:\/\//.test(o.n.u))act.append(el("a",{class:"btn",href:o.n.u,target:"_blank",rel:"noopener"},t("st.read")+" ↗"));
+    sh.append(act,el("p",{class:"sm-disc"},t("sx.disc")));
+    const sgn=(v,f)=>(v>=0?"+":"−")+f(Math.abs(v));
+    function draw(){dirSeg.querySelectorAll("button").forEach((b,i)=>b.setAttribute("aria-pressed",String((i?-1:1)===st.dir)));
+      scG.querySelectorAll(".sx-opt").forEach(b=>{const k=b.dataset.k,v=M[k][st.dir>0?1:0];b.querySelector("b").textContent=sgn(v*100,x=>fix(x,1)+" %");b.setAttribute("aria-pressed",String(st.sc===k))});
+      const x=st.sc==="custom"?(st.x==null?st.dir*Math.abs(M.week[st.dir>0?1:0]):st.x):M[st.sc][st.dir>0?1:0];
+      rng.value=String(Math.abs(x)*100);rv.textContent=sgn(x*100,v=>fix(v,1)+" %");rv.className="sm-mv "+(x>=0?"up":"dn");
+      actSeg.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.k===st.act)));exF.hidden=st.act!=="buy";
+      const inv=st.act==="buy"?st.amt+st.extra:st.act==="half"?st.amt/2:st.act==="all"?0:st.amt,after=inv*(1+x),diff=after-inv,keepD=st.amt*x;
+      out.innerHTML="";const big=el("div",{class:"sx-big"});big.append(el("span",{class:"lbl"},t("sx.res")),el("b",{class:diff>=0?"up":"dn"},sgn(diff,money)));
+      big.append(el("span",{class:"note"},t("sx.from",{a:money(inv),b:money(after)})));out.append(big);
+      // barras antes / después
+      const mx=Math.max(inv,after,1),bars=el("div",{class:"sx-bars"});[[t("sx.before"),inv,""],[t("sx.after"),after,diff>=0?"up":"dn"]].forEach(([l,v,c])=>{const r=el("div",{class:"sx-bar"});
+        const tr=el("span",{class:"sx-tr"}),fl=el("i",{class:c});fl.style.width=Math.max(2,v/mx*100)+"%";tr.append(fl);r.append(el("span",{class:"note"},l),tr,el("b",{},short(v)));bars.append(r)});out.append(bars);
+      const facts=el("ul",{class:"sx-facts"}),fact=(txt,cls)=>facts.append(el("li",{class:cls||""},txt));
+      if(st.act!=="keep")fact(t("sx.ifKeep",{v:sgn(keepD,money)}));
+      if(tot){const before=tot+(st.act==="buy"?st.extra:0);fact(t("sx.port",{a:money(before),b:money(before+diff),x:sgn(before?diff/before*100:0,v=>fix(v,1)+" %")}))}
+      const h=SX_H[st.sc],ws=M.w[h];if(ws&&ws.length>20){const n=ws.filter(r=>x>=0?r>=x:r<=x).length,pc=n/ws.length*100;
+        fact(pc<1?t("sx.rare",{u:t("sx.u"+h)}):t("sx.freq",{n:fix(pc,pc<10?1:0),u:t("sx.u"+h)}))}
+      if(MV&&st.sc!=="custom"){const vx=MV[st.sc][st.dir>0?1:0];fact(t("sx.voo",{v:sgn(st.amt*vx,money),x:sgn(vx*100,v=>fix(v,1)+" %")}),"muted")}
+      out.append(facts)}
+    draw()})}
+Object.assign(TXT,{
+"sx.title":["Simular esta noticia","Simulate this news","Simular esta notícia","Simuler cette actualité","Diese Nachricht simulieren"],
+"sx.title2":["Simular","Simulate","Simular","Simuler","Simulieren"],
+"sx.dir":["Si por esto…","If because of this…","Se por isso…","Si à cause de ça…","Wenn deshalb…"],
+"sx.up":["sube","it rises","sobe","ça monte","steigt"],"sx.dn":["baja","it falls","cai","ça baisse","fällt"],
+"sx.how":["¿Cuánto se mueve?","How much does it move?","Quanto se move?","De combien ?","Wie stark?"],
+"sx.day":["Un día normal","A normal day","Um dia normal","Un jour normal","Ein normaler Tag"],
+"sx.strong":["Un día fuerte","A big day","Um dia forte","Une grosse journée","Ein starker Tag"],
+"sx.week":["Una semana fuerte","A big week","Uma semana forte","Une grosse semaine","Eine starke Woche"],
+"sx.month":["Un mes fuerte","A big month","Um mês forte","Un gros mois","Ein starker Monat"],
+"sx.custom":["Tú eliges","Your pick","Você escolhe","À vous","Selbst wählen"],
+"sx.actQ":["¿Y tú qué harías?","And what would you do?","E você, o que faria?","Et vous, que feriez-vous ?","Und was würdest du tun?"],
+"sx.keep":["Nada","Nothing","Nada","Rien","Nichts"],"sx.buy":["Comprar más","Buy more","Comprar mais","Acheter plus","Nachkaufen"],"sx.half":["Vender la mitad","Sell half","Vender metade","Vendre la moitié","Hälfte verkaufen"],"sx.all":["Vender todo","Sell all","Vender tudo","Tout vendre","Alles verkaufen"],
+"sx.amt":["Tu dinero en {s}","Your money in {s}","Seu dinheiro em {s}","Votre argent dans {s}","Dein Geld in {s}"],
+"sx.extra":["Cuánto más pondrías","How much more","Quanto a mais","Combien en plus","Wie viel mehr"],
+"sx.res":["Ganarías o perderías","You'd gain or lose","Ganharia ou perderia","Gain ou perte","Gewinn oder Verlust"],
+"sx.from":["Lo que tendrías ahí: {a} → {b}","What you'd have there: {a} → {b}","O que teria ali: {a} → {b}","Ce que vous auriez : {a} → {b}","Dein Bestand dort: {a} → {b}"],
+"sx.before":["Antes","Before","Antes","Avant","Vorher"],"sx.after":["Después","After","Depois","Après","Nachher"],
+"sx.ifKeep":["Si no hicieras nada: {v}.","If you did nothing: {v}.","Se não fizesse nada: {v}.","Sans rien faire : {v}.","Ohne etwas zu tun: {v}."],
+"sx.port":["Todo tu dinero: {a} → {b} ({x}).","All your money: {a} → {b} ({x}).","Todo o seu dinheiro: {a} → {b} ({x}).","Tout votre argent : {a} → {b} ({x}).","Dein gesamtes Geld: {a} → {b} ({x})."],
+"sx.freq":["Un movimiento así o mayor pasó en {n} % de los {u} que tenemos.","A move this size or bigger happened in {n}% of the {u} we have.","Um movimento assim ou maior aconteceu em {n} % dos {u} que temos.","Un mouvement de cette taille ou plus : {n} % des {u} disponibles.","Eine solche Bewegung oder größer: in {n} % der vorliegenden {u}."],
+"sx.rare":["Casi nunca se ha movido tanto en {u}: sería algo muy raro.","It has almost never moved this much in {u}: it'd be very rare.","Quase nunca se moveu tanto em {u}: seria muito raro.","Presque jamais vu sur des {u} : ce serait très rare.","Kaum je so stark in {u}: wäre sehr selten."],
+"sx.u1":["días","days","dias","jours","Tagen"],"sx.u5":["semanas","weeks","semanas","semaines","Wochen"],"sx.u21":["meses","months","meses","mois","Monaten"],
+"sx.voo":["Para comparar: en el S&P 500 sería {v} ({x}).","To compare: in the S&P 500 it'd be {v} ({x}).","Para comparar: no S&P 500 seria {v} ({x}).","Pour comparer : dans le S&P 500, {v} ({x}).","Zum Vergleich: im S&P 500 wären es {v} ({x})."],
+"sx.full":["Simulador completo","Full simulator","Simulador completo","Simulateur complet","Ganzer Simulator"],
+"sx.disc":["Es un ejercicio con lo que ya pasó, no una predicción. Comprar o vender lo decides tú.","An exercise with what already happened, not a prediction. Buying or selling is your call.","Um exercício com o que já aconteceu, não uma previsão. Comprar ou vender é com você.","Un exercice sur le passé, pas une prévision. Acheter ou vendre, c'est vous qui décidez.","Eine Übung mit der Vergangenheit, keine Prognose. Kaufen oder verkaufen entscheidest du."]
+});
+
+/* Qué tan probable: cuántas veces terminó ganando, su peor caída y cuánto se mueve al día; con todos los resultados en barras. */
+const normCdf=z=>{const t2=1/(1+.2316419*Math.abs(z)),d=.3989423*Math.exp(-z*z/2),p=d*t2*(.3193815+t2*(-.3565638+t2*(1.781478+t2*(-1.821256+t2*1.330274))));return z>0?1-p:p};
+function smStats(s,h,rg){const c=el("section",{class:"card pad sm-stats"});c.append(el("h3",{},t("sm.prob")));if(!rg)return c;
+  let pw;if(rg.all)pw=rg.all.filter(r=>r>0).length/rg.all.length;else{const l=x=>Math.log(1+x),sg=(l(rg.p[2])-l(rg.p[0]))/(2*1.2816)||1;pw=normCdf(l(rg.p[1])/sg)}
+  const k=Math.round(pw*10),dots=el("div",{class:"sm-dots",role:"img","aria-label":t("sm.win",{k,h:t("sm.h"+h)})});for(let i=0;i<10;i++)dots.append(el("i",{class:i<k?"up":"dn"}));
+  c.append(dots,el("p",{class:"sm-win"},t(rg.all?"sm.win":"sm.winEst",{k,h:t("sm.h"+h)})));
+  // todos los resultados en barras
+  if(rg.all&&rg.all.length>30){const lo=pct(rg.all,.02),hi=pct(rg.all,.98),N=16,bins=Array(N).fill(0),w=(hi-lo)/N||1;rg.all.forEach(r=>{const i=Math.min(N-1,Math.max(0,Math.floor((r-lo)/w)));bins[i]++});
+    const mx=Math.max(...bins),hg=el("div",{class:"sm-hist",role:"img","aria-label":t("sm.histS")});bins.forEach((n,i)=>{const mid=lo+w*(i+.5),b=el("i",{class:mid>=0?"up":"dn",title:pctf(mid*100)});b.style.height=Math.max(3,n/mx*100)+"%";hg.append(b)});
+    const ax=el("div",{class:"sm-hax note"});const z=el("span",{class:"sm-h0"},"0 %");z.style.left=Math.min(88,Math.max(12,(0-lo)/(hi-lo)*100))+"%";ax.append(el("span",{},pctf(lo*100)),z,el("span",{},pctf(hi*100)));c.append(el("span",{class:"lbl"},t("sm.histT")),hg,ax)}
+  // peor caída y movimiento diario
+  const L2=typeof HIST!=="undefined"&&HIST&&HIST[s]&&HIST[s].length>serie(s).length/21?HIST[s]:serie(s);let pk=L2[0],dd=0,a0=null,b0=null,rec=null;
+  L2.forEach(q=>{if(q[1]>pk[1])pk=q;const d=q[1]/pk[1]-1;if(d<dd){dd=d;a0=pk;b0=q}});
+  if(b0){const i=L2.indexOf(b0),back=L2.slice(i).find(q=>q[1]>=a0[1]);rec=back?Math.round((T(back[0])-T(b0[0]))/(30.44*864e5)):null}
+  const ul=el("ul",{class:"sx-facts"});
+  if(dd<-.02)ul.append(el("li",{},t("sm.dd",{x:pctf(dd*100),a:fD(a0[0],{month:"short",year:"numeric"}),b:fD(b0[0],{month:"short",year:"numeric"})})+" "+(rec!=null?t("sm.rec",{n:Math.max(1,rec)}):t("sm.noRec"))));
+  const sr=serie(s);if(sr.length>10){let a=0;for(let i=1;i<sr.length;i++)a+=Math.abs(sr[i][1]/sr[i-1][1]-1);ul.append(el("li",{},t("sm.daily",{x:fix(a/(sr.length-1)*100,1)})))}
+  c.append(ul);return c}
+Object.assign(TXT,{
+"sm.cmp":["Comparar con","Compare with","Comparar com","Comparer avec","Vergleichen mit"],
+"sm.cmpNo":["Nada","Nothing","Nada","Rien","Nichts"],
+"sm.cmpCash":["Solo guardado","Just saved","Só guardado","Juste épargné","Nur gespart"],
+"sm.vs":["Con {c}, lo más común:","With {c}, most common:","Com {c}, o mais comum:","Avec {c}, le plus courant :","Mit {c}, am häufigsten:"],
+"sm.cmpMore":["{s} quedaría {v} arriba","{s} would end {v} ahead","{s} ficaria {v} acima","{s} finirait {v} devant","{s} läge {v} vorne"],
+"sm.cmpLess":["{s} quedaría {v} abajo","{s} would end {v} behind","{s} ficaria {v} abaixo","{s} finirait {v} derrière","{s} läge {v} hinten"],
+"sm.prob":["¿Qué tan probable?","How likely?","Qual a chance?","Quelle probabilité ?","Wie wahrscheinlich?"],
+"sm.win":["Terminó ganando {k} de cada 10 veces en {h}.","It ended up {k} out of 10 times over {h}.","Terminou ganhando {k} de cada 10 vezes em {h}.","Gagnant {k} fois sur 10 sur {h}.","In {k} von 10 Fällen über {h} im Plus."],
+"sm.winEst":["Estimado: terminaría ganando unas {k} de cada 10 veces en {h}.","Estimated: it would end up about {k} out of 10 times over {h}.","Estimado: ganharia cerca de {k} de cada 10 vezes em {h}.","Estimation : gagnant environ {k} fois sur 10 sur {h}.","Geschätzt: etwa {k} von 10 Fällen über {h} im Plus."],
+"sm.histT":["Todos los resultados que hubo","Every outcome there was","Todos os resultados","Tous les résultats","Alle bisherigen Ergebnisse"],
+"sm.histS":["Cuántas veces dio cada resultado","How often each outcome happened","Quantas vezes deu cada resultado","Fréquence de chaque résultat","Wie oft welches Ergebnis"],
+"sm.dd":["Su peor caída: {x} (de {a} a {b}).","Its worst drop: {x} ({a} to {b}).","Sua pior queda: {x} (de {a} a {b}).","Sa pire chute : {x} ({a} à {b}).","Größter Einbruch: {x} ({a} bis {b})."],
+"sm.rec":["Tardó {n} meses en volver a ese precio.","It took {n} months to get back.","Levou {n} meses para voltar.","Il a fallu {n} mois pour revenir.","Nach {n} Monaten wieder erreicht."],
+"sm.noRec":["Todavía no ha vuelto a ese precio.","It hasn't come back yet.","Ainda não voltou a esse preço.","Pas encore revenu à ce prix.","Noch nicht wieder erreicht."],
+"sm.daily":["En un día cualquiera se mueve en promedio {x} %.","On a typical day it moves about {x}%.","Num dia qualquer se move em média {x} %.","Un jour normal, elle bouge d'environ {x} %.","An einem normalen Tag bewegt sie sich um etwa {x} %."]
 });

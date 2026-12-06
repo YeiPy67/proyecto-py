@@ -285,6 +285,8 @@ function rHome(){const lv=level(),P=D.precios,tt=totals();
   add(homeStories());
   // 3) Tu análisis (automático y personal)
   add(homeAnalysis());
+  // 3b) En computador: noticias por empresa (llena la columna derecha)
+  if(WIDE.matches)add(homeByCo());
   // 4) Tus empresas: lo que tienes y lo que sigues
   body.append(homeCompanies());
   // (Lo importante hoy: ahora vive dentro de "Tu análisis")
@@ -293,7 +295,11 @@ function rHome(){const lv=level(),P=D.precios,tt=totals();
   if(lv==="new"){if(!store.get("vidSeen")){const v=vidCard();v.classList.add("a-side");v.addEventListener("click",()=>store.set("vidSeen",true));add(v)}}
   if(lv==="pro"){const c=el("section",{class:"card kpi-strip"});const k=(l2,val,cls)=>{const q=el("div",{class:"ks"});q.append(el("span",{class:"lbl"},l2),el("b",{class:cls||""},val));c.append(q)};
     k(t("home.market"),pctf(P.VOO.cambio),P.VOO.cambio>=0?"up":"dn");if(P["^VIX"])k(t("home.fear"),fix(P["^VIX"].precio,1),P["^VIX"].precio>=30?"dn":"");if(CUR!=="USD"&&D.fx[CUR])k(t("home.fx",{c:CUR}),money(D.fx[CUR].precio));k("Bitcoin",usd(P["BTC-USD"].precio));c.classList.add("a-side");add(c)}
-  [...body.children].forEach((c,i)=>c.style.setProperty("--i",i))}
+  [...body.children].forEach((c,i)=>c.style.setProperty("--i",i));
+  // En computador: dos columnas independientes (sin huecos negros entre tarjetas de distinta altura)
+  body.classList.toggle("two",WIDE.matches);if(WIDE.matches){const Lc=el("div",{class:"hcol hcol-l"}),Rc=el("div",{class:"hcol hcol-r"}),right=new Set(["homePie","homeAn","homeByCo","homeWatch"]);
+    [...body.children].forEach(c=>{if(c.classList.contains("a-day"))return;(right.has(c.id)||c.classList.contains("a-side")?Rc:Lc).append(c)});body.append(Lc,Rc)}}
+const WIDE=matchMedia("(min-width:1100px)");WIDE.addEventListener?.("change",()=>{if(VIEW==="home")rHome()});
 window.homeLive=()=>{const tt=totals(),n=$("homeTotal");if(n)countUp(n,tt.totalUSD*fxNow(),q=>money(q),"home")};
 /* Totales en USD: inversiones, movimiento del día, ahorro y por dónde lo tienes */
 const fxOf=c=>c==="USD"?1:(D.fx[c]?.precio||1);
@@ -494,10 +500,12 @@ function drawTM(){if(VIEW!=="sim")return;const s=$("tmSym").value,mode=$("tmMode
 ["tmSym","tmMode","tmAmt","tmYrs"].forEach(id=>$(id).addEventListener("input",drawTM));
 
 /* ---------- Análisis ---------- */
-function rAnalysis(){$("anDate").textContent=fD(AN.fecha_iso,{weekday:"long",day:"numeric",month:"long",year:"numeric"});$("anTit").textContent=AN.titular[LANG];$("anSub").textContent=AN.bajada[LANG];
+function rAnalysis(){anPage();if(!AN){$("anWk").hidden=true;return}
+  $("anDate").textContent=fD(AN.fecha_iso,{weekday:"long",day:"numeric",month:"long",year:"numeric"});$("anTit").textContent=AN.titular[LANG];$("anSub").textContent=AN.bajada[LANG];
+  $("anWkT").textContent=AN.titular[LANG];
   const cf=$("anCif");cf.innerHTML="";AN.cifras.forEach(c=>{const d=el("div",{class:"an-c"});d.append(el("span",{},c.l[LANG]),el("b",{class:c.t||""},c.v),el("span",{},c.s[LANG]));cf.append(d)});
   const age=Math.floor((Date.now()-T(AN.fecha_iso))/864e5)-1;$("anOld").hidden=age<3;if(age>=3)$("anOld").textContent=t("an.old",{n:age});
-  {const v=$("v-analysis"),old=age>7;v.classList.toggle("an-stale",old);let g=$("anGo");if(old&&!g){g=el("button",{class:"btn pri",id:"anGo",type:"button"},"∂ "+t("an.goAuto"));g.onclick=()=>openAnalysis("view");$("anOld").after(g)}if(g)g.hidden=!old}
+  if(!rAnalysis.done){$("anWk").open=age<=7;rAnalysis.done=1}
   const box=$("anSecs");box.innerHTML="";AN.secciones.forEach((s,i)=>{const c=el("div",{class:"card an-s"+(s.ti?" wide":"")}),h=el("h3"),ul=el("ul");h.append(el("span",{class:"n"},String(i+1)),document.createTextNode(s.titulo[LANG]));
     s.puntos[LANG].forEach(p=>ul.append(el("li",{},p)));c.append(h,ul);box.append(c)});
   const f=$("anSrc");f.innerHTML="";AN.fuentes.forEach(([tx,u])=>{const li=el("li");li.append(el("a",{href:u,target:"_blank",rel:"noopener"},tx));f.append(li)})}
