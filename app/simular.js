@@ -48,7 +48,7 @@ Object.assign(TXT,{
 
 const SM_H=[1,6,12,36,60];
 /* Tono de un titular por palabras clave (inglés y los 5 idiomas). Puede equivocarse: se dice en pantalla. */
-const TONE_POS=/\b(beats?|surg|soar|jump|rall(y|ies|ied)|record|upgrade|raises?|boost|wins?|approv|partnership|deal|reinstat|rebound|recover|strong|profit|buyback|tops?|outperform|bullish|gains?|sube|subió|récord|dispara|alza|ganancia|acuerdo|recupera|sobe|alta|hausse|steigt|rekord)/i;
+const TONE_POS=/\b(beats?|surg|soar|jump|rall(y|ies|ied)|record (high|profit|revenue|sales|earnings)|upgrade|raises?|boost|wins?|approv|partnership|deal|reinstat|rebound|recover|strong|profits?\b|buyback|tops?|outperform|bullish|gains?|sube|subió|récord|dispara|alza|ganancia|acuerdo|recupera|sobe|alta|hausse|steigt|rekord)/i;
 const TONE_NEG=/\b(struggl|scrutiny|inquir|probed|outflows?|yet to|concerns?|threat|controvers|accus|charged|blames?|delay|slow(s|ing|down)|weak|halt|risk[- ]off|selloff|sell-off|falls?|fell|drops?|plung|slump|tumbl|sink|lawsuit|sues?|sued|probe|investigat|downgrade|cuts?|miss(es|ed)?|recall|fraud|bans?|tariff|resign|scandal|spy|warn|loss|layoffs?|crash|bearish|fine[ds]?|antitrust|baja|cae|cayó|demanda|investigaci|desplom|renuncia|multa|despidos|cai|queda|chute|baisse|fällt|klage)/i;
 const toneOf=tt=>{const p=TONE_POS.test(tt),n=TONE_NEG.test(tt);return p&&!n?1:n&&!p?-1:0};
 
@@ -70,8 +70,9 @@ function histRange(s,h){
   const lr=[];for(let i=1;i<sr.length;i++)lr.push(Math.log(sr[i][1]/sr[i-1][1]));const mu=lr.reduce((a,b)=>a+b,0)/lr.length,sd=Math.sqrt(lr.reduce((a,b)=>a+(b-mu)**2,0)/lr.length);
   const m=Math.min(mu,.0006)*d,sg=sd*Math.sqrt(d);return{p:[Math.exp(m-1.2816*sg)-1,Math.exp(m)-1,Math.exp(m+1.2816*sg)-1],from:sr[0][0].slice(0,4),kind:"model"}}
 /* Semana muy buena / muy mala (percentiles 5 y 95 de 5 días) */
-function weekMoves(s){const sr=dailyOf(s);if(sr.length<5)return null;
-  if(sr.length<30){const lr=[];for(let i=1;i<sr.length;i++)lr.push(Math.log(sr[i][1]/sr[i-1][1]));const sd=Math.max(.035,Math.sqrt(lr.reduce((a,b)=>a+b*b,0)/lr.length))*Math.sqrt(5)*1.645;return[Math.exp(-sd)-1,Math.exp(sd)-1]}const r=[];for(let i=0;i+5<sr.length;i++)r.push(sr[i+5][1]/sr[i][1]-1);return[pct(r,.05),pct(r,.95)]}
+const CK=s=>/-USD$/.test(s)?7/5:1;
+function weekMoves(s){const sr=dailyOf(s),W=Math.round(5*CK(s));if(sr.length<5)return null;
+  if(sr.length<30){const lr=[];for(let i=1;i<sr.length;i++)lr.push(Math.log(sr[i][1]/sr[i-1][1]));const sd=Math.max(.035,Math.sqrt(lr.reduce((a,b)=>a+b*b,0)/lr.length))*Math.sqrt(5)*1.645;return[Math.exp(-sd)-1,Math.exp(sd)-1]}const r=[];for(let i=0;i+W<sr.length;i++)r.push(sr[i+W][1]/sr[i][1]-1);return[pct(r,.05),pct(r,.95)]}
 /* Valor final con lo que tienes + aportes mensuales, si el total del periodo rinde R */
 function grow2(P0,C,h,R){const g=Math.pow(1+R,1/h)-1;return{end:P0*(1+R)+(Math.abs(g)<1e-9?C*h:C*(Math.pow(1+g,h)-1)/g),path:m=>P0*Math.pow(1+g,m)+(Math.abs(g)<1e-9?C*m:C*(Math.pow(1+g,m)-1)/g)}}
 
@@ -104,7 +105,7 @@ function rWhat(soft){const st=SM||(SM=Object.assign({s:null,h:12,amt:null,c:null
     else{const sc=rg.p.map(R=>grow2(P0,C,h,R)),inv=P0+C*h,cmp=st.cmp&&st.cmp!==s?st.cmp:"",rgC=cmp==="CASH"?{p:[0,0,0]}:cmp&&D.precios[cmp]?histRange(cmp,h):null,scC=rgC?grow2(P0,C,h,rgC.p[1]):null,cmpN=cmp==="CASH"?t("sm.cmpCash"):cmp==="VOO"?"S&P 500":cmp?nm(cmp):"";
       const bx=el("div",{class:"chartbox",id:"smBox"});bx.append(sv("svg",{class:"big",id:"smChart"}),el("div",{class:"tip",id:"smTip",hidden:""}));c.append(bx);
       const tiles=el("div",{class:"sm-tiles"});[["bad","dn"],["mid",""],["good","up"]].forEach(([k,cls],i)=>{const v=sc[i].end,d=v-inv,tl=el("div",{class:"sm-tile "+k});
-        tl.append(el("span",{class:"lbl"},t("sm."+k)),el("b",{"data-roll":""},money(v)),el("span",{class:"chg "+(d>=0?"up":"dn")},(d>=0?"+":"−")+money(Math.abs(d))+" · "+pctf(rg.p[i]*100)),el("span",{class:"note"},t("sm."+k+"S")));
+        tl.append(el("span",{class:"lbl"},t("sm."+k)),el("b",{"data-roll":""},money(v)),el("span",{class:"chg "+(d>=0?"up":"dn")},(d>=0?"+":"−")+money(Math.abs(d))+" · "+pctf(inv>0?d/inv*100:rg.p[i]*100)),el("span",{class:"note"},t("sm."+k+"S")));
         if(tot)tl.append(el("span",{class:"note sm-port"},t("sm.port",{a:money(tot),b:money(port(v))})));tiles.append(tl)});
       c.append(tiles);if(scC){const q=el("p",{class:"sm-cmpline"}),d2=sc[1].end-scC.end;q.append(el("span",{class:"lbl"},t("sm.vs",{c:cmpN})),el("b",{},money(scC.end)),el("span",{class:"chg "+(d2>=0?"up":"dn")},t(d2>=0?"sm.cmpMore":"sm.cmpLess",{v:money(Math.abs(d2)),s:nm(s)})));c.append(q)}
       c.append(el("p",{class:"note sm-basis"},t("sm.put",{v:money(inv)})+" · "+(rg.kind==="hist"?t("sm.basis",{h:t("sm.h"+h),s:nm(s),d:rg.from}):rg.kind==="short"?t("sm.short",{s:nm(s),n:rg.n}):t("sm.model",{s:nm(s)}))));
@@ -137,7 +138,7 @@ Object.assign(TXT,{
 /* Movimientos típicos de una empresa: [bajada, subida] para un día normal, un día fuerte, una semana y un mes fuertes. */
 function movesOf(s){const sr=dailyOf(s),win=d=>{const r=[];for(let i=0;i+d<sr.length;i++)r.push(sr[i+d][1]/sr[i][1]-1);return r};
   if(sr.length<10)return{day:[-.015,.015],strong:[-.05,.05],week:[-.1,.1],month:[-.2,.2],w:{}};
-  const r1=win(1),a1=r1.map(Math.abs),w={1:r1,5:win(5),21:sr.length>60?win(21):null};
+  const k=CK(s),r1=win(1),a1=r1.map(Math.abs),w={1:r1,5:win(Math.round(5*k)),21:sr.length>60?win(Math.round(21*k)):null};
   const wk=weekMoves(s)||[-.1,.1],mo=w[21]?[pct(w[21],.05),pct(w[21],.95)]:[wk[0]*2,wk[1]*2];
   const md=pct(a1,.5),st=pct(a1,.9);return{day:[-md,md],strong:[-st,st],week:wk,month:mo,w}}
 const SX_H={day:1,strong:1,week:5,month:21,custom:5};
@@ -249,8 +250,8 @@ Object.assign(TXT,{
 "sm.cmpMore":["{s} quedaría {v} arriba","{s} would end {v} ahead","{s} ficaria {v} acima","{s} finirait {v} devant","{s} läge {v} vorne"],
 "sm.cmpLess":["{s} quedaría {v} abajo","{s} would end {v} behind","{s} ficaria {v} abaixo","{s} finirait {v} derrière","{s} läge {v} hinten"],
 "sm.prob":["¿Qué tan probable?","How likely?","Qual a chance?","Quelle probabilité ?","Wie wahrscheinlich?"],
-"sm.win":["Terminó ganando {k} de cada 10 veces en {h}.","It ended up {k} out of 10 times over {h}.","Terminou ganhando {k} de cada 10 vezes em {h}.","Gagnant {k} fois sur 10 sur {h}.","In {k} von 10 Fällen über {h} im Plus."],
-"sm.winEst":["Estimado: terminaría ganando unas {k} de cada 10 veces en {h}.","Estimated: it would end up about {k} out of 10 times over {h}.","Estimado: ganharia cerca de {k} de cada 10 vezes em {h}.","Estimation : gagnant environ {k} fois sur 10 sur {h}.","Geschätzt: etwa {k} von 10 Fällen über {h} im Plus."],
+"sm.win":["Terminó ganando {k} de cada 10 veces en {h}.","It was up {k} out of 10 times after {h}.","Terminou ganhando {k} de cada 10 vezes em {h}.","Gagnant {k} fois sur 10 sur {h}.","In {k} von 10 Fällen über {h} im Plus."],
+"sm.winEst":["Estimado: terminaría ganando unas {k} de cada 10 veces en {h}.","Estimated: up about {k} out of 10 times after {h}.","Estimado: ganharia cerca de {k} de cada 10 vezes em {h}.","Estimation : gagnant environ {k} fois sur 10 sur {h}.","Geschätzt: etwa {k} von 10 Fällen über {h} im Plus."],
 "sm.histT":["Todos los resultados que hubo","Every outcome there was","Todos os resultados","Tous les résultats","Alle bisherigen Ergebnisse"],
 "sm.histS":["Cuántas veces dio cada resultado","How often each outcome happened","Quantas vezes deu cada resultado","Fréquence de chaque résultat","Wie oft welches Ergebnis"],
 "sm.dd":["Su peor caída: {x} (de {a} a {b}).","Its worst drop: {x} ({a} to {b}).","Sua pior queda: {x} (de {a} a {b}).","Sa pire chute : {x} ({a} à {b}).","Größter Einbruch: {x} ({a} bis {b})."],

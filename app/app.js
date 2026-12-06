@@ -74,7 +74,7 @@ let cash=store.get("cash",[]);
 /* Defensa ante datos dañados (respaldo viejo, edición manual): siempre listas de objetos con número válido. */
 if(!Array.isArray(holdings))holdings=[];holdings=holdings.filter(h=>h&&typeof h.s==="string"&&Number.isFinite(+h.q)&&+h.q>0);
 if(!Array.isArray(cash))cash=[];cash=cash.filter(c=>c&&Number.isFinite(+c.amt));
-const saveHoldings=()=>{store.set("holdings",holdings);store.set("cash",cash)};
+const saveHoldings=()=>{store.set("holdings",holdings);store.set("cash",cash);window.PySocial?.changed()};
 /* Historial de movimientos (compras, ventas, importaciones): solo para que la persona vea qué anotó y cuándo. */
 const logMove=o=>{const mv=store.get("moves",[]);mv.unshift({...o,d:o.d||todayISO()});store.set("moves",mv.slice(0,300))};
 const hasAny=()=>holdings.length||cash.length;
@@ -201,22 +201,34 @@ const NI={home:'<svg viewBox="0 0 24 24" class="ico"><path d="M3.5 10.5 12 3.5l8
  search:'<svg viewBox="0 0 24 24" class="ico"><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5 16 16"/></svg>',
  more:'<svg viewBox="0 0 24 24" class="ico"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg>'};
 const MI={"share":"<svg viewBox=\"0 0 24 24\" class=\"ico\"><path d=\"M12 15V3.5M7.5 8 12 3.5 16.5 8M5 12v7a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-7\"/></svg>","portfolio": "<svg viewBox=\"0 0 24 24\" class=\"ico\"><path d=\"M12 3.5a8.5 8.5 0 1 0 8.5 8.5H12z\"/><path d=\"M15 3.8A8.5 8.5 0 0 1 20.2 9H15z\"/></svg>", "sim": "<svg viewBox=\"0 0 24 24\" class=\"ico\"><path d=\"M3.5 20.5h17M5 17c3-1 5-4 7-7s4.5-4.5 7-5\"/></svg>", "steps": "<svg viewBox=\"0 0 24 24\" class=\"ico\"><path d=\"M9 6.5h11M9 12h11M9 17.5h11M4 6.5l1 1 2-2M4 12l1 1 2-2M4 17.5l1 1 2-2\"/></svg>", "brokers": "<svg viewBox=\"0 0 24 24\" class=\"ico\"><path d=\"M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5\"/></svg>", "dates": "<svg viewBox=\"0 0 24 24\" class=\"ico\"><rect x=\"3.5\" y=\"5\" width=\"17\" height=\"15.5\" rx=\"2\"/><path d=\"M3.5 10h17M8 3v4M16 3v4\"/></svg>", "analysis": "<svg viewBox=\"0 0 24 24\" class=\"ico\"><path d=\"M12 3.5l2.2 5.3 5.3 2.2-5.3 2.2L12 18.5l-2.2-5.3L4.5 11l5.3-2.2z\"/></svg>", "learn": "<svg viewBox=\"0 0 24 24\" class=\"ico\"><path d=\"M4 5.5A1.5 1.5 0 0 1 5.5 4H12v16H5.5A1.5 1.5 0 0 1 4 18.5zM12 4h6.5A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5H12\"/></svg>", "glos": "<svg viewBox=\"0 0 24 24\" class=\"ico\"><path d=\"M6 20V6a2 2 0 0 1 2-2h10v13H8a2 2 0 0 0-2 2 1 1 0 0 0 1 1h11M10 9h5\"/></svg>", "tour": "<svg viewBox=\"0 0 24 24\" class=\"ico\"><path d=\"M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5\"/></svg>", "premium": "<svg viewBox=\"0 0 24 24\" class=\"ico\"><path d=\"M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z\"/></svg>", "settings": "<svg viewBox=\"0 0 24 24\" class=\"ico\"><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z\"/></svg>", "search": "<svg viewBox=\"0 0 24 24\" class=\"ico\"><circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"M20.5 20.5 16 16\"/></svg>"};
-const NAV=[["home",NI.home,"nav.home"],["portfolio",MI.portfolio,"nav.portfolio"],["news",NI.news,"nav.news"],["what",NI.what,"nav.what"],["more",NI.more,"nav.more"]];
+/* Dos mitades: "Tu dinero" y "Comunidad". El botón del centro cambia de una a otra. */
+const SI={people:'<svg viewBox="0 0 24 24" class="ico"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M15.5 4.8a3.5 3.5 0 0 1 0 6.4M17.5 14.8c2.2.6 3.6 2.4 4 5.2"/></svg>',
+  feed:'<svg viewBox="0 0 24 24" class="ico"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M7.5 9h9M7.5 12.5h9M7.5 16h5"/></svg>',
+  post:'<svg viewBox="0 0 24 24" class="ico"><path d="M12 5v14M5 12h14"/></svg>',
+  me:'<svg viewBox="0 0 24 24" class="ico"><circle cx="12" cy="8.5" r="4"/><path d="M4 20.5c.8-4 4-6 8-6s7.2 2 8 6"/></svg>',
+  money:'<svg viewBox="0 0 24 24" class="ico"><path d="M3.5 18.5 9 13l4 4 7.5-8.5"/><path d="M15 8.5h5.5V14"/></svg>'};
+const NAV_MONEY=[["home",NI.home,"nav.home"],["portfolio",MI.portfolio,"nav.portfolio"],["x-comm",SI.people,"so.nav.comm"],["news",NI.news,"nav.news"],["more",NI.more,"nav.more"]];
+const NAV_SOC=[["social",SI.feed,"so.nav.feed"],["friends",SI.people,"so.nav.friends"],["x-money",SI.money,"so.nav.money"],["x-post",SI.post,"so.nav.post"],["me",SI.me,"so.nav.me"]];
+let NAV=NAV_MONEY;
 const navItems=()=>NAV;
 /* Más, ordenado en grupos: tu dinero · entender · la app */
-const MORE_GROUPS=[["more.money",[["analysis",MI.analysis,"an.title","more.analysis"],["sim",MI.sim,"nav.sim","more.sim"],["steps",MI.steps,"nav.steps","more.steps"],["brokers",MI.brokers,"br.title","br.menu"]]],
+const MORE_GROUPS=[["more.money",[["what",NI.what,"nav.what","more.what"],["analysis",MI.analysis,"an.title","more.analysis"],["sim",MI.sim,"nav.sim","more.sim"],["steps",MI.steps,"nav.steps","more.steps"],["brokers",MI.brokers,"br.title","br.menu"]]],
   ["more.learn",[["search",MI.search,"nav.search","more.searchS"],["dates",MI.dates,"nav.dates","more.dates"],["learn",MI.learn,"nav.learn","more.learnS"],["glos",MI.glos,"glos.title","more.glosS"]]],
   ["more.app",[["share",MI.share,"more.share","more.shareS"],["tour",MI.tour,"more.tour","more.tourS"],["premium",MI.premium,"nav.premium","more.premium"],["settings",MI.settings,"nav.settings","more.settings"]]]];
-const SIDE_EXTRA=MORE_GROUPS.flatMap(g=>g[1]).filter(x=>x[0]!=="tour"&&x[0]!=="share");
+const SIDE_EXTRA=MORE_GROUPS.flatMap(g=>g[1]).filter(x=>!["tour","share","what"].includes(x[0]));
 async function sharePy(){const url=location.origin+location.pathname,txt=t("share.txt");PyMedir.ev("compartir","");
   try{if(navigator.share){await navigator.share({title:"Py",text:txt,url});return}await navigator.clipboard.writeText(txt+" "+url);toast(t("share.copied"))}catch(e){}}
-const MORE_OF=new Set(["sim","analysis","learn","dates","steps","premium","settings","more","search"]);
-const TAB_OF={market:"home"};
+const MORE_OF=new Set(["sim","analysis","learn","dates","steps","premium","settings","more","search","what"]);
+const TAB_OF={market:"home",u:"friends"};
 function buildNav(){
   const side=$("sidenav");side.innerHTML="";
-  const add=(box,[id,ic,k])=>{const a=el("a",{href:"#"+id,"data-v":id}),i=el("span",{class:"ic","aria-hidden":"true"});if(ic.startsWith("<"))i.innerHTML=ic;else i.textContent=ic;a.append(i,el("span",{},t(k)));box.append(a)};
-  NAV.filter(n=>n[0]!=="more").forEach(n=>add(side,n));side.append(el("hr"));SIDE_EXTRA.forEach(n=>add(side,n));
-  const tabs=$("tabs");tabs.innerHTML="";tabs.append(el("span",{class:"ind","aria-hidden":"true"}));NAV.forEach(n=>add(tabs,n));
+  const HREF={"x-comm":"#social","x-money":"#home","x-post":"#social"};
+  const add=(box,[id,ic,k])=>{const a=el("a",{href:HREF[id]||"#"+id,"data-v":id}),i=el("span",{class:"ic","aria-hidden":"true"});if(ic.startsWith("<"))i.innerHTML=ic;else i.textContent=ic;a.append(i,el("span",{},t(k)));
+    if(id==="x-comm"||id==="x-money")a.classList.add("mode-sw");if(id==="x-post")a.onclick=e=>{e.preventDefault();PySocial.compose(()=>{if(VIEW==="social"||VIEW==="me")render()})};box.append(a)};
+  side.append(el("h3",{class:"side-h"},t("so.nav.money")));NAV_MONEY.filter(n=>!["more","x-comm"].includes(n[0])).forEach(n=>add(side,n));add(side,["what",NI.what,"nav.what"]);
+  side.append(el("h3",{class:"side-h"},t("so.nav.comm")));NAV_SOC.filter(n=>!n[0].startsWith("x-")).forEach(n=>add(side,n));
+  side.append(el("hr"));SIDE_EXTRA.forEach(n=>add(side,n));
+  const tabs=$("tabs");tabs.innerHTML="";tabs.classList.toggle("soc",NAV===NAV_SOC);tabs.append(el("span",{class:"ind","aria-hidden":"true"}));NAV.forEach(n=>add(tabs,n));
   const mg=$("moreGrid");mg.innerHTML="";
   MORE_GROUPS.forEach(([gk,items])=>{mg.append(el("h3",{class:"mg-h"},t(gk)));const box=el("div",{class:"mg-box"});
     items.forEach(([id,ic,k,sub])=>{const a=el("a",{class:"mg",href:"#"+id}),tx=el("span",{class:"stack0"});tx.append(el("b",{},t(k)),el("span",{class:"note"},t(sub)));
@@ -226,6 +238,7 @@ let VIEW="home";
 let ROUTE_ARG="";
 function route(){const hs=(location.hash||"#home").slice(1).split("?");
   if(hs[0]==="brokers"||hs[0]==="glos"){history.replaceState(null,"","#"+(route.last||"home"));if(hs[0]==="glos")PyGlos.open();else openBrokers();if(route.last)return;hs[0]="home"}VIEW=hs[0];ROUTE_ARG=hs[1]||"";if(!$("v-"+VIEW))VIEW="home";
+  {const want=PySocial.SOC_VIEWS.has(VIEW)?NAV_SOC:NAV_MONEY;if(want!==NAV){NAV=want;buildNav()}}
   document.querySelectorAll(".view").forEach(v=>v.hidden=v.id!=="v-"+VIEW);
   if(VIEW!=="market")route.tab=NAV.some(n=>n[0]===VIEW)?VIEW:MORE_OF.has(VIEW)?"more":"home";const tabOf=VIEW==="market"?(route.tab||"home"):TAB_OF[VIEW];
   document.querySelectorAll("#sidenav a").forEach(a=>a.classList.toggle("on",a.dataset.v===VIEW||(VIEW==="market"&&a.dataset.v===tabOf)));
@@ -235,7 +248,7 @@ function route(){const hs=(location.hash||"#home").slice(1).split("?");
 function moveInd(){const tb=$("tabs"),a=tb.querySelector("a.on"),ind=tb.querySelector(".ind");if(!a||!ind)return;ind.style.width=(a.offsetWidth-12)+"px";ind.style.transform=`translateX(${a.offsetLeft+6}px)`}
 addEventListener("resize",()=>moveInd());
 addEventListener("hashchange",route);
-function render(){({home:rHome,market:rMarket,search:rSearch,what:rWhat,portfolio:rPortfolio,news:rNews,sim:rSim,analysis:rAnalysis,learn:rLearn,dates:rDates,steps:rSteps,premium:rPremium,settings:rSettings,more:()=>{}})[VIEW]?.();fillAds()}
+function render(){({home:rHome,market:rMarket,search:rSearch,what:rWhat,portfolio:rPortfolio,news:rNews,sim:rSim,analysis:rAnalysis,learn:rLearn,dates:rDates,steps:rSteps,premium:rPremium,settings:rSettings,social:PySocial.rFeed,friends:PySocial.rFriends,me:()=>PySocial.rProfile(),u:()=>PySocial.rProfile(safeDec(ROUTE_ARG)),more:()=>{}})[VIEW]?.();fillAds()}
 
 
 /* ---------- Encabezado ---------- */
@@ -506,7 +519,7 @@ function drawProj(){if(VIEW!=="sim")return;
   SC.forEach((s,k)=>{const d=el("div",{class:"sc"+(k===2?" main":"")}),inp=el("input",{type:"number",step:"0.5",min:"-20",max:"30","aria-label":t(s.k)});inp.value=s.r;
     inp.addEventListener("change",()=>{s.r=+inp.value||0;store.set("scen",SC);drawProj()});const pc=el("span",{style:"display:flex;align-items:center;gap:3px"});pc.append(inp,document.createTextNode("%"));
     d.append(el("i",{style:`background:${["var(--faint)","var(--p2)","var(--fg)","var(--p1)"][k]}`}),el("span",{},t(s.k)),pc,el("b",{},short(res[k].o.at(-1))));box.append(d);
-    if(meta){const h=res[k].hit;box.append(el("span",{class:"note",style:"padding-left:26px;margin-top:-4px"},h?t("sim.reach",{y:Math.floor(h/12),m:h%12}):t("sim.noReach")))}});
+    if(meta){const h=res[k].hit;box.append(el("span",{class:"note",style:"padding-left:26px;margin-top:-4px"},h?t("sim.reachX",{x:[Math.floor(h/12)?t(Math.floor(h/12)===1?"u.y1":"u.yN",{n:Math.floor(h/12)}):"",h%12?t(h%12===1?"u.m1":"u.mN",{n:h%12}):""].filter(Boolean).join(" "+t("u.and")+" ")||t("u.mN",{n:0})}):t("sim.noReach")))}});
   const rs=el("button",{class:"btn sm",type:"button",style:"justify-self:start"},t("sim.reset"));rs.addEventListener("click",()=>{store.del("scen");SC=SC0();drawProj()});box.append(rs);
   const cr=$("crash");cr.innerHTML="";const by={};holdings.forEach(b=>{if(D.precios[b.s])by[b.s]=(by[b.s]||0)+b.q*D.precios[b.s].precio});const tot=Object.values(by).reduce((a,b)=>a+b,0);
   if(!tot)cr.append(el("span",{class:"small muted"},t("sim.crashEmpty")));else{let after=0;Object.entries(by).forEach(([s,v])=>after+=v*(1-(CAT_DROP[INFO[s]?.[1]]??.5)));
@@ -563,7 +576,7 @@ function rDates(){
   $("gcal").href="https://calendar.google.com/calendar/render?cid="+encodeURIComponent(wc);$("webcal").href=wc;
   const tabs=$("evTabs");tabs.innerHTML="";[["mine","dt.mine"],["all","dt.all"],["co","dt.co"],["mk","dt.mk"]].forEach(([k,l])=>{const b=el("button",{type:"button","aria-pressed":String(k===etab)},t(l));b.addEventListener("click",()=>{etab=k;store.set("etab",k);rDates()});tabs.append(b)});
   const tl=$("tl");tl.innerHTML="";const today=new Date(new Date().toDateString());let nx=false;const pastBox=el("details",{class:"ev-past"}),pastL=el("div",{class:"stack0"});let np=0;
-  {const my=new Set(mySyms());var EVf=EV.filter(e=>etab==="all"||(etab==="mine"?(e.tipo!=="co"||my.has(e.sym)):e.tipo===etab))}EVf.forEach(e=>{const dt=new Date(e.f+"T12:00"),n=Math.floor((dt-today)/864e5),isNext=!nx&&n>=0;if(isNext){nx=true;$("nextEv").textContent=t("dt.next",{t:e.t[LANG],n})}
+  {const my=new Set(mySyms());var EVf=EV.filter(e=>etab==="all"||(etab==="mine"?(e.tipo!=="co"||my.has(e.sym)):e.tipo===etab))}EVf.forEach(e=>{const dt=new Date(e.f+"T12:00"),n=Math.floor((dt-today)/864e5),isNext=!nx&&n>=0;if(isNext){nx=true;$("nextEv").textContent=t(n<=0?"dt.next0":n===1?"dt.next1":"dt.next",{t:e.t[LANG],n})}
     const r=el("button",{type:"button",class:"evc"+(n<0?" past":"")+(isNext?" next":"")}),d=el("span",{class:"d"});d.append(el("b",{},e.f.slice(8)),document.createTextNode(fT(T(e.f),{month:"short"})));
     const mid=el("span",{style:"display:grid;min-width:0"}),tg=el("span",{class:"tags"});tg.append(el("span",{class:"tag"},t(e.tipo==="co"?"dt.co":"dt.mk")));if(e.imp)tg.append(el("span",{class:"tag w"},t("dt.imp")));if(e.aprox)tg.append(el("span",{class:"tag soft"},t("dt.approx")));
     mid.append(tg,el("span",{class:"tt"},e.t[LANG]));r.append(d,mid,el("span",{class:"cd num small muted"},n<0?t("dt.past"):t("dt.d",{n})));r.onclick=()=>eventSheet(e,n);if(n<0){np++;pastL.append(r)}else tl.append(r)});

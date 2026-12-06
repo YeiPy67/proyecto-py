@@ -9,7 +9,7 @@ const toneTxt=v=>v>0?"up":v<0?"dn":"";
 /* Tarjeta-isla. big=true para el Inicio (titular más grande). */
 function storyCard(n,big){const s=nKey(n),p=s&&D.precios[s],tn=toneOf(n.t);
   const b=el("button",{type:"button",class:"ni isla"+(big?" big":"")});
-  const top=el("div",{class:"st-top"}),tile=el("span",{class:"st-tile "+(p?(p.cambio>=0?"up":"dn"):"")},n.k==="MERCADO"?"WS":n.k==="MUNDO"?"🌐":lab(s).slice(0,4));
+  const top=el("div",{class:"st-top"}),tile=el("span",{class:"st-tile "+(p?(p.cambio>=0?"up":"dn"):"")},n.k==="MERCADO"?"WS":n.k==="MUNDO"?"🌐":lab(s).slice(0,5));
   const who=el("span",{class:"st-who"},n.k==="MERCADO"?t("st.market"):n.k==="MUNDO"?t("st.world"):nm(s));
   top.append(tile,who);if(p)top.append(el("span",{class:"st-chg "+(p.cambio>=0?"up":"dn"),"data-live":s,"data-kind":"arrow"},(p.cambio>=0?"▲ ":"▼ ")+fix(Math.abs(p.cambio),1)+" %"));
   b.append(top,el("span",{class:"st-h"},nT(n)));
@@ -22,7 +22,7 @@ function homeStories(){const own=ownSyms(),mine=[...new Set([...own,...mySyms()]
   pick.sort((a,b)=>(own.includes(nKey(b))-own.includes(nKey(a)))||Math.abs(D.precios[nKey(b)]?.cambio||0)-Math.abs(D.precios[nKey(a)]?.cambio||0));
   if(!pick.length)return null;const c=el("section",{class:"st-home",id:"homeStories"});
   const hd=el("div",{class:"st-hd"});hd.append(el("h2",{},t("st.today")),el("a",{class:"more-link",href:"#news"},t("st.all")+" ›"));c.append(hd);
-  const list=el("div",{class:"st-list"});pick.slice(0,4).forEach(n=>list.append(storyCard(n,true)));c.append(list);return c}
+  const list=el("div",{class:"st-list"});pick.slice(0,5).forEach(n=>list.append(storyCard(n,true)));c.append(list);return c}
 
 /* "Cómo te afecta": lo que tienes, lo de hoy, cuánto pesa y una semana muy buena / muy mala. */
 function youBox(s){const p=D.precios[s],fx=fxNow(),c=el("div",{class:"ss-box you"});c.append(el("span",{class:"ss-lbl"},t("st.you")));const q=ownQty(s);
@@ -38,7 +38,7 @@ function youBox(s){const p=D.precios[s],fx=fxNow(),c=el("div",{class:"ss-box you
 /* Isla de una empresa: cuánto se movió y sus titulares más nuevos (cada uno se abre). */
 function coNewsIsla(s,n){const p=D.precios[s],ns=newsOf(s).slice(0,n||3);if(!p||!ns.length)return null;
   const c=el("div",{class:"cn-isla"}),hd=el("button",{type:"button",class:"cn-hd"});
-  hd.append(el("span",{class:"st-tile "+(p.cambio>=0?"up":"dn")},lab(s).slice(0,4)),el("b",{class:"cn-who"},nm(s)),el("span",{class:"st-chg "+(p.cambio>=0?"up":"dn"),"data-live":s,"data-kind":"arrow"},(p.cambio>=0?"▲ ":"▼ ")+fix(Math.abs(p.cambio),1)+" %"));
+  hd.append(el("span",{class:"st-tile "+(p.cambio>=0?"up":"dn")},lab(s).slice(0,5)),el("b",{class:"cn-who"},nm(s)),el("span",{class:"st-chg "+(p.cambio>=0?"up":"dn"),"data-live":s,"data-kind":"arrow"},(p.cambio>=0?"▲ ":"▼ ")+fix(Math.abs(p.cambio),1)+" %"));
   hd.onclick=()=>location.hash="#market?"+encodeURIComponent(s);c.append(hd);
   ns.forEach(x=>{const tn=toneOf(x.t),b=el("button",{type:"button",class:"cn-n"});b.append(el("i",{class:"st-dot "+toneTxt(tn)}),el("span",{class:"cn-t"},nT(x)),el("small",{class:"note"},ago(x)));b.onclick=()=>newsSheet(x);c.append(b)});
   return c}
@@ -52,7 +52,7 @@ function homeByCo(){if(!NEWS?.temas)return null;const own=ownSyms(),mine=[...new
 function newsSheet(n){PyMedir.ev("noticia",n.k+" "+(n.f||""));const s=nKey(n),p=s&&D.precios[s],tn=toneOf(n.t),fx=fxNow();
   sheet((sh,close)=>{sh.classList.add("story-sheet");
     // Cabecera: empresa y cuánto se movió hoy
-    const hd=el("div",{class:"ss-hd"});hd.append(el("span",{class:"st-tile "+(p?(p.cambio>=0?"up":"dn"):"")},n.k==="MERCADO"?"WS":n.k==="MUNDO"?"🌐":lab(s).slice(0,4)));
+    const hd=el("div",{class:"ss-hd"});hd.append(el("span",{class:"st-tile "+(p?(p.cambio>=0?"up":"dn"):"")},n.k==="MERCADO"?"WS":n.k==="MUNDO"?"🌐":lab(s).slice(0,5)));
     const who=el("div",{class:"stack0"});who.append(el("b",{},n.k==="MERCADO"?t("st.market"):n.k==="MUNDO"?t("st.world"):nm(s)),el("span",{class:"note"},n.f+" · "+ago(n)));hd.append(who);
     if(p)hd.append(el("span",{class:"ss-chg "+(p.cambio>=0?"up":"dn")},(p.cambio>=0?"▲ ":"▼ ")+fix(Math.abs(p.cambio),1)+" %"));
     sh.append(hd,el("h2",{class:"ss-h"},nT(n)));

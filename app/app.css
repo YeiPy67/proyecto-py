@@ -1682,3 +1682,132 @@ details>summary{list-style:none}details>summary::-webkit-details-marker{display:
 .pr-save{display:block;margin-top:4px;font-size:.78rem;font-weight:700;color:var(--red)}
 .mv-list{display:grid;margin-top:8px}.mv-row{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:.9rem;align-items:baseline}
 .skel:has(button){pointer-events:auto;align-content:center;justify-items:center}
+
+/* ===== Comunidad (social.js) ===== */
+.tabs a.mode-sw .ic{display:grid;place-items:center;width:38px;height:26px;border-radius:13px;background:var(--fg);color:var(--bg)}
+.tabs a.mode-sw .ic .ico{width:17px;height:17px}
+.tabs a.mode-sw{color:var(--fg)!important}
+.side-h{margin:14px 12px 4px;font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;color:var(--faint);font-weight:600}
+.so-badge{position:absolute;top:4px;right:calc(50% - 20px);min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:var(--red);color:#fff;font-size:.62rem;font-weight:700;line-height:16px;text-align:center}
+.sidenav a{position:relative}.sidenav .so-badge{position:static;margin-left:auto}
+.so-ava{display:inline-grid;place-items:center;flex:none;width:38px;height:38px;border-radius:50%;background:var(--sunk);border:1px solid var(--line);color:var(--fg);font-weight:700;font-size:.85rem;letter-spacing:.02em}
+.so-ava.big{width:64px;height:64px;font-size:1.3rem}
+.so-demo{margin:0 0 12px;padding:8px 12px;border:1px dashed var(--line);border-radius:12px;color:var(--muted)}
+.so-load{padding:24px 4px}
+.so-compose{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 12px;padding:12px 14px;border:1px solid var(--line);border-radius:16px;background:var(--surface);text-align:left;cursor:pointer;font:inherit}
+.so-seg{margin:0 0 12px}
+.so-feed{display:grid;gap:10px}
+.so-post{padding:14px 16px}
+.so-ph{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.so-who{display:flex;align-items:center;gap:10px;min-width:0;text-decoration:none;color:inherit}
+.so-who b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.so-more{font-weight:700;letter-spacing:.1em}
+.so-text{margin:10px 0 8px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.45}
+.so-pf{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.so-sym{display:inline-flex;gap:6px;align-items:center;padding:4px 10px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:inherit;font-size:.82rem}
+.so-like{margin-left:auto;padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--muted);font:inherit;font-size:.8rem;cursor:pointer}
+.so-like[aria-pressed="true"]{border-color:var(--fg);color:var(--fg);font-weight:600}
+.so-empty{padding:18px 4px;text-align:center}
+.so-h{margin:18px 0 8px}
+.so-people{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.so-chip{display:grid;justify-items:center;gap:4px;min-width:112px;padding:14px 10px;text-decoration:none;color:inherit;text-align:center}
+.so-chip b{font-size:.85rem;max-width:100px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.so-search{width:100%;margin:0 0 8px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--fg);font:inherit}
+.so-list{display:grid;gap:4px;margin-bottom:12px}
+.so-sec{margin-bottom:12px;display:grid;gap:6px}
+.so-prow{display:flex;align-items:center;gap:8px;padding:6px 0}
+.so-prow .so-who{flex:1}
+.so-lvl{white-space:nowrap}
+.so-explain p{margin:6px 0}
+.so-head{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;margin:4px 0 14px}
+.so-head h1{margin:0;font-size:1.35rem}
+.so-bio{margin:6px 0 0;font-size:.9rem}
+.so-hact{grid-column:1/-1;gap:8px}
+.so-seeas{margin:-6px 0 12px}
+.so-hold{display:grid;gap:8px}
+.so-total{font-size:1.6rem;font-weight:700;letter-spacing:-.01em}
+.so-rows{display:grid;gap:2px;margin-top:4px}
+.so-row{display:grid;grid-template-columns:minmax(0,1.2fr) 1fr auto 64px;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line);text-decoration:none;color:inherit}
+.so-row:first-child{border-top:0}
+.so-row .stack0 b,.so-row .stack0 .note{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.so-bar{height:6px;border-radius:3px;background:var(--sunk);position:relative;overflow:hidden}
+.so-bar::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);background:var(--fg);border-radius:3px}
+.so-g{font-size:.8rem;min-width:56px;text-align:right}
+.so-best{display:block;margin-top:4px;padding:10px 12px;border-radius:12px;background:var(--sunk);text-decoration:none;color:inherit;font-size:.88rem;font-weight:600}
+.so-disc{margin:2px 0 0}
+.so-onb{display:grid;gap:10px;margin-bottom:12px}
+.so-onb h2{margin:0}
+.so-in,.so-ta,.so-symsel{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--fg);font:inherit;resize:vertical}
+.so-ta{min-height:110px}
+.so-switch{display:flex;gap:12px;align-items:flex-start;margin:12px 0 4px;cursor:pointer}
+.so-switch input{margin-top:4px;width:18px;height:18px;accent-color:var(--fg)}
+.so-levels{display:grid;gap:8px;margin:10px 0}
+.so-level{display:grid;gap:2px;text-align:left;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:transparent;color:inherit;font:inherit;cursor:pointer}
+.so-level[aria-pressed="true"]{border-color:var(--fg);box-shadow:inset 0 0 0 1px var(--fg)}
+.so-actions{gap:8px;margin-top:6px}
+@media (max-width:380px){.so-row{grid-template-columns:minmax(0,1fr) 54px 56px;}.so-row .so-bar{display:none}}
+/* filas de cartera social: nombre · ganancia · % y monto; barra debajo a todo el ancho */
+.so-row{grid-template-columns:minmax(0,1fr) auto auto!important;row-gap:6px}
+.so-row .so-bar{grid-column:1/-1;grid-row:2;display:block!important;height:4px}
+.so-row .r{min-width:0;text-align:right}
+.so-row .r .note{white-space:nowrap}
+.so-who .note{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.so-who .stack0{min-width:0}
+
+/* ===== Ronda de diseño minimalista (dic 2026) =====
+*/
+/* P1 Rojo solo para datos que bajan: titulares de análisis en color normal */
+.an-home .an-lead.dn,.an-isla .ai-t{color:var(--fg)!important}
+.an-home .pill-auto{display:none!important}
+/* P2 Simulador: un solo aviso y sin lista de noticias repetida */
+#v-what .sm-disc:not(.first),#v-what .sm-news{display:none!important}
+#v-what .sm-disc.first{background:none!important;border:0!important;padding:0!important;margin-top:-6px;color:var(--muted)!important;font-size:.8rem}
+/* P3 Análisis: fuera el bloque de noticias (ya está en Noticias e Inicio) */
+#anLive>.an-sec:has(.cn-grid){display:none!important}
+/* P4 Noticias: sin botón de análisis arriba; interruptor discreto */
+#newsAn{display:none!important}
+#v-news>label.check{font-size:.82rem;color:var(--muted)}
+/* P5 Fechas: sin etiqueta de categoría; "Importante" como texto rojo, "aprox." sin borde */
+#tl .tag:not(.w):not(.soft){display:none!important}
+#tl .tag.w{background:none!important;color:var(--red)!important;padding:0!important}
+#tl .tag.soft{border:0!important;padding:0!important}
+/* P6 Ajustes: fuera "Identidad visual" y "Aviso" (el pie ya lo dice) */
+#v-settings .settings>.brand-link,#v-settings .settings>.card.wide{display:none!important}
+/* P7 Premium: sin marca de agua ni píldora repetida; "Ahorras 44 %" legible; Gratis al final en móvil */
+.card.pr-hero::after{content:none!important}
+.pr-hero .pill-pr{display:none!important}
+.pr-save{font:700 .8rem/1.3 var(--body)!important;letter-spacing:0!important}
+@media (max-width:720px){.plans>.plan-c:first-child{order:3}}
+/* P8 Hoja de noticia: sin anillo en ✕ y sin botón de simular repetido */
+.sheet .x{outline:0!important;box-shadow:none!important;border:0!important;background:var(--sunk)!important}
+.sheet .x:focus-visible{background:var(--line)!important}
+.sheet .ss-more .sm-from-news{display:none!important}
+.ss-box .ss-old{font-weight:500!important;color:var(--muted)!important;padding-left:0!important;border:0!important}
+
+/* ===== Sistema mínimo: tipografía, radios y espaciado (pegar al FINAL de app.css) ===== */
+:root{
+  --mono:var(--body);                 /* números en Inter tabular, no en monoespaciada */
+  --fs-h1:1.6rem; --fs-h2:1.25rem; --fs-h3:1.05rem;
+  --fs-lbl:.7rem; --fs-note:.82rem;
+  --r-card:16px; --r-ctl:10px; --r-pill:999px;
+  --gap:16px;
+}
+body{font-variant-numeric:tabular-nums}
+/* Títulos: 3 tamaños, una sola familia y tracking */
+.view h1{font:700 var(--fs-h1)/1.15 var(--display)!important;letter-spacing:-.02em!important}
+.view h2,.sheet h2{font:700 var(--fs-h2)/1.2 var(--display)!important;letter-spacing:-.01em!important}
+.view h3,.sheet h3{font:650 var(--fs-h3)/1.25 var(--display)!important;letter-spacing:-.005em!important}
+/* Etiqueta y nota */
+.lbl,.ss-lbl{font:600 var(--fs-lbl)/1.2 var(--body)!important;letter-spacing:.06em!important;text-transform:uppercase;color:var(--muted)!important}
+.note{font-size:var(--fs-note)!important;line-height:1.45!important;font-weight:400!important;letter-spacing:0!important}
+/* Radios: tarjeta 16, control 10, píldora */
+.card:not(.lesson):not(.learn-i){border-radius:var(--r-card)!important}
+.btn,.seg,select,input[type=text],input[type=number],input[type=search]{border-radius:var(--r-ctl)!important}
+.seg button{border-radius:calc(var(--r-ctl) - 3px)!important}
+.chip,.pill-pr,.pill-auto,.chg{border-radius:var(--r-pill)!important}
+/* Un solo espacio entre tarjetas */
+.view,.home-body,.settings,.port-top,.plans,.grid2,.sm-body,.sm-col,.co-body,.an-live,.an-2col{row-gap:var(--gap)!important}
+.home-body,.port-top,.plans,.grid2,.sm-body,.an-2col{column-gap:var(--gap)!important}
+/* Números: dígitos de igual ancho y sin tracking raro */
+.big-n,.px,.price,.chg,.st-chg,.ss-chg,.sm-mv,.kpi .v,.co-rt,.cd,.evc .d,.stat b,.num,
+.t-buys td,.sx-opt b,.sm-tile b,.wi-list b{font-variant-numeric:tabular-nums!important;letter-spacing:0!important}

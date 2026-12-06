@@ -17,7 +17,9 @@ function planForm(after){const p=planAmt()||{f:"month",a:null},box=el("div",{cla
   [20,50,100,250].map(nice).forEach(v=>{const b=el("button",{type:"button",class:"chip","aria-pressed":String(p.a===v)},m0(v));b.onclick=()=>{p.a=v;store.set("planC",p);PyMedir.ev("plan_monto",String(v));after()};ch.append(b)});
   inp.onchange=()=>{const v=PyParse?.num?PyParse.num(inp.value):+inp.value.replace(/[^\d.,]/g,"").replace(",",".");if(v>0){p.a=v;store.set("planC",p);after()}};
   ch.append(inp);box.append(ch,el("p",{class:"note"},t("an.planNote")));return box}
-const pctChg=(sr,n)=>{if(!sr||sr.length<=n)return null;const a=sr[sr.length-1-n][1],b=sr.at(-1)[1];return a?(b/a-1)*100:null};
+/* cambio por FECHAS (7/30/365 días), así sirve igual para acciones y cripto (que cotiza los 7 días) */
+const pctChg=(sr,n)=>{if(!sr||sr.length<2)return null;const days={5:7,21:30,250:365}[n]||Math.round(n*7/5),lim=T(sr.at(-1)[0])-days*864e5;
+  let i=sr.length-1;while(i>0&&T(sr[i][0])>lim)i--;if(T(sr[i][0])>lim)return null;const a=sr[i][1],b=sr.at(-1)[1];return a?(b/a-1)*100:null};
 function anSym(s){const p=D.precios[s];if(!p)return null;const sr=serie(s);
   const w=pctChg(sr,5),m=pctChg(sr,21),y=pctChg(sr,250);
   const rng=p.max52&&p.min52&&p.max52>p.min52?(p.precio-p.min52)/(p.max52-p.min52):null;
@@ -95,7 +97,7 @@ function openAnalysis(focus){PyMedir.ev("analisis",focus||"");const go=()=>{if(f
 function insightSheet(i){if(!i.s||!D.precios[i.s]){if(i.go)location.hash=i.go;return}
   const s=i.s,p=D.precios[s],a=anSym(s);PyMedir.ev("insight",i.k);
   sheet((sh,close)=>{sh.classList.add("story-sheet","ins-sheet");
-    const hd=el("div",{class:"ss-hd"});hd.append(el("span",{class:"st-tile "+(p.cambio>=0?"up":"dn")},lab(s).slice(0,4)));
+    const hd=el("div",{class:"ss-hd"});hd.append(el("span",{class:"st-tile "+(p.cambio>=0?"up":"dn")},lab(s).slice(0,5)));
     const who=el("div",{class:"stack0"});who.append(el("b",{},nm(s)),el("span",{class:"note"},t("an.title")));hd.append(who,el("span",{class:"ss-chg "+(p.cambio>=0?"up":"dn")},(p.cambio>=0?"▲ ":"▼ ")+fix(Math.abs(p.cambio),1)+" %"));
     sh.append(hd,el("h2",{class:"ss-h"},t(i.k,i.v)));
     const ch=el("div",{class:"an-chips"}),chip=(x,cls)=>ch.append(el("span",{class:"an-chip "+(cls||"")},x));
@@ -138,7 +140,7 @@ function anPage(){const box=$("anLive");if(!box)return;box.innerHTML="";const re
     if(items.length){const sec=el("section",{class:"an-sec"}),hd=el("div",{class:"st-hd"});hd.append(el("h2",{class:"an-h2"},t("st.byCo")),el("a",{class:"more-link",href:"#news"},t("st.all")+" ›"));
       const g=el("div",{class:"cn-grid"});items.forEach(x=>g.append(x));sec.append(hd,g);box.append(sec)}}
   // 3) Fechas y plan, lado a lado
-  {const row=el("div",{class:"an-2col"}),today=new Date(new Date().toDateString()),evs=(EV||[]).filter(e=>new Date(e.f+"T12:00")>=today).slice(0,4);
+  {const row=el("div",{class:"an-2col"}),today=new Date(new Date().toDateString()),evs=(EV||[]).filter(e=>new Date(e.f+"T12:00")>=today).slice(0,5);
     const c=el("section",{class:"card pad an-block"});c.append(el("h3",{},t("an.dates")));
     if(!evs.length)c.append(el("p",{class:"note"},"—"));
     evs.forEach(e=>{const n=Math.floor((new Date(e.f+"T12:00")-today)/864e5),b=el("a",{class:"an-ev",href:"#dates"});b.append(el("span",{class:"an-ic"},"◷"),el("span",{},e.t[LANG]),el("small",{class:"note"},inDays(n)));c.append(b)});
@@ -147,7 +149,7 @@ function anPage(){const box=$("anLive");if(!box)return;box.innerHTML="";const re
   {const sec=el("section",{class:"an-sec"});sec.append(el("h2",{class:"an-h2"},t("an.each")));const g=el("div",{class:"an-cos"});
     mySyms().map(anSym).filter(Boolean).sort((a,b)=>(b.own-a.own)||Math.abs(b.day)-Math.abs(a.day)).forEach(a=>{
       const row=el("button",{type:"button",class:"an-co card"});const top=el("span",{class:"an-co-top"});
-      top.append(el("span",{class:"st-tile "+(a.day>=0?"up":"dn")},lab(a.s).slice(0,4)),el("b",{},nm(a.s)),el("span",{class:"chg "+(a.day>=0?"up":"dn")},pctf(a.day)));row.append(top);
+      top.append(el("span",{class:"st-tile "+(a.day>=0?"up":"dn")},lab(a.s).slice(0,5)),el("b",{},nm(a.s)),el("span",{class:"chg "+(a.day>=0?"up":"dn")},pctf(a.day)));row.append(top);
       const chips=el("span",{class:"an-chips"});const chip=(txt,cls)=>chips.append(el("span",{class:"an-chip "+(cls||"")},txt));
       if(a.w!=null)chip(t("an.f.w",{x:pctf(a.w)}),a.w>=0?"up":"dn");if(a.m!=null)chip(t("an.f.m",{x:pctf(a.m)}),a.m>=0?"up":"dn");if(a.y!=null)chip(t("an.f.y",{x:pctf(a.y)}),a.y>=0?"up":"dn");if(a.vol)chip(t(a.vol>60?"an.f.vHi":a.vol>30?"an.f.vMid":"an.f.vLo"));row.append(chips);
       const facts=[];if(a.rng!=null)facts.push(t("an.f.rng",{x:fix(a.rng*100,0)}));if(a.trend!=null)facts.push(t(a.trend>3?"an.f.tUp":a.trend<-3?"an.f.tDn":"an.f.tFlat"));if(a.news)facts.push(t("an.f.news",{n:a.news,p:a.pos,q:a.neg}));if(a.dy>=.5)facts.push(t("an.f.div",{x:fix(a.dy,1)}));
