@@ -73,7 +73,7 @@ function newsSheet(n){PyMedir.ev("noticia",n.k+" "+(n.f||""));const s=nKey(n),p=
     if(s)sh.append(youBox(s));
     // 4) Acciones
     {const r=el("div",{class:"ss-act"});if(/^https?:\/\//.test(n.u))r.append(el("a",{class:"btn pri",href:n.u,target:"_blank",rel:"noopener"},t("st.read")+" ↗"));
-      if(s){const sim=el("button",{class:"btn",type:"button"},"∫ "+t("st.sim"));sim.onclick=()=>simSheet(s,{n});r.append(sim);
+      if(s){const sim=el("button",{class:"btn",type:"button"},t("st.sim"));sim.onclick=()=>simSheet(s,{n});r.append(sim);
         const co=el("button",{class:"btn",type:"button"},t("st.company"));co.onclick=()=>{close();setTimeout(()=>location.hash="#market?"+encodeURIComponent(s),220)};r.append(co)}
       sh.append(r)}
     // 5) Plegado: título original, comprobar y relacionadas

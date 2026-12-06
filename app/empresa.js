@@ -45,7 +45,8 @@ Object.assign(TXT,{
 "more.sim":["Cuánto podrías tener en unos años","How much you could have in a few years","Quanto você poderia ter em alguns anos","Combien vous pourriez avoir dans quelques années","Wie viel Sie in ein paar Jahren haben könnten"],
 "more.steps":["Tu lista para empezar","Your getting-started list","Sua lista para começar","Votre liste pour démarrer","Ihre Start-Checkliste"],
 "more.dates":["Resultados, festivos y anuncios","Earnings, holidays and announcements","Resultados, feriados e anúncios","Résultats, jours fériés, annonces","Zahlen, Feiertage, Termine"],
-"more.analysis":["La semana, explicada en simple","The week, explained simply","A semana, explicada de forma simples","La semaine, expliquée simplement","Die Woche, einfach erklärt"],
+"more.analysis":["Lo importante de tus empresas, explicado","What matters in your companies, explained","O importante das suas empresas, explicado","L'essentiel de vos entreprises, expliqué","Das Wichtige zu deinen Unternehmen, erklärt"],
+"more.searchS":["Encuentra y sigue empresas","Find and follow companies","Encontre e siga empresas","Trouvez et suivez des entreprises","Unternehmen finden und folgen"],
 "more.learnS":["Lecciones cortas y el video de las 5 personas","Short lessons and the 5-people video","Lições curtas e o vídeo das 5 pessoas","Leçons courtes et la vidéo des 5 personnes","Kurze Lektionen und das 5-Personen-Video"],
 "more.tour":["Ver el recorrido otra vez","Replay the tour","Ver o tour de novo","Revoir la visite","Rundgang wiederholen"],
 "more.tourS":["Te muestra para qué sirve cada parte","Shows you what each part does","Mostra para que serve cada parte","Montre à quoi sert chaque partie","Zeigt, wofür jeder Teil da ist"],
@@ -72,7 +73,7 @@ const nSrc=n=>LCODE[n.l]||"";
 const nTr=n=>nSrc(n)!==LANG&&!!n.tr?.[LANG];
 /* Quita la "firma" del medio al final del titular: "… – NewsRadio 740 KTRH – KTRH Noticias locales…" */
 const cleanT=(tx,f)=>{if(!tx)return tx;const words=String(f||"").toLowerCase().split(/[.\-]/).filter(w=>w.length>=3&&!/^(www|com|net|org|news|html)$/.test(w));
-  let parts=tx.split(/\s[–—|-]\s/);while(parts.length>1){const last=parts.at(-1).toLowerCase();if(words.some(w=>last.includes(w))||last.split(/\s+/).length<=4&&parts.slice(0,-1).join(" ").split(/\s+/).length>=6)parts.pop();else break}
+  let parts=tx.split(/\s[–—|-]\s/);{const m=tx.match(/,\s*([^,]{2,30})$/);if(m&&words.some(w=>m[1].toLowerCase().includes(w)))return cleanT(tx.slice(0,m.index),f)}while(parts.length>1){const last=parts.at(-1).toLowerCase();const raw=parts.at(-1).trim().split(/\s+/);if(words.some(w=>last.includes(w))||raw.length<=4&&!/\d/.test(last)&&raw.every(x=>!/^\p{L}/u.test(x)||/^\p{Lu}/u.test(x))&&parts.slice(0,-1).join(" ").split(/\s+/).length>=6)parts.pop();else break}
   return parts.join(" – ")};
 const nT=n=>cleanT(nTr(n)?n.tr[LANG]:n.t,n.f);
 const nOk=n=>nSrc(n)===LANG||nTr(n)||(nSrc(n)==="en"&&!NEWS?.traductor);
@@ -91,7 +92,7 @@ function verifyBox(n){const q=encodeURIComponent(n.t.replace(/\s+-\s+.*$/,"").sl
   const L=[["ver.others",`https://news.google.com/search?q=${q}&hl=${hl}`,"Google News"],["ver.agency",`https://www.reuters.com/site-search/?query=${q}`,"Reuters"],["ver.agency",`https://apnews.com/search?q=${q}`,"AP"]];
   if(k&&!/USD$|^\^|=F$/.test(k))L.push(["ver.company",`https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=${encodeURIComponent(k)}&type=8-K&owner=include&count=20`,"SEC"]);
   const ul=el("div",{class:"ver-list"});L.forEach(([k2,u,src])=>{const a=el("a",{class:"ver-i",href:u,target:"_blank",rel:"noopener"});a.append(el("span",{},t(k2)),el("b",{},src+" ↗"));ul.append(a)});
-  if(k&&D.precios[k]){const w=el("a",{class:"btn big-btn sm-from-news",href:"#what?"+encodeURIComponent(k)},"∫ "+t("sm.fromNews"));w.onclick=()=>document.querySelector(".sheet-wrap .ob.x")?.click();b.prepend(w)}
+  if(k&&D.precios[k]){const w=el("a",{class:"btn big-btn sm-from-news",href:"#what?"+encodeURIComponent(k)},t("sm.fromNews"));w.onclick=()=>document.querySelector(".sheet-wrap .ob.x")?.click();b.prepend(w)}
   if(k&&D.precios[k]){const a=el("a",{class:"ver-i",href:"#market?"+encodeURIComponent(k)});a.append(el("span",{},t("ver.price")),el("b",{},lab(k)+" ›"));a.onclick=()=>document.querySelector(".sheet-wrap .ob.x")?.click();ul.append(a)}
   b.append(ul);return b}
 
@@ -135,7 +136,7 @@ function coRender(s){const p=D.precios[s],own=ownQty(s);
   // Fechas de esta empresa
   {const w=nm(s).split(" ")[0].toLowerCase(),today=new Date(new Date().toDateString()),evs=EV.filter(e=>new Date(e.f+"T12:00")>=today&&(e.t.es+" "+e.t.en).toLowerCase().includes(w)).slice(0,3);
     if(evs.length){const c=el("section",{class:"card pad co-dates"});c.append(el("h3",{},t("co.dates")));
-      evs.forEach(e=>{const n=Math.floor((new Date(e.f+"T12:00")-today)/864e5),b=el("button",{class:"ev-row",type:"button"});b.append(el("span",{class:"sym-tile"},"Δt"),el("span",{class:"stack0"}));
+      evs.forEach(e=>{const n=Math.floor((new Date(e.f+"T12:00")-today)/864e5),b=el("button",{class:"ev-row",type:"button"});b.append(el("span",{class:"sym-tile"},"◷"),el("span",{class:"stack0"}));
         b.lastChild.append(el("b",{},e.t[LANG]),el("span",{class:"note"},fD(e.f,{day:"numeric",month:"long"})+" · "+inDays(n)));b.onclick=()=>eventSheet(e,n);c.append(b)});body.append(c)}}
   // ¿Y si hubieras invertido?
   {const c=el("section",{class:"card pad co-whatif"});body.append(c);

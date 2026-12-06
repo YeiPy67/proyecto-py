@@ -1,5 +1,6 @@
 /* Proyecto Py — textos v2: identidad "no somos bróker", importar, ahorro, dividendos y Aprende. Orden: es, en, pt, fr, de */
 Object.assign(window.TXT,{
+"home.why":["Hoy, sobre todo por {s}","Today, mostly because of {s}","Hoje, principalmente por {s}","Aujourd'hui, surtout à cause de {s}","Heute vor allem wegen {s}"],
 "px.post":["Después del cierre (como en tu bróker). Cierre oficial: {c} ({x}).","After hours (like your broker). Official close: {c} ({x}).","Após o fechamento (como na sua corretora). Fechamento oficial: {c} ({x}).","Après la clôture (comme votre courtier). Clôture officielle : {c} ({x}).","Nachbörslich (wie bei deinem Broker). Offizieller Schluss: {c} ({x})."],
 "px.pre":["Antes de abrir (como en tu bróker). Cierre anterior: {c}.","Pre-market (like your broker). Previous close: {c}.","Pré-mercado (como na sua corretora). Fechamento anterior: {c}.","Avant l'ouverture (comme votre courtier). Clôture précédente : {c}.","Vorbörslich (wie bei deinem Broker). Letzter Schluss: {c}."],
 "px.extShort":["con precio fuera de horario","with after-hours prices","com preço fora do horário","avec cours hors séance","mit außerbörslichen Kursen"],
@@ -47,7 +48,7 @@ Object.assign(window.TXT,{
 "imp.where":["Dónde lo tienes","Where you hold it","Onde está","Où il est","Wo Sie es haben"],
 "imp.addRow":["Agregar fila","Add row","Adicionar linha","Ajouter une ligne","Zeile hinzufügen"],
 "imp.save":["Guardar {n}","Save {n}","Salvar {n}","Enregistrer {n}","{n} speichern"],
-"imp.saved":["Listo: {n} agregados","Done: {n} added","Pronto: {n} adicionados","C’est fait : {n} ajoutés","Fertig: {n} hinzugefügt"],
+"imp.saved":["Listo: guardado ({n})","Done: saved ({n})","Pronto: salvo ({n})","C’est fait : enregistré ({n})","Fertig: gespeichert ({n})"],
 "imp.raw":["Texto que entendimos","Text we understood","Texto que entendemos","Texte compris","Erkannter Text"],
 "imp.soon":["Todavía no hay conexión directa con brókers: la mayoría no la permite. Cuando exista, aparecerá aquí. Mientras tanto, sube pantallazos: es lo más rápido.","There’s no direct broker connection yet: most brokers don’t allow it. When it exists, it’ll show up here. Meanwhile, upload screenshots: it’s the fastest way.","Ainda não há conexão direta com corretoras: a maioria não permite. Quando existir, aparecerá aqui. Enquanto isso, envie prints: é o mais rápido.","Pas encore de connexion directe aux courtiers : la plupart ne le permettent pas. Elle apparaîtra ici. En attendant, importez des captures : c’est le plus rapide.","Noch keine direkte Broker-Verbindung: Die meisten erlauben es nicht. Sobald es geht, erscheint es hier. Bis dahin: Screenshots hochladen, das geht am schnellsten."],
 "imp.later":["Próximamente","Coming soon","Em breve","Bientôt","Demnächst"],

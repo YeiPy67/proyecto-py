@@ -85,6 +85,23 @@ def arreglar_nombres(original, traducido):
     return traducido
 
 
+CONFUSOS = [("Huang", "Huawei")]  # el traductor a veces cambia un nombre por otro parecido
+
+
+def numeros(orig, t, idioma):
+    """Arregla lo que el traductor rompe: nombres cambiados, "114. 75", "US $ 20", miles en inglés."""
+    for bueno, malo in CONFUSOS:
+        if bueno in orig and malo not in orig:
+            t = t.replace(malo, bueno)
+    t = re.sub(r"(\d)\. (\d{1,2})\b", r"\1.\2", t)
+    t = re.sub(r"US ?\$ ?(?=\d)", "US$", t)
+    t = re.sub(r"\$ (?=\d)", "$", t)
+    if idioma in ("es", "pt", "de"):  # 42,000 -> 42.000 ; 2.54 -> 2,54
+        t = re.sub(r"(?<![\d.,])(\d{1,3}(?:,\d{3})+)(?![\d,.])", lambda m: m.group(1).replace(",", "."), t)
+        t = re.sub(r"(?<![\d.,])(\d+)\.(\d{1,2})(?![\d.,])", r"\1,\2", t)
+    return t
+
+
 def guiones(t):
     """GDELT separa los guiones de palabras compuestas ("class - action"): se vuelven a unir
     cuando al menos un lado está en minúscula (si no, suele ser un guion de verdad entre frases)."""
@@ -239,6 +256,7 @@ def main():
     for orig, trs in hechas.items():  # repasa también las traducciones guardadas
         for a in trs:
             trs[a] = re.sub(r"([.!?]\s+)([a-zà-ÿ])", lambda m: m.group(1) + m.group(2).upper(), arreglar_nombres(orig, trs[a]))
+            trs[a] = numeros(orig, trs[a], a)
     vivos = {n["t"] for n in todas} | {n["x"] for n in todas if n.get("x")}
     for n in todas:
         if n["t"] in hechas:

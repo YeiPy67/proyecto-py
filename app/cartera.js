@@ -22,7 +22,7 @@ function homePie(){if(!store.get("homePie",true)||!hasAny())return null;const {e
 const accts=()=>[...new Set([...holdings.map(h=>h.acct),...cash.map(c=>c.acct||c.name)].filter(Boolean))];
 const toCashCur=(usd,c)=>c.cur&&c.cur!=="USD"&&D.fx?.[c.cur]?usd*D.fx[c.cur].precio:usd;
 function cashOf(acct){return cash.find(c=>(c.acct||c.name)===acct)}
-function holdSheet(s,mode){const p=D.precios[s],fx=fxNow(),today=new Date(END).toISOString().slice(0,10);
+function holdSheet(s,mode){const p=D.precios[s],fx=fxNow(),today=todayISO();
   sheet((sh,close)=>{sh.classList.add("hold-sheet");
     const tabs=el("div",{class:"seg"}),body=el("div",{class:"stack"});
     const M=[["buy","hold.buy"],["sell","hold.sell"],["edit","hold.edit"]];
@@ -42,7 +42,8 @@ function holdSheet(s,mode){const p=D.precios[s],fx=fxNow(),today=new Date(END).t
       const num=v=>PyParse?.num?PyParse.num(v):+String(v).replace(/[^\d.,-]/g,"").replace(",",".");
       const calc=()=>{const a=num(amt.value),pr=num(px.value)||p.precio*fx;if(!(a>0)){info.textContent="";return null}const q=a/pr;info.textContent=t("hold.equals",{q:q.toLocaleString(loc(),{maximumFractionDigits:6}),s:lab(s)});return{a,pr,q}};
       amt.oninput=px.oninput=calc;
-      go.onclick=()=>{const r=calc();if(!r){amt.focus();return}const acct=ac.value==="__new"?"":ac.value,usdAmt=r.a/fx,pxUSD=r.pr/fx;
+      go.onclick=()=>{const r=calc();if(!r){amt.focus();return}
+        if(m==="sell"&&r.q>ownQty(s)*1.005){info.textContent=t("hold.tooMuch",{q:ownQty(s).toLocaleString(loc(),{maximumFractionDigits:6}),v:money(ownQty(s)*p.precio*fx)});info.classList.add("err");amt.focus();return}const acct=ac.value==="__new"?"":ac.value,usdAmt=r.a/fx,pxUSD=r.pr/fx;
         if(m==="buy"){holdings.push({id:Math.random().toString(36).slice(2,9),s,q:r.q,px:pxUSD,d:today,acct,fx:fxAt(today)});
           if(useCash.checked&&!lc.hidden){const c=cashOf(acct);c.amt=Math.max(0,c.amt-toCashCur(usdAmt,c))}}
         else{let left=Math.min(r.q,ownQty(s));const lots=holdings.filter(h=>h.s===s).sort((a,b)=>(a.acct===acct?-1:1)-(b.acct===acct?-1:1)||(a.d||"").localeCompare(b.d||""));
@@ -51,11 +52,12 @@ function holdSheet(s,mode){const p=D.precios[s],fx=fxNow(),today=new Date(END).t
         saveHoldings();PyMedir.ev(m==="buy"?"compra":"venta",s);close();toast(t(m==="buy"?"hold.savedBuy":"hold.savedSell"));route()};
       const g=el("div",{class:"sm-fields"});g.append(f1,f2);body.append(g);if(m==="sell")body.append(all);body.append(f3,lc,info,go,el("p",{class:"note"},t("hold.note")))};
     const drawEdit=()=>{const lots=holdings.filter(h=>h.s===s);if(!lots.length){body.append(el("p",{class:"note"},t("hold.none")));return}
-      lots.forEach(h=>{const r=el("div",{class:"hold-lot"}),q=el("input",{type:"text",inputmode:"decimal",value:String(h.q)}),pr=el("input",{type:"text",inputmode:"decimal",value:h.px?String(Math.round(h.px*100)/100):"",placeholder:t("port.noCost")}),
+      lots.forEach(h=>{const r=el("div",{class:"hold-lot"}),q=el("input",{type:"text",inputmode:"decimal",value:h.q.toLocaleString(loc(),{maximumFractionDigits:8,useGrouping:false})}),pr=el("input",{type:"text",inputmode:"decimal",value:h.px?(Math.round(h.px*100)/100).toLocaleString(loc(),{useGrouping:false}):"",placeholder:t("port.noCost")}),
         ac=el("input",{type:"text",value:h.acct||"",placeholder:t("hold.acct")}),del=el("button",{type:"button",class:"btn sm danger"},t("mkt.del"));
         const lab2=(k,i)=>{const l=el("label",{class:"field"});l.append(el("span",{},k),i);return l};
-        r.append(el("span",{class:"note"},(h.d||"")),lab2(t("co.qty"),q),lab2(t("hold.pxUSD"),pr),lab2(t("hold.acct"),ac),del);
-        const upd=()=>{const nq=+q.value.replace(",","."),np=+pr.value.replace(",",".");if(nq>0)h.q=nq;h.px=np>0?np:null;h.acct=ac.value.trim();saveHoldings()};q.onchange=pr.onchange=ac.onchange=()=>{upd();toast(t("t.saved"))};
+        r.append(el("span",{class:"note"},h.d?new Date(h.d+"T12:00").toLocaleDateString(loc(),{day:"numeric",month:"short",year:"numeric"}):""),lab2(t("co.qty"),q),lab2(t("hold.pxUSD"),pr),lab2(t("hold.acct"),ac),del);
+        const N=v=>PyParse.num(v);
+        const upd=()=>{const nq=N(q.value),np=pr.value.trim()?N(pr.value):0;if(!(nq>0)||np==null||np<0||Number.isNaN(np)){toast(t("hold.badNum"));q.value=h.q.toLocaleString(loc(),{maximumFractionDigits:8,useGrouping:false});return}h.q=nq;h.px=np>0?np:null;h.acct=ac.value.trim();saveHoldings();toast(t("t.saved"))};q.onchange=pr.onchange=ac.onchange=upd;
         del.onclick=()=>{if(!confirm(t("hold.delQ")))return;holdings=holdings.filter(o=>o.id!==h.id);saveHoldings();body.innerHTML="";drawEdit();route()};body.append(r)});
       const ok=el("button",{class:"btn pri",type:"button"},t("hold.done"));ok.onclick=()=>{close();route()};body.append(ok)};
     draw(mode||"buy")})}
@@ -79,6 +81,8 @@ Object.assign(TXT,{
 "hold.fromCash":["Descontarlo de mi efectivo en esa app","Take it from my cash in that app","Descontar do meu saldo nesse app","Le déduire de mes liquidités dans cette app","Von meinem Guthaben in der App abziehen"],
 "hold.toCash":["Sumarlo a mi efectivo en esa app","Add it to my cash in that app","Somar ao meu saldo nesse app","L'ajouter à mes liquidités dans cette app","Zu meinem Guthaben in der App hinzufügen"],
 "hold.all":["Vendí todo","I sold everything","Vendi tudo","Tout vendu","Alles verkauft"],
+"hold.tooMuch":["Solo tienes {q} unidades (unos {v}). Escribe un monto menor o toca «Vendí todo».","You only have {q} units (about {v}). Enter a smaller amount or tap “I sold everything”.","Você só tem {q} unidades (cerca de {v}). Digite um valor menor ou toque em «Vendi tudo».","Vous n'avez que {q} unités (environ {v}). Saisissez un montant plus petit ou touchez « Tout vendu ».","Du hast nur {q} Einheiten (etwa {v}). Gib einen kleineren Betrag ein oder tippe auf „Alles verkauft“."],
+"hold.badNum":["Ese número no se entiende; no se guardó. Ejemplo: 0,5","That number isn't valid; nothing was saved. Example: 0.5","Esse número não é válido; nada foi salvo. Exemplo: 0,5","Ce nombre n'est pas valide ; rien n'a été enregistré. Exemple : 0,5","Diese Zahl ist ungültig; nichts gespeichert. Beispiel: 0,5"],
 "hold.equals":["Son unas {q} unidades de {s}.","That's about {q} units of {s}.","São cerca de {q} unidades de {s}.","Environ {q} unités de {s}.","Etwa {q} Anteile von {s}."],
 "hold.saveBuy":["Guardar compra","Save purchase","Salvar compra","Enregistrer l'achat","Kauf speichern"],
 "hold.saveSell":["Guardar venta","Save sale","Salvar venda","Enregistrer la vente","Verkauf speichern"],

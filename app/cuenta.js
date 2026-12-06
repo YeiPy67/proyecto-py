@@ -28,11 +28,7 @@ const PyCuenta=(()=>{
   function draw(){const c=$("acctCard");if(!c)return;c.innerHTML="";
     const hd=el("div",{class:"sh"});hd.append(el("span",{class:"lbl"},t("set.account")));if(!ready)hd.append(el("span",{class:"pill-soon"},t("set.soon")));c.append(hd);
     c.append(el("p",{class:"small muted"},t("acc.why")));
-    // Perfil (funciona con o sin cuenta)
-    const prof=store.get("profile",{name:"",avatar:"∑"}),row=el("div",{class:"row"}),nameIn=el("input",{type:"text",placeholder:t("acc.name"),"aria-label":t("acc.name"),maxlength:"30",style:"flex:1;min-width:140px"});nameIn.value=prof.name||"";
-    nameIn.onchange=()=>{prof.name=nameIn.value.trim();store.set("profile",prof);changed()};
-    const av=el("div",{class:"avatars"});AVATARS.forEach(a=>{const b=el("button",{type:"button",class:"sym-tile"+(a===prof.avatar?" on":""),"aria-pressed":String(a===prof.avatar)},a);b.onclick=()=>{prof.avatar=a;store.set("profile",prof);changed();draw()};av.append(b)});
-    row.append(nameIn);c.append(row,av);
+    const prof=store.get("profile",{});
     {const mk=store.get("mkt",null),l=el("label",{class:"pv-row"}),i=el("input",{type:"checkbox"});i.checked=!!mk?.on;
       i.onchange=()=>{store.set("mkt",{on:i.checked,fecha:new Date().toISOString()});perfil();PyMedir.ev("correos",i.checked?"si":"no")};
       const tx=el("span",{});tx.append(el("b",{},t("acc.mkt")),el("small",{class:"muted"},t("acc.mktS")));l.append(i,tx);c.append(l)}
@@ -43,7 +39,7 @@ const PyCuenta=(()=>{
       const g=gBtn("btn pri g-btn");
       const f=el("div",{class:"stack"}),au=el("p",{class:"note"});au.append(t("acc.auth1")+" ",el("a",{href:"legal.html#terminos"},t("pv.terms"))," "+t("acc.auth2")+" ",el("a",{href:"legal.html#privacidad"},t("pv.policy")),".");
       if(CFG.googleLogin){send.className="btn";f.append(g,el("div",{class:"note center"},t("acc.or")))}f.append(em,send,au);f.append(msg);c.append(f);return}
-    const who=el("div",{class:"row"});who.append(el("span",{class:"sym-tile"},prof.avatar||"∑"),el("span",{class:"small"},t("acc.signedAs",{e:user.email||""})));
+    const who=el("div",{class:"row"});who.append(el("span",{class:"small"},t("acc.signedAs",{e:user.email||""})));
     const st=el("p",{class:"note"},lastSync?t("acc.synced",{t:new Date(lastSync).toLocaleString(loc(),{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"})}):"");
     const r2=el("div",{class:"row"}),sy=el("button",{class:"btn",type:"button"},"⟳ "+t("acc.sync")),out=el("button",{class:"btn danger",type:"button"},t("acc.out"));
     sy.onclick=push;out.onclick=async()=>{await sb.auth.signOut();user=null;draw()};r2.append(sy,out);c.append(who,st,r2)}
@@ -57,8 +53,8 @@ const PyCuenta=(()=>{
     send.onclick=async()=>{if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em.value.trim())){msg.textContent=t("acc.badMail");em.focus();return}send.disabled=true;store.set("mkt",{on:mi.checked,fecha:new Date().toISOString()});
       const {error}=await sb.auth.signInWithOtp({email:em.value.trim(),options:{emailRedirectTo:location.origin+location.pathname}});msg.textContent=error?t("acc.err",{m:error.message}):t("acc.sent");send.disabled=false};
     const au=el("p",{class:"note"});au.append(t("acc.auth1")+" ",el("a",{href:"legal.html#terminos"},t("pv.terms"))," "+t("acc.auth2")+" ",el("a",{href:"legal.html#privacidad"},t("pv.policy")),".");
-    if(CFG.googleLogin){send.className="btn";b.append(gBtn("btn pri g-btn"),el("div",{class:"note center"},t("acc.orMail")))}b.append(em,send);
-    b.append(mk,msg,au);o.append(b);document.body.append(o)}
+    if(CFG.googleLogin){send.className="btn";b.append(gBtn("btn pri g-btn"),el("div",{class:"note center"},t("acc.orMail")))}b.append(em,send,msg);
+    b.append(mk,au);o.append(b);document.body.append(o)}
   return{init,draw,changed,muro,ready:()=>ready,user:()=>user};
 })();
 window.PyCuenta=PyCuenta; /* visible como window.PyCuenta para los demás módulos */

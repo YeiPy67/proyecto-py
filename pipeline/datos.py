@@ -63,8 +63,29 @@ def es_basura(titulo):
     return bool(BASURA.search(titulo or ""))
 
 
+def limpiar_titulo(t, fuente):
+    """Quita la firma del medio al final ("… | NewsRadio 740 KTRH", "…, ETTelecom")."""
+    palabras = [w for w in re.split(r"[.\-]", (fuente or "").lower())
+                if len(w) >= 3 and w not in ("www", "com", "net", "org", "news", "html", "co", "uk")]
+    partes = re.split(r"\s[–—|-]\s|\s\|\s", t or "")
+    while len(partes) > 1:
+        ult = partes[-1].lower()
+        if any(w in ult for w in palabras) or (len(ult.split()) <= 4 and not re.search(r"\d", ult)
+                                              and all(x[:1].isupper() for x in partes[-1].split() if x[:1].isalpha())):
+            partes.pop()
+        else:
+            break
+    t = " – ".join(partes)
+    m = re.search(r",\s*([^,]{2,30})$", t)
+    if m and any(w in m.group(1).lower() for w in palabras):
+        t = t[:m.start()]
+    return t.strip()
+
+
 def filtrar(clave, lista):
     patron = FILTRO.get(clave)
+    for n in lista:
+        n["t"] = limpiar_titulo(n.get("t", ""), n.get("f", ""))
     return [n for n in lista if not es_basura(n["t"]) and (not patron or re.search(patron, n["t"], re.I))][:15]
 
 

@@ -122,7 +122,7 @@ function rWhat(soft){const st=SM||(SM=Object.assign({s:null,h:12,amt:null,c:null
   // 4) Noticias que podrían moverla: cada una es una isla y "Simular" abre su propia ventana
   {const c=el("section",{class:"card pad sm-news"});c.append(el("h3",{},t("sm.news")),el("p",{class:"note sm-newsS"},t("sm.newsS")));
     const ns=newsOf(s).slice(0,4);if(!ns.length)c.append(el("p",{class:"note"},t("sm.noNews")));
-    const g=el("div",{class:"sm-nlist"});ns.forEach(n=>{const w=el("div",{class:"sm-n2"}),b=el("button",{type:"button",class:"btn sm"},"∫ "+t("sx.title"));b.onclick=()=>simSheet(s,{n});w.append(storyCard(n,false),b);g.append(w)});
+    const g=el("div",{class:"sm-nlist"});ns.forEach(n=>{const w=el("div",{class:"sm-n2"}),b=el("button",{type:"button",class:"btn sm"},t("sx.title"));b.onclick=()=>simSheet(s,{n});w.append(storyCard(n,false),b);g.append(w)});
     c.append(g);R.append(c)}
   box.append(el("p",{class:"sm-disc"},"⚠ "+t("sm.disc")));
   if(!HIST&&st.h>=12)loadHist().then(x=>x&&VIEW==="what"&&rWhat(true));
@@ -146,7 +146,7 @@ function simSheet(s,o){o=o||{};const p=D.precios[s];if(!p)return;PyMedir.ev("sim
   const st={dir:o.move!=null?(o.move<0?-1:1):tn?tn:(p.cambio<0?-1:1),sc:o.move!=null?"custom":"week",x:o.move!=null?o.move:null,amt:own?Math.round(own*100)/100:nice(100*fx),act:"keep",extra:nice(50*fx)};
   sheet((sh,close)=>{sh.classList.add("sim-sheet");
     const hd=el("div",{class:"ss-hd"});hd.append(el("span",{class:"st-tile "+(p.cambio>=0?"up":"dn")},lab(s).slice(0,4)));
-    const who=el("div",{class:"stack0"});who.append(el("span",{class:"lbl"},"∫ "+t(o.n?"sx.title":"sx.title2")),el("b",{},nm(s)));hd.append(who,el("span",{class:"ss-chg "+(p.cambio>=0?"up":"dn")},(p.cambio>=0?"▲ ":"▼ ")+fix(Math.abs(p.cambio),1)+" %"));sh.append(hd);
+    const who=el("div",{class:"stack0"});who.append(el("span",{class:"lbl"},t(o.n?"sx.title":"sx.title2")),el("b",{},nm(s)));hd.append(who,el("span",{class:"ss-chg "+(p.cambio>=0?"up":"dn")},(p.cambio>=0?"▲ ":"▼ ")+fix(Math.abs(p.cambio),1)+" %"));sh.append(hd);
     if(o.n){const q=el("div",{class:"sx-news"});q.append(el("i",{class:"st-dot "+toneTxt(tn)}),el("span",{},nT(o.n)));sh.append(q)}
     // 1) ¿Sube o baja?
     const dirSeg=el("div",{class:"seg sx-dir"});[[1,"▲ "+t("sx.up")],[-1,"▼ "+t("sx.dn")]].forEach(([d,l])=>{const b=el("button",{type:"button","aria-pressed":String(st.dir===d)},l);
@@ -182,12 +182,12 @@ function simSheet(s,o){o=o||{};const p=D.precios[s];if(!p)return;PyMedir.ev("sim
       big.append(el("span",{class:"note"},t("sx.from",{a:money(inv),b:money(after)})));out.append(big);
       // barras antes / después
       const mx=Math.max(inv,after,1),bars=el("div",{class:"sx-bars"});[[t("sx.before"),inv,""],[t("sx.after"),after,diff>=0?"up":"dn"]].forEach(([l,v,c])=>{const r=el("div",{class:"sx-bar"});
-        const tr=el("span",{class:"sx-tr"}),fl=el("i",{class:c});fl.style.width=Math.max(2,v/mx*100)+"%";tr.append(fl);r.append(el("span",{class:"note"},l),tr,el("b",{},short(v)));bars.append(r)});out.append(bars);
+        const tr=el("span",{class:"sx-tr"}),fl=el("i",{class:c});fl.style.width=Math.max(2,v/mx*100)+"%";tr.append(fl);r.append(el("span",{class:"note"},l),tr,el("b",{},money(v)));bars.append(r)});out.append(bars);
       const facts=el("ul",{class:"sx-facts"}),fact=(txt,cls)=>facts.append(el("li",{class:cls||""},txt));
       if(st.act!=="keep")fact(t("sx.ifKeep",{v:sgn(keepD,money)}));
       if(tot){const before=tot+(st.act==="buy"?st.extra:0);fact(t("sx.port",{a:money(before),b:money(before+diff),x:sgn(before?diff/before*100:0,v=>fix(v,1)+" %")}))}
       const h=SX_H[st.sc],ws=M.w[h];if(ws&&ws.length>20){const n=ws.filter(r=>x>=0?r>=x:r<=x).length,pc=n/ws.length*100;
-        fact(pc<1?t("sx.rare",{u:t("sx.uu"+h)}):t("sx.freq",{n:fix(pc,pc<10?1:0),u:t("sx.u"+h)}))}
+        fact(pc<1?t("sx.rare",{u:t("sx.uu"+h)}):t("sx.freq",{n:fix(pc,pc<10&&Math.abs(pc-Math.round(pc))>=.05?1:0),u:t("sx.u"+h)}))}
       if(MV&&st.sc!=="custom"){const vx=MV[st.sc][st.dir>0?1:0];fact(t("sx.voo",{v:sgn(st.amt*vx,money),x:sgn(vx*100,v=>fix(v,1)+" %")}),"muted")}
       out.append(facts)}
     draw()})}

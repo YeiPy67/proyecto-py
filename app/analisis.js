@@ -37,7 +37,9 @@ function anInsights(){const out=[],syms=mySyms(),A=syms.map(anSym).filter(Boolea
   // cartera: concentración y día
   if(holdings.length&&tt.investUSD>0){const by={};holdings.forEach(h=>{const p=D.precios[h.s];if(p)by[h.s]=(by[h.s]||0)+h.q*p.precio});
     const top=Object.entries(by).sort((a,b)=>b[1]-a[1])[0],sh=top[1]/(tt.totalUSD||tt.investUSD)*100;
-    if(sh>=50)out.push({w:60+sh/5,ic:"∑",k:"an.conc",v:{s:lab(top[0]),x:fix(sh,0)},go:"#what?"+top[0],s:top[0]});
+    if(sh>=50)out.push({w:60+sh/5,ic:"%",k:"an.conc",v:{s:lab(top[0]),x:fix(sh,0)},go:"#what?"+top[0],s:top[0]});
+    {const te=Object.entries(by).filter(([s])=>["tech","ai"].includes(INFO[s]?.[1])),ts=te.reduce((a,x)=>a+x[1],0)/(tt.totalUSD||1)*100;
+      if(te.length>=2&&ts>=60)out.push({w:50+ts/5,ic:"%",k:"an.tech",v:{x:fix(ts,0)},go:"#portfolio"})}
     const cr=Object.entries(by).filter(([s])=>/-USD$/.test(s)).reduce((a,x)=>a+x[1],0)/(tt.totalUSD||1)*100;
     if(cr>=25)out.push({w:45,ic:"₿",k:"an.crypto",v:{x:fix(cr,0)}});
     if(tt.cashUSD>0&&tt.cashUSD/tt.totalUSD>.4)out.push({w:40,ic:"0",k:"an.cash",v:{x:fix(tt.cashUSD/tt.totalUSD*100,0)}})}
@@ -46,8 +48,8 @@ function anInsights(){const out=[],syms=mySyms(),A=syms.map(anSym).filter(Boolea
     if(a.w!=null&&Math.abs(a.w)>=7)out.push({w:38+Math.abs(a.w)+base,ic:a.w>0?"▲":"▼",cls:a.w>0?"up":"dn",k:a.w>0?"an.wUp":"an.wDn",v:{s:L,x:fix(Math.abs(a.w),1)},go:"#market?"+a.s,s:a.s,mv:a.w/100,wk:1});
     if(a.rng!=null&&a.rng>=.95)out.push({w:36+base,ic:"⌃",k:"an.high",v:{s:L},go:"#market?"+a.s,s:a.s});
     if(a.rng!=null&&a.rng<=.05)out.push({w:36+base,ic:"⌄",k:"an.low",v:{s:L},go:"#market?"+a.s,s:a.s});
-    if(a.ev&&a.evIn<=14)out.push({w:52-a.evIn+base+(a.ev.imp?6:0),ic:"Δt",k:"an.ev",v:{s:L,e:a.ev.t[LANG],d:inDays(a.evIn)},go:"#dates",s:a.s});
-    if(a.news>=3&&(a.pos>=2*a.neg+2||a.neg>=2*a.pos+2))out.push({w:30+a.news+base,ic:"≈",cls:a.pos>a.neg?"up":"dn",k:a.pos>a.neg?"an.nPos":"an.nNeg",v:{s:L,n:a.news},go:"#news?"+a.s,s:a.s})});
+    if(a.ev&&a.evIn<=14)out.push({w:52-a.evIn+base+(a.ev.imp?6:0),ic:"◷",k:"an.ev",v:{s:L,e:a.ev.t[LANG],d:inDays(a.evIn)},go:"#dates",s:a.s});
+    if(a.news>=3&&(a.pos>=2*a.neg+2||a.neg>=2*a.pos+2))out.push({w:30+a.news+base,ic:"•",cls:a.pos>a.neg?"up":"dn",k:a.pos>a.neg?"an.nPos":"an.nNeg",v:{s:L,n:a.news},go:"#news?"+a.s,s:a.s})});
   out.sort((a,b)=>b.w-a.w);const seen=new Set();return out.filter(i=>!i.s||(seen.has(i.s)?false:(seen.add(i.s),true)))}
 
 /* Ideas para probar según el plan (nunca "compra/vende"). */
@@ -73,7 +75,7 @@ const goTo=h=>{document.querySelector(".sheet-wrap .sheet-x, .sheet-wrap [data-c
 
 /* Tarjeta del Inicio */
 function homeAnalysis(){if(!mySyms().length)return null;const ins=anInsights();const c=el("section",{class:"card an-home",id:"homeAn"});
-  const hd=el("div",{class:"an-h"});hd.append(el("span",{class:"lbl"},"∂ "+t("an.title")),el("span",{class:"pill-auto"},t("an.auto")));c.append(hd);
+  const hd=el("div",{class:"an-h"});hd.append(el("span",{class:"lbl"},t("an.title")),el("span",{class:"pill-auto"},t("an.auto")));c.append(hd);
   const top=ins[0];{const ld=el(top?"button":"p",{class:"an-lead"+(top?.cls?" "+top.cls:""),...(top?{type:"button"}:{})},top?t(top.k,top.v)+" ›":t("an.calm"));if(top)ld.onclick=()=>insightSheet(top);c.append(ld)}
   const ul=el("ul",{class:"an-list"});ins.slice(1,2).forEach(i=>{const li=el("li",{});const b=el("button",{type:"button"});b.append(el("span",{class:"an-ic "+(i.cls||"")},i.ic),el("span",{},t(i.k,i.v)));
     b.onclick=()=>insightSheet(i);li.append(b);ul.append(li)});if(ul.children.length)c.append(ul);
@@ -94,7 +96,7 @@ function insightSheet(i){if(!i.s||!D.precios[i.s]){if(i.go)location.hash=i.go;re
   const s=i.s,p=D.precios[s],a=anSym(s);PyMedir.ev("insight",i.k);
   sheet((sh,close)=>{sh.classList.add("story-sheet","ins-sheet");
     const hd=el("div",{class:"ss-hd"});hd.append(el("span",{class:"st-tile "+(p.cambio>=0?"up":"dn")},lab(s).slice(0,4)));
-    const who=el("div",{class:"stack0"});who.append(el("b",{},nm(s)),el("span",{class:"note"},"∂ "+t("an.title")));hd.append(who,el("span",{class:"ss-chg "+(p.cambio>=0?"up":"dn")},(p.cambio>=0?"▲ ":"▼ ")+fix(Math.abs(p.cambio),1)+" %"));
+    const who=el("div",{class:"stack0"});who.append(el("b",{},nm(s)),el("span",{class:"note"},t("an.title")));hd.append(who,el("span",{class:"ss-chg "+(p.cambio>=0?"up":"dn")},(p.cambio>=0?"▲ ":"▼ ")+fix(Math.abs(p.cambio),1)+" %"));
     sh.append(hd,el("h2",{class:"ss-h"},t(i.k,i.v)));
     const ch=el("div",{class:"an-chips"}),chip=(x,cls)=>ch.append(el("span",{class:"an-chip "+(cls||"")},x));
     chip(t("in.d",{x:pctf(a.day)}),a.day>=0?"up":"dn");if(a.w!=null)chip(t("an.f.w",{x:pctf(a.w)}),a.w>=0?"up":"dn");if(a.m!=null)chip(t("an.f.m",{x:pctf(a.m)}),a.m>=0?"up":"dn");if(a.y!=null)chip(t("an.f.y",{x:pctf(a.y)}),a.y>=0?"up":"dn");sh.append(ch);
@@ -107,10 +109,10 @@ function insightSheet(i){if(!i.s||!D.precios[i.s]){if(i.go)location.hash=i.go;re
         c.append(el("p",{},t(pos>=neg+2?"in.nPos":neg>=pos+2?"in.nNeg":"in.nMix",{n:ns.length,p:pos,q:neg,s:nm(s)})));
         const g=el("div",{class:"ins-news"});ns.slice(0,3).forEach(n=>g.append(storyCard(n,false)));c.append(g)}
       else c.append(el("p",{},t("in.noNews",{s:nm(s)})));
-      if(a.ev)c.append(el("p",{class:"note"},"Δt "+t("an.f.ev",{e:a.ev.t[LANG],d:inDays(a.evIn)})));
+      if(a.ev)c.append(el("p",{class:"note"},t("an.f.ev",{e:a.ev.t[LANG],d:inDays(a.evIn)})));
       c.append(el("small",{class:"note"},t("st.maybe")));sh.append(c)}
     sh.append(youBox(s));
-    {const r=el("div",{class:"ss-act"}),sim=el("button",{class:"btn pri",type:"button"},"∫ "+t("in.sim"));sim.onclick=()=>simSheet(s,{move:i.mv!=null?i.mv:null});
+    {const r=el("div",{class:"ss-act"}),sim=el("button",{class:"btn pri",type:"button"},t("in.sim"));sim.onclick=()=>simSheet(s,{move:i.mv!=null?i.mv:null});
       const co=el("button",{class:"btn",type:"button"},t("st.company"));co.onclick=()=>{close();setTimeout(()=>location.hash="#market?"+encodeURIComponent(s),220)};r.append(sim,co);sh.append(r)}
     sh.append(el("p",{class:"sm-disc"},t("st.disc")))})}
 
@@ -139,7 +141,7 @@ function anPage(){const box=$("anLive");if(!box)return;box.innerHTML="";const re
   {const row=el("div",{class:"an-2col"}),today=new Date(new Date().toDateString()),evs=(EV||[]).filter(e=>new Date(e.f+"T12:00")>=today).slice(0,4);
     const c=el("section",{class:"card pad an-block"});c.append(el("h3",{},t("an.dates")));
     if(!evs.length)c.append(el("p",{class:"note"},"—"));
-    evs.forEach(e=>{const n=Math.floor((new Date(e.f+"T12:00")-today)/864e5),b=el("a",{class:"an-ev",href:"#dates"});b.append(el("span",{class:"an-ic"},"Δt"),el("span",{},e.t[LANG]),el("small",{class:"note"},inDays(n)));c.append(b)});
+    evs.forEach(e=>{const n=Math.floor((new Date(e.f+"T12:00")-today)/864e5),b=el("a",{class:"an-ev",href:"#dates"});b.append(el("span",{class:"an-ic"},"◷"),el("span",{},e.t[LANG]),el("small",{class:"note"},inDays(n)));c.append(b)});
     row.append(c,anPlanBlock(redo));box.append(row)}
   // 4) Empresa por empresa
   {const sec=el("section",{class:"an-sec"});sec.append(el("h2",{class:"an-h2"},t("an.each")));const g=el("div",{class:"an-cos"});
@@ -158,7 +160,7 @@ Object.assign(TXT,{
 "in.why":["¿Por qué pudo pasar?","Why might it have happened?","Por que pode ter acontecido?","Pourquoi ?","Warum könnte das passiert sein?"],
 "in.pD":["hoy","today","hoje","aujourd'hui","heute"],"in.pW":["esta semana","this week","esta semana","cette semaine","diese Woche"],
 "in.mkt":["Todo el mercado se movió parecido {p} (S&P 500: {m}). No es solo {s}: es el ánimo general.","The whole market moved similarly {p} (S&P 500: {m}). It's not just {s}: it's the general mood.","Todo o mercado se moveu parecido {p} (S&P 500: {m}). Não é só {s}: é o clima geral.","Tout le marché a bougé pareil {p} (S&P 500 : {m}). Ce n'est pas que {s}.","Der ganze Markt bewegte sich {p} ähnlich (S&P 500: {m}). Nicht nur {s}: die allgemeine Stimmung."],
-"in.own":["El mercado en general hizo {m} {p}. El movimiento es sobre todo de {s}: algo propio de la empresa.","The overall market did {m} {p}. The move is mostly {s}'s own.","O mercado em geral fez {m} {p}. O movimento é sobretudo de {s}.","Le marché a fait {m} {p}. Le mouvement est surtout propre à {s}.","Der Gesamtmarkt machte {m} {p}. Die Bewegung kommt vor allem von {s} selbst."],
+"in.own":["El mercado en general hizo {m} {p}. El movimiento es sobre todo de {s}: algo propio de la empresa.","The overall market did {m} {p}. The move is mostly {s}'s own.","O mercado em geral fez {m} {p}. O movimento é sobretudo de {s}.","Le marché a fait {m} {p}. Le mouvement est surtout propre à {s}.","Der Gesamtmarkt: {m} {p}. Die Bewegung kommt vor allem von {s} selbst."],
 "in.nPos":["De {s} hay {n} noticias de estos días. Buenas: {p}; malas: {q}. Pesan más las buenas.","{n} recent news items on {s}. Good: {p}; bad: {q}. The good ones weigh more.","Há {n} notícias de {s}. Boas: {p}; ruins: {q}. Pesam mais as boas.","{n} actualités sur {s} : bonnes {p}, mauvaises {q}. Les bonnes dominent.","{n} aktuelle News zu {s}. Gut: {p}; schlecht: {q}. Die guten überwiegen."],
 "in.nNeg":["De {s} hay {n} noticias de estos días. Buenas: {p}; malas: {q}. Pesan más las malas.","{n} recent news items on {s}. Good: {p}; bad: {q}. The bad ones weigh more.","Há {n} notícias de {s}. Boas: {p}; ruins: {q}. Pesam mais as ruins.","{n} actualités sur {s} : bonnes {p}, mauvaises {q}. Les mauvaises dominent.","{n} aktuelle News zu {s}. Gut: {p}; schlecht: {q}. Die schlechten überwiegen."],
 "in.nMix":["De {s} hay {n} noticias de estos días, sin un tono claro. Tócalas para ver de qué tratan.","{n} recent news items on {s}, with no clear tone. Tap them to see what they're about.","Há {n} notícias de {s}, sem tom claro. Toque para ver.","{n} actualités sur {s}, sans ton net. Touchez pour lire.","{n} aktuelle News zu {s}, ohne klare Richtung. Antippen zum Lesen."],
@@ -179,20 +181,21 @@ Object.assign(TXT,{
 "an.planT":["Tu plan","Your plan","Seu plano","Votre plan","Dein Plan"],
 "an.planQ":["¿Vas a seguir metiendo dinero?","Will you keep adding money?","Vai continuar colocando dinheiro?","Allez-vous continuer à investir ?","Willst du weiter Geld einzahlen?"],
 "an.planHint":["Elige tu plan y te mostramos ideas para probar.","Pick your plan and we'll show ideas to try.","Escolha seu plano e mostramos ideias para testar.","Choisissez votre plan pour voir des idées à tester.","Wähle deinen Plan und sieh Ideen zum Ausprobieren."],
-"an.plan.more":["Sí, cada tanto","Yes, from time to time","Sim, de vez em quando","Oui, régulièrement","Ja, regelmäßig"],
+"an.plan.more":["Sí, cada tanto","Yes, from time to time","Sim, de vez em quando","Oui, de temps en temps","Ja, ab und zu"],
 "an.plan.hold":["No, solo seguir lo que tengo","No, just follow what I have","Não, só acompanhar","Non, juste suivre","Nein, nur verfolgen"],
 "an.plan.unsure":["Aún no sé","Not sure yet","Ainda não sei","Je ne sais pas encore","Weiß ich noch nicht"],
 "an.try":["Podrías probar","You could try","Você pode testar","Vous pourriez tester","Probier mal"],
 "an.each":["Empresa por empresa","Company by company","Empresa por empresa","Entreprise par entreprise","Unternehmen für Unternehmen"],
 "an.week":["El mercado esta semana","The market this week","O mercado nesta semana","Le marché cette semaine","Der Markt diese Woche"],
 "an.readWeek":["Leer el análisis de la semana","Read this week's analysis","Ler a análise da semana","Lire l'analyse de la semaine","Wochenanalyse lesen"],
-"an.conc":["{s} es el {x} % de tu dinero: lo que le pase a esa empresa mueve casi todo.","{s} is {x}% of your money: whatever happens to it moves almost everything.","{s} é {x}% do seu dinheiro: o que acontecer com ela move quase tudo.","{s} représente {x} % de votre argent : ce qui lui arrive fait bouger presque tout.","{s} macht {x} % deines Geldes aus: Was dort passiert, bewegt fast alles."],
-"an.crypto":["El {x} % de lo tuyo está en cripto, que suele moverse mucho más que las acciones.","{x}% of your money is in crypto, which usually moves much more than stocks.","{x}% do seu dinheiro está em cripto, que costuma oscilar muito mais.","{x} % de votre argent est en crypto, bien plus volatile que les actions.","{x} % deines Geldes liegt in Krypto, das meist viel stärker schwankt."],
-"an.cash":["El {x} % de lo tuyo está en efectivo, sin invertir.","{x}% of your money is cash, not invested.","{x}% do seu dinheiro está em caixa, sem investir.","{x} % de votre argent est en liquidités, non investi.","{x} % deines Geldes ist nicht investiert."],
-"an.bigUp":["{s} sube {x} % hoy, un movimiento grande.","{s} is up {x}% today, a big move.","{s} sobe {x}% hoje, um movimento grande.","{s} monte de {x} % aujourd'hui, un gros mouvement.","{s} steigt heute um {x} %, eine große Bewegung."],
-"an.bigDn":["{s} baja {x} % hoy, un movimiento grande.","{s} is down {x}% today, a big move.","{s} cai {x}% hoje, um movimento grande.","{s} baisse de {x} % aujourd'hui, un gros mouvement.","{s} fällt heute um {x} %, eine große Bewegung."],
-"an.wUp":["{s} lleva +{x} % en una semana.","{s} is up {x}% in a week.","{s} subiu {x}% em uma semana.","{s} a pris {x} % en une semaine.","{s} liegt in einer Woche {x} % im Plus."],
-"an.wDn":["{s} lleva −{x} % en una semana.","{s} is down {x}% in a week.","{s} caiu {x}% em uma semana.","{s} a perdu {x} % en une semaine.","{s} liegt in einer Woche {x} % im Minus."],
+"an.tech":["El {x} % de tu dinero está en tecnología: si al sector le va mal, te afecta casi todo junto.", "{x}% of your money is in tech: if the sector has a bad time, almost everything drops together.", "{x} % do seu dinheiro está em tecnologia: se o setor for mal, quase tudo cai junto.", "{x} % de votre argent est dans la tech : si le secteur va mal, presque tout baisse ensemble.", "{x} % deines Geldes stecken in Technologie: Läuft es für die Branche schlecht, fällt fast alles zusammen."],
+"an.conc":["{s} es el {x} % de tu dinero: lo que le pase a esa empresa mueve casi todo.", "{s} is {x}% of your money: whatever happens to it moves almost everything.", "{s} é {x} % do seu dinheiro: o que acontecer com ela move quase tudo.", "{s} représente {x} % de votre argent : ce qui lui arrive fait bouger presque tout.", "{s} macht {x} % deines Geldes aus: Was dort passiert, bewegt fast alles."],
+"an.crypto":["El {x} % de lo tuyo está en cripto, que suele moverse mucho más que las acciones.", "{x}% of your money is in crypto, which usually moves much more than stocks.", "{x} % do seu dinheiro está em cripto, que costuma oscilar muito mais.", "{x} % de votre argent est en crypto, bien plus volatile que les actions.", "{x} % deines Geldes liegt in Krypto, das meist viel stärker schwankt."],
+"an.cash":["El {x} % de lo tuyo está en efectivo, sin invertir.", "{x}% of your money is cash, not invested.", "{x} % do seu dinheiro está em caixa, sem investir.", "{x} % de votre argent est en liquidités, non investi.", "{x} % deines Geldes ist nicht investiert."],
+"an.bigUp":["{s} sube {x} % hoy, un movimiento grande.", "{s} is up {x}% today, a big move.", "{s} sobe {x} % hoje, um movimento grande.", "{s} monte de {x} % aujourd'hui, un gros mouvement.", "{s} steigt heute um {x} %, eine große Bewegung."],
+"an.bigDn":["{s} baja {x} % hoy, un movimiento grande.", "{s} is down {x}% today, a big move.", "{s} cai {x} % hoje, um movimento grande.", "{s} baisse de {x} % aujourd'hui, un gros mouvement.", "{s} fällt heute um {x} %, eine große Bewegung."],
+"an.wUp":["{s} lleva +{x} % en una semana.", "{s} is up {x}% in a week.", "{s} subiu {x} % em uma semana.", "{s} a pris {x} % en une semaine.", "{s} liegt in einer Woche {x} % im Plus."],
+"an.wDn":["{s} lleva −{x} % en una semana.", "{s} is down {x}% in a week.", "{s} caiu {x} % em uma semana.", "{s} a perdu {x} % en une semaine.", "{s} liegt in einer Woche {x} % im Minus."],
 "an.high":["{s} está cerca de su precio más alto del último año.","{s} is near its highest price of the past year.","{s} está perto do maior preço do último ano.","{s} est proche de son plus haut sur un an.","{s} ist nahe dem höchsten Kurs des letzten Jahres."],
 "an.low":["{s} está cerca de su precio más bajo del último año.","{s} is near its lowest price of the past year.","{s} está perto do menor preço do último ano.","{s} est proche de son plus bas sur un an.","{s} ist nahe dem tiefsten Kurs des letzten Jahres."],
 "an.ev":["{s}: {e} {d}. Ese día suele moverse más.","{s}: {e} {d}. It usually moves more that day.","{s}: {e} {d}. Nesse dia costuma oscilar mais.","{s} : {e} {d}. Elle bouge souvent plus ce jour-là.","{s}: {e} {d}. An dem Tag schwankt sie meist stärker."],
@@ -205,7 +208,7 @@ Object.assign(TXT,{
 "an.i.drop":["Prueba qué le pasaría a tu dinero si {s} cayera un 20 %: es la que más se mueve de las tuyas.","Try what would happen to your money if {s} fell 20%: it's your most volatile one.","Teste o que aconteceria se {s} caísse 20%: é a que mais oscila das suas.","Testez l'effet d'une baisse de 20 % de {s} : c'est la plus volatile des vôtres.","Teste, was passiert, wenn {s} um 20 % fällt: sie schwankt bei dir am stärksten."],
 "an.i.weights":["Revisa cuánto pesa cada inversión en tu cartera.","Check how much each investment weighs in your portfolio.","Veja quanto cada investimento pesa na carteira.","Vérifiez le poids de chaque placement dans votre portefeuille.","Prüfe, wie viel jede Anlage in deinem Depot ausmacht."],
 "an.i.evHold":["Pon en tu calendario: {s} tiene una fecha importante el {d}.","Add to your calendar: {s} has a key date on {d}.","Coloque no calendário: {s} tem uma data importante em {d}.","À noter : {s} a une date clé le {d}.","Merk dir: {s} hat am {d} einen wichtigen Termin."],
-"an.i.div":["{s} reparte dividendos (cerca de {x} % al año): mira cuándo.","{s} pays dividends (about {x}% a year): see when.","{s} paga dividendos (cerca de {x}% ao ano): veja quando.","{s} verse des dividendes (environ {x} % par an) : voyez quand.","{s} zahlt Dividenden (etwa {x} % pro Jahr): sieh nach, wann."],
+"an.i.div":["{s} reparte dividendos (cerca de {x} % al año): mira cuándo.", "{s} pays dividends (about {x}% a year): see when.", "{s} paga dividendos (cerca de {x} % ao ano): veja quando.", "{s} verse des dividendes (environ {x} % par an) : voyez quand.", "{s} zahlt Dividenden (etwa {x} % pro Jahr): sieh nach, wann."],
 "an.i.unsure":["Prueba en el simulador las dos opciones —seguir aportando o no— y compara.","Try both options in the simulator—keep adding or not—and compare.","Teste no simulador as duas opções —continuar aportando ou não— e compare.","Testez les deux options dans le simulateur —continuer ou non— et comparez.","Probiere beide Varianten im Simulator – weiter einzahlen oder nicht – und vergleiche."],
 "an.b.sim":["Simular","Simulate","Simular","Simuler","Simulieren"],
 "an.b.dates":["Ver fechas","See dates","Ver datas","Voir les dates","Termine ansehen"],
@@ -216,7 +219,7 @@ Object.assign(TXT,{
 "an.f.w":["semana {x}","week {x}","semana {x}","semaine {x}","Woche {x}"],
 "an.f.m":["mes {x}","month {x}","mês {x}","mois {x}","Monat {x}"],
 "an.f.y":["año {x}","year {x}","ano {x}","an {x}","Jahr {x}"],
-"an.f.rng":["en el {x} % de su rango del año","at {x}% of its 1-year range","em {x}% da faixa do ano","à {x} % de sa fourchette annuelle","bei {x} % der Jahresspanne"],
+"an.f.rng":["en el {x} % de su rango del año", "at {x}% of its 1-year range", "em {x} % da faixa do ano", "à {x} % de sa fourchette annuelle", "bei {x} % der Jahresspanne"],
 "an.f.vHi":["se mueve muchísimo","moves a lot","oscila muito","très volatile","sehr schwankungsreich"],
 "an.f.vMid":["se mueve bastante","moves quite a bit","oscila bastante","assez volatile","recht schwankend"],
 "an.f.vLo":["se mueve poco","moves little","oscila pouco","peu volatile","wenig schwankend"],
@@ -225,7 +228,7 @@ Object.assign(TXT,{
 "an.f.tFlat":["cerca de su promedio de 50 días","near its 50-day average","perto da média de 50 dias","proche de sa moyenne 50 jours","nahe am 50-Tage-Schnitt"],
 "an.f.news":["{n} noticias en 3 días (buenas: {p}, malas: {q})","{n} news in 3 days (good: {p}, bad: {q})","{n} notícias em 3 dias (boas: {p}, ruins: {q})","{n} actualités en 3 jours (bonnes : {p}, mauvaises : {q})","{n} News in 3 Tagen (gut: {p}, schlecht: {q})"],
 "an.f.ev":["{e} {d}","{e} {d}","{e} {d}","{e} {d}","{e} {d}"],
-"an.f.div":["dividendo ~{x} % al año","dividend ~{x}% a year","dividendo ~{x}% ao ano","dividende ~{x} %/an","Dividende ~{x} % p. a."]
+"an.f.div":["dividendo ~{x} % al año", "dividend ~{x}% a year", "dividendo ~{x} % ao ano", "dividende ~{x} %/an", "Dividende ~{x} % p. a."]
 });
 
 Object.assign(TXT,{

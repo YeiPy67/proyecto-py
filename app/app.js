@@ -1,5 +1,6 @@
 "use strict";
 const IS_SHOT=/[?&]shot=/.test(location.search);
+const todayISO=()=>(IS_SHOT&&END?new Date(END):new Date()).toLocaleDateString("sv-SE");
 const HAS_VOICE=!!(window.SpeechRecognition||window.webkitSpeechRecognition); /* iPhone/Safari: no hay dictado en la web */
 if(!HAS_VOICE)document.documentElement.classList.add("no-voice"); /* modo captura, visible para todos los módulos */
 if(/[?&]shot=/.test(location.search)){addEventListener("error",e=>{const d=document.createElement("pre");d.style.cssText="position:fixed;bottom:0;left:0;right:0;z-index:99;background:#b00;color:#fff;font:12px monospace;padding:8px;white-space:pre-wrap";d.textContent="ERROR: "+e.message+" @"+e.lineno+":"+e.colno;document.body.append(d)});addEventListener("unhandledrejection",e=>{const d=document.createElement("pre");d.style.cssText="position:fixed;bottom:0;left:0;right:0;z-index:99;background:#b00;color:#fff;font:12px monospace;padding:8px;white-space:pre-wrap";d.textContent="ERROR: "+(e.reason&&(e.reason.message+" | "+e.reason.stack)||e.reason);document.body.append(d)})}
@@ -167,7 +168,7 @@ function sheet(build){const w=el("div",{class:"sheet-wrap"}),s=el("div",{class:"
   s.addEventListener("touchend",e=>{if(y0==null)return;const dy=e.changedTouches[0].clientY-y0;s.style.transition="";s.style.transform="";y0=null;if(dy>110)close()});
   setTimeout(()=>x.focus(),60);return close}
 /* El dinero aparece pasando de símbolos matemáticos a la cifra real (solo la primera vez y al entrar a una vista) */
-const SYMS="∑π∞√∫Δφλ≈±∂θ",noAnim=()=>RM.matches||document.documentElement.classList.contains("noanim");let ROUTE_T=0;
+const SYMS="0123456789",noAnim=()=>RM.matches||document.documentElement.classList.contains("noanim");let ROUTE_T=0;
 function scramble(node,final,d=950){if(noAnim()){node.textContent=final;return}const ch=[...final],dg=ch.map((c,i)=>/\d/.test(c)?i:-1).filter(i=>i>=0),n=dg.length||1,t0=performance.now(),tok=node._scr=Symbol();
   const cur=ch.map(c=>/\d/.test(c)?SYMS[Math.random()*SYMS.length|0]:c);let sw=0;node.classList.add("scr");
   const step=now=>{if(node._scr!==tok)return;const e=now-t0,swap=now-sw>70;if(swap)sw=now;node.textContent="";
@@ -190,15 +191,16 @@ const NI={home:'<svg viewBox="0 0 24 24" class="ico"><path d="M3.5 10.5 12 3.5l8
  what:'<svg viewBox="0 0 24 24" class="ico"><path d="M3.5 20.5h17M5 16l4.5-4.5 3.5 3 6.5-7"/><path d="M15 7h4.5v4.5"/></svg>',
  search:'<svg viewBox="0 0 24 24" class="ico"><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5 16 16"/></svg>',
  more:'<svg viewBox="0 0 24 24" class="ico"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg>'};
-const NAV=[["home",NI.home,"nav.home"],["news",NI.news,"nav.news"],["what",NI.what,"nav.what"],["search",NI.search,"nav.search"],["more",NI.more,"nav.more"]];
+const MI={"portfolio": "<svg viewBox=\"0 0 24 24\" class=\"ico\"><path d=\"M12 3.5a8.5 8.5 0 1 0 8.5 8.5H12z\"/><path d=\"M15 3.8A8.5 8.5 0 0 1 20.2 9H15z\"/></svg>", "sim": "<svg viewBox=\"0 0 24 24\" class=\"ico\"><path d=\"M3.5 20.5h17M5 17c3-1 5-4 7-7s4.5-4.5 7-5\"/></svg>", "steps": "<svg viewBox=\"0 0 24 24\" class=\"ico\"><path d=\"M9 6.5h11M9 12h11M9 17.5h11M4 6.5l1 1 2-2M4 12l1 1 2-2M4 17.5l1 1 2-2\"/></svg>", "brokers": "<svg viewBox=\"0 0 24 24\" class=\"ico\"><path d=\"M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5\"/></svg>", "dates": "<svg viewBox=\"0 0 24 24\" class=\"ico\"><rect x=\"3.5\" y=\"5\" width=\"17\" height=\"15.5\" rx=\"2\"/><path d=\"M3.5 10h17M8 3v4M16 3v4\"/></svg>", "analysis": "<svg viewBox=\"0 0 24 24\" class=\"ico\"><path d=\"M12 3.5l2.2 5.3 5.3 2.2-5.3 2.2L12 18.5l-2.2-5.3L4.5 11l5.3-2.2z\"/></svg>", "learn": "<svg viewBox=\"0 0 24 24\" class=\"ico\"><path d=\"M4 5.5A1.5 1.5 0 0 1 5.5 4H12v16H5.5A1.5 1.5 0 0 1 4 18.5zM12 4h6.5A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5H12\"/></svg>", "glos": "<svg viewBox=\"0 0 24 24\" class=\"ico\"><path d=\"M6 20V6a2 2 0 0 1 2-2h10v13H8a2 2 0 0 0-2 2 1 1 0 0 0 1 1h11M10 9h5\"/></svg>", "tour": "<svg viewBox=\"0 0 24 24\" class=\"ico\"><path d=\"M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5\"/></svg>", "premium": "<svg viewBox=\"0 0 24 24\" class=\"ico\"><path d=\"M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z\"/></svg>", "settings": "<svg viewBox=\"0 0 24 24\" class=\"ico\"><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z\"/></svg>", "search": "<svg viewBox=\"0 0 24 24\" class=\"ico\"><circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"M20.5 20.5 16 16\"/></svg>"};
+const NAV=[["home",NI.home,"nav.home"],["portfolio",MI.portfolio,"nav.portfolio"],["news",NI.news,"nav.news"],["what",NI.what,"nav.what"],["more",NI.more,"nav.more"]];
 const navItems=()=>NAV;
 /* Más, ordenado en grupos: tu dinero · entender · la app */
-const MORE_GROUPS=[["more.money",[["portfolio","◔","nav.portfolio","more.portfolio"],["sim","∫","nav.sim","more.sim"],["steps","∑","nav.steps","more.steps"],["brokers","↗","br.title","br.menu"]]],
-  ["more.learn",[["dates","Δt","nav.dates","more.dates"],["analysis","∂","nav.analysis","more.analysis"],["learn","√","nav.learn","more.learnS"],["glos","≡","glos.title","more.glosS"]]],
-  ["more.app",[["tour","↻","more.tour","more.tourS"],["premium","φ","nav.premium","more.premium"],["settings","θ","nav.settings","more.settings"]]]];
+const MORE_GROUPS=[["more.money",[["analysis",MI.analysis,"an.title","more.analysis"],["sim",MI.sim,"nav.sim","more.sim"],["steps",MI.steps,"nav.steps","more.steps"],["brokers",MI.brokers,"br.title","br.menu"]]],
+  ["more.learn",[["search",MI.search,"nav.search","more.searchS"],["dates",MI.dates,"nav.dates","more.dates"],["learn",MI.learn,"nav.learn","more.learnS"],["glos",MI.glos,"glos.title","more.glosS"]]],
+  ["more.app",[["tour",MI.tour,"more.tour","more.tourS"],["premium",MI.premium,"nav.premium","more.premium"],["settings",MI.settings,"nav.settings","more.settings"]]]];
 const SIDE_EXTRA=MORE_GROUPS.flatMap(g=>g[1]).filter(x=>x[0]!=="tour");
-const MORE_OF=new Set(["sim","analysis","learn","dates","steps","premium","settings","more","portfolio"]);
-const TAB_OF={market:"search"};
+const MORE_OF=new Set(["sim","analysis","learn","dates","steps","premium","settings","more","search"]);
+const TAB_OF={market:"home"};
 function buildNav(){
   const side=$("sidenav");side.innerHTML="";
   const add=(box,[id,ic,k])=>{const a=el("a",{href:"#"+id,"data-v":id}),i=el("span",{class:"ic","aria-hidden":"true"});if(ic.startsWith("<"))i.innerHTML=ic;else i.textContent=ic;a.append(i,el("span",{},t(k)));box.append(a)};
@@ -207,7 +209,7 @@ function buildNav(){
   const mg=$("moreGrid");mg.innerHTML="";
   MORE_GROUPS.forEach(([gk,items])=>{mg.append(el("h3",{class:"mg-h"},t(gk)));const box=el("div",{class:"mg-box"});
     items.forEach(([id,ic,k,sub])=>{const a=el("a",{class:"mg",href:"#"+id}),tx=el("span",{class:"stack0"});tx.append(el("b",{},t(k)),el("span",{class:"note"},t(sub)));
-      a.append(el("span",{class:"ic sym-tile"},ic),tx,el("span",{class:"chev","aria-hidden":"true"},"›"));
+      const ii=el("span",{class:"ic sym-tile"});if(String(ic).startsWith("<"))ii.innerHTML=ic;else ii.textContent=ic;a.append(ii,tx,el("span",{class:"chev","aria-hidden":"true"},"›"));
       if(id==="tour")a.onclick=e=>{e.preventDefault();PyTour.reset();location.hash="#home"};if(id==="glos")a.onclick=e=>{e.preventDefault();PyGlos.open()};if(id==="brokers")a.onclick=e=>{e.preventDefault();openBrokers()};box.append(a)});mg.append(box)})}
 let VIEW="home";
 let ROUTE_ARG="";
@@ -257,7 +259,7 @@ function portfolioHistory(days=30){const cashU=cash.reduce((a,c)=>a+cashUSD(c),0
   return dates.map(d=>[T(d),cashU+holdings.reduce((a,h)=>D.precios[h.s]?a+h.q*valAt(serie(h.s),d):a,0)])}
 function rHome(){const lv=level(),P=D.precios,tt=totals();
   const h=new Date().getHours(),pf=store.get("profile",{});const hl=$("hello");hl.innerHTML="";
-  if(pf.avatar)hl.append(el("span",{class:"sym-tile hello-sym"},pf.avatar));hl.append(document.createTextNode(t(h<12?"home.morning":h<19?"home.afternoon":"home.evening")+(pf.name?", "+pf.name:"")));
+  hl.append(document.createTextNode(t(h<12?"home.morning":h<19?"home.afternoon":"home.evening")+(pf.name?", "+pf.name:"")));
   $("helloDate").textContent=new Date().toLocaleDateString(loc(),{weekday:"long",day:"numeric",month:"long"});
   const body=$("homeBody");body.innerHTML="";const add=c=>{if(c)body.append(c)};
   // 1) Tu día en una frase
@@ -274,6 +276,9 @@ function rHome(){const lv=level(),P=D.precios,tt=totals();
     {const lr=el("span",{class:"lbl lbl-eye"});lr.append(document.createTextNode(t("home.money")),eyeBtn());l.append(lr,bn)}countUp(bn,tt.totalUSD*fxNow(),q=>money(q),"home");
     const dc=tt.dayUSD,pc=tt.investUSD?dc/(tt.investUSD-dc)*100:0,chip=el("span",{class:"chg "+(dc>=0?"up":"dn"),id:"homeChg"},(dc>=0?"+":"−")+money(Math.abs(dc)*fxNow())+" · "+pctf(pc));
     top.append(l,chip);c.append(top);
+    {const by={};holdings.forEach(h=>{const p=D.precios[h.s];if(p)by[h.s]=(by[h.s]||0)+h.q*p.precio*p.cambio/(100+p.cambio)});
+      const k=Object.keys(by).sort((a,b)=>(dc>=0?by[b]-by[a]:by[a]-by[b]))[0];
+      if(k&&Math.abs(pc)>=.1&&Math.sign(by[k])===Math.sign(dc)){const w=el("a",{class:"hm-why",href:"#market?"+encodeURIComponent(k)});w.append(document.createTextNode(t("home.why",{s:nm(k)})+" "),el("b",{class:D.precios[k].cambio>=0?"up":"dn"},pctf(D.precios[k].cambio)));c.append(w)}}
     const hist=portfolioHistory();if(hist.length>3){const box=el("div",{class:"chartbox hm-chart",id:"hmBox"}),svgE=sv("svg",{class:"big",id:"hmChart"}),tip=el("div",{class:"tip",id:"hmTip",hidden:""});box.append(svgE,tip);c.append(box);
       requestAnimationFrame(()=>chart("hmChart","hmBox","hmTip",{h:120,anim:!window.LIVE_TICK,lines:[{pts:hist.map(p=>[p[0],p[1]*fxNow()]),c:hist.at(-1)[1]>=hist[0][1]?"var(--up)":"var(--down)",area:true}],yfmt:q=>short(q),xfmt:timeFmt,tipx:timeTip,tipy:(x,q)=>money(q[1])}))}
     const foot=el("div",{class:"hm-foot"});foot.append(el("span",{class:"note"},t("home.30dNow")+" · "+t("home.in",{n:tt.places})+(holdings.some(h=>D.precios[h.s]?.extK&&!D.precios[h.s].live)?" · "+t("px.extShort"):"")),el("a",{class:"more-link",href:"#portfolio"},t("home.detail")+" ›"));c.id="homeMoney";c.addEventListener("click",e=>{if(!e.target.closest("button,a,.chartbox"))location.hash="#portfolio"});c.append(foot);c.classList.add("a-money");add(c)}
@@ -379,7 +384,7 @@ function rPortfolio(){
   [...holdings].sort((a,b)=>(a.acct||"").localeCompare(b.acct||"")||a.s.localeCompare(b.s)).forEach(h=>{const p=P[h.s];if(!p)return;const val=h.q*p.precio;by[h.s]=(by[h.s]||0)+val;
     const tr=el("tr"),x=el("button",{class:"ob",type:"button","aria-label":t("mkt.del")},"✕"),lt=el("td",{class:"r"});x.onclick=()=>{holdings=holdings.filter(o=>o.id!==h.id);saveHoldings();rPortfolio()};lt.append(x);
     const a=el("td",{class:"port-go"});a.append(el("b",{},lab(h.s)),el("div",{class:"note"},nm(h.s)+" ›"));tr.classList.add("port-tr");tr.onclick=e=>{if(!e.target.closest("button"))location.hash="#market?"+encodeURIComponent(h.s)};
-    let gEl,lEl;if(h.px){const c=h.q*h.px,g=val-c;cost+=c;costed+=val;gEl=el("td",{class:"r num "+(g>=0?"up":"dn")},`${usd(g)} (${pctf(g/c*100)})`);
+    let gEl,lEl;if(h.px){const c=h.q*h.px,g=val-c;cost+=c;costed+=val;gEl=el("td",{class:"r num "+(g>=0?"up":"dn")},`${g>=0?"+":"−"}${usd(Math.abs(g))} (${pctf(g/c*100)})`);
       const il=c*(h.fx||fxNow()),vl=val*fxNow();lEl=el("td",{class:"r num "+(vl>=il?"up":"dn")},`${money(vl)} (${pctf((vl-il)/il*100)})`)}
     else{gEl=el("td",{class:"r note"},t("port.noCost"));lEl=el("td",{class:"r num"},money(val*fxNow()))}
     tr.append(a,el("td",{},h.acct||"—"),el("td",{class:"r num"},h.q.toLocaleString(loc(),{maximumFractionDigits:6})),el("td",{class:"r num"},h.px?usd(h.px):"—"),el("td",{class:"r num"},usd(val)),gEl,lEl,lt);tb.append(tr)});
@@ -416,7 +421,7 @@ function rPortfolio(){
       r.append(el("span",{},`${lab(s)} · ${fmtPx(s,D.precios[s].precio)} USD`),inp,b);ab.append(r)})}
 }
 $("bAdd").addEventListener("click",()=>{const s=$("bSym").value,q=+$("bQ").value,px=+$("bPx").value||null;if(!(q>0)){toast(t("port.need"));return}
-  const d=new Date(END).toISOString().slice(0,10);holdings.push({id:Math.random().toString(36).slice(2,9),s,q,px,d,acct:$("bAcct").value.trim(),fx:fxNow()});saveHoldings();$("bQ").value="";$("bPx").value="";rPortfolio();toast(t("port.added"))});
+  const d=todayISO();holdings.push({id:Math.random().toString(36).slice(2,9),s,q,px,d,acct:$("bAcct").value.trim(),fx:fxNow()});saveHoldings();$("bQ").value="";$("bPx").value="";rPortfolio();toast(t("port.added"))});
 $("cAdd").addEventListener("click",()=>{const name=$("cNameIn").value.trim()||t("port.cashL"),amt=numVal("cAmt");if(!(amt>0)){toast(t("port.need"));return}
   cash.push({id:Math.random().toString(36).slice(2,9),name,amt,cur:CUR,rate:+$("cRate").value||0,acct:$("cAcct").value.trim()});saveHoldings();["cNameIn","cAmt","cRate","cAcct"].forEach(i=>$(i).value="");rPortfolio();toast(t("t.saved"))});
 
@@ -429,7 +434,7 @@ function rNews(){
   if(!tabs.some(x=>x[0]===ntab))ntab="you";
   const box=$("ntabs");box.innerHTML="";tabs.forEach(([k,l])=>{const b=el("button",{type:"button","aria-pressed":String(k===ntab)},l);b.addEventListener("click",()=>{ntab=k;nAll=false;store.set("ntab",k);rNews()});box.append(b)});
   {const pk=el("button",{type:"button",class:"pick-btn",id:"newsPick"},"✎ "+t("news.pick"));pk.onclick=()=>pickCompanies(rNews);box.prepend(pk)}
-  $("newsAn")?.remove();{const ab=el("button",{type:"button",class:"an-cta",id:"newsAn"});ab.append(el("b",{},"∂ "+t("an.title")),el("span",{},(anInsights()[0]?t(anInsights()[0].k,anInsights()[0].v):t("an.calm"))+" ›"));ab.onclick=()=>openAnalysis("news");box.parentElement.insertBefore(ab,box)}
+  $("newsAn")?.remove();{const ab=el("button",{type:"button",class:"an-cta",id:"newsAn"});ab.append(el("b",{},t("an.title")),el("span",{},(anInsights()[0]?t(anInsights()[0].k,anInsights()[0].v):t("an.calm"))+" ›"));ab.onclick=()=>openAnalysis("news");box.parentElement.insertBefore(ab,box)}
   $("nLang").checked=store.get("nLang",false);
   const src=ntab==="you"?[...mine,"MERCADO"]:[ntab];
   // Se intercalan los temas (uno de cada uno) para que "Para ti" no muestre primero todo de una sola empresa.

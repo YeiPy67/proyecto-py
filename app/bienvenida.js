@@ -1,7 +1,7 @@
 "use strict";
 /* Proyecto Py — bienvenida tipo "primer encendido", niveles de usuario y lecciones estilo historias. */
 const SYMBOLS=["∑","π","∞","√","∫","Δ","φ","λ","≈","±","∂","θ"];
-const LEVELS=[["new","x","lvl.new","lvl.newSub"],["mid","x²","lvl.mid","lvl.midSub"],["pro","xⁿ","lvl.pro","lvl.proSub"]];
+const LEVELS=[["new","●○○","lvl.new","lvl.newSub"],["mid","●●○","lvl.mid","lvl.midSub"],["pro","●●●","lvl.pro","lvl.proSub"]];
 const level=()=>store.get("nivel","mid");
 const L=(arr)=>arr[LCODES.indexOf(LANG)]||arr[1]||arr[0];
 const lessonsDone=()=>store.get("lecciones",{});
@@ -14,7 +14,7 @@ function welcome(done,startAt=0){
   w.append(back,stage,foot);document.body.append(w);
   const prof=store.get("profile",{name:"",avatar:"∑"});if(!SYMBOLS.includes(prof.avatar))prof.avatar="∑";
   let lv=store.get("nivel",null),i=0;if(!store.get("cur"))CUR=guessCur();
-  const steps=["hello","lang","level","pick","next","ready"];
+  const steps=["lang","level","pick","next"];
   const dots=()=>{foot.innerHTML="";steps.slice(1,-1).forEach((_,k)=>foot.append(el("i",{class:k+1===i?"on":k+1<i?"past":""})))};
   function go(n){const old=stage.querySelector(".wel-step");if(old){old.classList.add(n>i?"out-l":"out-r");setTimeout(()=>old.remove(),420)}
     const dir=n>=i?"in-r":"in-l";i=n;const s=el("div",{class:"wel-step "+dir});build(steps[i],s);stage.append(s);requestAnimationFrame(()=>requestAnimationFrame(()=>s.classList.remove(dir)));
@@ -44,10 +44,10 @@ function welcome(done,startAt=0){
     if(k==="next"){if((lv||"mid")==="new"){s.classList.add("wel-video");s.append(el("h2",{},t("wel.vid")),el("p",{class:"wel-sub"},t("wel.vidSub")));
         const vb=el("div",{class:"wel-vbox"});s.append(vb);const a=btn(t("wel.startLearn")),b=btn(t("wel.later"),"wel-link");
         {const q=new URLSearchParams(location.search),vt=q.has("shot")&&q.get("wvt");setTimeout(()=>{if(s.isConnected)PyVideo.mount(vb,vt?{autoplay:false,at:+vt}:{onEnd:()=>a.classList.add("pulse")})},vt?0:450)}
-        a.onclick=next;b.onclick=next;s.append(a,b)}
+        a.onclick=()=>finish("");b.onclick=()=>finish("");s.append(a,b)}
       else{s.append(el("h2",{},t("onb.how")));const box=el("div",{class:"wel-grid"});
         [["photo","camera","imp.photo"],["voice","mic","imp.voice"],["text","keys","imp.text"]].filter(x=>x[0]!=="voice"||HAS_VOICE).forEach(([m,ic,l])=>{const c=el("button",{class:"wel-card sm",type:"button"});const ie=el("span",{class:"ic"});ie.innerHTML=ICON[ic];c.append(ie,el("b",{},t(l)));c.onclick=()=>finish("imp:"+m);box.append(c)});
-        const sk=btn(t("imp.skip"),"wel-link");sk.onclick=next;s.append(box,sk)}}
+        const sk=btn(t("imp.skip"),"wel-link");sk.onclick=()=>finish("");s.append(box,sk)}}
     if(k==="ready"){const ck=sv("svg",{viewBox:"0 0 80 80",class:"wel-check"});ck.append(sv("circle",{cx:40,cy:40,r:36,fill:"none",stroke:"rgba(255,255,255,.25)","stroke-width":"4"}),sv("path",{d:"M24 41l11 11 22-24",fill:"none",stroke:"#fff","stroke-width":"6","stroke-linecap":"round","stroke-linejoin":"round",class:"ck"}));
       s.append(ck,el("h2",{class:"wel-dot"},prof.name?t("wel.readyName",{n:prof.name}):t("wel.ready")));const b=btn(t("wel.enter"));b.onclick=()=>finish("");s.append(b)}}
   function finish(action){store.set("onboarded",true);setTimeout(()=>window.PyCuenta?.muro?.(),900);if(!store.get("cur"))store.set("cur",CUR);if(!store.get("nivel"))store.set("nivel","mid");w.classList.add("bye");setTimeout(()=>w.remove(),700);

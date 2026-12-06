@@ -26,7 +26,7 @@ const PyVideo=(()=>{
     foot:["Datos reales del S&P 500 con dividendos, 2006–2025. El pasado no garantiza el futuro. No es consejo de inversión.","Real S&P 500 data with dividends, 2006–2025. The past doesn’t guarantee the future. Not investment advice.","Dados reais do S&P 500 com dividendos, 2006–2025. O passado não garante o futuro. Não é recomendação.","Données réelles du S&P 500, dividendes inclus, 2006–2025. Le passé ne garantit pas l’avenir. Pas un conseil.","Echte S&P-500-Daten inkl. Dividenden, 2006–2025. Vergangenheit garantiert nichts. Keine Anlageberatung."],
     play:["Reproducir","Play","Reproduzir","Lire","Abspielen"],pause:["Pausa","Pause","Pausar","Pause","Pause"],again:["Ver otra vez","Watch again","Ver de novo","Revoir","Nochmal"],close:["Cerrar","Close","Fechar","Fermer","Schließen"]};
   // Los cinco amigos: clave en los datos, nombre, símbolo en la camiseta, color
-  const P=[["perfect","Ana","∞","#30d158"],["now","Beto","1","#ffffff"],["monthly","Caro","∑","#bdbdbd"],["worst","Dani","∂","#ff3b30"],["cash","Eli","0","#6b6b6b"]];
+  const P=[["perfect","Ana","A","#30d158"],["now","Beto","B","#ffffff"],["monthly","Caro","C","#bdbdbd"],["worst","Dani","D","#ff3b30"],["cash","Eli","E","#6b6b6b"]];
   const LOC=["es-ES","en-US","pt-BR","fr-FR","de-DE"];
   const tx=(k,li,v={})=>TX[k][li].replace(/\{(\w)\}/g,(_,x)=>v[x]??"");
   const usd=(v,li)=>new Intl.NumberFormat(LOC[li],{style:"currency",currency:"USD",maximumFractionDigits:0,useGrouping:"always"}).format(v);
@@ -34,7 +34,7 @@ const PyVideo=(()=>{
   const ph=(t,a,b)=>cl((t-a)/(b-a));
   const back=x=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
   const F={d:'"Inter Tight",system-ui,sans-serif',b:'Inter,system-ui,sans-serif',m:'"IBM Plex Mono",ui-monospace,monospace',x:'"STIX Two Text",Georgia,serif'};
-  const SY="∑π∞√∫Δφλ≈±∂θ";
+  const SY="0123456789";
   const scr=(s,k,seed)=>{if(k>=1)return s;let n=0,out="";const ch=[...s],dg=ch.filter(c=>/\d/.test(c)).length||1;
     for(const c of ch){if(/\d/.test(c)){n++;out+=k>=n/dg?c:SY[(Math.floor(k*24)+n*7+seed)%SY.length]}else out+=c}return out};
   function wrap(ctx,text,maxW){const words=text.split(" "),lines=[];let cur="";for(const w of words){const tt=cur?cur+" "+w:w;if(ctx.measureText(tt).width>maxW&&cur){lines.push(cur);cur=w}else cur=tt}if(cur)lines.push(cur);return lines}

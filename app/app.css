@@ -1645,3 +1645,9 @@ button.an-lead:hover{text-decoration:underline;text-underline-offset:3px}
 .acct-wall{overflow-y:auto;align-items:start;align-items:safe center;-webkit-overflow-scrolling:touch}
 .sheet .x{z-index:3;background:var(--surface);box-shadow:0 0 0 6px var(--surface)}
 .ss-old{margin:6px 0 0;padding:8px 10px;border-radius:10px;background:var(--sunk);font-size:.85rem;font-weight:600}
+.wel-card .ic{font:700 .8rem var(--body)!important;letter-spacing:3px;font-style:normal!important;min-width:54px}
+.mg .ic .ico,.side .ic .ico{width:20px;height:20px}
+.hm-why{display:block;margin:-4px 0 8px;font-size:.9rem;color:var(--muted);text-decoration:none}.hm-why b{font-weight:600}.hm-why b.up{color:var(--up)}.hm-why b.dn{color:var(--down)}
+.note.err{color:var(--down);font-weight:600}
+.acct-wall p.small:empty{display:none}
+@media (max-width:400px){.sheet .x{width:36px;height:36px;border-radius:50%;opacity:.92}}

@@ -221,7 +221,7 @@ window.TXT = {
 "set.system":["Del sistema","System","Do sistema","Système","System"],
 "set.demo":["Modo demo: activar Premium","Demo mode: turn on Premium","Modo demo: ativar Premium","Mode démo : activer Premium","Demo-Modus: Premium aktivieren"],
 "set.data":["Tus datos","Your data","Seus dados","Vos données","Ihre Daten"],
-"set.dataSub":["Todo se guarda en este aparato. Puedes llevarlo a otro con un archivo.","Everything is stored on this device. Move it to another with a file.","Tudo fica salvo neste aparelho. Leve para outro com um arquivo.","Tout est stocké sur cet appareil. Transférez-le avec un fichier.","Alles liegt auf diesem Gerät. Per Datei auf ein anderes übertragen."],
+"set.dataSub":["Se guarda en este aparato y en tu cuenta. También puedes sacar una copia en un archivo.","Saved on this device and in your account. You can also download a copy as a file.","Fica salvo neste aparelho e na sua conta. Você também pode baixar uma cópia em arquivo.","Enregistré sur cet appareil et dans votre compte. Vous pouvez aussi télécharger une copie.","Gespeichert auf diesem Gerät und in deinem Konto. Du kannst auch eine Kopie als Datei herunterladen."],
 "set.export":["Exportar","Export","Exportar","Exporter","Exportieren"],
 "set.import":["Importar","Import","Importar","Importer","Importieren"],
 "set.wipe":["Borrar todo","Erase everything","Apagar tudo","Tout effacer","Alles löschen"],
