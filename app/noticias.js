@@ -11,7 +11,7 @@ function storyCard(n,big){const s=nKey(n),p=s&&D.precios[s],tn=toneOf(n.t);
   const b=el("button",{type:"button",class:"ni isla"+(big?" big":"")});
   const top=el("div",{class:"st-top"}),tile=el("span",{class:"st-tile "+(p?(p.cambio>=0?"up":"dn"):"")},n.k==="MERCADO"?"WS":n.k==="MUNDO"?"🌐":lab(s).slice(0,4));
   const who=el("span",{class:"st-who"},n.k==="MERCADO"?t("st.market"):n.k==="MUNDO"?t("st.world"):nm(s));
-  top.append(tile,who);if(p)top.append(el("span",{class:"st-chg "+(p.cambio>=0?"up":"dn")},(p.cambio>=0?"▲ ":"▼ ")+fix(Math.abs(p.cambio),1)+" %"));
+  top.append(tile,who);if(p)top.append(el("span",{class:"st-chg "+(p.cambio>=0?"up":"dn"),"data-live":s,"data-kind":"arrow"},(p.cambio>=0?"▲ ":"▼ ")+fix(Math.abs(p.cambio),1)+" %"));
   b.append(top,el("span",{class:"st-h"},nT(n)));
   const ft=el("span",{class:"st-ft"});ft.append(el("i",{class:"st-dot "+toneTxt(tn)}),document.createTextNode(t(tn>0?"st.good":tn<0?"st.bad":"st.neutral")+" · "+ago(n)));b.append(ft);
   b.onclick=()=>newsSheet(n);return b}
@@ -69,7 +69,7 @@ function newsSheet(n){PyMedir.ev("noticia",n.k+" "+(n.f||""));const s=nKey(n),p=
     sh.append(el("p",{class:"sm-disc"},t("st.disc")))})}
 
 Object.assign(TXT,{
-"st.today":["Hoy en lo tuyo","Today in your companies","Hoje no que é seu","Aujourd'hui chez vous","Heute bei dir"],
+"st.today":["Lo último de lo tuyo", "Latest on your companies", "O mais recente do que é seu", "Le plus récent chez vous", "Neuestes zu deinen Werten"],
 "st.all":["Todas","All","Todas","Toutes","Alle"],
 "st.market":["Wall Street","Wall Street","Wall Street","Wall Street","Wall Street"],
 "st.world":["Economía mundial","World economy","Economia mundial","Économie mondiale","Weltwirtschaft"],

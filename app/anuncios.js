@@ -22,3 +22,4 @@ const PyAnuncios=(()=>{
   function cambio(){if(cargado)location.reload()}
   return{real,bloque,cambio};
 })();
+window.PyAnuncios=PyAnuncios; /* visible como window.PyAnuncios para los demás módulos */

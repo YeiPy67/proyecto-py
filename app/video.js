@@ -152,3 +152,4 @@ const PyVideo=(()=>{
   function thumb(cv,at=40){load().then(()=>{const r=cv.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1);cv.width=Math.max(300,r.width*dpr);cv.height=Math.max(160,r.height*dpr);draw(cv.getContext("2d"),cv.width,cv.height,at,li(),DATA)})}
   return{draw,mount,open,load,thumb,DUR,TX}
 })();
+window.PyVideo=PyVideo; /* visible como window.PyVideo para los demás módulos */

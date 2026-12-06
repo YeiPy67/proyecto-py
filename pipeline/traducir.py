@@ -238,7 +238,7 @@ def main():
                 total += 1
     for orig, trs in hechas.items():  # repasa también las traducciones guardadas
         for a in trs:
-            trs[a] = arreglar_nombres(orig, trs[a])
+            trs[a] = re.sub(r"([.!?]\s+)([a-zà-ÿ])", lambda m: m.group(1) + m.group(2).upper(), arreglar_nombres(orig, trs[a]))
     vivos = {n["t"] for n in todas} | {n["x"] for n in todas if n.get("x")}
     for n in todas:
         if n["t"] in hechas:

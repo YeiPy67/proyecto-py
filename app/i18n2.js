@@ -23,7 +23,7 @@ Object.assign(window.TXT,{
 "imp.voiceSub":["Di algo como «tengo media acción de Nvidia y 50 dólares en VOO en Hapi».","Say something like “I have half a share of Nvidia and 50 dollars in VOO on Hapi”.","Diga algo como «tenho meia ação da Nvidia e 50 dólares em VOO na Hapi».","Dites par exemple « j’ai une demi-action Nvidia et 50 dollars de VOO sur Hapi ».","Sagen Sie z. B. „Ich habe eine halbe Nvidia-Aktie und 50 Dollar in VOO bei Hapi“."],
 "imp.text":["Escribirlo","Type it","Escrever","L’écrire","Eintippen"],
 "imp.textSub":["Como quieras, en tus palabras.","However you like, in your own words.","Do seu jeito, com suas palavras.","Comme vous voulez, avec vos mots.","Wie Sie möchten, in eigenen Worten."],
-"imp.connect":["Conectar mi bróker","Connect my broker","Conectar minha corretora","Connecter mon courtier","Broker verbinden"],
+"imp.connect":["Conectar mi bróker (pronto)","Connect my broker (soon)","Conectar minha corretora (em breve)","Connecter mon courtier (bientôt)","Broker verbinden (bald)"],
 "imp.connectSub":["Hapi, Trii, eToro y más","Hapi, Trii, eToro and more","Hapi, Trii, eToro e mais","Hapi, Trii, eToro et plus","Hapi, Trii, eToro und mehr"],
 "imp.skip":["Solo quiero mirar","I just want to look around","Só quero dar uma olhada","Je veux juste regarder","Ich schaue mich nur um"],
 "imp.which":["¿De qué app son los pantallazos?","Which app are the screenshots from?","De qual app são os prints?","De quelle appli viennent les captures ?","Aus welcher App stammen die Screenshots?"],

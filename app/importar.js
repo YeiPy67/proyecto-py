@@ -137,3 +137,5 @@ const PyImport=(()=>{
     $("impModal").addEventListener("click",e=>{if(e.target.id==="impModal")close()})}
   return{open,close,init,review};
 })();
+window.PyParse=PyParse; /* visible como window.PyParse para los demás módulos */
+window.PyImport=PyImport; /* visible como window.PyImport para los demás módulos */

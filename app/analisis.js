@@ -79,9 +79,7 @@ function homeAnalysis(){if(!mySyms().length)return null;const ins=anInsights();c
     if(i.go)b.onclick=()=>location.hash=i.go;li.append(b);ul.append(li)});if(ul.children.length)c.append(ul);
   // plan
   const plan=anPlan();
-  if(!plan){const q=el("div",{class:"an-plan"});q.append(el("b",{},t("an.planQ")));const r=el("div",{class:"seg wrap"});
-    PLANES.forEach(k=>{const b=el("button",{type:"button"},t("an.plan."+k));b.onclick=()=>{store.set("plan",k);PyMedir.ev("plan",k);rHome()};r.append(b)});q.append(r);c.append(q)}
-  else if(plan==="more"&&!planAmt()?.a)c.append(planForm(()=>rHome()));
+  if(!plan||(plan==="more"&&!planAmt()?.a)){const q=el("button",{type:"button",class:"an-ask"});q.append(el("span",{},t("an.planQ")),el("b",{},"›"));q.onclick=()=>openAnalysis("plan");c.append(q)}
   else{const id=anIdeas()[0];if(id){const box=el("div",{class:"an-idea"});box.append(el("small",{class:"lbl"},t("an.try")),el("p",{},t(id.k,id.v||{})));
       const b=el("button",{class:"btn sm",type:"button"},t(id.btn)+" ›");b.onclick=()=>{id.pre?.();location.hash=id.go};box.append(b);c.append(box)}}
   const f=el("div",{class:"an-foot"}),all=el("button",{class:"btn pri sm",type:"button"},t("an.open"));all.onclick=()=>openAnalysis();
@@ -89,12 +87,15 @@ function homeAnalysis(){if(!mySyms().length)return null;const ins=anInsights();c
 
 /* Hoja completa */
 function openAnalysis(focus){PyMedir.ev("analisis",focus||"");sheet((s,close)=>{s.classList.add("an-sheet");
-  s.append(el("h2",{},"∂ "+t("an.title")),el("p",{class:"sm-disc top"},t("an.disc")));
+  s.append(el("h2",{},"∂ "+t("an.title")),el("p",{class:"sm-disc first"},t("an.disc")));
   // 1) Lo más importante
   const ins=anInsights();if(ins.length){const c=el("div",{class:"an-block"});c.append(el("h3",{},t("an.top")));const ul=el("ul",{class:"an-list"});
     ins.slice(0,6).forEach(i=>{const b=el("button",{type:"button"});b.append(el("span",{class:"an-ic "+(i.cls||"")},i.ic),el("span",{},t(i.k,i.v)));if(i.go)b.onclick=()=>{close();setTimeout(()=>location.hash=i.go,200)};const li=el("li");li.append(b);ul.append(li)});c.append(ul);s.append(c)}
   // 2) Tu plan e ideas
-  {const c=el("div",{class:"an-block"});c.append(el("h3",{},t("an.planT")));const r=el("div",{class:"seg wrap"});const plan=anPlan();
+  {const today=new Date(new Date().toDateString()),evs=(EV||[]).filter(e=>new Date(e.f+"T12:00")>=today).slice(0,3);
+    if(evs.length){const c=el("div",{class:"an-block"});c.append(el("h3",{},t("an.dates")));evs.forEach(e=>{const n=Math.round((new Date(e.f+"T12:00")-today)/864e5),b=el("button",{type:"button",class:"an-ev"});
+      b.append(el("span",{class:"an-ic"},"Δt"),el("span",{},e.t[LANG]),el("small",{class:"note"},inDays(n)));b.onclick=()=>{close();setTimeout(()=>location.hash="#dates",200)};c.append(b)});s.append(c)}}
+  {const c=el("div",{class:"an-block",id:"anPlanBlk"});c.append(el("h3",{},t("an.planT")));const r=el("div",{class:"seg wrap"});const plan=anPlan();
     PLANES.forEach(k=>{const b=el("button",{type:"button","aria-pressed":String(plan===k)},t("an.plan."+k));if(plan===k)b.classList.add("on");b.onclick=()=>{store.set("plan",k);close();setTimeout(()=>{openAnalysis();if(VIEW==="home")rHome()},250)};r.append(b)});c.append(r);
     if(plan==="more"){const pa=planAmt();if(pa?.a){const r2=el("p",{class:"small"});r2.append(t("an.planIs",{a:money(pa.a),f:t("an.f."+pa.f).toLowerCase()})+" ");const ch=el("button",{class:"btn sm",type:"button"},t("an.change"));ch.onclick=()=>{store.set("planC",{f:pa.f,a:null});close();setTimeout(()=>openAnalysis(),250)};r2.append(ch);c.append(r2)}else c.append(planForm(()=>{close();setTimeout(()=>{openAnalysis();if(VIEW==="home")rHome()},250)}))}
     if(plan)anIdeas().forEach(id=>{const box=el("div",{class:"an-idea"});box.append(el("p",{},t(id.k,id.v||{})));const b=el("button",{class:"btn sm",type:"button"},t(id.btn)+" ›");b.onclick=()=>{id.pre?.();close();setTimeout(()=>location.hash=id.go,200)};box.append(b);c.append(box)});
@@ -102,20 +103,23 @@ function openAnalysis(focus){PyMedir.ev("analisis",focus||"");sheet((s,close)=>{
   // 3) Empresa por empresa
   {const c=el("div",{class:"an-block"});c.append(el("h3",{},t("an.each")));
     mySyms().map(anSym).filter(Boolean).sort((a,b)=>(b.own-a.own)||Math.abs(b.day)-Math.abs(a.day)).forEach(a=>{
-      const row=el("button",{type:"button",class:"an-co"});const top=el("div",{class:"an-co-top"});
+      const row=el("div",{class:"an-co",role:"button",tabindex:"0"});const top=el("div",{class:"an-co-top"});
       top.append(el("b",{},lab(a.s)),el("span",{class:"chg "+(a.day>=0?"up":"dn")},pctf(a.day)));row.append(top);
-      const facts=[];if(a.w!=null)facts.push(t("an.f.w",{x:pctf(a.w)}));if(a.m!=null)facts.push(t("an.f.m",{x:pctf(a.m)}));if(a.y!=null)facts.push(t("an.f.y",{x:pctf(a.y)}));
+      const chips=el("div",{class:"an-chips"});const chip=(txt,cls)=>chips.append(el("span",{class:"an-chip "+(cls||"")},txt));
+      if(a.w!=null)chip(t("an.f.w",{x:pctf(a.w)}),a.w>=0?"up":"dn");if(a.m!=null)chip(t("an.f.m",{x:pctf(a.m)}),a.m>=0?"up":"dn");if(a.vol)chip(t(a.vol>60?"an.f.vHi":a.vol>30?"an.f.vMid":"an.f.vLo"));row.append(chips);
+      const facts=[];if(a.y!=null)facts.push(t("an.f.y",{x:pctf(a.y)}));
       if(a.rng!=null)facts.push(t("an.f.rng",{x:fix(a.rng*100,0)}));
-      if(a.vol)facts.push(t(a.vol>60?"an.f.vHi":a.vol>30?"an.f.vMid":"an.f.vLo"));
       if(a.trend!=null)facts.push(t(a.trend>3?"an.f.tUp":a.trend<-3?"an.f.tDn":"an.f.tFlat"));
       if(a.news)facts.push(t("an.f.news",{n:a.news,p:a.pos,q:a.neg}));
       if(a.ev)facts.push(t("an.f.ev",{e:a.ev.t[LANG],d:inDays(a.evIn)}));
       if(a.dy>=.5)facts.push(t("an.f.div",{x:fix(a.dy,1)}));
-      row.append(el("p",{class:"small"},facts.join(" · ")));const br=brOf(a.s);if(br)row.append(el("p",{class:"small muted"},"✎ "+br));
+      const more=el("details",{class:"an-det"});more.append(el("summary",{},t("an.more")),el("p",{class:"small"},facts.join(" · ")));const br=brOf(a.s);if(br)more.append(el("p",{class:"small muted"},"✎ "+br));
+      more.onclick=e=>e.stopPropagation();row.append(more);
       row.onclick=()=>{close();setTimeout(()=>location.hash="#market?"+a.s,200)};c.append(row)});s.append(c)}
   // 4) El mercado esta semana (análisis escrito) si está al día
   if(AN&&(Date.now()-T(AN.fecha_iso))/864e5<=7){const c=el("div",{class:"an-block"});c.append(el("h3",{},t("an.week")),el("p",{},AN.titular[LANG]));const b=el("a",{class:"btn sm",href:"#analysis"},t("an.readWeek")+" ›");b.onclick=()=>close();c.append(b);s.append(c)}
-  s.append(el("p",{class:"sm-disc"},t("an.disc2")))})}
+  s.append(el("p",{class:"sm-disc"},t("an.disc2")));
+  if(focus==="plan")setTimeout(()=>$("anPlanBlk")?.scrollIntoView({behavior:"smooth",block:"start"}),350)})}
 
 Object.assign(TXT,{
 "an.title":["Tu análisis","Your analysis","Sua análise","Votre analyse","Deine Analyse"],
@@ -123,7 +127,7 @@ Object.assign(TXT,{
 "an.calm":["Día tranquilo para lo tuyo: nada fuera de lo normal en tus empresas.","A quiet day for you: nothing unusual in your companies.","Dia tranquilo: nada fora do normal nas suas empresas.","Journée calme : rien d'inhabituel pour vos entreprises.","Ruhiger Tag: nichts Ungewöhnliches bei deinen Unternehmen."],
 "an.open":["Ver análisis completo","See full analysis","Ver análise completa","Voir l'analyse complète","Ganze Analyse"],
 "an.notAdvice":["Datos, no consejos.","Data, not advice.","Dados, não conselhos.","Des données, pas des conseils.","Daten, keine Beratung."],
-"an.disc":["Análisis automático con precios, noticias y fechas. Describe lo que pasa; no te dice qué comprar ni vender. Tú decides.","Automatic analysis from prices, news and dates. It describes what is happening; it doesn't tell you what to buy or sell. You decide.","Análise automática com preços, notícias e datas. Descreve o que acontece; não diz o que comprar ou vender. Você decide.","Analyse automatique des cours, actualités et dates. Elle décrit ce qui se passe ; elle ne dit pas quoi acheter ou vendre. Vous décidez.","Automatische Analyse aus Kursen, News und Terminen. Sie beschreibt, was passiert, und sagt nicht, was du kaufen oder verkaufen sollst. Du entscheidest."],
+"an.disc":["Automático, con precios, noticias y fechas. Datos, no consejos.", "Automatic, from prices, news and dates. Data, not advice.", "Automática, com preços, notícias e datas. Dados, não conselhos.", "Automatique : cours, actualités, dates. Des données, pas des conseils.", "Automatisch aus Kursen, News und Terminen. Daten, keine Beratung."],
 "an.disc2":["Las ideas son cosas para probar en el simulador o revisar, no recomendaciones. Invertir tiene riesgos.","Ideas are things to try in the simulator or check, not recommendations. Investing involves risk.","As ideias são coisas para testar no simulador ou revisar, não recomendações. Investir tem riscos.","Les idées sont à tester dans le simulateur ou à vérifier, pas des recommandations. Investir comporte des risques.","Die Ideen sind zum Ausprobieren im Simulator oder Nachsehen gedacht, keine Empfehlungen. Geldanlage ist riskant."],
 "an.top":["Lo más importante","What matters most","O mais importante","L'essentiel","Das Wichtigste"],
 "an.planT":["Tu plan","Your plan","Seu plano","Votre plan","Dein Plan"],
@@ -180,6 +184,10 @@ Object.assign(TXT,{
 
 Object.assign(TXT,{
 "more.glosS":["Las palabras que viste, explicadas","Words you have seen, explained","As palavras que você viu, explicadas","Les mots rencontrés, expliqués","Gesehene Begriffe, erklärt"],
+"dt.other":["Otras apps de calendario","Other calendar apps","Outros apps de calendário","Autres agendas","Andere Kalender-Apps"],
+"an.goAuto":["Ver tu análisis de hoy","See today's analysis","Ver sua análise de hoje","Voir l'analyse du jour","Heutige Analyse ansehen"],
+"an.dates":["Fechas que vienen","Coming dates","Próximas datas","Dates à venir","Kommende Termine"],
+"an.more":["Más datos","More data","Mais dados","Plus de données","Mehr Daten"],
 "an.howOften":["¿Cada cuánto?","How often?","Com que frequência?","À quelle fréquence ?","Wie oft?"],
 "an.howMuch":["¿Cuánto cada vez?","How much each time?","Quanto cada vez?","Combien à chaque fois ?","Wie viel jedes Mal?"],
 "an.f.week":["Cada semana","Every week","Toda semana","Chaque semaine","Jede Woche"],

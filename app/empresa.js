@@ -35,7 +35,7 @@ Object.assign(TXT,{
 "home.watch":["Empresas que sigues","Companies you follow","Empresas que você segue","Entreprises suivies","Unternehmen, denen Sie folgen"],
 "home.tapHint":["Toca una para ver su precio y sus noticias","Tap one to see its price and news","Toque em uma para ver preço e notícias","Touchez-en une pour son prix et ses actualités","Antippen für Kurs und News"],
 "home.addMore":["Seguir otra empresa","Follow another company","Seguir outra empresa","Suivre une autre entreprise","Weiterem Unternehmen folgen"],
-"home.cash":["Sin invertir","Not invested","Não investido","Non investi","Nicht investiert"],
+"home.cash":["Efectivo", "Cash", "Dinheiro", "Liquidités", "Bargeld"],
 "home.detail":["Ver detalle","See details","Ver detalhes","Voir le détail","Details"],
 "home.noNews":["Sin noticias nuevas","No new news","Sem notícias novas","Pas de nouvelles","Keine neuen News"],
 "more.money":["Tu dinero","Your money","Seu dinheiro","Votre argent","Ihr Geld"],

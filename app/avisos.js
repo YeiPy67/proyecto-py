@@ -19,7 +19,7 @@ const PyAvisos=(()=>{
     await rpc("guardar_push",{p_endpoint:j.endpoint,p_p256dh:j.keys.p256dh,p_auth:j.keys.auth,p_idioma:LANG,p_zona:Intl.DateTimeFormat().resolvedOptions().timeZone||"",
       p_alertas:al,p_resumen:st().resumen!==false,p_seguidas:mySyms().slice(0,40)})}
   async function activar(){const fallo=(c,d)=>{PyMedir.ev("avisos_err",(c+" "+(d||"")).slice(0,60));return c};
-    try{if(!soporta())return fallo("no",["sw"in navigator,"PushManager"in window,"Notification"in window].join("/"));if(ios&&!inst())return fallo("ios");
+    try{if(ios&&!inst())return fallo("ios");if(!soporta())return fallo("no",["sw"in navigator,"PushManager"in window,"Notification"in window].join("/"));
       const p=await Notification.requestPermission();if(p!=="granted")return fallo("denied",p);
       const reg=await navigator.serviceWorker.ready;let s=await reg.pushManager.getSubscription();
       if(!s)try{s=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(KEY)})}catch(e){return fallo("err","sub "+(e.name||"")+" "+(e.message||""))}
@@ -33,8 +33,8 @@ const PyAvisos=(()=>{
   /* Tarjeta en Ajustes */
   function draw(){const c=$("pushCard");if(!c)return;c.innerHTML="";const s=st();
     c.append(el("span",{class:"lbl"},t("push.title")),el("p",{class:"small muted"},t("push.sub")));
-    if(!soporta()){c.append(el("p",{class:"note"},t(KEY?"push.no":"push.soon")));return}
     if(ios&&!inst()){c.append(el("p",{class:"note"},t("push.ios")));return}
+    if(!soporta()){c.append(el("p",{class:"note"},t(KEY?"push.no":"push.soon")));return}
     const on=s.on&&Notification.permission==="granted";
     if(s.on&&!on)c.append(el("p",{class:"note"},t("push.lost")));
     const b=el("button",{class:"btn "+(on?"":"pri"),type:"button"},on?t("push.off"):t("push.on"));
@@ -63,3 +63,4 @@ Object.assign(TXT,{
 "push.alertsHint":["Las alertas de precio se ponen en la página de cada empresa.","Price alerts are set on each company's page.","Os alertas de preço ficam na página de cada empresa.","Les alertes de prix se règlent sur la page de chaque entreprise.","Kursalarme stellst du auf der Seite jedes Unternehmens ein."],
 "push.offer":["Para que la alerta te llegue con la app cerrada, activa las notificaciones en Ajustes.","To get the alert with the app closed, turn on notifications in Settings.","Para receber o alerta com o app fechado, ative as notificações em Ajustes.","Pour recevoir l'alerte app fermée, activez les notifications dans Réglages.","Damit der Alarm auch bei geschlossener App kommt, aktiviere Benachrichtigungen in den Einstellungen."]
 });
+window.PyAvisos=PyAvisos; /* visible como window.PyAvisos para los demás módulos */

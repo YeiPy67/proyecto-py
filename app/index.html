@@ -84,7 +84,7 @@
       <!-- SIMULAR -->
       <section class="view" id="v-what">
         <div class="sh"><h1 data-t="sm.title"></h1><span class="note" data-t="sm.sub"></span></div>
-        <p class="sm-disc top">⚠ <span data-t="sm.disc"></span></p>
+        <p class="sm-disc first">⚠ <span data-t="sm.disc"></span></p>
         <div id="whatBody" class="sm-body"></div>
         <div class="ad-slot" data-ad></div>
       </section>
@@ -212,8 +212,7 @@
         <div class="card pad stack">
           <h3 data-t="dt.sub"></h3><p class="small muted" data-t="dt.subTxt"></p>
           <div class="row"><a class="btn pri" id="gcal" target="_blank" rel="noopener" data-t="dt.google"></a><a class="btn" id="webcal" data-t="dt.apple"></a><button class="btn" id="copyIcs" type="button" data-t="dt.copy"></button></div>
-          <code id="icsUrl"></code>
-          <p class="note" data-t="dt.notion"></p>
+          <details class="an-det"><summary data-t="dt.other"></summary><code id="icsUrl"></code><p class="note" data-t="dt.notion"></p></details>
         </div>
         <div class="seg" id="evTabs" role="group"></div>
         <div class="card" id="tl"></div>

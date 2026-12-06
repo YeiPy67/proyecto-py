@@ -154,3 +154,4 @@ const PyGlos=(()=>{const SHOTQ=/[?&]shot=/.test(location.search);
   return{init,label,scan,open,reset:()=>{seen=[];fresh.clear();store.del("glos");show()}};
 })();
 PyGlos.init();
+window.PyGlos=PyGlos; /* visible como window.PyGlos para los demás módulos */

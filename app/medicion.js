@@ -37,7 +37,7 @@ const PyMedir=(()=>{
       if(!r.ok)return false;ls.del("aid");return true}catch(e){return false}}
 
   /* ---- Aviso la primera vez (después de la bienvenida y del recorrido) ---- */
-  const ocupado=()=>[...document.querySelectorAll(".wel,#onb,.sheet-wrap,#inter,.vid-full,.tour,#acctWall")].some(e=>e.getClientRects().length&&!e.hidden);
+  const ocupado=()=>[...document.querySelectorAll(".wel,#onb,.sheet-wrap,#inter,.vid-full,.tour,#acctWall,#impModal")].some(e=>e.getClientRects().length&&!e.hidden);
   let esperando=false;
   function quizas(){if(consent()||esperando)return;const fz=new URLSearchParams(location.search).has("consent");if(SHOT_SAFE()&&!fz)return;if(!store.get("onboarded")&&!fz)return;if(fz){aviso();$("consent").classList.add("on");return}
     esperando=true;let n=0;const t0=setInterval(()=>{if(++n>120){clearInterval(t0);esperando=false;return}if(ocupado())return;clearInterval(t0);esperando=false;if(!consent())aviso()},1000)}
@@ -137,3 +137,4 @@ Object.assign(TXT,{
 "ct.cardS":["¿Algo no funciona o quieres pedir algo sobre tus datos?","Something not working, or a request about your data?","Algo não funciona ou quer pedir algo sobre seus dados?","Un souci ou une demande sur vos données ?","Funktioniert etwas nicht oder hast du eine Datenanfrage?"],
 "ct.form":["formulario de contacto","contact form","formulário de contato","formulaire de contact","Kontaktformular"]
 });
+window.PyMedir=PyMedir; /* visible como window.PyMedir para los demás módulos */

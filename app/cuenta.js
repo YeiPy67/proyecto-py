@@ -50,7 +50,7 @@ const PyCuenta=(()=>{
   /* Cuenta obligatoria: si PY_CONFIG.cuentaObligatoria es true, después de la bienvenida se pide crear cuenta. */
   function muro(){const w=$("acctWall"),fz=/[?&]wall=/.test(location.search);if(!CFG.cuentaObligatoria||!ready||(typeof IS_SHOT!=="undefined"&&IS_SHOT&&!fz)){w?.remove();return}
     if(user||(!store.get("onboarded")&&!fz)){w?.remove();return}if(w)return;
-    const o=el("div",{id:"acctWall",class:"acct-wall",role:"dialog","aria-modal":"true"}),b=el("div",{class:"aw-box"});
+    document.querySelector(".tour")?.remove();const o=el("div",{id:"acctWall",class:"acct-wall",role:"dialog","aria-modal":"true"}),b=el("div",{class:"aw-box"});
     b.append(el("div",{class:"aw-logo"},"π"),el("h2",{},t("aw.title")),el("p",{class:"muted"},t("aw.sub")));
     const em=el("input",{type:"email",placeholder:t("acc.email"),autocomplete:"email"}),send=el("button",{class:"btn pri",type:"button"},t("acc.send")),msg=el("p",{class:"small muted"});
     const mk=el("label",{class:"pv-row"}),mi=el("input",{type:"checkbox"});const mt=el("span",{});mt.append(el("b",{},t("acc.mkt")),el("small",{class:"muted"},t("acc.mktS")));mk.append(mi,mt);
@@ -61,3 +61,4 @@ const PyCuenta=(()=>{
     b.append(mk,msg,au);o.append(b);document.body.append(o)}
   return{init,draw,changed,muro,ready:()=>ready,user:()=>user};
 })();
+window.PyCuenta=PyCuenta; /* visible como window.PyCuenta para los demás módulos */

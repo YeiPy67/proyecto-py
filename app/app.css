@@ -1293,7 +1293,7 @@ html,body{overflow-x:clip}
 .sm-body{display:grid;gap:14px}
 .sm-body h3{margin:0 0 10px;font:650 1.02rem var(--display)}
 .sm-disc{margin:6px 0 0;padding:10px 12px;border-radius:12px;background:var(--sunk);font-size:.8rem;line-height:1.4;color:var(--muted)}
-.sm-disc.top{margin:0 0 14px;border-left:3px solid var(--red)}
+.sm-disc.first{margin:0 0 14px;border-left:3px solid var(--red)}
 .sm-chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;margin-bottom:12px;align-items:center}
 .sm-chips::-webkit-scrollbar{display:none}
 .sm-chips .chip{flex:none;font:600 .8rem var(--mono)}
@@ -1329,7 +1329,7 @@ html,body{overflow-x:clip}
 .sm-from-news{margin-bottom:14px;width:100%;justify-content:center}
 @media(max-width:420px){.sm-tiles{grid-template-columns:1fr}.sm-tile{grid-template-columns:auto 1fr;column-gap:10px}.sm-tile .lbl{grid-column:1/-1}}
 @media(min-width:900px){.sm-body{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.sm-res{grid-column:1/-1;grid-row:1}.sm-disc{grid-column:1/-1}}
-.sm-disc.top{display:block;text-align:left}
+.sm-disc.first{display:block;text-align:left}
 @media(max-width:420px){.sm-tile .note,.sm-tile .chg{grid-column:1/-1}.sm-tile b{grid-column:1/-1}}
 
 /* ===== v11: permisos y privacidad ===== */
@@ -1461,3 +1461,39 @@ button,a,.chip{-webkit-tap-highlight-color:transparent}
 #newsList .ni.isla{margin:0;width:100%}
 .co-news .ni.isla{background:var(--sunk);border-color:transparent}
 .news-ad{border-radius:18px}
+
+/* ===== v16: arreglos de la revisión de usabilidad ===== */
+.no-voice [data-imp="voice"],.no-voice [data-onb="voice"]{display:none!important}
+.glos-btn{display:none!important}
+.wel-step h2{padding:0 46px;box-sizing:border-box;width:100%}
+.wel-pick{max-height:min(48dvh,440px);overflow-y:auto;overscroll-behavior:contain;padding:2px;-webkit-overflow-scrolling:touch}
+@media (max-height:700px){.wel-pick{max-height:40dvh}.wel-step{gap:10px}}
+.pick{position:relative}.pick.on::after{content:"✓";position:absolute;top:6px;right:9px;font-weight:800;font-size:.9rem}
+.wel .pick.on::after{color:#000}
+
+.an-ask{all:unset;box-sizing:border-box;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 14px;border-radius:12px;background:var(--sunk);font-weight:600;font-size:.92rem;min-height:44px}
+.an-plan .seg button{border:1px solid var(--line);background:var(--surface);font-weight:600;min-height:40px}
+.an-plan .seg button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.an-chips{display:flex;gap:6px;flex-wrap:wrap}.an-chip{font-size:.76rem;padding:3px 9px;border-radius:999px;background:var(--sunk);font-weight:600}
+.an-chip.up{color:var(--up)}.an-chip.dn{color:var(--down)}
+.an-det summary{cursor:pointer;font-size:.78rem;color:var(--muted);list-style:none}.an-det summary::-webkit-details-marker{display:none}.an-det summary::before{content:"＋ "}.an-det[open] summary::before{content:"− "}
+.an-ev{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:28px 1fr auto;gap:8px;align-items:center;padding:8px 0;font-size:.9rem;min-height:44px}
+#v-analysis.an-stale #anCif,#v-analysis.an-stale #anSecs,#v-analysis.an-stale #anTit,#v-analysis.an-stale #anSub{opacity:.45}
+#v-analysis.an-stale #anOld{font-weight:600}
+/* Zonas táctiles de al menos 44 px en celulares */
+@media (hover:none),(pointer:coarse){
+  .top .iconbtn,.top button,.ob,.hp-x,.sheet .x,.imp .x,.eye-btn,.lbl-eye button{min-width:44px;min-height:44px}
+  .btn.sm{min-height:40px;padding:8px 12px}
+  .sm-quick .btn{min-height:44px}
+  #rangeSeg button,.seg button{min-height:40px}
+  .more-link{display:inline-flex;align-items:center;min-height:44px}
+  .pv-row input,.check input{width:22px;height:22px}
+}
+/* Filas de empresa en pantallas pequeñas: nombre completo y detalle en una línea */
+.co-tx .note{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:400px){
+  .co-main{gap:10px;padding:12px 12px;grid-template-columns:40px minmax(0,1fr) auto}
+  .co-tx b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.25}
+  .co-rt b{font-size:.92rem}.co-fl{width:40px;height:40px;margin-right:10px}
+  #topPremium{display:none}
+}
