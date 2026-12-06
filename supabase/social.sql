@@ -1,11 +1,18 @@
 -- Proyecto Py — Comunidad (perfiles, amigos, cartera compartida y publicaciones).
--- Pegar completo en Supabase → SQL Editor → Run. Se puede correr varias veces.
+-- Pegar completo en Supabase → SQL Editor → Run. Se puede correr varias veces
+-- (también encima de la versión anterior: la migra).
 --
 -- Quién ve qué:
---   • Perfil básico (usuario, nombre, símbolo, bio): toda persona con cuenta (para poder encontrarte y agregarte).
---   • Reparto en % y publicaciones: tus amigos; y, si tu perfil es público, cualquiera con cuenta.
---   • Montos reales: solo tus "amigos cercanos" (tú eliges quién).
---   • Bloquear a alguien le oculta todo lo tuyo y le impide escribirte.
+--   • Perfil básico (usuario, nombre, símbolo, bio): toda persona con cuenta, salvo que haya bloqueo (en cualquier sentido).
+--   • Reparto en % y publicaciones (y sus "me sirvió"): tus amigos; y, si tu perfil es público, cualquiera con cuenta.
+--   • Montos reales: solo tú y tus "amigos cercanos" (tú eliges quién).
+--   • Un bloqueo corta todo en los dos sentidos: perfil, %, montos, posts, likes y solicitudes.
+--   • anon (sin sesión) no ve ni puede nada.
+
+-- 0) Esquema privado para funciones auxiliares (PostgREST no lo expone: no se pueden llamar como RPC).
+create schema if not exists private;
+revoke all on schema private from public, anon;
+grant usage on schema private to authenticated;
 
 -- 1) Perfil social (opcional: solo se crea si la persona entra a Comunidad).
 create table if not exists public.social_perfiles (
@@ -41,6 +48,12 @@ create table if not exists public.social_bloqueos (
   creado    timestamptz not null default now(),
   primary key (quien, bloqueado)
 );
+do $$ begin
+  if not exists (select 1 from pg_constraint where conname = 'social_bloqueos_distintos' and conrelid = 'public.social_bloqueos'::regclass) then
+    delete from public.social_bloqueos where quien = bloqueado;
+    alter table public.social_bloqueos add constraint social_bloqueos_distintos check (quien <> bloqueado);
+  end if;
+end $$;
 
 -- 3) Lo que se comparte de la cartera (la app lo actualiza sola; nunca se comparte el resto de tus datos).
 --    pesos: [{"s":"NVDA","p":31.5,"g":120.4}]  (p = % de lo invertido, g = % de ganancia si anotaste el precio)
@@ -66,8 +79,6 @@ create table if not exists public.social_posts (
   simbolo text check (char_length(simbolo) <= 12),
   creado  timestamptz not null default now()
 );
-create index if not exists social_posts_user on public.social_posts (user_id, creado desc);
-create index if not exists social_posts_fecha on public.social_posts (creado desc);
 create table if not exists public.social_likes (
   post_id bigint not null references public.social_posts(id) on delete cascade,
   user_id uuid not null references auth.users(id) on delete cascade,
@@ -82,19 +93,86 @@ create table if not exists public.social_reportes (
   creado  timestamptz not null default now()
 );
 
--- 5) ¿Qué puede ver la persona que pregunta de "dueno"?  'yo' | 'cercano' | 'amigo' | 'publico' | null
-create or replace function public.social_nivel(dueno uuid) returns text
-language sql stable security definer set search_path = public as $$
-  select case
-    when auth.uid() is null then null
-    when auth.uid() = dueno then 'yo'
-    when exists (select 1 from social_bloqueos b where (b.quien = dueno and b.bloqueado = auth.uid()) or (b.quien = auth.uid() and b.bloqueado = dueno)) then null
-    else coalesce(
-      (select f.nivel from social_amigos f where f.de = dueno and f.a = auth.uid()),
-      (select 'publico' from social_perfiles p where p.user_id = dueno and p.publico))
-  end
+-- Índices para que las políticas y los borrados en cascada no recorran tablas enteras.
+create index if not exists social_posts_user        on public.social_posts (user_id, creado desc);
+create index if not exists social_posts_fecha       on public.social_posts (creado desc);
+create index if not exists social_amigos_a          on public.social_amigos (a, nivel, de);
+create index if not exists social_solicitudes_a     on public.social_solicitudes (a);
+create index if not exists social_bloqueos_bloq     on public.social_bloqueos (bloqueado, quien);
+create index if not exists social_likes_user        on public.social_likes (user_id);
+create index if not exists social_reportes_quien    on public.social_reportes (quien);
+create index if not exists social_reportes_usuario  on public.social_reportes (usuario);
+create index if not exists social_reportes_post     on public.social_reportes (post_id);
+create index if not exists social_perfiles_publicos on public.social_perfiles (actualizado desc) where publico;
+
+-- 5) Fechas puestas por el servidor (nadie puede fechar un post en 2099 para quedar arriba).
+create or replace function private.social_sellar() returns trigger
+language plpgsql set search_path = '' as $$
+begin
+  if tg_op = 'INSERT' then
+    new := jsonb_populate_record(new, jsonb_build_object('creado', now(), 'actualizado', now()));
+  else
+    new := jsonb_populate_record(new, jsonb_build_object('creado', to_jsonb(old)->'creado', 'actualizado', now()));
+  end if;
+  return new;
+end $$;
+do $$ declare t text; begin
+  foreach t in array array['social_perfiles','social_amigos','social_solicitudes','social_bloqueos','social_cartera','social_montos','social_posts','social_reportes'] loop
+    execute format('drop trigger if exists sellar on public.%I', t);
+    execute format('create trigger sellar before insert or update on public.%I for each row execute function private.social_sellar()', t);
+  end loop; end $$;
+
+-- 6) Funciones auxiliares de visibilidad (security definer: leen bloqueos/amistades ajenas sin exponerlas).
+--    Devuelven conjuntos para que Postgres las evalúe una vez por consulta y no una vez por fila.
+
+-- Personas con las que tengo bloqueo, en cualquier sentido.
+create or replace function private.social_bloqueados() returns setof uuid
+language sql stable security definer set search_path = '' as $$
+  select b.bloqueado from public.social_bloqueos b where b.quien = auth.uid()
+  union
+  select b.quien from public.social_bloqueos b where b.bloqueado = auth.uid()
 $$;
 
+-- Dueños cuyo % y publicaciones puedo ver: yo, quienes me comparten (amigo o cercano) y perfiles públicos; menos bloqueos.
+create or replace function private.social_visibles() returns setof uuid
+language sql stable security definer set search_path = '' as $$
+  select v.id from (
+    select auth.uid() as id
+    union select f.de from public.social_amigos f where f.a = auth.uid()
+    union select p.user_id from public.social_perfiles p where p.publico
+  ) v
+  where v.id is not null
+    and not exists (select 1 from public.social_bloqueos b
+                    where (b.quien = v.id and b.bloqueado = auth.uid())
+                       or (b.quien = auth.uid() and b.bloqueado = v.id))
+$$;
+
+-- Dueños cuyos montos puedo ver: yo y quienes me marcaron "cercano"; menos bloqueos.
+create or replace function private.social_cercanos() returns setof uuid
+language sql stable security definer set search_path = '' as $$
+  select v.id from (
+    select auth.uid() as id
+    union select f.de from public.social_amigos f where f.a = auth.uid() and f.nivel = 'cercano'
+  ) v
+  where v.id is not null
+    and not exists (select 1 from public.social_bloqueos b
+                    where (b.quien = v.id and b.bloqueado = auth.uid())
+                       or (b.quien = auth.uid() and b.bloqueado = v.id))
+$$;
+
+-- ¿Hay bloqueo entre x e y?
+create or replace function private.social_hay_bloqueo(x uuid, y uuid) returns boolean
+language sql stable security definer set search_path = '' as $$
+  select exists (select 1 from public.social_bloqueos b
+                 where (b.quien = x and b.bloqueado = y) or (b.quien = y and b.bloqueado = x))
+$$;
+
+revoke all on function private.social_bloqueados(), private.social_visibles(), private.social_cercanos(),
+  private.social_hay_bloqueo(uuid, uuid), private.social_sellar() from public, anon;
+grant execute on function private.social_bloqueados(), private.social_visibles(), private.social_cercanos(),
+  private.social_hay_bloqueo(uuid, uuid) to authenticated;
+
+-- 7) RLS.
 alter table public.social_perfiles    enable row level security;
 alter table public.social_amigos      enable row level security;
 alter table public.social_solicitudes enable row level security;
@@ -105,78 +183,133 @@ alter table public.social_posts       enable row level security;
 alter table public.social_likes       enable row level security;
 alter table public.social_reportes    enable row level security;
 
-do $$ declare t text; begin
+-- Borra TODAS las políticas existentes de estas tablas (aunque tengan otro nombre) y TODOS los permisos;
+-- después se dan solo los necesarios. Supabase por defecto da ALL (incluido TRUNCATE) a anon y authenticated.
+do $$ declare t text; p record; begin
   foreach t in array array['social_perfiles','social_amigos','social_solicitudes','social_bloqueos','social_cartera','social_montos','social_posts','social_likes','social_reportes'] loop
-    execute format('drop policy if exists "ver" on public.%I; drop policy if exists "propio" on public.%I; drop policy if exists "crear" on public.%I; drop policy if exists "borrar" on public.%I; drop policy if exists "cambiar" on public.%I;', t, t, t, t, t);
-    execute format('revoke all on public.%I from anon', t);
+    for p in select policyname from pg_policies where schemaname = 'public' and tablename = t loop
+      execute format('drop policy %I on public.%I', p.policyname, t);
+    end loop;
+    execute format('revoke all on public.%I from public, anon, authenticated', t);
   end loop; end $$;
+revoke all on sequence public.social_posts_id_seq, public.social_reportes_id_seq from public, anon, authenticated;
 
--- Perfiles: cualquiera con cuenta ve el básico (menos quien te bloqueó); cada quien escribe el suyo.
+-- La función vieja quedaba expuesta como RPC: se retira (ya no la usa ninguna política).
+drop function if exists public.social_nivel(uuid);
+
+-- Perfiles: los ve cualquiera con cuenta salvo que haya bloqueo (en cualquier sentido); cada quien escribe el suyo.
 create policy "ver" on public.social_perfiles for select to authenticated
-  using (not exists (select 1 from social_bloqueos b where b.quien = user_id and b.bloqueado = auth.uid()));
-create policy "propio" on public.social_perfiles for all to authenticated using (auth.uid() = user_id) with check (auth.uid() = user_id);
+  using (user_id = (select auth.uid()) or user_id not in (select private.social_bloqueados()));
+create policy "crear" on public.social_perfiles for insert to authenticated with check (user_id = (select auth.uid()));
+create policy "cambiar" on public.social_perfiles for update to authenticated
+  using (user_id = (select auth.uid())) with check (user_id = (select auth.uid()));
+create policy "borrar" on public.social_perfiles for delete to authenticated using (user_id = (select auth.uid()));
 
 -- Amigos: ves tus filas (las que das y las que recibes); solo cambias el nivel de las que das; crear/quitar va por funciones.
-create policy "ver" on public.social_amigos for select to authenticated using (auth.uid() in (de, a));
-create policy "cambiar" on public.social_amigos for update to authenticated using (auth.uid() = de) with check (auth.uid() = de);
+create policy "ver" on public.social_amigos for select to authenticated using ((select auth.uid()) in (de, a));
+create policy "cambiar" on public.social_amigos for update to authenticated
+  using (de = (select auth.uid())) with check (de = (select auth.uid()));
 
--- Solicitudes: ves las tuyas; envías a nombre propio si no hay bloqueo; borras (cancelar/rechazar) si eres parte.
-create policy "ver" on public.social_solicitudes for select to authenticated using (auth.uid() in (de, a));
+-- Solicitudes: ves las tuyas; envías a nombre propio si no hay bloqueo (en ningún sentido) ni amistad; borras si eres parte.
+create policy "ver" on public.social_solicitudes for select to authenticated using ((select auth.uid()) in (de, a));
 create policy "crear" on public.social_solicitudes for insert to authenticated
-  with check (auth.uid() = de and not exists (select 1 from social_bloqueos b where (b.quien = a and b.bloqueado = de) or (b.quien = de and b.bloqueado = a)));
-create policy "borrar" on public.social_solicitudes for delete to authenticated using (auth.uid() in (de, a));
+  with check (de = (select auth.uid()) and not private.social_hay_bloqueo(de, a));
+create policy "borrar" on public.social_solicitudes for delete to authenticated using ((select auth.uid()) in (de, a));
 
--- Bloqueos: solo los tuyos.
-create policy "propio" on public.social_bloqueos for all to authenticated using (auth.uid() = quien) with check (auth.uid() = quien);
+-- Bloqueos: ves y quitas los tuyos; se crean solo con social_bloquear() (que además corta amistad y solicitudes).
+create policy "ver" on public.social_bloqueos for select to authenticated using (quien = (select auth.uid()));
+create policy "borrar" on public.social_bloqueos for delete to authenticated using (quien = (select auth.uid()));
 
--- Cartera en %: tú, tus amigos y, si eres público, todos.  Montos: solo tú y tus amigos cercanos.
-create policy "ver" on public.social_cartera for select to authenticated using (public.social_nivel(user_id) is not null);
-create policy "propio" on public.social_cartera for all to authenticated using (auth.uid() = user_id) with check (auth.uid() = user_id);
-create policy "ver" on public.social_montos for select to authenticated using (public.social_nivel(user_id) in ('yo','cercano'));
-create policy "propio" on public.social_montos for all to authenticated using (auth.uid() = user_id) with check (auth.uid() = user_id);
+-- Cartera en %: tú, quienes te comparten y, si son públicos, todos; menos bloqueos.
+create policy "ver" on public.social_cartera for select to authenticated
+  using (user_id in (select private.social_visibles()));
+create policy "crear" on public.social_cartera for insert to authenticated with check (user_id = (select auth.uid()));
+create policy "cambiar" on public.social_cartera for update to authenticated
+  using (user_id = (select auth.uid())) with check (user_id = (select auth.uid()));
+create policy "borrar" on public.social_cartera for delete to authenticated using (user_id = (select auth.uid()));
 
--- Publicaciones: las ve quien puede ver el perfil; escribes y borras las tuyas.
-create policy "ver" on public.social_posts for select to authenticated using (public.social_nivel(user_id) is not null);
-create policy "crear" on public.social_posts for insert to authenticated with check (auth.uid() = user_id);
-create policy "borrar" on public.social_posts for delete to authenticated using (auth.uid() = user_id);
-create policy "ver" on public.social_likes for select to authenticated using (true);
-create policy "propio" on public.social_likes for all to authenticated using (auth.uid() = user_id) with check (auth.uid() = user_id);
+-- Montos: solo tú y quienes te marcaron "cercano".
+create policy "ver" on public.social_montos for select to authenticated
+  using (user_id in (select private.social_cercanos()));
+create policy "crear" on public.social_montos for insert to authenticated with check (user_id = (select auth.uid()));
+create policy "cambiar" on public.social_montos for update to authenticated
+  using (user_id = (select auth.uid())) with check (user_id = (select auth.uid()));
+create policy "borrar" on public.social_montos for delete to authenticated using (user_id = (select auth.uid()));
 
--- Reportes: solo se crean (los revisa el dueño de la app desde Supabase).
-create policy "crear" on public.social_reportes for insert to authenticated with check (auth.uid() = quien);
+-- Publicaciones: las ve quien puede ver el % del dueño; escribes y borras las tuyas.
+create policy "ver" on public.social_posts for select to authenticated
+  using (user_id in (select private.social_visibles()));
+create policy "crear" on public.social_posts for insert to authenticated with check (user_id = (select auth.uid()));
+create policy "borrar" on public.social_posts for delete to authenticated using (user_id = (select auth.uid()));
 
-grant select, insert, update, delete on public.social_perfiles, public.social_bloqueos, public.social_cartera, public.social_montos, public.social_posts, public.social_likes to authenticated;
+-- "Me sirvió": solo sobre posts que puedes ver (la subconsulta pasa por la RLS de social_posts),
+-- y no se muestran los de personas con las que hay bloqueo.
+create policy "ver" on public.social_likes for select to authenticated
+  using (exists (select 1 from public.social_posts p where p.id = post_id)
+         and (user_id = (select auth.uid()) or user_id not in (select private.social_bloqueados())));
+create policy "crear" on public.social_likes for insert to authenticated
+  with check (user_id = (select auth.uid()) and exists (select 1 from public.social_posts p where p.id = post_id));
+create policy "cambiar" on public.social_likes for update to authenticated
+  using (user_id = (select auth.uid()))
+  with check (user_id = (select auth.uid()) and exists (select 1 from public.social_posts p where p.id = post_id));
+create policy "borrar" on public.social_likes for delete to authenticated using (user_id = (select auth.uid()));
+
+-- Reportes: solo se crean, a nombre propio (los revisa el dueño de la app desde Supabase).
+create policy "crear" on public.social_reportes for insert to authenticated with check (quien = (select auth.uid()));
+
+-- Permisos mínimos por columna (user_id va en update porque el upsert de PostgREST lo reescribe; la política lo fija a ti).
+-- creado/actualizado los pone el trigger aunque el cliente los mande.
+grant select on public.social_perfiles to authenticated;
+grant insert (user_id, usuario, nombre, bio, publico, mostrar, actualizado),
+      update (user_id, usuario, nombre, bio, publico, mostrar, actualizado), delete on public.social_perfiles to authenticated;
 grant select on public.social_amigos to authenticated;
 grant update (nivel) on public.social_amigos to authenticated;
-grant select, insert, delete on public.social_solicitudes to authenticated;
-grant insert on public.social_reportes to authenticated;
+grant select, delete on public.social_solicitudes to authenticated;
+grant insert (de, a) on public.social_solicitudes to authenticated;
+grant select, delete on public.social_bloqueos to authenticated;
+grant select, delete on public.social_cartera, public.social_montos to authenticated;
+grant insert (user_id, pesos, ganancia, actualizado), update (user_id, pesos, ganancia, actualizado) on public.social_cartera to authenticated;
+grant insert (user_id, montos, total, actualizado), update (user_id, montos, total, actualizado) on public.social_montos to authenticated;
+grant select, delete on public.social_posts to authenticated;
+grant insert (user_id, texto, simbolo) on public.social_posts to authenticated;
+grant select, delete on public.social_likes to authenticated;
+grant insert (post_id, user_id), update (post_id, user_id) on public.social_likes to authenticated;
+grant insert (quien, usuario, post_id, motivo) on public.social_reportes to authenticated;
 
--- 6) Aceptar una solicitud: crea la amistad en las dos direcciones (nivel "amigo") y borra la solicitud.
+-- 8) Aceptar una solicitud: crea la amistad en las dos direcciones (nivel "amigo") y borra la solicitud.
 create or replace function public.social_aceptar(otro uuid) returns void
-language plpgsql security definer set search_path = public as $$
+language plpgsql security definer set search_path = '' as $$
+declare yo uuid := auth.uid();
 begin
-  if auth.uid() is null then raise exception 'sin sesión'; end if;
-  if not exists (select 1 from social_solicitudes where de = otro and a = auth.uid()) then raise exception 'no hay solicitud'; end if;
-  delete from social_solicitudes where (de = otro and a = auth.uid()) or (de = auth.uid() and a = otro);
-  insert into social_amigos (de, a) values (auth.uid(), otro), (otro, auth.uid()) on conflict do nothing;
+  if yo is null or otro is null or otro = yo then raise exception 'no válido'; end if;
+  if private.social_hay_bloqueo(yo, otro) then raise exception 'no válido'; end if;
+  delete from public.social_solicitudes where de = otro and a = yo;
+  if not found then raise exception 'no hay solicitud'; end if;
+  delete from public.social_solicitudes where de = yo and a = otro;
+  insert into public.social_amigos (de, a) values (yo, otro), (otro, yo) on conflict do nothing;
 end $$;
 
--- 7) Quitar a alguien de amigos (en las dos direcciones).
+-- 9) Quitar a alguien de amigos (en las dos direcciones).
 create or replace function public.social_quitar(otro uuid) returns void
-language plpgsql security definer set search_path = public as $$
+language plpgsql security definer set search_path = '' as $$
+declare yo uuid := auth.uid();
 begin
-  delete from social_amigos where (de = auth.uid() and a = otro) or (de = otro and a = auth.uid());
+  if yo is null then raise exception 'sin sesión'; end if;
+  delete from public.social_amigos where (de = yo and a = otro) or (de = otro and a = yo);
 end $$;
 
--- 8) Bloquear: quita la amistad, borra solicitudes y guarda el bloqueo.
+-- 10) Bloquear: quita la amistad, borra solicitudes y "me sirvió" cruzados, y guarda el bloqueo.
 create or replace function public.social_bloquear(otro uuid) returns void
-language plpgsql security definer set search_path = public as $$
+language plpgsql security definer set search_path = '' as $$
+declare yo uuid := auth.uid();
 begin
-  if auth.uid() is null or otro = auth.uid() then raise exception 'no válido'; end if;
-  delete from social_amigos where (de = auth.uid() and a = otro) or (de = otro and a = auth.uid());
-  delete from social_solicitudes where (de = auth.uid() and a = otro) or (de = otro and a = auth.uid());
-  insert into social_bloqueos (quien, bloqueado) values (auth.uid(), otro) on conflict do nothing;
+  if yo is null or otro is null or otro = yo then raise exception 'no válido'; end if;
+  delete from public.social_amigos      where (de = yo and a = otro) or (de = otro and a = yo);
+  delete from public.social_solicitudes where (de = yo and a = otro) or (de = otro and a = yo);
+  delete from public.social_likes l using public.social_posts p
+    where l.post_id = p.id and ((l.user_id = otro and p.user_id = yo) or (l.user_id = yo and p.user_id = otro));
+  insert into public.social_bloqueos (quien, bloqueado) values (yo, otro) on conflict do nothing;
 end $$;
 
-revoke all on function public.social_aceptar(uuid), public.social_quitar(uuid), public.social_bloquear(uuid), public.social_nivel(uuid) from public, anon;
-grant execute on function public.social_aceptar(uuid), public.social_quitar(uuid), public.social_bloquear(uuid), public.social_nivel(uuid) to authenticated;
+revoke all on function public.social_aceptar(uuid), public.social_quitar(uuid), public.social_bloquear(uuid) from public, anon;
+grant execute on function public.social_aceptar(uuid), public.social_quitar(uuid), public.social_bloquear(uuid) to authenticated;
