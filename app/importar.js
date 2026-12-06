@@ -78,9 +78,11 @@ const PyImport=(()=>{
   let rows=[],source="text",rec=null,listening=false;
   const SPEECH_LANG={es:"es-ES",en:"en-US",pt:"pt-BR",fr:"fr-FR",de:"de-DE"};
   const priceOf=s=>D?.precios?.[s]?.precio||null;
-  function open(mode){const m=$("impModal");m.hidden=false;show(mode||"menu")}
+  function open(mode){const m=$("impModal");m.hidden=false;show(mode||"menu");setTimeout(()=>(m.querySelector("#imp-"+(mode||"menu")+" button, #imp-"+(mode||"menu")+" input, #impClose"))?.focus(),60)}
+  addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("impModal").hidden&&!document.querySelector(".sheet-wrap"))close()});
+  addEventListener("hashchange",()=>{if(!$("impModal").hidden&&$("imp-review").hidden)close()});
   function close(){stopVoice();$("impModal").hidden=true}
-  function show(mode){source=mode;["menu","photo","voice","text","connect","review"].forEach(k=>$("imp-"+k).hidden=k!==mode);
+  function show(mode){source=mode;$("impBack").hidden=mode==="menu";["menu","photo","voice","text","connect","review"].forEach(k=>$("imp-"+k).hidden=k!==mode);
     if(mode==="voice"){$("impVoiceTxt").value="";$("impMic").innerHTML=ICON.mic+" "+t("imp.listen");$("impNoVoice").hidden=!!(window.SpeechRecognition||window.webkitSpeechRecognition)}
     if(mode==="text")$("impText").focus()}
   // Pantallazos

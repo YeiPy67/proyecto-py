@@ -304,6 +304,9 @@ window.homeLive=()=>{const tt=totals(),n=$("homeTotal");if(n)countUp(n,tt.totalU
 /* Totales en USD: inversiones, movimiento del día, ahorro y por dónde lo tienes */
 const fxOf=c=>c==="USD"?1:(D.fx[c]?.precio||1);
 const cashUSD=c=>c.amt/fxOf(c.cur||CUR);
+/* Porcentajes enteros que siempre suman 100 (se reparte el resto a los de mayor decimal) */
+function pct100(vals){const tot=vals.reduce((a,b)=>a+b,0);if(!tot)return vals.map(()=>0);const raw=vals.map(v=>v/tot*100),fl=raw.map(Math.floor);let rest=100-fl.reduce((a,b)=>a+b,0);
+  raw.map((v,i)=>[v-fl[i],i]).sort((a,b)=>b[0]-a[0]).forEach(([,i])=>{if(rest>0){fl[i]++;rest--}});return fl}
 function totals(){const P=D.precios;let investUSD=0,dayUSD=0,cUSD=0;const byAcct={},other=t("port.where")+"?";
   holdings.forEach(h=>{const p=P[h.s];if(!p)return;const v=h.q*p.precio;investUSD+=v;dayUSD+=v*p.cambio/(100+p.cambio);const a=h.acct||other;byAcct[a]=(byAcct[a]||0)+v});
   cash.forEach(c=>{const v=cashUSD(c);cUSD+=v;const a=c.acct||c.name;byAcct[a]=(byAcct[a]||0)+v});
@@ -340,7 +343,7 @@ const spark=(sr,w,h)=>{const ys=sr.map(q=>q[1]),mn=Math.min(...ys),mx=Math.max(.
 function linksFor(s){const y=`https://finance.yahoo.com/quote/${encodeURIComponent(s)}`;if(/USD$|^\^|=F$/.test(s))return[["Yahoo Finance",y]];
   return[["Yahoo Finance",y],["TradingView",`https://www.tradingview.com/symbols/${s}/`],["Google Finance",`https://www.google.com/finance/quote/${s}`],["SEC",`https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=${s}&owner=include&count=40`]]}
 function drawMarket(){ANIM=!window.LIVE_TICK;coRender(sel);const s=sel,p=D.precios[s];
-  $("cName").textContent=`${lab(s)} · ${nm(s)}`;$("cPx").textContent=fmtPx(s,p.precio)+" "+unitOf(s);
+  $("cName").textContent=`${lab(s)} · ${nm(s)}`;$("cPx").textContent=unitOf(s)==="USD"?usd(p.precio):fmtPx(s,p.precio)+" "+unitOf(s);
   const cc=$("cChg");cc.innerHTML="";cc.append(chg(p.cambio),el("span",{class:"small muted",style:"margin-left:6px"},t("mkt.today")));if(p.live)cc.append(el("span",{class:"live",style:"margin-left:8px"},t("live")));
   if(p.extK&&!p.live)cc.append(el("div",{class:"small muted px-ext"},t(p.extK==="pre"?"px.pre":"px.post",{c:fmtPx(s,p.cierre),x:pctf(p.cierreChg)})));
   if(CUR!=="USD"&&unitOf(s)==="USD")cc.append(el("span",{class:"small muted",style:"margin-left:8px"},"≈ "+money(p.precio*fxNow())));
@@ -370,7 +373,7 @@ function rPortfolio(){
   {const empty=!holdings.length&&!cash.length;document.querySelector("#v-portfolio .donutcard").hidden=empty;$("v-portfolio").classList.toggle("is-empty",empty)}
   const sel2=$("bSym");if(!sel2.options.length){ALL.filter(s=>!["^VIX","BZ=F"].includes(s)).forEach(s=>sel2.append(el("option",{value:s},`${lab(s)} · ${nm(s)}`)));sel2.value="VOO"}
   else[...sel2.options].forEach(o=>o.textContent=`${lab(o.value)} · ${nm(o.value)}`);
-  $("thLocal").textContent=t("port.local",{c:CUR});$("cAmtL").textContent=t("cash.amount",{c:CUR});if(!rPortfolio.mi){moneyInput("cAmt");rPortfolio.mi=1}
+  $("thLocal").textContent=t("port.local",{c:CUR});document.querySelector(".t-buys").classList.toggle("no-local",CUR==="USD");$("cAmtL").textContent=t("cash.amount",{c:CUR});if(!rPortfolio.mi){moneyInput("cAmt");rPortfolio.mi=1}
   const P=D.precios,tb=$("buys"),tt=totals();tb.innerHTML="";let cost=0,costed=0;const by={};
   if(!holdings.length){const tr=el("tr");tr.append(el("td",{colspan:"8",class:"empty"},t("port.empty")));tb.append(tr)}
   [...holdings].sort((a,b)=>(a.acct||"").localeCompare(b.acct||"")||a.s.localeCompare(b.s)).forEach(h=>{const p=P[h.s];if(!p)return;const val=h.q*p.precio;by[h.s]=(by[h.s]||0)+val;
@@ -385,15 +388,15 @@ function rPortfolio(){
   const ps=$("portSummary");ps.innerHTML="";const pbn=el("div",{class:"big-n"});{const lr=el("span",{class:"lbl lbl-eye"});lr.append(document.createTextNode(t("port.total")),eyeBtn());ps.append(lr,pbn)}countUp(pbn,tt.totalUSD*fxNow(),v=>money(v),"port");
   if(hasAny()){ps.append(el("div",{class:"small muted"},`${t("port.invest")} ${money(tt.investUSD*fxNow())} · ${t("port.cashL")} ${money(tt.cashUSD*fxNow())}`));
     if(cost){const g=costed-cost;ps.append(el("div",{class:g>=0?"up":"dn"},t(g>=0?"port.youGain":"port.youLose",{x:usd(Math.abs(g))+" ("+pctf(g/cost*100)+")"})))}
-    const chips=el("div",{class:"acct-chips"});Object.entries(tt.byAcct).sort((a,b)=>b[1]-a[1]).forEach(([k,v])=>{const c=el("span",{class:"acct"});c.append(el("b",{},k),document.createTextNode(" "+fix(v/tt.totalUSD*100,0)+" %"));chips.append(c)});ps.append(el("span",{class:"lbl"},t("port.byAcct")),chips)}
+    const chips=el("div",{class:"acct-chips"}),accs=Object.entries(tt.byAcct).sort((a,b)=>b[1]-a[1]),apc=pct100(accs.map(x=>x[1]));accs.forEach(([k,v],i)=>{const c=el("span",{class:"acct"});c.append(el("b",{},k),document.createTextNode(" "+apc[i]+" %"));chips.append(c)});ps.append(el("span",{class:"lbl"},t("port.byAcct")),chips)}
   else ps.append(el("p",{class:"small muted"},t("home.moneyEmpty")));
   // Torta (inversiones + ahorro)
   if(tt.cashUSD)by["__cash"]=tt.cashUSD;
   const svg=$("donut"),lg=$("dlegend"),tot=tt.totalUSD;svg.innerHTML="";lg.innerHTML="";const R=86,cx=110,cy=110,C=2*Math.PI*R;let off=0;
   svg.append(sv("circle",{cx,cy,r:R,fill:"none",stroke:"var(--sunk)","stroke-width":"28"}));
-  const ent=Object.entries(by).sort((a,b)=>b[1]-a[1]);
+  const ent=Object.entries(by).sort((a,b)=>b[1]-a[1]),epc=pct100(ent.map(x=>x[1]));
   ent.forEach(([s,v],i)=>{const len=C*v/tot,c=`var(${PAL[i%PAL.length]})`;svg.append(sv("circle",{cx,cy,r:R,fill:"none",stroke:c,"stroke-width":"28","stroke-dasharray":`${Math.max(0,len-2)} ${C}`,"stroke-dashoffset":String(-off),transform:`rotate(-90 ${cx} ${cy})`}));off+=len;
-    const it=el("span");it.append(el("i",{style:`background:${c}`}),document.createTextNode(`${s==="__cash"?t("port.cashL"):lab(s)} ${fix(v/tot*100,0)} %`));lg.append(it)});
+    const it=el("span");it.append(el("i",{style:`background:${c}`}),document.createTextNode(`${s==="__cash"?t("port.cashL"):lab(s)} ${epc[i]} %`));lg.append(it)});
   if(!ent.length)lg.append(el("span",{class:"note"},t("port.splitEmpty")));
   // Ahorro
   const cl=$("cashList");cl.innerHTML="";cash.forEach(c=>{const r=el("div",{class:"cash-row"}),x=el("button",{class:"ob",type:"button","aria-label":t("mkt.del")},"✕");x.onclick=()=>{cash=cash.filter(o=>o.id!==c.id);saveHoldings();rPortfolio()};

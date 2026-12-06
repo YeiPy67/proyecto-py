@@ -38,7 +38,7 @@ const PyCuenta=(()=>{
       const tx=el("span",{});tx.append(el("b",{},t("acc.mkt")),el("small",{class:"muted"},t("acc.mktS")));l.append(i,tx);c.append(l)}
     if(!ready){c.append(el("p",{class:"note"},t("acc.notReady")));return}
     if(!user){const em=el("input",{type:"email",placeholder:t("acc.email"),"aria-label":t("acc.email"),autocomplete:"email"}),send=el("button",{class:"btn pri",type:"button"},t("acc.send")),msg=el("p",{class:"small muted"});
-      send.onclick=async()=>{if(!em.value.includes("@"))return;send.disabled=true;const {error}=await sb.auth.signInWithOtp({email:em.value.trim(),options:{emailRedirectTo:location.origin+location.pathname}});
+      send.onclick=async()=>{if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em.value.trim())){msg.textContent=t("acc.badMail");em.focus();return}send.disabled=true;const {error}=await sb.auth.signInWithOtp({email:em.value.trim(),options:{emailRedirectTo:location.origin+location.pathname}});
         msg.textContent=error?t("acc.err",{m:error.message}):t("acc.sent");send.disabled=false};
       const g=gBtn("btn pri g-btn");
       const f=el("div",{class:"stack"}),au=el("p",{class:"note"});au.append(t("acc.auth1")+" ",el("a",{href:"legal.html#terminos"},t("pv.terms"))," "+t("acc.auth2")+" ",el("a",{href:"legal.html#privacidad"},t("pv.policy")),".");
@@ -54,7 +54,7 @@ const PyCuenta=(()=>{
     b.append(el("div",{class:"aw-logo"},"π"),el("h2",{},t("aw.title")),el("p",{class:"muted"},t("aw.sub")));
     const em=el("input",{type:"email",placeholder:t("acc.email"),autocomplete:"email"}),send=el("button",{class:"btn pri",type:"button"},t("acc.send")),msg=el("p",{class:"small muted"});
     const mk=el("label",{class:"pv-row"}),mi=el("input",{type:"checkbox"});const mt=el("span",{});mt.append(el("b",{},t("acc.mkt")),el("small",{class:"muted"},t("acc.mktS")));mk.append(mi,mt);
-    send.onclick=async()=>{if(!em.value.includes("@"))return;send.disabled=true;store.set("mkt",{on:mi.checked,fecha:new Date().toISOString()});
+    send.onclick=async()=>{if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em.value.trim())){msg.textContent=t("acc.badMail");em.focus();return}send.disabled=true;store.set("mkt",{on:mi.checked,fecha:new Date().toISOString()});
       const {error}=await sb.auth.signInWithOtp({email:em.value.trim(),options:{emailRedirectTo:location.origin+location.pathname}});msg.textContent=error?t("acc.err",{m:error.message}):t("acc.sent");send.disabled=false};
     const au=el("p",{class:"note"});au.append(t("acc.auth1")+" ",el("a",{href:"legal.html#terminos"},t("pv.terms"))," "+t("acc.auth2")+" ",el("a",{href:"legal.html#privacidad"},t("pv.policy")),".");
     if(CFG.googleLogin){send.className="btn";b.append(gBtn("btn pri g-btn"),el("div",{class:"note center"},t("acc.orMail")))}b.append(em,send);

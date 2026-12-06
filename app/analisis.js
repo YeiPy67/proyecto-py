@@ -28,7 +28,7 @@ function anSym(s){const p=D.precios[s];if(!p)return null;const sr=serie(s);
   let pos=0,neg=0;ns.forEach(n=>{const k=typeof toneOf==="function"?toneOf(n.t):0;if(k>0)pos++;else if(k<0)neg++});
   const today=new Date(new Date().toDateString());
   const ev=(EV||[]).filter(e=>e.sym===s&&new Date(e.f+"T12:00")>=today).sort((a,b)=>a.f.localeCompare(b.f))[0]||null;
-  const evIn=ev?Math.round((new Date(ev.f+"T12:00")-today)/864e5):null;
+  const evIn=ev?Math.floor((new Date(ev.f+"T12:00")-today)/864e5):null;
   const dy=p.div12&&p.precio?p.div12/p.precio*100:0;
   return{s,p,day:p.cambio,w,m,y,rng,vol,trend:ma50?(p.precio/ma50-1)*100:null,news:ns.length,pos,neg,ev,evIn,dy,own:ownQty(s)>0}}
 
@@ -48,7 +48,7 @@ function anInsights(){const out=[],syms=mySyms(),A=syms.map(anSym).filter(Boolea
     if(a.rng!=null&&a.rng<=.05)out.push({w:36+base,ic:"⌄",k:"an.low",v:{s:L},go:"#market?"+a.s,s:a.s});
     if(a.ev&&a.evIn<=14)out.push({w:52-a.evIn+base+(a.ev.imp?6:0),ic:"Δt",k:"an.ev",v:{s:L,e:a.ev.t[LANG],d:inDays(a.evIn)},go:"#dates",s:a.s});
     if(a.news>=3&&(a.pos>=2*a.neg+2||a.neg>=2*a.pos+2))out.push({w:30+a.news+base,ic:"≈",cls:a.pos>a.neg?"up":"dn",k:a.pos>a.neg?"an.nPos":"an.nNeg",v:{s:L,n:a.news},go:"#news?"+a.s,s:a.s})});
-  return out.sort((a,b)=>b.w-a.w)}
+  out.sort((a,b)=>b.w-a.w);const seen=new Set();return out.filter(i=>!i.s||(seen.has(i.s)?false:(seen.add(i.s),true)))}
 
 /* Ideas para probar según el plan (nunca "compra/vende"). */
 function anIdeas(){const plan=anPlan(),own=ownSyms(),first=own[0]||mySyms()[0]||"VOO",ideas=[],tt=totals();
@@ -125,7 +125,7 @@ function anPlanBlock(redo){const c=el("section",{class:"card pad an-block",id:"a
 function anPage(){const box=$("anLive");if(!box)return;box.innerHTML="";const redo=()=>{const y=scrollY;anPage();scrollTo(0,y)};
   if(!mySyms().length){const c=el("section",{class:"card pad"});c.append(el("p",{},t("an.empty")));const b=el("a",{class:"btn pri",href:"#search"},t("home.addMore"));c.append(b);box.append(c);return}
   // 1) Lo más importante: islas
-  {const ins=anInsights().slice(0,6),sec=el("section",{class:"an-sec"});sec.append(el("h2",{class:"an-h2"},t("an.top")));
+  {let ins=anInsights().slice(0,6);const cols=Math.max(1,Math.floor(((box.clientWidth||360)+10)/250));if(cols>1)for(let n=ins.length;n>=3;n--){if((n+1)%cols===0){ins=ins.slice(0,n);break}}const sec=el("section",{class:"an-sec"});sec.append(el("h2",{class:"an-h2"},t("an.top")));
     if(!ins.length)sec.append(el("p",{class:"card pad"},t("an.calm")));
     const g=el("div",{class:"an-islas"});ins.forEach((i,n)=>{const b=el("button",{type:"button",class:"an-isla "+(i.cls||"")+(n===0?" first":"")});
       const top=el("span",{class:"ai-top"});top.append(el("span",{class:"an-ic "+(i.cls||"")},i.ic));if(i.s)top.append(el("span",{class:"ai-sym"},nm(i.s)));
@@ -139,7 +139,7 @@ function anPage(){const box=$("anLive");if(!box)return;box.innerHTML="";const re
   {const row=el("div",{class:"an-2col"}),today=new Date(new Date().toDateString()),evs=(EV||[]).filter(e=>new Date(e.f+"T12:00")>=today).slice(0,4);
     const c=el("section",{class:"card pad an-block"});c.append(el("h3",{},t("an.dates")));
     if(!evs.length)c.append(el("p",{class:"note"},"—"));
-    evs.forEach(e=>{const n=Math.round((new Date(e.f+"T12:00")-today)/864e5),b=el("a",{class:"an-ev",href:"#dates"});b.append(el("span",{class:"an-ic"},"Δt"),el("span",{},e.t[LANG]),el("small",{class:"note"},inDays(n)));c.append(b)});
+    evs.forEach(e=>{const n=Math.floor((new Date(e.f+"T12:00")-today)/864e5),b=el("a",{class:"an-ev",href:"#dates"});b.append(el("span",{class:"an-ic"},"Δt"),el("span",{},e.t[LANG]),el("small",{class:"note"},inDays(n)));c.append(b)});
     row.append(c,anPlanBlock(redo));box.append(row)}
   // 4) Empresa por empresa
   {const sec=el("section",{class:"an-sec"});sec.append(el("h2",{class:"an-h2"},t("an.each")));const g=el("div",{class:"an-cos"});
@@ -159,8 +159,8 @@ Object.assign(TXT,{
 "in.pD":["hoy","today","hoje","aujourd'hui","heute"],"in.pW":["esta semana","this week","esta semana","cette semaine","diese Woche"],
 "in.mkt":["Todo el mercado se movió parecido {p} (S&P 500: {m}). No es solo {s}: es el ánimo general.","The whole market moved similarly {p} (S&P 500: {m}). It's not just {s}: it's the general mood.","Todo o mercado se moveu parecido {p} (S&P 500: {m}). Não é só {s}: é o clima geral.","Tout le marché a bougé pareil {p} (S&P 500 : {m}). Ce n'est pas que {s}.","Der ganze Markt bewegte sich {p} ähnlich (S&P 500: {m}). Nicht nur {s}: die allgemeine Stimmung."],
 "in.own":["El mercado en general hizo {m} {p}. El movimiento es sobre todo de {s}: algo propio de la empresa.","The overall market did {m} {p}. The move is mostly {s}'s own.","O mercado em geral fez {m} {p}. O movimento é sobretudo de {s}.","Le marché a fait {m} {p}. Le mouvement est surtout propre à {s}.","Der Gesamtmarkt machte {m} {p}. Die Bewegung kommt vor allem von {s} selbst."],
-"in.nPos":["De {s} hay {n} noticias de estos días: {p} parecen buenas y {q} malas. Pesan más las buenas.","{n} recent news items on {s}: {p} look good, {q} bad. The good ones weigh more.","Há {n} notícias de {s}: {p} boas e {q} ruins. Pesam mais as boas.","{n} actualités sur {s} : {p} bonnes, {q} mauvaises. Les bonnes dominent.","{n} aktuelle News zu {s}: {p} gut, {q} schlecht. Die guten überwiegen."],
-"in.nNeg":["De {s} hay {n} noticias de estos días: {p} parecen buenas y {q} malas. Pesan más las malas.","{n} recent news items on {s}: {p} look good, {q} bad. The bad ones weigh more.","Há {n} notícias de {s}: {p} boas e {q} ruins. Pesam mais as ruins.","{n} actualités sur {s} : {p} bonnes, {q} mauvaises. Les mauvaises dominent.","{n} aktuelle News zu {s}: {p} gut, {q} schlecht. Die schlechten überwiegen."],
+"in.nPos":["De {s} hay {n} noticias de estos días. Buenas: {p}; malas: {q}. Pesan más las buenas.","{n} recent news items on {s}. Good: {p}; bad: {q}. The good ones weigh more.","Há {n} notícias de {s}. Boas: {p}; ruins: {q}. Pesam mais as boas.","{n} actualités sur {s} : bonnes {p}, mauvaises {q}. Les bonnes dominent.","{n} aktuelle News zu {s}. Gut: {p}; schlecht: {q}. Die guten überwiegen."],
+"in.nNeg":["De {s} hay {n} noticias de estos días. Buenas: {p}; malas: {q}. Pesan más las malas.","{n} recent news items on {s}. Good: {p}; bad: {q}. The bad ones weigh more.","Há {n} notícias de {s}. Boas: {p}; ruins: {q}. Pesam mais as ruins.","{n} actualités sur {s} : bonnes {p}, mauvaises {q}. Les mauvaises dominent.","{n} aktuelle News zu {s}. Gut: {p}; schlecht: {q}. Die schlechten überwiegen."],
 "in.nMix":["De {s} hay {n} noticias de estos días, sin un tono claro. Tócalas para ver de qué tratan.","{n} recent news items on {s}, with no clear tone. Tap them to see what they're about.","Há {n} notícias de {s}, sem tom claro. Toque para ver.","{n} actualités sur {s}, sans ton net. Touchez pour lire.","{n} aktuelle News zu {s}, ohne klare Richtung. Antippen zum Lesen."],
 "in.noNews":["No hay noticias recientes de {s}: puede ser el ánimo del mercado o algo que aún no sale en noticias.","No recent news on {s}: it may be the market mood or something not yet reported.","Sem notícias recentes de {s}: pode ser o clima do mercado.","Pas d'actualité récente sur {s} : peut-être l'humeur du marché.","Keine aktuellen News zu {s}: vielleicht die Marktstimmung."],
 "in.sim":["Simular esto","Simulate this","Simular isto","Simuler ceci","Simulieren"],
@@ -223,7 +223,7 @@ Object.assign(TXT,{
 "an.f.tUp":["por encima de su promedio de 50 días","above its 50-day average","acima da média de 50 dias","au-dessus de sa moyenne 50 jours","über dem 50-Tage-Schnitt"],
 "an.f.tDn":["por debajo de su promedio de 50 días","below its 50-day average","abaixo da média de 50 dias","sous sa moyenne 50 jours","unter dem 50-Tage-Schnitt"],
 "an.f.tFlat":["cerca de su promedio de 50 días","near its 50-day average","perto da média de 50 dias","proche de sa moyenne 50 jours","nahe am 50-Tage-Schnitt"],
-"an.f.news":["{n} noticias en 3 días ({p} buenas, {q} malas)","{n} news in 3 days ({p} good, {q} bad)","{n} notícias em 3 dias ({p} boas, {q} ruins)","{n} actualités en 3 jours ({p} bonnes, {q} mauvaises)","{n} News in 3 Tagen ({p} gut, {q} schlecht)"],
+"an.f.news":["{n} noticias en 3 días (buenas: {p}, malas: {q})","{n} news in 3 days (good: {p}, bad: {q})","{n} notícias em 3 dias (boas: {p}, ruins: {q})","{n} actualités en 3 jours (bonnes : {p}, mauvaises : {q})","{n} News in 3 Tagen (gut: {p}, schlecht: {q})"],
 "an.f.ev":["{e} {d}","{e} {d}","{e} {d}","{e} {d}","{e} {d}"],
 "an.f.div":["dividendo ~{x} % al año","dividend ~{x}% a year","dividendo ~{x}% ao ano","dividende ~{x} %/an","Dividende ~{x} % p. a."]
 });

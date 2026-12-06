@@ -70,7 +70,11 @@ const nDate=n=>n.d?Date.UTC(+n.d.slice(0,4),+n.d.slice(4,6)-1,+n.d.slice(6,8),+n
 const LCODE={Spanish:"es",English:"en",Portuguese:"pt",French:"fr",German:"de"};
 const nSrc=n=>LCODE[n.l]||"";
 const nTr=n=>nSrc(n)!==LANG&&!!n.tr?.[LANG];
-const nT=n=>nTr(n)?n.tr[LANG]:n.t;
+/* Quita la "firma" del medio al final del titular: "… – NewsRadio 740 KTRH – KTRH Noticias locales…" */
+const cleanT=(tx,f)=>{if(!tx)return tx;const words=String(f||"").toLowerCase().split(/[.\-]/).filter(w=>w.length>=3&&!/^(www|com|net|org|news|html)$/.test(w));
+  let parts=tx.split(/\s[–—|-]\s/);while(parts.length>1){const last=parts.at(-1).toLowerCase();if(words.some(w=>last.includes(w))||last.split(/\s+/).length<=4&&parts.slice(0,-1).join(" ").split(/\s+/).length>=6)parts.pop();else break}
+  return parts.join(" – ")};
+const nT=n=>cleanT(nTr(n)?n.tr[LANG]:n.t,n.f);
 const nOk=n=>nSrc(n)===LANG||nTr(n)||(nSrc(n)==="en"&&!NEWS?.traductor);
 function newsOf(s){return(NEWS.temas[s]||[]).map(n=>({...n,k:s})).filter(n=>/^https?:\/\//.test(n.u)&&nOk(n)).sort((a,b)=>nDate(b)-nDate(a))}
 function ago(n){const ms=Date.now()-nDate(n),rt=new Intl.RelativeTimeFormat(loc(),{numeric:"auto",style:"short"});
@@ -97,7 +101,7 @@ function coRow(s,o={}){const p=D.precios[s],r=el("div",{class:"co-row"+(o.own?" 
   const tx=el("span",{class:"co-tx"});tx.append(el("b",{},nm(s)));
   if(o.headline){const n=newsOf(s)[0];tx.append(el("span",{class:"co-nw"},n?nT(n):t("home.noNews")))}else tx.append(el("span",{class:"note"},lab(s)+" · "+t("cat."+(INFO[s]?.[1]||"funds"))));
   const rt=el("span",{class:"co-rt"});
-  if(o.own){const v=ownQty(s)*p.precio*fxNow();rt.append(el("b",{"data-roll":""},money(v)))}else rt.append(el("b",{"data-live":s},fmtPx(s,p.precio)+(unitOf(s)==="USD"?" US$":"")));
+  if(o.own){const v=ownQty(s)*p.precio*fxNow();rt.append(el("b",{"data-roll":""},money(v)))}else rt.append(unitOf(s)==="USD"?el("b",{"data-live":s,"data-kind":"usd"},usd(p.precio)):el("b",{"data-live":s},fmtPx(s,p.precio)));
   const c=chg(p.cambio);c.dataset.live=s;c.dataset.kind="chg";rt.append(c);
   b.append(el("span",{class:"sym-tile co-tl tick "+(p.cambio>=0?"up":"dn")},lab(s).slice(0,4)),tx,rt);b.onclick=()=>location.hash="#market?"+encodeURIComponent(s);r.append(b);
   if(o.toggle){const f=el("button",{class:"co-fl"+(isWatched(s)?" on":""),type:"button","aria-label":t(isWatched(s)?"co.following":"co.follow")+" "+nm(s)},isWatched(s)?"✓":"＋");
@@ -140,11 +144,17 @@ function coRender(s){const p=D.precios[s],own=ownQty(s);
       [1,5,10,20].forEach(y=>{const d=END-y*365.25*864e5;if(d<first)return;const v=amt*now/valAt(sr,d),gn=(v/amt-1)*100,row=el("div",{class:"wi-r"});
         row.append(el("span",{},t("co.ago",{n:y,u:t(y===1?"co.yr1":"co.yrs")})),el("b",{"data-roll":""},money(v)),el("span",{class:"chg "+(gn>=0?"up":"dn")},pctf(gn)));ul.append(row)});
       if(!ul.children.length)return c.remove();c.append(ul,el("p",{class:"note"},t("co.whatIfNote")));
-      const a=el("a",{class:"btn sm pri",href:"#what?"+encodeURIComponent(s)},t("sm.open")+" ›");c.append(a);rollIn(c)};
+      const a=el("a",{class:"btn sm pri",href:"#what?"+encodeURIComponent(s)},t("sm.open")+" ›");c.append(a);rollIn(c);coBalance()};
     draw();if(!HIST)loadHist().then(h=>h&&VIEW==="market"&&sel===s&&draw())}
   // Para comprobar
   {const c=el("section",{class:"card pad co-links"});c.append(el("h3",{},t("co.check")));const L=el("div",{class:"links"});linksFor(s).forEach(([tx,u])=>L.append(el("a",{class:"pill",href:u,target:"_blank",rel:"noopener"},tx+" ↗")));c.append(L);body.append(c)}
-  rollIn(body)}
+  rollIn(body);coBalance()}
+/* En computador: pasa las últimas tarjetas debajo del gráfico hasta que las dos columnas queden parejas. */
+function coBalance(){const L=$("coLeft"),B=$("coBody");if(!L||!B)return;L.querySelectorAll("[data-moved]").forEach(x=>{x.removeAttribute("data-moved");B.append(x)});
+  if(!matchMedia("(min-width:900px)").matches)return;const anchor=L.querySelector(".chartcard");
+  for(let i=0;i<6;i++){const last=B.lastElementChild;if(!last||B.children.length<2)break;const h=last.offsetHeight+16;if(B.offsetHeight-h<L.offsetHeight+h*.3)break;
+    last.dataset.moved="1";anchor.after(last)}}
+addEventListener("resize",()=>{clearTimeout(coBalance.t);coBalance.t=setTimeout(()=>{if(VIEW==="market")coBalance()},200)});
 addEventListener("hashchange",e=>{coRender.from=/#(home|search|news|portfolio)/.test(e.oldURL)});
 
 /* Buscar: escribe un nombre o mira las listas; ＋ para seguir */

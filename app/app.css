@@ -1619,3 +1619,29 @@ button.an-lead:hover{text-decoration:underline;text-underline-offset:3px}
 .an-2col .an-ev:first-of-type{border-top:0}
 .an-cos .an-co.card{border:1px solid var(--line)!important;background:var(--surface)!important;padding:14px!important;margin:0!important}
 .sm-hax{position:relative}.sm-h0{position:absolute;transform:translateX(-50%);top:0}
+.evc.next .d{color:var(--bg)!important}
+.co-left{display:grid;gap:14px;align-content:start;min-width:0}
+.wi-r{grid-template-columns:minmax(0,1fr) auto auto!important}
+.wi-r .chg{min-width:76px;text-align:center}
+#v-market .term{align-items:start}
+/* Reparto: grises alternados con saltos grandes para que dos porciones vecinas nunca se parezcan */
+:root{--p0:#0a0a0a;--p1:#b8b8b8;--p2:#555555;--p3:#e2e2e2;--p4:#8a8a8a;--p5:#2a2a2a;--p6:#cfcfcf;--p7:#6e6e6e}
+:root[data-theme="dark"]{--p0:#f5f5f5;--p1:#5a5a5a;--p2:#c4c4c4;--p3:#2e2e2e;--p4:#8e8e8e;--p5:#e0e0e0;--p6:#444444;--p7:#a8a8a8}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--p0:#f5f5f5;--p1:#5a5a5a;--p2:#c4c4c4;--p3:#2e2e2e;--p4:#8e8e8e;--p5:#e0e0e0;--p6:#444444;--p7:#a8a8a8}}
+.hp-it i,.dlegend i{outline:1px solid var(--line)}
+#v-dates .an-det summary::after{content:none!important;display:none!important}
+.ss-h{text-wrap:pretty}
+@media (min-width:1600px){#views{max-width:1440px}}
+@media (min-width:1100px){
+  #srBody .co-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  #srBody .co-list>*:nth-child(odd){border-right:1px solid var(--line)}
+  #srBody .co-list>.note{grid-column:1/-1}
+}
+.t-buys.no-local th:nth-child(7),.t-buys.no-local td:nth-child(7){display:none}
+/* iPhone pequeño: bienvenida y muro de cuenta se pueden desplazar; la ✕ tapa limpio lo que pasa debajo */
+.wel{grid-template-rows:minmax(0,1fr)}
+.wel-stage{min-height:0;height:100%;align-items:start;align-items:safe center;-webkit-overflow-scrolling:touch}
+@media (max-height:700px){.wel-vbox{height:min(36vh,240px)!important}.wel-step{gap:12px}}
+.acct-wall{overflow-y:auto;align-items:start;align-items:safe center;-webkit-overflow-scrolling:touch}
+.sheet .x{z-index:3;background:var(--surface);box-shadow:0 0 0 6px var(--surface)}
+.ss-old{margin:6px 0 0;padding:8px 10px;border-radius:10px;background:var(--sunk);font-size:.85rem;font-weight:600}

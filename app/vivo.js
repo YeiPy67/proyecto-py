@@ -11,7 +11,7 @@ const PyVivo=(()=>{
     if(document.querySelector(".sheet-wrap")||!$("impModal").hidden||(a&&/INPUT|SELECT|TEXTAREA/.test(a.tagName)))return void(dirty=true);
     // Solo se actualizan los números que cambian, sin volver a dibujar la pantalla (eso causaba el parpadeo)
     document.querySelectorAll("[data-live]").forEach(n=>{const sym=n.dataset.live,p=D.precios[sym];if(!p)return;
-      const k=n.dataset.kind,txt=k==="chg"?pctf(p.cambio):k==="arrow"?(p.cambio>=0?"▲ ":"▼ ")+fix(Math.abs(p.cambio),1)+" %":fmtPx(sym,p.precio);
+      const k=n.dataset.kind,txt=k==="chg"?pctf(p.cambio):k==="arrow"?(p.cambio>=0?"▲ ":"▼ ")+fix(Math.abs(p.cambio),1)+" %":k==="usd"?usd(p.precio):fmtPx(sym,p.precio);
       if(n.textContent!==txt){n.textContent=txt;if(k==="chg")n.className="chg "+(p.cambio>=0?"up":"dn");if(k==="arrow"){n.classList.toggle("up",p.cambio>=0);n.classList.toggle("dn",p.cambio<0)}}});
     if(VIEW==="home"&&window.homeLive)window.homeLive()}
   function crypto(){try{const ws=new WebSocket("wss://ws-feed.exchange.coinbase.com");

@@ -66,6 +66,7 @@ function newsSheet(n){PyMedir.ev("noticia",n.k+" "+(n.f||""));const s=nKey(n),p=
       const tone=t(tn>0?"st.toneGood":tn<0?"st.toneBad":"st.toneNeu");
       const agree=(tn>0&&p.cambio>0)||(tn<0&&p.cambio<0);
       c.append(el("p",{class:"ss-big"},move),el("p",{},tone+" "+(tn&&agree?t("st.fits"):tn?t("st.notFits"):"")));
+      if(Date.now()-nDate(n)>30*36e5)c.append(el("p",{class:"ss-old"},t("st.old",{a:ago(n)})));
       if(same.length)c.append(el("p",{class:"note"},t("st.others",{n:same.length,p:pos,q:neg})));
       c.append(el("small",{class:"note"},t("st.maybe")));sh.append(c)}
     // 3) Cómo te afecta
@@ -105,7 +106,8 @@ Object.assign(TXT,{
 "st.toneNeu":["Esta noticia no suena ni buena ni mala.","This news sounds neither good nor bad.","Esta notícia não parece boa nem ruim.","Cette nouvelle n'est ni bonne ni mauvaise.","Diese Nachricht klingt weder gut noch schlecht."],
 "st.fits":["Encaja con el movimiento de hoy.","It fits today's move.","Combina com o movimento de hoje.","Cela colle au mouvement du jour.","Passt zur heutigen Bewegung."],
 "st.notFits":["Pero hoy se movió al revés: pesan otras cosas.","But today it moved the other way: other things weigh more.","Mas hoje se moveu ao contrário: outras coisas pesam mais.","Mais elle a bougé dans l'autre sens : d'autres choses pèsent.","Aber sie bewegte sich heute andersherum: Anderes wiegt schwerer."],
-"st.others":["Hay {n} noticias más de estos días ({p} buenas, {q} malas).","There are {n} more news items these days ({p} good, {q} bad).","Há mais {n} notícias destes dias ({p} boas, {q} ruins).","{n} autres actualités ces jours-ci ({p} bonnes, {q} mauvaises).","{n} weitere News dieser Tage ({p} gut, {q} schlecht)."],
+"st.others":["Hay {n} noticias más de estos días (buenas: {p}, malas: {q}).","There are {n} more news items these days (good: {p}, bad: {q}).","Há mais {n} notícias destes dias (boas: {p}, ruins: {q}).","{n} autres actualités ces jours-ci (bonnes : {p}, mauvaises : {q}).","{n} weitere News dieser Tage (gut: {p}, schlecht: {q})."],
+"st.old":["Ojo: esta noticia es de {a}. El movimiento de hoy puede venir de otra cosa.","Note: this story is from {a}. Today's move may come from something else.","Atenção: esta notícia é de {a}. O movimento de hoje pode vir de outra coisa.","Attention : cet article date de {a}. Le mouvement du jour peut venir d'autre chose.","Achtung: Diese Nachricht ist von {a}. Die heutige Bewegung kann andere Gründe haben."],
 "st.maybe":["Puede ser una de las razones, no necesariamente la única.","It may be one of the reasons, not necessarily the only one.","Pode ser uma das razões, não necessariamente a única.","C'est peut-être une des raisons, pas forcément la seule.","Das kann ein Grund sein, nicht unbedingt der einzige."],
 "st.you":["Cómo te afecta","How it affects you","Como te afeta","Ce que ça change pour vous","Was es für dich bedeutet"],
 "st.youHave":["Tienes","You have","Você tem","Vous avez","Du hast"],

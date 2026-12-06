@@ -51,13 +51,16 @@ const TONE_POS=/\b(beats?|surg|soar|jump|rall(y|ies|ied)|record|upgrade|raises?|
 const TONE_NEG=/\b(struggl|scrutiny|inquir|probed|outflows?|yet to|concerns?|threat|controvers|accus|charged|blames?|delay|slow(s|ing|down)|weak|halt|risk[- ]off|selloff|sell-off|falls?|fell|drops?|plung|slump|tumbl|sink|lawsuit|sues?|sued|probe|investigat|downgrade|cuts?|miss(es|ed)?|recall|fraud|bans?|tariff|resign|scandal|spy|warn|loss|layoffs?|crash|bearish|fine[ds]?|antitrust|baja|cae|cayó|demanda|investigaci|desplom|renuncia|multa|despidos|cai|queda|chute|baisse|fällt|klage)/i;
 const toneOf=tt=>{const p=TONE_POS.test(tt),n=TONE_NEG.test(tt);return p&&!n?1:n&&!p?-1:0};
 
+/* La serie guarda el último año día a día y lo anterior una vez por semana: no mezclar. */
+function dailyOf(s){const sr=serie(s);let i=sr.length-1;while(i>0&&T(sr[i][0])-T(sr[i-1][0])<=5*864e5)i--;return sr.slice(i)}
+function weeklyOf(s){const sr=serie(s),dl=dailyOf(s),old=sr.slice(0,sr.length-dl.length),w=[...old];for(let i=dl.length-1;i>=0;i-=5)w.splice(old.length,0,dl[i]);return w}
 /* Rendimientos históricos de un periodo de h meses: percentiles 10, 50 y 90 */
 const pct=(a,q)=>{const s=[...a].sort((x,y)=>x-y),i=(s.length-1)*q,lo=Math.floor(i),hi=Math.ceil(i);return s[lo]+(s[hi]-s[lo])*(i-lo)};
 function histRange(s,h){
   const long=typeof HIST!=="undefined"&&HIST&&HIST[s]&&HIST[s].length>h+60?HIST[s]:null;
   if(h>=12&&long){const v=long.map(p=>p[1]),r=[];for(let i=0;i+h<v.length;i++)r.push(v[i+h]/v[i]-1);return{p:[pct(r,.1),pct(r,.5),pct(r,.9)],from:long[0][0].slice(0,4),kind:"hist",all:r}}
-  const sr=serie(s),d=Math.round(h*21);
-  if(sr.length>d+120){const r=[];for(let i=0;i+d<sr.length;i++)r.push(sr[i+d][1]/sr[i][1]-1);return{p:[pct(r,.1),pct(r,.5),pct(r,.9)],from:sr[0][0].slice(0,4),kind:"hist",all:r}}
+  const sr=dailyOf(s),d=Math.round(h*21),W=weeklyOf(s),dw=Math.round(h*52/12);
+  if(W.length>dw+40){const r=[];for(let i=0;i+dw<W.length;i++)r.push(W[i+dw][1]/W[i][1]-1);return{p:[pct(r,.1),pct(r,.5),pct(r,.9)],from:W[0][0].slice(0,4),kind:"hist",all:r}}
   if(sr.length<5)return null;
   if(sr.length<40){/* poca historia (p. ej. recién salida a bolsa): estimación con su volatilidad, al menos ~55 % al año */
     const lr=[];for(let i=1;i<sr.length;i++)lr.push(Math.log(sr[i][1]/sr[i-1][1]));const mu=lr.reduce((a,b)=>a+b,0)/lr.length;
@@ -66,7 +69,7 @@ function histRange(s,h){
   const lr=[];for(let i=1;i<sr.length;i++)lr.push(Math.log(sr[i][1]/sr[i-1][1]));const mu=lr.reduce((a,b)=>a+b,0)/lr.length,sd=Math.sqrt(lr.reduce((a,b)=>a+(b-mu)**2,0)/lr.length);
   const m=Math.min(mu,.0006)*d,sg=sd*Math.sqrt(d);return{p:[Math.exp(m-1.2816*sg)-1,Math.exp(m)-1,Math.exp(m+1.2816*sg)-1],from:sr[0][0].slice(0,4),kind:"model"}}
 /* Semana muy buena / muy mala (percentiles 5 y 95 de 5 días) */
-function weekMoves(s){const sr=serie(s);if(sr.length<5)return null;
+function weekMoves(s){const sr=dailyOf(s);if(sr.length<5)return null;
   if(sr.length<30){const lr=[];for(let i=1;i<sr.length;i++)lr.push(Math.log(sr[i][1]/sr[i-1][1]));const sd=Math.max(.035,Math.sqrt(lr.reduce((a,b)=>a+b*b,0)/lr.length))*Math.sqrt(5)*1.645;return[Math.exp(-sd)-1,Math.exp(sd)-1]}const r=[];for(let i=0;i+5<sr.length;i++)r.push(sr[i+5][1]/sr[i][1]-1);return[pct(r,.05),pct(r,.95)]}
 /* Valor final con lo que tienes + aportes mensuales, si el total del periodo rinde R */
 function grow2(P0,C,h,R){const g=Math.pow(1+R,1/h)-1;return{end:P0*(1+R)+(Math.abs(g)<1e-9?C*h:C*(Math.pow(1+g,h)-1)/g),path:m=>P0*Math.pow(1+g,m)+(Math.abs(g)<1e-9?C*m:C*(Math.pow(1+g,m)-1)/g)}}
@@ -91,8 +94,8 @@ function rWhat(soft){const st=SM||(SM=Object.assign({s:null,h:12,amt:null,c:null
     const g=el("div",{class:"sm-fields"});g.append(f1,f2);c.append(g,el("p",{class:"note sm-hint"},own?t("sm.amtHint",{v:money(own)}):t("sm.amtNone")));
     c.append(el("span",{class:"lbl"},t("sm.time")));const seg=el("div",{class:"seg sm-seg"});SM_H.forEach(x=>{const b=el("button",{type:"button","aria-pressed":String(x===h)},t("sm.h"+x));b.onclick=()=>{if(x!==st.h){st.h=x;save();rWhat(true)}};seg.append(b)});c.append(seg);
     c.append(el("span",{class:"lbl"},t("sm.cmp")));const cs=el("div",{class:"chips sm-cmp"});[["",t("sm.cmpNo")],["VOO","S&P 500"],["CASH",t("sm.cmpCash")],["BTC-USD","Bitcoin"]].filter(([k])=>k!==s).forEach(([k,l])=>{const b=el("button",{type:"button",class:"chip","aria-pressed":String((st.cmp||"")===k)},l);b.onclick=()=>{st.cmp=k;save();rWhat(true)};cs.append(b)});c.append(cs);L.append(c);
-    requestAnimationFrame(()=>{moneyInput("smAmt");moneyInput("smC");i1.value=Math.round(P0).toLocaleString(loc());i2.value=C?Math.round(C).toLocaleString(loc()):"";
-      i1.addEventListener("change",()=>{st.amt=numVal("smAmt");rWhat(true)});i2.addEventListener("change",()=>{st.c=numVal("smC")||0;save();rWhat(true)})})}
+    (()=>{moneyInput("smAmt");moneyInput("smC");i1.value=P0.toLocaleString(loc(),{maximumFractionDigits:2});i2.value=C?Math.round(C).toLocaleString(loc()):"";
+      i1.addEventListener("change",()=>{st.amt=numVal("smAmt");rWhat(true)});i2.addEventListener("change",()=>{st.c=numVal("smC")||0;save();rWhat(true)})})()}
   // 2) Posibles resultados
   const tot=hasAny()?totals().totalUSD*fx:0,port=v=>tot-own+v;
   {const c=el("section",{class:"card pad sm-res"});c.append(el("h3",{},t("sm.results")+" · "+nm(s)+" · "+t("sm.h"+h)));const rg=histRange(s,h);
@@ -101,7 +104,7 @@ function rWhat(soft){const st=SM||(SM=Object.assign({s:null,h:12,amt:null,c:null
       const bx=el("div",{class:"chartbox",id:"smBox"});bx.append(sv("svg",{class:"big",id:"smChart"}),el("div",{class:"tip",id:"smTip",hidden:""}));c.append(bx);
       const tiles=el("div",{class:"sm-tiles"});[["bad","dn"],["mid",""],["good","up"]].forEach(([k,cls],i)=>{const v=sc[i].end,d=v-inv,tl=el("div",{class:"sm-tile "+k});
         tl.append(el("span",{class:"lbl"},t("sm."+k)),el("b",{"data-roll":""},money(v)),el("span",{class:"chg "+(d>=0?"up":"dn")},(d>=0?"+":"−")+money(Math.abs(d))+" · "+pctf(rg.p[i]*100)),el("span",{class:"note"},t("sm."+k+"S")));
-        if(tot)tl.append(el("span",{class:"note sm-port"},t("sm.port",{a:short(tot),b:short(port(v))})));tiles.append(tl)});
+        if(tot)tl.append(el("span",{class:"note sm-port"},t("sm.port",{a:money(tot),b:money(port(v))})));tiles.append(tl)});
       c.append(tiles);if(scC){const q=el("p",{class:"sm-cmpline"}),d2=sc[1].end-scC.end;q.append(el("span",{class:"lbl"},t("sm.vs",{c:cmpN})),el("b",{},money(scC.end)),el("span",{class:"chg "+(d2>=0?"up":"dn")},t(d2>=0?"sm.cmpMore":"sm.cmpLess",{v:money(Math.abs(d2)),s:nm(s)})));c.append(q)}
       c.append(el("p",{class:"note sm-basis"},t("sm.put",{v:money(inv)})+" · "+(rg.kind==="hist"?t("sm.basis",{h:t("sm.h"+h),s:nm(s),d:rg.from}):rg.kind==="short"?t("sm.short",{s:nm(s),n:rg.n}):t("sm.model",{s:nm(s)}))));
       requestAnimationFrame(()=>{const now=END,mo=30.44*864e5,pts=k=>Array.from({length:h+1},(_,m)=>[now+m*mo,sc[k].path(m)]);
@@ -115,7 +118,7 @@ function rWhat(soft){const st=SM||(SM=Object.assign({s:null,h:12,amt:null,c:null
       out.append(document.createTextNode(t("sm.ifMove",{s:nm(s),v:t(x>=0?"sm.up":"sm.down"),x:Math.abs(x)+" %",a:money(P0),b:money(b)})));
       if(tot)out.append(el("span",{class:"note sm-port"},t("sm.port",{a:money(tot),b:money(port(b))})))};
     r.oninput=draw;const q=el("div",{class:"sm-quick"});[-30,-10,10,30].forEach(x=>{const b=el("button",{type:"button",class:"btn sm"},(x>0?"+":"−")+Math.abs(x)+" %");b.onclick=()=>{r.value=x;draw()};q.append(b)});
-    const top=el("div",{class:"sm-rt"});top.append(r,val);c.append(top,q,out);draw();L.append(c)}
+    const top=el("div",{class:"sm-rt"});top.append(r,val);c.append(top,q,out);draw();L.append(c);const stx=R.querySelector(".sm-stats");if(stx)L.append(stx)}
   // 4) Noticias que podrían moverla: cada una es una isla y "Simular" abre su propia ventana
   {const c=el("section",{class:"card pad sm-news"});c.append(el("h3",{},t("sm.news")),el("p",{class:"note sm-newsS"},t("sm.newsS")));
     const ns=newsOf(s).slice(0,4);if(!ns.length)c.append(el("p",{class:"note"},t("sm.noNews")));
@@ -131,7 +134,7 @@ Object.assign(TXT,{
 
 /* ---------- Ventana "Simular esta noticia": aparte del simulador completo ---------- */
 /* Movimientos típicos de una empresa: [bajada, subida] para un día normal, un día fuerte, una semana y un mes fuertes. */
-function movesOf(s){const sr=serie(s),win=d=>{const r=[];for(let i=0;i+d<sr.length;i++)r.push(sr[i+d][1]/sr[i][1]-1);return r};
+function movesOf(s){const sr=dailyOf(s),win=d=>{const r=[];for(let i=0;i+d<sr.length;i++)r.push(sr[i+d][1]/sr[i][1]-1);return r};
   if(sr.length<10)return{day:[-.015,.015],strong:[-.05,.05],week:[-.1,.1],month:[-.2,.2],w:{}};
   const r1=win(1),a1=r1.map(Math.abs),w={1:r1,5:win(5),21:sr.length>60?win(21):null};
   const wk=weekMoves(s)||[-.1,.1],mo=w[21]?[pct(w[21],.05),pct(w[21],.95)]:[wk[0]*2,wk[1]*2];
@@ -140,7 +143,7 @@ const SX_H={day:1,strong:1,week:5,month:21,custom:5};
 function simSheet(s,o){o=o||{};const p=D.precios[s];if(!p)return;PyMedir.ev("sim_hoja",s);
   const fx=fxNow(),own=ownQty(s)*p.precio*fx,tot=hasAny()?totals().totalUSD*fx:0,M=movesOf(s),MV=s!=="VOO"&&D.precios.VOO?movesOf("VOO"):null,tn=o.n?toneOf(o.n.t):0;
   const nice=v=>Number(Number(v).toPrecision(2));
-  const st={dir:tn<0||(o.move||0)<0?-1:1,sc:o.move!=null?"custom":"week",x:o.move!=null?o.move:null,amt:own?Math.round(own*100)/100:nice(100*fx),act:"keep",extra:nice(50*fx)};
+  const st={dir:o.move!=null?(o.move<0?-1:1):tn?tn:(p.cambio<0?-1:1),sc:o.move!=null?"custom":"week",x:o.move!=null?o.move:null,amt:own?Math.round(own*100)/100:nice(100*fx),act:"keep",extra:nice(50*fx)};
   sheet((sh,close)=>{sh.classList.add("sim-sheet");
     const hd=el("div",{class:"ss-hd"});hd.append(el("span",{class:"st-tile "+(p.cambio>=0?"up":"dn")},lab(s).slice(0,4)));
     const who=el("div",{class:"stack0"});who.append(el("span",{class:"lbl"},"∫ "+t(o.n?"sx.title":"sx.title2")),el("b",{},nm(s)));hd.append(who,el("span",{class:"ss-chg "+(p.cambio>=0?"up":"dn")},(p.cambio>=0?"▲ ":"▼ ")+fix(Math.abs(p.cambio),1)+" %"));sh.append(hd);
@@ -184,7 +187,7 @@ function simSheet(s,o){o=o||{};const p=D.precios[s];if(!p)return;PyMedir.ev("sim
       if(st.act!=="keep")fact(t("sx.ifKeep",{v:sgn(keepD,money)}));
       if(tot){const before=tot+(st.act==="buy"?st.extra:0);fact(t("sx.port",{a:money(before),b:money(before+diff),x:sgn(before?diff/before*100:0,v=>fix(v,1)+" %")}))}
       const h=SX_H[st.sc],ws=M.w[h];if(ws&&ws.length>20){const n=ws.filter(r=>x>=0?r>=x:r<=x).length,pc=n/ws.length*100;
-        fact(pc<1?t("sx.rare",{u:t("sx.u"+h)}):t("sx.freq",{n:fix(pc,pc<10?1:0),u:t("sx.u"+h)}))}
+        fact(pc<1?t("sx.rare",{u:t("sx.uu"+h)}):t("sx.freq",{n:fix(pc,pc<10?1:0),u:t("sx.u"+h)}))}
       if(MV&&st.sc!=="custom"){const vx=MV[st.sc][st.dir>0?1:0];fact(t("sx.voo",{v:sgn(st.amt*vx,money),x:sgn(vx*100,v=>fix(v,1)+" %")}),"muted")}
       out.append(facts)}
     draw()})}
@@ -208,9 +211,9 @@ Object.assign(TXT,{
 "sx.before":["Antes","Before","Antes","Avant","Vorher"],"sx.after":["Después","After","Depois","Après","Nachher"],
 "sx.ifKeep":["Si no hicieras nada: {v}.","If you did nothing: {v}.","Se não fizesse nada: {v}.","Sans rien faire : {v}.","Ohne etwas zu tun: {v}."],
 "sx.port":["Todo tu dinero: {a} → {b} ({x}).","All your money: {a} → {b} ({x}).","Todo o seu dinheiro: {a} → {b} ({x}).","Tout votre argent : {a} → {b} ({x}).","Dein gesamtes Geld: {a} → {b} ({x})."],
-"sx.freq":["Un movimiento así o mayor pasó en {n} % de los {u} que tenemos.","A move this size or bigger happened in {n}% of the {u} we have.","Um movimento assim ou maior aconteceu em {n} % dos {u} que temos.","Un mouvement de cette taille ou plus : {n} % des {u} disponibles.","Eine solche Bewegung oder größer: in {n} % der vorliegenden {u}."],
-"sx.rare":["Casi nunca se ha movido tanto en {u}: sería algo muy raro.","It has almost never moved this much in {u}: it'd be very rare.","Quase nunca se moveu tanto em {u}: seria muito raro.","Presque jamais vu sur des {u} : ce serait très rare.","Kaum je so stark in {u}: wäre sehr selten."],
-"sx.u1":["días","days","dias","jours","Tagen"],"sx.u5":["semanas","weeks","semanas","semaines","Wochen"],"sx.u21":["meses","months","meses","mois","Monaten"],
+"sx.freq":["Un movimiento así o mayor: {n} de cada 100 {u}.","A move this size or bigger: {n} out of 100 {u}.","Um movimento assim ou maior: {n} em cada 100 {u}.","Un mouvement de cette taille ou plus : {n} sur 100 {u}.","Eine solche Bewegung oder größer: {n} von 100 {u}."],
+"sx.rare":["Casi nunca se ha movido tanto en {u}: sería algo muy raro.","It has almost never moved this much in {u}: it would be very rare.","Quase nunca se moveu tanto em {u}: seria muito raro.","Elle n'a presque jamais bougé autant en {u} : ce serait très rare.","So stark hat sie sich in {u} fast nie bewegt: das wäre sehr selten."],
+"sx.u1":["días","days","dias","jours","Tagen"],"sx.u5":["semanas","weeks","semanas","semaines","Wochen"],"sx.u21":["meses","months","meses","mois","Monaten"],"sx.uu1":["un día","a day","um dia","une journée","einem Tag"],"sx.uu5":["una semana","a week","uma semana","une semaine","einer Woche"],"sx.uu21":["un mes","a month","um mês","un mois","einem Monat"],
 "sx.voo":["Para comparar: en el S&P 500 sería {v} ({x}).","To compare: in the S&P 500 it'd be {v} ({x}).","Para comparar: no S&P 500 seria {v} ({x}).","Pour comparer : dans le S&P 500, {v} ({x}).","Zum Vergleich: im S&P 500 wären es {v} ({x})."],
 "sx.full":["Simulador completo","Full simulator","Simulador completo","Simulateur complet","Ganzer Simulator"],
 "sx.disc":["Es un ejercicio con lo que ya pasó, no una predicción. Comprar o vender lo decides tú.","An exercise with what already happened, not a prediction. Buying or selling is your call.","Um exercício com o que já aconteceu, não uma previsão. Comprar ou vender é com você.","Un exercice sur le passé, pas une prévision. Acheter ou vendre, c'est vous qui décidez.","Eine Übung mit der Vergangenheit, keine Prognose. Kaufen oder verkaufen entscheidest du."]
@@ -225,14 +228,14 @@ function smStats(s,h,rg){const c=el("section",{class:"card pad sm-stats"});c.app
   // todos los resultados en barras
   if(rg.all&&rg.all.length>30){const lo=pct(rg.all,.02),hi=pct(rg.all,.98),N=16,bins=Array(N).fill(0),w=(hi-lo)/N||1;rg.all.forEach(r=>{const i=Math.min(N-1,Math.max(0,Math.floor((r-lo)/w)));bins[i]++});
     const mx=Math.max(...bins),hg=el("div",{class:"sm-hist",role:"img","aria-label":t("sm.histS")});bins.forEach((n,i)=>{const mid=lo+w*(i+.5),b=el("i",{class:mid>=0?"up":"dn",title:pctf(mid*100)});b.style.height=Math.max(3,n/mx*100)+"%";hg.append(b)});
-    const ax=el("div",{class:"sm-hax note"});const z=el("span",{class:"sm-h0"},"0 %");z.style.left=Math.min(88,Math.max(12,(0-lo)/(hi-lo)*100))+"%";ax.append(el("span",{},pctf(lo*100)),z,el("span",{},pctf(hi*100)));c.append(el("span",{class:"lbl"},t("sm.histT")),hg,ax)}
+    const ax=el("div",{class:"sm-hax note"});const z0=(0-lo)/(hi-lo)*100,z=el("span",{class:"sm-h0"},"0 %");z.style.left=z0+"%";ax.append(el("span",{},pctf(lo*100)));if(z0>22&&z0<78)ax.append(z);ax.append(el("span",{},pctf(hi*100)));c.append(el("span",{class:"lbl"},t("sm.histT")),hg,ax)}
   // peor caída y movimiento diario
   const L2=typeof HIST!=="undefined"&&HIST&&HIST[s]&&HIST[s].length>serie(s).length/21?HIST[s]:serie(s);let pk=L2[0],dd=0,a0=null,b0=null,rec=null;
   L2.forEach(q=>{if(q[1]>pk[1])pk=q;const d=q[1]/pk[1]-1;if(d<dd){dd=d;a0=pk;b0=q}});
   if(b0){const i=L2.indexOf(b0),back=L2.slice(i).find(q=>q[1]>=a0[1]);rec=back?Math.round((T(back[0])-T(b0[0]))/(30.44*864e5)):null}
   const ul=el("ul",{class:"sx-facts"});
   if(dd<-.02)ul.append(el("li",{},t("sm.dd",{x:pctf(dd*100),a:fD(a0[0],{month:"short",year:"numeric"}),b:fD(b0[0],{month:"short",year:"numeric"})})+" "+(rec!=null?t("sm.rec",{n:Math.max(1,rec)}):t("sm.noRec"))));
-  const sr=serie(s);if(sr.length>10){let a=0;for(let i=1;i<sr.length;i++)a+=Math.abs(sr[i][1]/sr[i-1][1]-1);ul.append(el("li",{},t("sm.daily",{x:fix(a/(sr.length-1)*100,1)})))}
+  const sr=dailyOf(s);if(sr.length>10){let a=0;for(let i=1;i<sr.length;i++)a+=Math.abs(sr[i][1]/sr[i-1][1]-1);ul.append(el("li",{},t("sm.daily",{x:fix(a/(sr.length-1)*100,1)})))}
   c.append(ul);return c}
 Object.assign(TXT,{
 "sm.cmp":["Comparar con","Compare with","Comparar com","Comparer avec","Vergleichen mit"],
