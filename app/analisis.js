@@ -75,7 +75,7 @@ const goTo=h=>{document.querySelector(".sheet-wrap .sheet-x, .sheet-wrap [data-c
 function homeAnalysis(){if(!mySyms().length)return null;const ins=anInsights();const c=el("section",{class:"card an-home",id:"homeAn"});
   const hd=el("div",{class:"an-h"});hd.append(el("span",{class:"lbl"},"∂ "+t("an.title")),el("span",{class:"pill-auto"},t("an.auto")));c.append(hd);
   const top=ins[0];c.append(el("p",{class:"an-lead"+(top?.cls?" "+top.cls:"")},top?t(top.k,top.v):t("an.calm")));
-  const ul=el("ul",{class:"an-list"});ins.slice(1,3).forEach(i=>{const li=el("li",{});const b=el("button",{type:"button"});b.append(el("span",{class:"an-ic "+(i.cls||"")},i.ic),el("span",{},t(i.k,i.v)));
+  const ul=el("ul",{class:"an-list"});ins.slice(1,2).forEach(i=>{const li=el("li",{});const b=el("button",{type:"button"});b.append(el("span",{class:"an-ic "+(i.cls||"")},i.ic),el("span",{},t(i.k,i.v)));
     if(i.go)b.onclick=()=>location.hash=i.go;li.append(b);ul.append(li)});if(ul.children.length)c.append(ul);
   // plan
   const plan=anPlan();

@@ -1406,3 +1406,58 @@ a.hp-it:hover .hp-n{text-decoration:underline}
 
 .g-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-weight:600;padding:10px 14px}
 .g-btn svg{background:#fff;border-radius:50%;padding:2px;box-sizing:content-box}
+
+/* ===== v15: arreglos de iPhone (Safari) ===== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{overflow-x:clip;max-width:100%}
+/* Safari hace zoom al tocar un campo con letra menor de 16 px y deja la pantalla corrida: en táctiles, 16 px */
+@media (hover:none),(pointer:coarse){input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{font-size:16px!important}}
+/* Alturas que no cambian cuando aparece o se esconde la barra de Safari */
+@supports (height:100dvh){.shell{min-height:100dvh}.side{height:100dvh}.sheet{max-height:88dvh}.imp{max-height:calc(100dvh - 32px)}}
+html.sheet-open,html.sheet-open body{overflow:hidden;overscroll-behavior:none}
+.sheet{-webkit-overflow-scrolling:touch}
+.chips,.seg,#ntabs,.sm-chips{overscroll-behavior-x:contain}
+button,a,.chip{-webkit-tap-highlight-color:transparent}
+
+/* ===== v15: noticias como islas ===== */
+.st-home{display:grid;gap:10px}
+.st-hd{display:flex;justify-content:space-between;align-items:baseline;padding:0 2px}.st-hd h2{margin:0;font-size:1.25rem;letter-spacing:-.01em}
+.st-list{display:grid;gap:10px}
+.ni.isla{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:10px;padding:14px 16px;border-radius:18px;background:var(--surface);border:1px solid var(--line);width:100%;transition:transform .2s var(--spring),box-shadow .2s}
+.ni.isla:active{transform:scale(.985)}.ni.isla:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+.st-top{display:flex;align-items:center;gap:10px;min-width:0}
+.st-tile{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--sunk);border:1px solid var(--line);font:700 .62rem var(--mono);letter-spacing:-.02em}
+.st-tile.up{color:var(--up)}.st-tile.dn{color:var(--down)}
+.st-who{flex:1;min-width:0;font-weight:600;font-size:.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st-chg{flex:none;font:700 .86rem var(--mono);padding:4px 9px;border-radius:999px}
+.st-chg.up{color:var(--up);background:color-mix(in srgb,var(--up) 12%,transparent)}.st-chg.dn{color:var(--down);background:color-mix(in srgb,var(--down) 12%,transparent)}
+.st-h{font-size:1.02rem;font-weight:600;line-height:1.35;letter-spacing:-.005em;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.ni.isla.big .st-h{font-size:1.12rem}
+.st-ft{display:flex;align-items:center;gap:7px;font-size:.78rem;color:var(--muted)}
+.st-dot{width:8px;height:8px;border-radius:50%;background:var(--faint,#999)}.st-dot.up{background:var(--up)}.st-dot.dn{background:var(--down)}
+#newsList .ni.isla,.co-news .ni.isla{margin:0 12px 10px;width:calc(100% - 24px)}
+.sm-news .ni.isla{margin:0}
+/* Historia */
+.story-sheet{gap:14px}
+.ss-hd{display:flex;align-items:center;gap:12px}.ss-hd .stack0{flex:1;min-width:0}.ss-hd b{font-size:1rem}
+.ss-chg{font:700 1.05rem var(--mono);padding:6px 11px;border-radius:999px}.ss-chg.up{color:var(--up);background:color-mix(in srgb,var(--up) 12%,transparent)}.ss-chg.dn{color:var(--down);background:color-mix(in srgb,var(--down) 12%,transparent)}
+.ss-h{margin:0;font-size:1.3rem;line-height:1.3;letter-spacing:-.015em;overflow-wrap:anywhere}
+.ss-box{display:grid;gap:6px;padding:14px 16px;border-radius:16px;background:var(--sunk)}
+.ss-box p{margin:0;line-height:1.5}
+.ss-lbl{font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.ss-box.why.up{box-shadow:inset 3px 0 0 var(--up)}.ss-box.why.dn{box-shadow:inset 3px 0 0 var(--down)}
+.ss-big{font-size:1.1rem;font-weight:650}
+.ss-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.ss-kpis>div{display:grid;gap:2px;min-width:0}.ss-kpis b{font-size:1.02rem;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.ss-scen{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.ss-sc{display:grid;gap:3px;padding:10px;border-radius:12px;background:var(--surface);border:1px solid var(--line);font-size:.78rem}.ss-sc b{font-size:1.05rem}
+.ss-sc.up b{color:var(--up)}.ss-sc.dn b{color:var(--down)}
+.ss-act{display:flex;gap:8px;flex-wrap:wrap}.ss-act .btn{flex:1 1 auto;justify-content:center;min-height:44px}
+.ss-more summary{cursor:pointer;font-size:.86rem;font-weight:600;color:var(--muted);padding:6px 0;list-style:none}.ss-more summary::before{content:"＋ "}.ss-more[open] summary::before{content:"− "}
+.ss-more .verify{margin-top:8px}
+@media (max-width:360px){.ss-kpis{grid-template-columns:1fr 1fr}.ss-scen{grid-template-columns:1fr}}
+.ss-more summary::-webkit-details-marker{display:none}.ss-more summary::marker{content:""}
+.ni.isla{color:var(--fg)}
+#newsList{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;display:grid;gap:10px}
+#newsList .ni.isla{margin:0;width:100%}
+.co-news .ni.isla{background:var(--sunk);border-color:transparent}
+.news-ad{border-radius:18px}

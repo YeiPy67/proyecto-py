@@ -17,7 +17,7 @@ concurrency:
 jobs:
   noticias:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 55
     steps:
       - uses: actions/checkout@v4
       - name: Noticias (con tope de 15 minutos)
@@ -27,9 +27,13 @@ jobs:
         with:
           path: ~/.cache/proyecto-py/opus
           key: opus-mt-v1
-      - name: Traducir titulares a los 5 idiomas
+      - name: Resumen corto de cada noticia (descripción del propio medio)
         continue-on-error: true
-        timeout-minutes: 15
+        timeout-minutes: 5
+        run: python3 pipeline/resumen.py
+      - name: Traducir titulares y resúmenes a los 5 idiomas
+        continue-on-error: true
+        timeout-minutes: 25
         run: |
           pip install -q ctranslate2 sentencepiece
           python3 pipeline/traducir.py
@@ -39,7 +43,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add app/data pipeline/.traducciones.json
+          git add app/data pipeline/.traducciones.json pipeline/.extractos.json
           git diff --cached --quiet && exit 0
           git commit -m "Noticias actualizadas"
           for i in 1 2 3; do git pull --rebase -X theirs && git push && break; sleep 5; done

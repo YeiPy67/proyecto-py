@@ -157,9 +157,9 @@ function setHide(h){document.documentElement.classList.toggle("hide-money",h);st
 const RM=matchMedia("(prefers-reduced-motion: reduce)");
 function sheet(build){const w=el("div",{class:"sheet-wrap"}),s=el("div",{class:"sheet",role:"dialog","aria-modal":"true"});
   const x=el("button",{class:"ob x",type:"button","aria-label":t("ad.close")},"✕");s.append(el("div",{class:"grab"}),x);
-  let closed=false;const close=()=>{if(closed)return;closed=true;w.classList.remove("open");removeEventListener("keydown",esc);setTimeout(()=>w.remove(),RM.matches?0:480)};
+  let closed=false;const close=()=>{if(closed)return;closed=true;w.classList.remove("open");removeEventListener("keydown",esc);setTimeout(()=>{w.remove();if(!document.querySelector(".sheet-wrap"))document.documentElement.classList.remove("sheet-open")},RM.matches?0:480)};
   const esc=e=>{if(e.key==="Escape")close()};addEventListener("keydown",esc);w.onclick=e=>{if(e.target===w)close()};x.onclick=close;
-  build(s,close);w.append(s);document.body.append(w);requestAnimationFrame(()=>requestAnimationFrame(()=>w.classList.add("open")));
+  build(s,close);w.append(s);document.body.append(w);document.documentElement.classList.add("sheet-open");requestAnimationFrame(()=>requestAnimationFrame(()=>w.classList.add("open")));
   let y0=null;s.addEventListener("touchstart",e=>{y0=s.scrollTop<=0?e.touches[0].clientY:null},{passive:true});
   s.addEventListener("touchmove",e=>{if(y0==null)return;const dy=e.touches[0].clientY-y0;if(dy>0){s.style.transition="none";s.style.transform=`translateY(${dy}px)`}},{passive:true});
   s.addEventListener("touchend",e=>{if(y0==null)return;const dy=e.changedTouches[0].clientY-y0;s.style.transition="";s.style.transform="";y0=null;if(dy>110)close()});
@@ -179,14 +179,7 @@ const miniSpark=(s,w=300,h=70)=>{const sr=serie(s).slice(-66),ys=sr.map(q=>q[1])
   const c=up?"var(--up)":"var(--down)",d="M"+pts.map(p=>p.map(v=>v.toFixed(1)).join(",")).join("L");
   g.append(sv("path",{d:d+`L${w-4},${h}L4,${h}Z`,fill:c,opacity:".12",class:"area-in"}));const ln=sv("path",{d,fill:"none",stroke:c,"stroke-width":"2.2","stroke-linejoin":"round"});g.append(ln);
   requestAnimationFrame(()=>{try{ln.style.setProperty("--len",ln.getTotalLength());ln.classList.add("draw")}catch(e){}});return g};
-function newsSheet(n){PyMedir.ev("noticia",n.k+" "+(n.f||""));sheet((s,close)=>{const k=n.k==="MERCADO"?"VOO":n.k;
-  const tag=el("span",{class:"tags"});tag.append(el("span",{class:"tag"},n.k==="MERCADO"?"WALL ST":n.k==="MUNDO"?"ECON":lab(n.k)),el("span",{class:"tag"},n.l||""));
-  const ds=n.d?`${n.d.slice(0,4)}-${n.d.slice(4,6)}-${n.d.slice(6,8)}`:"";
-  s.append(tag,el("h2",{},nT(n)),...(nTr(n)?[(()=>{const o=el("details",{class:"tr-orig"});o.append(el("summary",{},t("tr.note")),el("p",{lang:nSrc(n)},n.t));return o})()]:[]),el("div",{class:"meta"},`${n.f} · ${ds?fD(ds,{day:"numeric",month:"long"}):""} ${n.d?n.d.slice(9,11)+":"+n.d.slice(11,13):""}`));
-  const br=brOf(k);if(br){const b=el("div",{class:"card ai-brief"});b.append(el("span",{class:"lbl"},"✦ "+t("news.ai")),el("p",{class:"small"},br));s.append(b)}
-  if(/^https?:\/\//.test(n.u))s.append(el("a",{class:"btn pri big-btn",href:n.u,target:"_blank",rel:"noopener"},t("news.read",{f:n.f})+" ↗"));s.append(verifyBox(n));
-  const rel=(NEWS.temas[n.k]||[]).filter(o=>o.u!==n.u&&nOk(o)).slice(0,4);if(rel.length){const r=el("div",{class:"related"});r.append(el("span",{class:"lbl"},t("news.related")));
-    rel.forEach(o=>{const b=el("button",{type:"button"},nT(o));b.onclick=()=>{close();setTimeout(()=>newsSheet({...o,k:n.k}),200)};r.append(b)});s.append(r)}})}
+/* newsSheet: ahora en noticias.js (historia con resumen, por qué y cómo te afecta) */
 function assetSheet(sym){location.hash="#market?"+encodeURIComponent(sym)}
 
 /* ---------- Navegación ---------- */
@@ -286,6 +279,8 @@ function rHome(){const lv=level(),P=D.precios,tt=totals();
     [["photo","camera","imp.photo"],["voice","mic","imp.voice"],["text","keys","imp.text"]].forEach(([k,ic,l2],i)=>{const b=el("button",{class:"btn"+(i?"":" pri"),type:"button"});b.append(icoEl(ic,t(l2)));b.onclick=()=>PyImport.open(k);r.append(b)});c.append(r);c.classList.add("a-money");add(c)}
   // 2b) Cómo está repartido (se puede ocultar)
   add(homePie());
+  // 2c) Hoy en lo tuyo: noticias como islas grandes
+  add(homeStories());
   // 3) Tu análisis (automático y personal)
   add(homeAnalysis());
   // 4) Tus empresas: lo que tienes y lo que sigues

@@ -1,0 +1,107 @@
+"use strict";
+/* Proyecto Py — noticias como "islas": tarjetas grandes con poco texto. Al tocar una se abre la historia:
+   resumen, por qué se movió, cómo te afecta a ti y, plegado, los datos y cómo comprobarla.
+   El resumen ("x") es la descripción que el propio medio publica; el bot la baja y la traduce. */
+const nX=n=>nSrc(n)===LANG?n.x:(n.trx?.[LANG]||(nSrc(n)==="en"&&LANG==="en"?n.x:null));
+const nKey=n=>n.k==="MERCADO"?"VOO":n.k==="MUNDO"?null:n.k;
+const toneTxt=v=>v>0?"up":v<0?"dn":"";
+
+/* Tarjeta-isla. big=true para el Inicio (titular más grande). */
+function storyCard(n,big){const s=nKey(n),p=s&&D.precios[s],tn=toneOf(n.t);
+  const b=el("button",{type:"button",class:"ni isla"+(big?" big":"")});
+  const top=el("div",{class:"st-top"}),tile=el("span",{class:"st-tile "+(p?(p.cambio>=0?"up":"dn"):"")},n.k==="MERCADO"?"WS":n.k==="MUNDO"?"🌐":lab(s).slice(0,4));
+  const who=el("span",{class:"st-who"},n.k==="MERCADO"?t("st.market"):n.k==="MUNDO"?t("st.world"):nm(s));
+  top.append(tile,who);if(p)top.append(el("span",{class:"st-chg "+(p.cambio>=0?"up":"dn")},(p.cambio>=0?"▲ ":"▼ ")+fix(Math.abs(p.cambio),1)+" %"));
+  b.append(top,el("span",{class:"st-h"},nT(n)));
+  const ft=el("span",{class:"st-ft"});ft.append(el("i",{class:"st-dot "+toneTxt(tn)}),document.createTextNode(t(tn>0?"st.good":tn<0?"st.bad":"st.neutral")+" · "+ago(n)));b.append(ft);
+  b.onclick=()=>newsSheet(n);return b}
+
+/* Inicio: las noticias más importantes de lo tuyo, una por empresa, primero lo que tienes. */
+function homeStories(){const own=ownSyms(),mine=[...new Set([...own,...mySyms()])];if(!NEWS?.temas)return null;
+  const pick=[];mine.forEach(s=>{const n=newsOf(s)[0];if(n&&Date.now()-nDate(n)<4*864e5)pick.push(n)});
+  pick.sort((a,b)=>(own.includes(nKey(b))-own.includes(nKey(a)))||Math.abs(D.precios[nKey(b)]?.cambio||0)-Math.abs(D.precios[nKey(a)]?.cambio||0));
+  if(!pick.length)return null;const c=el("section",{class:"st-home",id:"homeStories"});
+  const hd=el("div",{class:"st-hd"});hd.append(el("h2",{},t("st.today")),el("a",{class:"more-link",href:"#news"},t("st.all")+" ›"));c.append(hd);
+  const list=el("div",{class:"st-list"});pick.slice(0,4).forEach(n=>list.append(storyCard(n,true)));c.append(list);return c}
+
+/* La historia completa (reemplaza la hoja anterior de noticia). */
+function newsSheet(n){PyMedir.ev("noticia",n.k+" "+(n.f||""));const s=nKey(n),p=s&&D.precios[s],tn=toneOf(n.t),fx=fxNow();
+  sheet((sh,close)=>{sh.classList.add("story-sheet");
+    // Cabecera: empresa y cuánto se movió hoy
+    const hd=el("div",{class:"ss-hd"});hd.append(el("span",{class:"st-tile "+(p?(p.cambio>=0?"up":"dn"):"")},n.k==="MERCADO"?"WS":n.k==="MUNDO"?"🌐":lab(s).slice(0,4)));
+    const who=el("div",{class:"stack0"});who.append(el("b",{},n.k==="MERCADO"?t("st.market"):n.k==="MUNDO"?t("st.world"):nm(s)),el("span",{class:"note"},n.f+" · "+ago(n)));hd.append(who);
+    if(p)hd.append(el("span",{class:"ss-chg "+(p.cambio>=0?"up":"dn")},(p.cambio>=0?"▲ ":"▼ ")+fix(Math.abs(p.cambio),1)+" %"));
+    sh.append(hd,el("h2",{class:"ss-h"},nT(n)));
+    // 1) En resumen
+    {const x=nX(n),c=el("div",{class:"ss-box"});c.append(el("span",{class:"ss-lbl"},t("st.sum")));
+      c.append(el("p",{},x||t("st.noSum")));if(x&&nSrc(n)!==LANG)c.append(el("small",{class:"note"},t("st.autoTr")));sh.append(c)}
+    // 2) ¿Por qué se movió?
+    if(p){const c=el("div",{class:"ss-box why "+toneTxt(tn)});c.append(el("span",{class:"ss-lbl"},t("st.why")));
+      const same=newsOf(s).filter(o=>o.u!==n.u&&Date.now()-nDate(o)<2*864e5),pos=same.filter(o=>toneOf(o.t)>0).length,neg=same.filter(o=>toneOf(o.t)<0).length;
+      const move=t(p.cambio>=0.05?"st.wentUp":p.cambio<=-0.05?"st.wentDn":"st.flat",{s:nm(s),x:fix(Math.abs(p.cambio),1)+" %"});
+      const tone=t(tn>0?"st.toneGood":tn<0?"st.toneBad":"st.toneNeu");
+      const agree=(tn>0&&p.cambio>0)||(tn<0&&p.cambio<0);
+      c.append(el("p",{class:"ss-big"},move),el("p",{},tone+" "+(tn&&agree?t("st.fits"):tn?t("st.notFits"):"")));
+      if(same.length)c.append(el("p",{class:"note"},t("st.others",{n:same.length,p:pos,q:neg})));
+      c.append(el("small",{class:"note"},t("st.maybe")));sh.append(c)}
+    // 3) Cómo te afecta
+    if(s){const c=el("div",{class:"ss-box you"});c.append(el("span",{class:"ss-lbl"},t("st.you")));const q=ownQty(s);
+      if(q>0){const v=q*p.precio,day=v*p.cambio/(100+p.cambio),tot=totals().totalUSD,sh2=tot?v/tot*100:0;
+        const g=el("div",{class:"ss-kpis"});const k=(l,val,cls)=>{const d=el("div");d.append(el("span",{class:"lbl"},l),el("b",{class:cls||""},val));g.append(d)};
+        k(t("st.youHave"),money(v*fx));k(t("st.youToday"),(day>=0?"+":"−")+money(Math.abs(day)*fx),day>=0?"up":"dn");k(t("st.youShare"),fix(sh2,0)+" %");c.append(g);
+        const wm=weekMoves(s);if(wm){const r=el("div",{class:"ss-scen"});[[wm[1],"st.ifGood","up"],[wm[0],"st.ifBad","dn"]].forEach(([m,l,cls])=>{const d=el("div",{class:"ss-sc "+cls});
+            d.append(el("span",{},t(l)),el("b",{},(m>=0?"+":"−")+money(Math.abs(v*m)*fx)),el("small",{class:"note"},t("st.yourTotal",{v:money((tot+v*m)*fx)})));r.append(d)});c.append(r)}}
+      else{c.append(el("p",{},t("st.notOwn",{s:nm(s)})));const r=el("div",{class:"row"});
+        const f=el("button",{class:"btn sm",type:"button"},isWatched(s)?"✓ "+t("co.following"):"＋ "+t("co.follow"));f.onclick=()=>{toggleWatch(s);f.textContent=isWatched(s)?"✓ "+t("co.following"):"＋ "+t("co.follow")};r.append(f);c.append(r)}
+      sh.append(c)}
+    // 4) Acciones
+    {const r=el("div",{class:"ss-act"});if(/^https?:\/\//.test(n.u))r.append(el("a",{class:"btn pri",href:n.u,target:"_blank",rel:"noopener"},t("st.read")+" ↗"));
+      if(s){const sim=el("button",{class:"btn",type:"button"},"∫ "+t("st.sim"));sim.onclick=()=>{close();setTimeout(()=>location.hash="#what?"+encodeURIComponent(s),220)};r.append(sim);
+        const co=el("button",{class:"btn",type:"button"},t("st.company"));co.onclick=()=>{close();setTimeout(()=>location.hash="#market?"+encodeURIComponent(s),220)};r.append(co)}
+      sh.append(r)}
+    // 5) Plegado: título original, comprobar y relacionadas
+    {const d=el("details",{class:"ss-more"});d.append(el("summary",{},t("st.moreData")));
+      if(nTr(n)){const o=el("p",{class:"small"});o.append(el("b",{},t("st.orig")+": "),document.createTextNode(n.t));d.append(o)}
+      d.append(verifyBox(n));
+      const rel=(NEWS.temas[n.k]||[]).filter(o=>o.u!==n.u&&nOk(o)).slice(0,3);if(rel.length){const rr=el("div",{class:"related"});rr.append(el("span",{class:"lbl"},t("news.related")));
+        rel.forEach(o=>{const b=el("button",{type:"button"},nT(o));b.onclick=()=>{close();setTimeout(()=>newsSheet({...o,k:n.k}),200)};rr.append(b)});d.append(rr)}
+      sh.append(d)}
+    sh.append(el("p",{class:"sm-disc"},t("st.disc")))})}
+
+Object.assign(TXT,{
+"st.today":["Hoy en lo tuyo","Today in your companies","Hoje no que é seu","Aujourd'hui chez vous","Heute bei dir"],
+"st.all":["Todas","All","Todas","Toutes","Alle"],
+"st.market":["Wall Street","Wall Street","Wall Street","Wall Street","Wall Street"],
+"st.world":["Economía mundial","World economy","Economia mundial","Économie mondiale","Weltwirtschaft"],
+"st.good":["Parece buena","Looks good","Parece boa","Semble bonne","Wirkt gut"],
+"st.bad":["Parece mala","Looks bad","Parece ruim","Semble mauvaise","Wirkt schlecht"],
+"st.neutral":["Neutral","Neutral","Neutra","Neutre","Neutral"],
+"st.sum":["En resumen","In short","Em resumo","En bref","Kurz gesagt"],
+"st.noSum":["El medio no publicó un resumen. Toca «Leer la noticia» para verla completa.","The outlet didn't publish a summary. Tap “Read the story” to see it in full.","O veículo não publicou resumo. Toque em «Ler a notícia» para ver completa.","Le média n'a pas publié de résumé. Touchez « Lire l'article ».","Das Medium hat keine Zusammenfassung. Tippe auf „Artikel lesen“."],
+"st.autoTr":["Resumen del medio, traducido automáticamente.","Outlet's own summary, machine-translated.","Resumo do veículo, traduzido automaticamente.","Résumé du média, traduit automatiquement.","Zusammenfassung des Mediums, maschinell übersetzt."],
+"st.why":["¿Por qué se movió?","Why did it move?","Por que se moveu?","Pourquoi a-t-elle bougé ?","Warum hat sie sich bewegt?"],
+"st.wentUp":["Hoy {s} sube {x}.","{s} is up {x} today.","Hoje {s} sobe {x}.","{s} monte de {x} aujourd'hui.","{s} steigt heute um {x}."],
+"st.wentDn":["Hoy {s} baja {x}.","{s} is down {x} today.","Hoje {s} cai {x}.","{s} baisse de {x} aujourd'hui.","{s} fällt heute um {x}."],
+"st.flat":["Hoy {s} casi no se mueve.","{s} is barely moving today.","Hoje {s} quase não se move.","{s} bouge à peine aujourd'hui.","{s} bewegt sich heute kaum."],
+"st.toneGood":["Esta noticia suena buena para la empresa.","This news sounds good for the company.","Esta notícia parece boa para a empresa.","Cette nouvelle semble bonne pour l'entreprise.","Diese Nachricht klingt gut für das Unternehmen."],
+"st.toneBad":["Esta noticia suena mala para la empresa.","This news sounds bad for the company.","Esta notícia parece ruim para a empresa.","Cette nouvelle semble mauvaise pour l'entreprise.","Diese Nachricht klingt schlecht für das Unternehmen."],
+"st.toneNeu":["Esta noticia no suena ni buena ni mala.","This news sounds neither good nor bad.","Esta notícia não parece boa nem ruim.","Cette nouvelle n'est ni bonne ni mauvaise.","Diese Nachricht klingt weder gut noch schlecht."],
+"st.fits":["Encaja con el movimiento de hoy.","It fits today's move.","Combina com o movimento de hoje.","Cela colle au mouvement du jour.","Passt zur heutigen Bewegung."],
+"st.notFits":["Pero hoy se movió al revés: pesan otras cosas.","But today it moved the other way: other things weigh more.","Mas hoje se moveu ao contrário: outras coisas pesam mais.","Mais elle a bougé dans l'autre sens : d'autres choses pèsent.","Aber sie bewegte sich heute andersherum: Anderes wiegt schwerer."],
+"st.others":["Hay {n} noticias más de estos días ({p} buenas, {q} malas).","There are {n} more news items these days ({p} good, {q} bad).","Há mais {n} notícias destes dias ({p} boas, {q} ruins).","{n} autres actualités ces jours-ci ({p} bonnes, {q} mauvaises).","{n} weitere News dieser Tage ({p} gut, {q} schlecht)."],
+"st.maybe":["Puede ser una de las razones, no necesariamente la única.","It may be one of the reasons, not necessarily the only one.","Pode ser uma das razões, não necessariamente a única.","C'est peut-être une des raisons, pas forcément la seule.","Das kann ein Grund sein, nicht unbedingt der einzige."],
+"st.you":["Cómo te afecta","How it affects you","Como te afeta","Ce que ça change pour vous","Was es für dich bedeutet"],
+"st.youHave":["Tienes","You have","Você tem","Vous avez","Du hast"],
+"st.youToday":["Hoy","Today","Hoje","Aujourd'hui","Heute"],
+"st.youShare":["De tu dinero","Of your money","Do seu dinheiro","De votre argent","Deines Geldes"],
+"st.ifGood":["Si sigue como una semana muy buena","If it goes like a very good week","Se seguir como uma semana muito boa","Si c'est une très bonne semaine","Bei einer sehr guten Woche"],
+"st.ifBad":["Si sigue como una semana muy mala","If it goes like a very bad week","Se seguir como uma semana muito ruim","Si c'est une très mauvaise semaine","Bei einer sehr schlechten Woche"],
+"st.yourTotal":["tu dinero total: {v}","your total: {v}","seu total: {v}","votre total : {v}","dein Gesamtwert: {v}"],
+"st.notOwn":["No tienes {s}. Puedes seguirla para ver sus noticias en el inicio.","You don't own {s}. Follow it to see its news on Home.","Você não tem {s}. Siga para ver as notícias no início.","Vous n'avez pas {s}. Suivez-la pour voir ses actualités.","Du hast {s} nicht. Folge ihr, um die News auf Start zu sehen."],
+"st.read":["Leer la noticia","Read the story","Ler a notícia","Lire l'article","Artikel lesen"],
+"st.sim":["Simular","Simulate","Simular","Simuler","Simulieren"],
+"st.company":["Ver empresa","See company","Ver empresa","Voir l'entreprise","Unternehmen"],
+"st.moreData":["Más datos y cómo comprobarla","More data and how to verify it","Mais dados e como verificar","Plus de données et vérification","Mehr Daten und Prüfen"],
+"st.orig":["Título original","Original headline","Título original","Titre original","Originaltitel"],
+"st.disc":["Información, no consejo de inversión. Tú decides.","Information, not investment advice. You decide.","Informação, não recomendação. Você decide.","Information, pas un conseil. Vous décidez.","Information, keine Anlageberatung. Du entscheidest."]
+});

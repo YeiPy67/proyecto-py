@@ -67,6 +67,24 @@ def devolver(t, vuelta):
     return t
 
 
+def _plano(w):
+    import unicodedata
+    return "".join(c for c in unicodedata.normalize("NFD", w.lower()) if unicodedata.category(c) != "Mn")
+
+
+def arreglar_nombres(original, traducido):
+    """Si el original nombra una empresa (Anthropic) y la traducción la deformó (Antrópico, antrópicas),
+    se devuelve el nombre tal cual."""
+    import difflib
+    for _, n in _PAT:
+        if len(n) < 5 or " " in n or n.lower() not in original.lower() or n in traducido:
+            continue
+        for w in set(re.findall(r"\b[\wÀ-ÿ]{5,}\b", traducido)):
+            if difflib.SequenceMatcher(None, _plano(w), n.lower()).ratio() >= 0.75:
+                traducido = re.sub(r"\b" + re.escape(w) + r"\b", n, traducido)
+    return traducido
+
+
 def guiones(t):
     """GDELT separa los guiones de palabras compuestas ("class - action"): se vuelven a unir
     cuando al menos un lado está en minúscula (si no, suele ser un guion de verdad entre frases)."""
@@ -145,7 +163,7 @@ class Opus:
         tr, src, dst, marca = self._modelo(de + "_" + a)
         toks = [([marca] if marca else []) + src.encode(t, out_type=str) + ["</s>"] for t in textos]
         r = tr.translate_batch(toks, beam_size=4, max_batch_size=16,
-                               max_decoding_length=160, repetition_penalty=1.1, no_repeat_ngram_size=4)
+                               max_decoding_length=256, repetition_penalty=1.1, no_repeat_ngram_size=4)
         return [dst.decode(x.hypotheses[0]).replace("⁇", "–").strip() for x in r]
 
 
@@ -190,20 +208,25 @@ def main():
                for w in re.findall(r"(?<![.:?!] )\b[a-z][a-z']+\b", n["t"])}
     comunes |= set("the a an and or of to in on for with at by from as is are was be has have will after over "
                    "into than this that its it new how why what who stock stocks shares market price says report".split())
-    pendientes = {}  # (de, a) -> [titular]
+    for n in todas:  # resúmenes ya traducidos (por texto)
+        if n.get("x") and n.get("trx"):
+            hechas.setdefault(n["x"], {}).update(n["trx"])
+    titulares = {n["t"] for n in todas}
+    pendientes = {}  # (de, a) -> [textos: titulares y resúmenes]
     for n in todas:
         de = GDELT.get(n.get("l"))
         if not de:
             continue
-        ya = hechas.get(n["t"], {})
-        for a in LANGS:
-            if a != de and a not in ya:
-                pendientes.setdefault((de, a), []).append(n["t"])
+        for texto in [n["t"]] + ([n["x"]] if n.get("x") else []):
+            ya = hechas.get(texto, {})
+            for a in LANGS:
+                if a != de and a not in ya:
+                    pendientes.setdefault((de, a), []).append(texto)
     total = 0
     for (de, a), titulos in pendientes.items():
         titulos = list(dict.fromkeys(titulos))
         titulos_l = [re.sub(r"(\d), (\d{3})\b", r"\1,\2", t) for t in titulos]
-        prep = [proteger(caso_frase(guiones(t), comunes) if de == "en" else guiones(t)) for t in titulos_l]
+        prep = [proteger(caso_frase(guiones(t), comunes) if de == "en" and t in titulares else guiones(t)) for t in titulos_l]
         try:
             res = motor.traducir([p for p, _ in prep], de, a)
         except Exception as e:
@@ -213,10 +236,15 @@ def main():
             if r:
                 hechas.setdefault(t, {})[a] = devolver(r, vuelta)
                 total += 1
-    vivos = {n["t"] for n in todas}
+    for orig, trs in hechas.items():  # repasa también las traducciones guardadas
+        for a in trs:
+            trs[a] = arreglar_nombres(orig, trs[a])
+    vivos = {n["t"] for n in todas} | {n["x"] for n in todas if n.get("x")}
     for n in todas:
         if n["t"] in hechas:
             n["tr"] = {k: v for k, v in hechas[n["t"]].items() if k != GDELT.get(n.get("l"))}
+        if n.get("x") and n["x"] in hechas:
+            n["trx"] = {k: v for k, v in hechas[n["x"]].items() if k != GDELT.get(n.get("l"))}
     datos["traductor"] = motor_nombre
     RUTA.write_text(json.dumps(datos, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     # Guarda solo lo que sigue en uso (para no crecer sin fin).

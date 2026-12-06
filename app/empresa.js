@@ -76,7 +76,8 @@ function newsOf(s){return(NEWS.temas[s]||[]).map(n=>({...n,k:s})).filter(n=>/^ht
 function ago(n){const ms=Date.now()-nDate(n),rt=new Intl.RelativeTimeFormat(loc(),{numeric:"auto",style:"short"});
   if(ms<36e5)return rt.format(-Math.max(1,Math.round(ms/6e4)),"minute");if(ms<864e5)return rt.format(-Math.round(ms/36e5),"hour");if(ms<7*864e5)return rt.format(-Math.round(ms/864e5),"day");
   return fT(nDate(n),{day:"numeric",month:"short"})}
-function newsRow(n){const a=el("button",{class:"ni",type:"button"}),tx=el("div",{class:"ni-tx"});
+function newsRow(n){return storyCard(n,false)}
+function newsRowOld(n){const a=el("button",{class:"ni",type:"button"}),tx=el("div",{class:"ni-tx"});
   tx.append(el("span",{class:"tt"},nT(n)),el("span",{class:"mt"},`${n.f} · ${ago(n)}`+(nTr(n)?" · "+t("tr.short"):"")));
   const tag=n.k==="MERCADO"?"WALL ST":n.k==="MUNDO"?"ECON":lab(n.k);a.append(el("span",{class:"tg"},tag),tx,el("span",{class:"chev"},"›"));a.onclick=()=>newsSheet(n);return a}
 
@@ -156,14 +157,14 @@ function rSearch(){const box=$("srBody"),q=$("sq").value.trim().toLowerCase();bo
 
 /* Inicio: tus inversiones y lo que sigues, cada una con su último titular */
 function homeCompanies(){const f=document.createDocumentFragment(),own=ownSyms(),w=watch.filter(s=>D.precios[s]&&!own.includes(s));
-  if(own.length||cash.length){const c=el("section",{class:"card co-list a-list",id:"homeOwn"}),h=el("div",{class:"co-h"});h.append(el("h3",{},t("home.own")),el("span",{class:"note"},t("home.tapHint")));c.append(h);
-    own.sort((a,b)=>ownQty(b)*D.precios[b].precio-ownQty(a)*D.precios[a].precio).forEach(s=>c.append(coRow(s,{own:1,headline:1})));
+  if(own.length||cash.length){const c=el("section",{class:"card co-list a-list",id:"homeOwn"}),h=el("div",{class:"co-h"});h.append(el("h3",{},t("home.own")));c.append(h);
+    own.sort((a,b)=>ownQty(b)*D.precios[b].precio-ownQty(a)*D.precios[a].precio).forEach(s=>c.append(coRow(s,{own:1})));
     if(cash.length){const tot=cash.reduce((a,x)=>a+cashUSD(x),0),r=el("a",{class:"co-row cash-row",href:"#portfolio"}),m=el("span",{class:"co-main"});
       const tx=el("span",{class:"co-tx"});tx.append(el("b",{},t("home.cash")),el("span",{class:"note"},cash.map(x=>x.acct||x.name).join(" · ")));
       m.append(el("span",{class:"sym-tile co-tl"},"$"),tx,el("span",{class:"co-rt"},money(tot*fxNow())));r.append(m);c.append(r)}
     f.append(c)}
-  if(w.length){const c=el("section",{class:"card co-list a-list",id:"homeWatch"}),h=el("div",{class:"co-h"});h.append(el("h3",{},t("home.watch")));if(!own.length)h.append(el("span",{class:"note"},t("home.tapHint")));c.append(h);
-    w.forEach(s=>c.append(coRow(s,{headline:1})));f.append(c)}
+  if(w.length){const c=el("section",{class:"card co-list a-list",id:"homeWatch"}),h=el("div",{class:"co-h"});h.append(el("h3",{},t("home.watch")));c.append(h);
+    w.forEach(s=>c.append(coRow(s,{})));f.append(c)}
   const r=el("div",{class:"row home-actions"}),a=el("a",{class:"btn",href:"#search",id:"homeAdd"},"＋ "+t("home.addMore")),b=el("button",{class:"btn",type:"button"},"＋ "+t("co.log"));b.onclick=()=>PyImport.open("menu");r.append(b,a);f.append(r);
   return f}
 
