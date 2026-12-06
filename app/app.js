@@ -71,6 +71,9 @@ let targets=store.get("targets",{}),alerts=store.get("alerts",{});
 let holdings=store.get("holdings");
 if(!holdings){holdings=(store.get("buys",[])||[]).map(b=>({id:Math.random().toString(36).slice(2,9),s:b.s,q:b.u/b.px,px:b.px,d:b.d,acct:"",fx:b.fx||1}));store.set("holdings",holdings)}
 let cash=store.get("cash",[]);
+/* Defensa ante datos dañados (respaldo viejo, edición manual): siempre listas de objetos con número válido. */
+if(!Array.isArray(holdings))holdings=[];holdings=holdings.filter(h=>h&&typeof h.s==="string"&&Number.isFinite(+h.q)&&+h.q>0);
+if(!Array.isArray(cash))cash=[];cash=cash.filter(c=>c&&Number.isFinite(+c.amt));
 const saveHoldings=()=>{store.set("holdings",holdings);store.set("cash",cash)};
 /* Historial de movimientos (compras, ventas, importaciones): solo para que la persona vea qué anotó y cuándo. */
 const logMove=o=>{const mv=store.get("moves",[]);mv.unshift({...o,d:o.d||todayISO()});store.set("moves",mv.slice(0,300))};
@@ -166,8 +169,8 @@ function setHide(h){document.documentElement.classList.toggle("hide-money",h);st
 const RM=matchMedia("(prefers-reduced-motion: reduce)");
 function sheet(build){const w=el("div",{class:"sheet-wrap"}),s=el("div",{class:"sheet",role:"dialog","aria-modal":"true"});
   const x=el("button",{class:"ob x",type:"button","aria-label":t("ad.close")},"✕");s.append(el("div",{class:"grab"}),x);
-  let closed=false;const close=()=>{if(closed)return;closed=true;w.classList.remove("open");removeEventListener("keydown",esc);setTimeout(()=>{w.remove();if(!document.querySelector(".sheet-wrap"))document.documentElement.classList.remove("sheet-open")},RM.matches?0:480)};
-  const esc=e=>{if(e.key==="Escape")close()};addEventListener("keydown",esc);w.onclick=e=>{if(e.target===w)close()};x.onclick=close;
+  let closed=false;const close=()=>{if(closed)return;closed=true;w.classList.remove("open");removeEventListener("keydown",esc);removeEventListener("hashchange",close);setTimeout(()=>{w.remove();if(!document.querySelector(".sheet-wrap"))document.documentElement.classList.remove("sheet-open")},RM.matches?0:480)};
+  const esc=e=>{if(e.key==="Escape"&&[...document.querySelectorAll(".sheet-wrap")].at(-1)===w)close()};addEventListener("keydown",esc);setTimeout(()=>addEventListener("hashchange",close),0);w.onclick=e=>{if(e.target===w)close()};x.onclick=close;
   build(s,close);w.append(s);document.body.append(w);document.documentElement.classList.add("sheet-open");requestAnimationFrame(()=>requestAnimationFrame(()=>w.classList.add("open")));
   let y0=null;s.addEventListener("touchstart",e=>{y0=s.scrollTop<=0?e.touches[0].clientY:null},{passive:true});
   s.addEventListener("touchmove",e=>{if(y0==null)return;const dy=e.touches[0].clientY-y0;if(dy>0){s.style.transition="none";s.style.transform=`translateY(${dy}px)`}},{passive:true});
@@ -238,10 +241,14 @@ function render(){({home:rHome,market:rMarket,search:rSearch,what:rWhat,portfoli
 /* ---------- Encabezado ---------- */
 function header(){
   $("upd").textContent=t("upd",{t:new Date(D.generado).toLocaleString(loc(),{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"})});
-  const ny=new Date(new Date().toLocaleString("en-US",{timeZone:"America/New_York"})),day=ny.getDay(),mins=ny.getHours()*60+ny.getMinutes(),open=day>=1&&day<=5&&mins>=570&&mins<960;
+  const ny=new Date(new Date().toLocaleString("en-US",{timeZone:"America/New_York"})),day=ny.getDay(),mins=ny.getHours()*60+ny.getMinutes();
+  /* festivos (de eventos.json) y medias jornadas: la bolsa cierra a las 13:00 */
+  const HOL=new Set((EV||[]).filter(e=>/market closed/i.test(e.t?.en||"")).map(e=>e.f)),HALF=new Set(["2026-11-27","2026-12-24","2027-11-26","2027-12-23"]);
+  const ymd=dd=>dd.getFullYear()+"-"+String(dd.getMonth()+1).padStart(2,"0")+"-"+String(dd.getDate()).padStart(2,"0"),tradeDay=dd=>dd.getDay()>=1&&dd.getDay()<=5&&!HOL.has(ymd(dd));
+  const closeAt=HALF.has(ymd(ny))?780:960,open=tradeDay(ny)&&mins>=570&&mins<closeAt;
   const hh=m=>`${Math.floor(m/60)} h ${m%60} min`;$("mk").classList.toggle("open",open);
-  if(open)$("mkTxt").textContent=t("mk.open",{t:hh(960-mins)});
-  else{let add,d=day;if(d>=1&&d<=5&&mins<570)add=570-mins;else{add=1440-mins+570;d=(d+1)%7;while(d===0||d===6){add+=1440;d=(d+1)%7}}
+  if(open)$("mkTxt").textContent=t("mk.open",{t:hh(closeAt-mins)});
+  else{let add;if(tradeDay(ny)&&mins<570)add=570-mins;else{add=1440-mins+570;const nd=new Date(ny);nd.setDate(nd.getDate()+1);while(!tradeDay(nd)){add+=1440;nd.setDate(nd.getDate()+1)}}
     {const sm=innerWidth<640,tt2=add>=1440?Math.floor(add/1440)+" d "+(sm?Math.floor(add%1440/60)+" h":hh(add%1440)):hh(add);$("mkTxt").textContent=t(sm?"mk.closedS":"mk.closed",{t:tt2})};}
   $("mk").title=$("mkTxt").textContent;if(innerWidth<400)$("mkTxt").textContent=t(open?"mk.openXS":"mk.closedXS");
   $("topPremium").style.opacity=premium?"1":".75";
@@ -269,7 +276,7 @@ $("interClose").addEventListener("click",()=>$("inter").hidden=true);
 
 /* ---------- Inicio: tu día en una frase · tu dinero · accesos · lo importante · extra según nivel ---------- */
 function portfolioHistory(days=30){const cashU=cash.reduce((a,c)=>a+cashUSD(c),0);if(!holdings.length)return[];
-  const dates=serie("VOO").slice(-days).map(p=>p[0]);
+  const lim=END-days*864e5,dates=serie("VOO").filter(p=>T(p[0])>=lim).map(p=>p[0]);
   return dates.map(d=>[T(d),cashU+holdings.reduce((a,h)=>D.precios[h.s]?a+h.q*valAt(serie(h.s),d):a,0)])}
 function rHome(){const lv=level(),P=D.precios,tt=totals();
   const h=new Date().getHours(),pf=store.get("profile",{});const hl=$("hello");hl.innerHTML="";
@@ -292,7 +299,7 @@ function rHome(){const lv=level(),P=D.precios,tt=totals();
     top.append(l,chip);c.append(top);
     {const by={};holdings.forEach(h=>{const p=D.precios[h.s];if(p)by[h.s]=(by[h.s]||0)+h.q*p.precio*p.cambio/(100+p.cambio)});
       const k=Object.keys(by).sort((a,b)=>(dc>=0?by[b]-by[a]:by[a]-by[b]))[0];
-      if(k&&Math.abs(pc)>=.1&&Math.sign(by[k])===Math.sign(dc)){const w=el("a",{class:"hm-why",href:"#market?"+encodeURIComponent(k)});w.append(document.createTextNode(t("home.why",{s:nm(k)})+" "),el("b",{class:D.precios[k].cambio>=0?"up":"dn"},pctf(D.precios[k].cambio)));c.append(w)}}
+      if(k&&Math.abs(pc)>=.1&&Math.sign(by[k])===Math.sign(dc)){const w=el("a",{class:"hm-why",href:"#market?"+encodeURIComponent(k)});w.append(document.createTextNode(t([0,6].includes(new Date(new Date().toLocaleString("en-US",{timeZone:"America/New_York"})).getDay())?"home.whyLast":"home.why",{s:nm(k)})+" "),el("b",{class:D.precios[k].cambio>=0?"up":"dn"},pctf(D.precios[k].cambio)));c.append(w)}}
     const hist=portfolioHistory();if(hist.length>3){const box=el("div",{class:"chartbox hm-chart",id:"hmBox"}),svgE=sv("svg",{class:"big",id:"hmChart"}),tip=el("div",{class:"tip",id:"hmTip",hidden:""});box.append(svgE,tip);c.append(box);
       requestAnimationFrame(()=>chart("hmChart","hmBox","hmTip",{h:120,anim:!window.LIVE_TICK,lines:[{pts:hist.map(p=>[p[0],p[1]*fxNow()]),c:hist.at(-1)[1]>=hist[0][1]?"var(--up)":"var(--down)",area:true}],yfmt:q=>short(q),xfmt:timeFmt,tipx:timeTip,tipy:(x,q)=>money(q[1])}))}
     const foot=el("div",{class:"hm-foot"});foot.append(el("span",{class:"note"},t("home.30d")+" · "+t("home.in",{n:tt.places})+(holdings.some(h=>D.precios[h.s]?.extK&&!D.precios[h.s].live)?" · "+t("px.extShort"):"")),el("a",{class:"more-link",href:"#portfolio"},t("home.detail")+" ›"));c.id="homeMoney";c.addEventListener("click",e=>{if(!e.target.closest("button,a,.chartbox"))location.hash="#portfolio"});c.append(foot);c.classList.add("a-money");add(c)}
@@ -347,7 +354,7 @@ const RDAYS=[7,30,91,182,365,730,1826];
 let ANIM=true,days=store.get("days",182),mode=store.get("mode","one"),sel=store.get("sel","NVDA"),cmpOff=store.get("cmpOff",{}),editing=null;
 const dLabel=d=>d<14?t("u.d",{n:d}):d<60?t("u.w",{n:Math.round(d/7)}):d<700?t("u.m",{n:Math.round(d/30.4)}):t("u.y",{n:(d/365).toLocaleString(loc(),{maximumFractionDigits:1})});
 const sliceD=s=>{const cut=END-days*864e5,sr=serie(s),o=sr.filter(p=>T(p[0])>=cut);return o.length>=2?o:sr.slice(-2)};
-function rMarket(){const a=decodeURIComponent(ROUTE_ARG||"");if(a&&D.precios[a]){sel=a;store.set("sel",a)}if(!D.precios[sel])sel="VOO";mode="one";buildSeg();drawMarket()}
+function rMarket(){const a=safeDec(ROUTE_ARG);if(a&&D.precios[a]){sel=a;store.set("sel",a)}if(!D.precios[sel])sel="VOO";mode="one";buildSeg();drawMarket()}
 function markRanges(){[...$("rangeSeg").children].forEach((b,i)=>b.setAttribute("aria-pressed",String(Math.abs(RDAYS[i]-days)<=RDAYS[i]*.04)));$("periodLbl").textContent=dLabel(days)}
 function buildSeg(){const rs=$("rangeSeg");rs.innerHTML="";const li=LCODES.indexOf(LANG);
   RANGES.forEach((r,i)=>{const b=el("button",{type:"button"},r[li]||r[0]);b.addEventListener("click",()=>{days=RDAYS[i];store.set("days",days);$("period").value=d2v(days);markRanges();ANIM=true;drawChart()});rs.append(b)});
@@ -395,11 +402,14 @@ function rPortfolio(){
   $("thLocal").textContent=t("port.local",{c:CUR});document.querySelector(".t-buys").classList.toggle("no-local",CUR==="USD");{const cc=$("cCur");if(!cc.options.length||cc.dataset.c!==CUR){cc.innerHTML="";CURS.forEach(([c])=>cc.append(el("option",{value:c},c)));cc.value=CUR;cc.dataset.c=CUR}}$("cAmtL").textContent=t("cash.amount",{c:$("cCur").value});if(!rPortfolio.mi){moneyInput("cAmt");rPortfolio.mi=1}
   const P=D.precios,tb=$("buys"),tt=totals();tb.innerHTML="";let cost=0,costed=0;const by={};
   if(!holdings.length){const tr=el("tr");tr.append(el("td",{colspan:"8",class:"empty"},t("port.empty")));tb.append(tr)}
-  [...holdings].sort((a,b)=>(a.acct||"").localeCompare(b.acct||"")||a.s.localeCompare(b.s)).forEach(h=>{const p=P[h.s];if(!p)return;const val=h.q*p.precio;by[h.s]=(by[h.s]||0)+val;
+  [...holdings].sort((a,b)=>(a.acct||"").localeCompare(b.acct||"")||a.s.localeCompare(b.s)).forEach(h=>{const p=P[h.s];if(!p){/* sin precio (retirado o desconocido): se muestra para poder borrarlo */
+      const tr=el("tr",{class:"port-tr"}),x=el("button",{class:"ob",type:"button","aria-label":t("mkt.del")},"✕"),td=el("td",{colspan:"7"});td.append(el("b",{},h.s),el("div",{class:"note"},t("port.noPrice")));
+      x.onclick=()=>{const bk=holdings.slice();holdings=holdings.filter(o=>o.id!==h.id);saveHoldings();rPortfolio();toast(t("t.deleted"),()=>{holdings=bk;saveHoldings();rPortfolio()})};const lt=el("td",{class:"r"});lt.append(x);tr.append(td,lt);tb.append(tr);return}
+    const val=h.q*p.precio;by[h.s]=(by[h.s]||0)+val;
     const tr=el("tr"),x=el("button",{class:"ob",type:"button","aria-label":t("mkt.del")},"✕"),lt=el("td",{class:"r"});x.onclick=()=>{const bk=holdings.slice();holdings=holdings.filter(o=>o.id!==h.id);saveHoldings();rPortfolio();toast(t("t.deleted"),()=>{holdings=bk;saveHoldings();rPortfolio()})};lt.append(x);
     const a=el("td",{class:"port-go"});a.append(el("b",{},lab(h.s)),el("div",{class:"note"},nm(h.s)+" ›"));tr.classList.add("port-tr");tr.onclick=e=>{if(!e.target.closest("button"))location.hash="#market?"+encodeURIComponent(h.s)};
     let gEl,lEl;if(h.px){const c=h.q*h.px,g=val-c;cost+=c;costed+=val;gEl=el("td",{class:"r num "+(g>=0?"up":"dn")},`${g>=0?"+":"−"}${usd(Math.abs(g))} (${pctf(g/c*100)})`);
-      const il=c*(h.fx||fxNow()),vl=val*fxNow();lEl=el("td",{class:"r num "+(vl>=il?"up":"dn")},`${money(vl)} (${pctf((vl-il)/il*100)})`)}
+      const il=c*(h.cur===CUR&&h.fx?h.fx:fxAt(h.d||todayISO())),vl=val*fxNow();lEl=el("td",{class:"r num "+(vl>=il?"up":"dn")},`${money(vl)} (${pctf((vl-il)/il*100)})`)}
     else{gEl=el("td",{class:"r note"},t("port.noCost"));lEl=el("td",{class:"r num"},money(val*fxNow()))}
     tr.append(a,el("td",{},h.acct||"—"),el("td",{class:"r num"},h.q.toLocaleString(loc(),{maximumFractionDigits:6})),el("td",{class:"r num"},h.px?usd(h.px):"—"),el("td",{class:"r num"},usd(val)),gEl,lEl,lt);tb.append(tr)});
   $("investTot").textContent=holdings.length?(CUR==="USD"?usd(tt.investUSD):usd(tt.investUSD)+" · "+money(tt.investUSD*fxNow())):"";
@@ -437,8 +447,9 @@ function rPortfolio(){
       const b=el("button",{class:"btn sm",type:"button","aria-label":t("mkt.tAlert")});b.innerHTML=ICON.bell;b.onclick=()=>{const v=+inp.value;if(v)alerts[s]=v;else delete alerts[s];store.set("alerts",alerts);toast(t("t.saved"));PyAvisos.trasAlerta()};
       r.append(el("span",{},`${lab(s)} · ${fmtPx(s,D.precios[s].precio)} USD`),inp,b);ab.append(r)})}
 }
-$("bAdd").addEventListener("click",()=>{const s=$("bSym").value,q=+$("bQ").value,px=+$("bPx").value||null;if(!(q>0)){toast(t("port.need"));return}
-  const d=todayISO();holdings.push({id:Math.random().toString(36).slice(2,9),s,q,px,d,acct:$("bAcct").value.trim(),fx:fxNow()});saveHoldings();$("bQ").value="";$("bPx").value="";rPortfolio();toast(t("port.added"))});
+$("bAdd").addEventListener("click",()=>{const s=$("bSym").value,q=PyParse.num(String($("bQ").value))||0,px0=String($("bPx").value).trim()?PyParse.num(String($("bPx").value)):null;
+  if(!(q>0&&q<1e9)||(px0!=null&&!(px0>0&&px0<1e7))){toast(t("hold.badNum"));return}const px=px0||null;
+  const d=todayISO();holdings.push({id:Math.random().toString(36).slice(2,9),s,q,px,d,acct:$("bAcct").value.trim(),fx:fxNow(),cur:CUR});saveHoldings();$("bQ").value="";$("bPx").value="";rPortfolio();toast(t("port.added"))});
 $("cCur").addEventListener("change",()=>$("cAmtL").textContent=t("cash.amount",{c:$("cCur").value}));
 $("cAdd").addEventListener("click",()=>{const name=$("cNameIn").value.trim()||t("port.cashL"),amt=numVal("cAmt");if(!(amt>0)){toast(t("port.need"));return}
   cash.push({id:Math.random().toString(36).slice(2,9),name,amt,cur:$("cCur").value||CUR,rate:+$("cRate").value||0,acct:$("cAcct").value.trim()});saveHoldings();["cNameIn","cAmt","cRate","cAcct"].forEach(i=>$(i).value="");rPortfolio();toast(t("t.saved"))});
@@ -448,7 +459,7 @@ let ntab=store.get("ntab","you"),nAll=false;
 const TAGC=["--p0","--p1","--p2","--p3","--p4","--p5","--p6"];
 function rNews(){
   const keys=Object.keys(NEWS.temas).filter(k=>NEWS.temas[k].length);
-  const mine=mySyms().filter(s=>keys.includes(s));if(ROUTE_ARG&&keys.includes(decodeURIComponent(ROUTE_ARG))){ntab=decodeURIComponent(ROUTE_ARG);ROUTE_ARG=""}const tabs=[["you",t("news.mine")],...mine.map(s=>[s,lab(s)]),["MERCADO",t("news.market")],["MUNDO",t("news.world")]];
+  const mine=mySyms().filter(s=>keys.includes(s));if(ROUTE_ARG&&keys.includes(safeDec(ROUTE_ARG))){ntab=safeDec(ROUTE_ARG);ROUTE_ARG=""}const tabs=[["you",t("news.mine")],...mine.map(s=>[s,lab(s)]),["MERCADO",t("news.market")],["MUNDO",t("news.world")]];
   if(!tabs.some(x=>x[0]===ntab))ntab="you";
   const box=$("ntabs");box.innerHTML="";tabs.forEach(([k,l])=>{const b=el("button",{type:"button","aria-pressed":String(k===ntab)},l);b.addEventListener("click",()=>{ntab=k;nAll=false;store.set("ntab",k);rNews()});box.append(b)});
   {const pk=el("button",{type:"button",class:"pick-btn",id:"newsPick"},"✎ "+t("news.pick"));pk.onclick=()=>pickCompanies(rNews);box.prepend(pk)}
@@ -471,7 +482,8 @@ function rNews(){
 $("nq").addEventListener("input",rNews);$("nLang").addEventListener("change",()=>{store.set("nLang",$("nLang").checked);rNews()});
 
 /* Montos legibles: se muestran con separadores (3.500.000) y se leen como número */
-const numVal=id=>{const v=String($(id).value||"").replace(/[^\d,.-]/g,"");if(!v)return 0;const d=loc().startsWith("en")?".":",",th=d==="."?",":".";return parseFloat(v.split(th).join("").replace(d,"."))||0};
+const numVal=id=>{const v=String($(id).value||"").trim();if(!v)return 0;const n=PyParse.num(v);return Number.isFinite(n)&&n>0&&n<1e13?n:0};
+const safeDec=x=>{try{return decodeURIComponent(x||"")}catch(e){return ""}};
 function moneyInput(id){const e=$(id);e.type="text";e.inputMode="decimal";e.autocomplete="off";
   const fmt=()=>{const v=numVal(id);e.value=v?v.toLocaleString(loc(),{maximumFractionDigits:2}):""};
   e.addEventListener("blur",fmt);e.addEventListener("focus",()=>{const v=numVal(id);e.value=v?String(v).replace(".",loc().startsWith("en")?".":","):""});fmt()}
@@ -540,7 +552,8 @@ function rAnalysis(){anPage();if(!AN){$("anWk").hidden=true;return}
 /* ---------- Fechas ---------- */
 let etab=store.get("etab","mine");
 const pad=n=>String(n).padStart(2,"0"),zs=x=>`${x.getUTCFullYear()}${pad(x.getUTCMonth()+1)}${pad(x.getUTCDate())}T${pad(x.getUTCHours())}${pad(x.getUTCMinutes())}00Z`;
-function evDates(e){if(e.h){const [h,m]=e.h.split(":").map(Number),s=new Date(T(e.f)+(h+5)*36e5+m*6e4);return[zs(s),zs(new Date(s.getTime()+36e5))]}
+const nyOff=f=>{const d=new Date(f+"T12:00:00Z"),h=+new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",hour:"numeric",hourCycle:"h23"}).format(d);return 12-h};
+function evDates(e){if(e.h){const [h,m]=e.h.split(":").map(Number),s=new Date(T(e.f)+(h+nyOff(e.f))*36e5+m*6e4);return[zs(s),zs(new Date(s.getTime()+36e5))]}
   const n=new Date(T(e.f)+864e5);return[e.f.replace(/-/g,""),`${n.getUTCFullYear()}${pad(n.getUTCMonth()+1)}${pad(n.getUTCDate())}`]}
 const gLink=e=>{const [a,b]=evDates(e);return"https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent((e.imp?"⭐ ":"")+e.t[LANG])+"&dates="+a+"/"+b+"&details="+encodeURIComponent(e.d[LANG]+"\n\nProyecto Py")};
 function icsOne(e){const [a,b]=evDates(e),esc=x=>x.replace(/[\\;,]/g,m=>"\\"+m),dt=e.h?`DTSTART:${a}\r\nDTEND:${b}`:`DTSTART;VALUE=DATE:${a}\r\nDTEND;VALUE=DATE:${b}`;
@@ -587,15 +600,25 @@ function rSettings(){
   $("setDemo").checked=premium;$("setDemo").closest("label").hidden=!(premium||/[?&]demo/.test(location.search));$("setPie").checked=store.get("homePie",true);PyCuenta.draw();PyMedir.draw();PyAvisos.draw();if(ROUTE_ARG==="contacto")setTimeout(openContact,300);srcText();
   const lc=$("setLevel");lc.innerHTML="";LEVELS.forEach(([id,ic,k])=>{const b=el("button",{type:"button","aria-pressed":String(level()===id)},ic+" "+t(k));b.onclick=()=>{store.set("nivel",id);buildNav();rSettings();moveInd();toast(t("t.saved"))};lc.append(b)})}
 function setLang(c){LANG=c;store.set("lang",c);applyI18n();buildNav();header();route()}
-$("setCur").addEventListener("change",e=>{CUR=e.target.value;store.set("cur",CUR);rSim.init=false;store.del("sim");header();toast(t("t.saved"))});
+$("setCur").addEventListener("change",e=>{const f0=fxNow();CUR=e.target.value;const r=fxNow()/f0;
+  /* los montos guardados en la moneda anterior se convierten a la nueva */
+  {const tm=store.get("tm2",null);if(tm&&tm.amt){tm.amt=Math.round(tm.amt*r);store.set("tm2",tm);const tA=$("tmAmt");if(tA)tA.value=tm.amt.toLocaleString(loc())}
+   const pc=store.get("planC",null);if(pc&&pc.a){pc.a=Math.round(pc.a*r);store.set("planC",pc)}}store.set("cur",CUR);rSim.init=false;store.del("sim");header();toast(t("t.saved"))});
 $("setWelcome").addEventListener("click",()=>welcome(a=>{applyI18n();buildNav();header();route()}));
 $("ctBtn").addEventListener("click",()=>openContact());
 $("setPie").addEventListener("change",e=>{store.set("homePie",e.target.checked);toast(t("t.saved"))});
 $("setDemo").addEventListener("change",e=>{premium=e.target.checked;store.set("premium",premium);header();fillAds();toast(premium?"★ "+t("pr.active"):t("t.saved"))});
 $("expBtn").addEventListener("click",()=>{const dump={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith("py."))dump[k]=localStorage.getItem(k)}
   const u=URL.createObjectURL(new Blob([JSON.stringify(dump,null,1)],{type:"application/json"})),a=el("a",{href:u,download:"proyecto-py.json"});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)});
-$("impFile").addEventListener("change",async e=>{try{const d=JSON.parse(await e.target.files[0].text());Object.entries(d).forEach(([k,v])=>{if(k.startsWith("py."))localStorage.setItem(k,v)});toast(t("set.imported"));setTimeout(()=>location.reload(),600)}catch(x){toast(t("set.bad"))}});
-$("wipeBtn").addEventListener("click",e=>confirmBtn(e.currentTarget,()=>{Object.keys(localStorage).filter(k=>k.startsWith("py.")).forEach(k=>localStorage.removeItem(k));location.reload()}));
+/* Importar un respaldo: solo claves py.* con texto válido; las listas deben ser listas. Si hay cuenta, se sube enseguida. */
+const LISTS=["py.holdings","py.cash","py.watch","py.moves"];
+$("impFile").addEventListener("change",async e=>{let d;try{d=JSON.parse(await e.target.files[0].text())}catch(x){toast(t("set.bad"));return}
+  const ok=d&&typeof d==="object"&&!Array.isArray(d)?Object.entries(d).filter(([k,v])=>{if(!k.startsWith("py.")||k==="py.lastSync"||typeof v!=="string")return false;
+    try{const x=JSON.parse(v);return !LISTS.includes(k)||Array.isArray(x)&&x.every(o=>k==="py.watch"?typeof o==="string":o&&typeof o==="object")}catch(_){return false}}):[];
+  if(!ok.length){toast(t("set.bad"));e.target.value="";return}
+  ok.forEach(([k,v])=>localStorage.setItem(k,v));toast(t("set.imported"));try{if(window.PyCuenta?.hay())await PyCuenta.push()}catch(_){}setTimeout(()=>location.reload(),600)});
+$("wipeBtn").addEventListener("click",e=>confirmBtn(e.currentTarget,async()=>{Object.keys(localStorage).filter(k=>k.startsWith("py.")).forEach(k=>localStorage.removeItem(k));
+  try{if(window.PyCuenta?.hay())await PyCuenta.push()}catch(_){}location.reload()}));
 let installEv=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEv=e;$("installBtn").hidden=false});
 $("installBtn").addEventListener("click",()=>installEv&&installEv.prompt());
 
@@ -621,8 +644,10 @@ function applyExt(){Object.entries(D.precios).forEach(([s,p])=>{const e=p.ext;if
 /* ---------- Arranque ---------- */
 async function boot(){
   applyI18n();buildNav();
-  const get=f=>fetch("data/"+f,{cache:"no-cache"}).then(r=>r.json());
-  [D,NEWS,AN,BR,EV]=await Promise.all(["mercado.json","noticias.json","analisis.json","resumenes.json","eventos.json"].map(get));
+  const get=(f,def)=>fetch("data/"+f,{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{if(def===undefined)throw e;return def});
+  try{[D,NEWS,AN,BR,EV]=await Promise.all([get("mercado.json"),get("noticias.json",{temas:{}}),get("analisis.json",{}),get("resumenes.json",{}),get("eventos.json",[])])}
+  catch(e){const k=$("skel");k.innerHTML="";const b=el("button",{class:"btn pri",type:"button"},t("off.retry"));b.onclick=()=>location.reload();
+    k.append(el("span",{class:"logo big"},"Py"),el("p",{class:"muted",style:"margin:16px 24px;text-align:center"},t("off.msg")),b);return}
   if(CUR!=="USD"&&!D.fx?.[CUR])CUR="USD";applyExt();document.body.classList.remove("loading");$("skel").remove();ALL=Object.keys(D.precios);END=Math.max(...ALL.map(s=>T(serie(s).at(-1)[0])));
   CURS.splice(0,CURS.length,...[["USD","US$"],["EUR","€"],["GBP","£"],["MXN","MX$"],["BRL","R$"],["COP","COL$"],["ARS","AR$"],["CLP","CL$"],["PEN","S/"],["CAD","CA$"],["JPY","¥"]].filter(c=>c[0]==="USD"||D.fx[c[0]]));
   // Vista previa para capturas: ?shot=1 salta la bienvenida y el anuncio y usa compras de ejemplo (no guarda nada).

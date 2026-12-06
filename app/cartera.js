@@ -42,14 +42,14 @@ function holdSheet(s,mode){const p=D.precios[s],fx=fxNow(),today=todayISO();
       const num=v=>PyParse?.num?PyParse.num(v):+String(v).replace(/[^\d.,-]/g,"").replace(",",".");
       const calc=()=>{const a=num(amt.value),pr=num(px.value)||p.precio*fx;if(!(a>0)){info.textContent="";return null}const q=a/pr;info.textContent=t("hold.equals",{q:q.toLocaleString(loc(),{maximumFractionDigits:6}),s:lab(s)});return{a,pr,q}};
       amt.oninput=px.oninput=calc;
-      go.onclick=()=>{const r=calc();if(!r){amt.focus();return}
+      go.onclick=()=>{if(go.disabled)return;const r=calc();if(!r||!(r.a<1e13)){amt.focus();return}
         if(m==="sell"&&r.q>ownQty(s)*1.005){info.textContent=t("hold.tooMuch",{q:ownQty(s).toLocaleString(loc(),{maximumFractionDigits:6}),v:money(ownQty(s)*p.precio*fx)});info.classList.add("err");amt.focus();return}const acct=ac.value==="__new"?"":ac.value,usdAmt=r.a/fx,pxUSD=r.pr/fx;
-        if(m==="buy"){holdings.push({id:Math.random().toString(36).slice(2,9),s,q:r.q,px:pxUSD,d:today,acct,fx:fxAt(today)});
+        if(m==="buy"){holdings.push({id:Math.random().toString(36).slice(2,9),s,q:r.q,px:pxUSD,d:today,acct,fx:fxAt(today),cur:CUR});
           if(useCash.checked&&!lc.hidden){const c=cashOf(acct);c.amt=Math.max(0,c.amt-toCashCur(usdAmt,c))}}
         else{let left=Math.min(r.q,ownQty(s));const lots=holdings.filter(h=>h.s===s).sort((a,b)=>(a.acct===acct?-1:1)-(b.acct===acct?-1:1)||(a.d||"").localeCompare(b.d||""));
           for(const h of lots){if(left<=1e-12)break;const take=Math.min(h.q,left);h.q-=take;left-=take}holdings=holdings.filter(h=>h.q>1e-9);
           if(useCash.checked){let c=cashOf(acct);if(!c){c={id:Math.random().toString(36).slice(2,9),name:acct||t("port.cashL"),amt:0,cur:CUR,rate:0,acct};cash.push(c)}c.amt+=toCashCur(usdAmt,c)}}
-        logMove({k:m,s,q:r.q,v:usdAmt,acct});saveHoldings();PyMedir.ev(m==="buy"?"compra":"venta",s);close();toast(t(m==="buy"?"hold.savedBuy":"hold.savedSell"));route()};
+        go.disabled=true;logMove({k:m,s,q:r.q,v:usdAmt,acct});saveHoldings();PyMedir.ev(m==="buy"?"compra":"venta",s);close();toast(t(m==="buy"?"hold.savedBuy":"hold.savedSell"));route()};
       const g=el("div",{class:"sm-fields"});g.append(f1,f2);body.append(g);if(m==="sell")body.append(all);body.append(f3,lc,info,go,el("p",{class:"note"},t("hold.note")))};
     const drawEdit=()=>{const lots=holdings.filter(h=>h.s===s);if(!lots.length){body.append(el("p",{class:"note"},t("hold.none")));return}
       lots.forEach(h=>{const r=el("div",{class:"hold-lot"}),q=el("input",{type:"text",inputmode:"decimal",value:h.q.toLocaleString(loc(),{maximumFractionDigits:8,useGrouping:false})}),pr=el("input",{type:"text",inputmode:"decimal",value:h.px?(Math.round(h.px*100)/100).toLocaleString(loc(),{useGrouping:false}):"",placeholder:t("port.noCost")}),

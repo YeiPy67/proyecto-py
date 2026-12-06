@@ -1681,3 +1681,4 @@ details>summary{list-style:none}details>summary::-webkit-details-marker{display:
 .price small{font-size:.5em;font-weight:500;color:var(--muted);margin-left:2px}
 .pr-save{display:block;margin-top:4px;font-size:.78rem;font-weight:700;color:var(--red)}
 .mv-list{display:grid;margin-top:8px}.mv-row{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:.9rem;align-items:baseline}
+.skel:has(button){pointer-events:auto;align-content:center;justify-items:center}

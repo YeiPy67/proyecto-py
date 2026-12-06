@@ -78,7 +78,7 @@ function grow2(P0,C,h,R){const g=Math.pow(1+R,1/h)-1;return{end:P0*(1+R)+(Math.a
 let SM=null;
 function rWhat(soft){const st=SM||(SM=Object.assign({s:null,h:12,amt:null,c:null,mv:0,cmp:""},store.get("sm",{})));
   /* La empresa de la dirección (#what?NVDA) se aplica una sola vez; después mandan los botones. */
-  const a=decodeURIComponent((ROUTE_ARG||"").split("&")[0]||"");if(a&&D.precios[a]&&a!==rWhat.arg){rWhat.arg=a;if(a!==st.s){st.s=a;st.amt=null;st.mv=0}}
+  const a=safeDec((ROUTE_ARG||"").split("&")[0]);if(a&&D.precios[a]&&a!==rWhat.arg){rWhat.arg=a;if(a!==st.s){st.s=a;st.amt=null;st.mv=0}}
   if(st.c==null){const pl=typeof planMonthly==="function"?planMonthly():0;st.c=pl||0}
   const y0=soft?scrollY:null;
   const opts=[...new Set([...ownSyms(),...mySyms()])];if(!st.s||!D.precios[st.s])st.s=opts.sort((x,y)=>ownQty(y)*D.precios[y].precio-ownQty(x)*D.precios[x].precio)[0]||"VOO";

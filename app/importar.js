@@ -37,7 +37,7 @@ const PyParse=(()=>{
   function mentions(low,up){const out=[];
     for(const [s,al] of Object.entries(ALIAS))for(const a of al){let i=low.indexOf(a);while(i>=0){if(!isW(low[i-1])&&!isW(low[i+a.length]))out.push({i,end:i+a.length,s,len:a.length});i=low.indexOf(a,i+1)}}
     const re=/\b([A-Z]{1,5})\b/g;let m;while((m=re.exec(up))){const s=UPPER[m[1]];if(s)out.push({i:m.index,end:m.index+m[1].length,s,len:m[1].length})}
-    out.sort((a,b)=>a.i-b.i||b.len-a.len);const res=[];for(const x of out){if(x.len<=5&&/\d[ \t]*$/.test(low.slice(Math.max(0,x.i-3),x.i))&&res.length)continue;const last=res.at(-1);if(last&&x.i<last.end)continue;if(last&&last.s===x.s&&x.i-last.end<40&&!/\d/.test(low.slice(last.end,x.i))){last.end=x.end;continue}res.push(x)}
+    out.sort((a,b)=>a.i-b.i||b.len-a.len);const res=[];for(const x of out){if(x.len<=5&&/\d[ \t]*$/.test(low.slice(Math.max(0,x.i-3),x.i))&&res.length&&res.at(-1).s===x.s)continue;const last=res.at(-1);if(last&&x.i<last.end)continue;if(last&&last.s===x.s&&x.i-last.end<40&&!/\d/.test(low.slice(last.end,x.i))){last.end=x.end;continue}res.push(x)}
     return res}
   function account(ctx){for(const a of APPS){const i=ctx.indexOf(a);if(i>=0&&!isW(ctx[i-1])&&!isW(ctx[i+a.length]))return NICE[a]||a.replace(/\b\w/g,c=>c.toUpperCase())}return""}
   function numbers(ctx){const out=[],re=/[+-]?\$?\s?\d[\d.,]*/g;let m;
@@ -66,7 +66,7 @@ const PyParse=(()=>{
       const cur=priceOf(m.s);let note="";
       if(q==null&&money!=null&&px)q=money/px;
       else if(q==null&&money!=null&&cur){q=money/cur;note="value"}
-      rows.push({s:m.s,q:q!=null?+q.toFixed(6):null,px:px!=null?+px.toFixed(4):null,acct:account(before+" "+after),note})});
+      rows.push({s:m.s,q:q!=null?+q.toFixed(10):null,px:px!=null?+px.toFixed(4):null,acct:account(before+" "+after),note})});
     // Un mismo activo mencionado dos veces seguidas sin datos se junta
     // ...y si el mismo activo trae unidades leídas, gana a la que se calculó con el dinero
     return rows.filter((r,i)=>!((r.q==null||r.note==="value")&&rows.some((o,j)=>j!==i&&o.s===r.s&&o.q!=null&&o.note!=="value")))}
@@ -104,7 +104,7 @@ const PyImport=(()=>{
   // Revisión
   function review(text,mode,app){rows=PyParse.parse(text||"",mode,priceOf);
     if(mode!=="photo"){const ac=[...new Set(rows.map(r=>r.acct).filter(Boolean))];if(ac.length===1)rows.forEach(r=>{if(!r.acct)r.acct=ac[0]});
-      const sold=/(?<!\p{L})(vend[ií]|vendo|sold|sell|vendu|verkauft|vendi)(?!\p{L})/iu.test(text||"");if(sold)rows=rows.filter(r=>r.q>0);
+      const sold=/(?<!\p{L})(vend[ií]|vendo|sold|sell|vendu|verkauft|vendi)(?!\p{L})/iu.test(text||"");if(sold)rows=[];
       const hint=sold?"imp.sellHint":/(?<!\p{L})(pesos|cop|efectivo|ahorro|cash|cajita|bolsillo)(?!\p{L})/iu.test(text||"")?"imp.cashHint":"";if(hint)setTimeout(()=>toast(t(hint)),400)}SRC=mode;dupMode=mode!=="photo"&&/compr|bought|buy|achet|kauf|gekauft/i.test(text||"")?"add":"replace";if(app)rows.forEach(r=>{if(!r.acct)r.acct=app});
     $("impRaw").textContent=text.trim();show("review");drawRows()}
   function drawRows(){const box=$("impRows");box.innerHTML="";
@@ -131,7 +131,7 @@ const PyImport=(()=>{
     e.innerHTML="";e.append(el("b",{},t("imp.total",{v:money(v*fxNow())})),document.createTextNode(" "+t("imp.totalHint")))}
   function save(){const ok=rows.filter(r=>r.q>0&&D.precios[r.s]);PyMedir.ev("importar",String(ok.length));const today=todayISO();
     if(dupMode==="replace")ok.forEach(r=>{const old=holdings.filter(h=>same(h,r));if(!r.px&&old.length){const q=old.reduce((a,h)=>a+h.q,0),c=old.reduce((a,h)=>a+(h.px?h.q*h.px:0),0);if(c&&old.every(h=>h.px))r.px=c/q}if(!r.acct&&old.length===1)r.acct=old[0].acct;holdings=holdings.filter(h=>!same(h,r))});
-    ok.forEach(r=>holdings.push({id:Math.random().toString(36).slice(2,9),s:r.s,q:r.q,px:r.px||null,d:today,acct:r.acct||"",fx:fxAt(today)}));
+    ok.forEach(r=>holdings.push({id:Math.random().toString(36).slice(2,9),s:r.s,q:r.q,px:r.px||null,d:today,acct:r.acct||"",fx:fxAt(today),cur:CUR}));
     ok.forEach(r=>logMove({k:dupMode==="replace"?"imp":"buy",s:r.s,q:r.q,v:r.px?r.q*r.px:r.q*(D.precios[r.s]?.precio||0),acct:r.acct||""}));saveHoldings();toast(t("imp.saved",{n:ok.length}));close();if(VIEW==="portfolio")rPortfolio();else location.hash="#portfolio"}
   function init(){
     document.querySelectorAll("[data-imp]").forEach(b=>b.addEventListener("click",()=>{const k=b.dataset.imp;if($("impModal").hidden)open(k);else show(k)}));

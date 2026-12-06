@@ -1,5 +1,9 @@
 /* Proyecto Py — textos v2: identidad "no somos bróker", importar, ahorro, dividendos y Aprende. Orden: es, en, pt, fr, de */
 Object.assign(window.TXT,{
+"port.noPrice":["Sin precio: ya no lo seguimos. Puedes borrarlo.","No price: we no longer track it. You can delete it.","Sem preço: não acompanhamos mais. Pode apagar.","Sans prix : plus suivi. Vous pouvez le supprimer.","Kein Kurs: wird nicht mehr verfolgt. Du kannst es löschen."],
+"home.whyLast":["En la última sesión, sobre todo por {s}","Last session, mostly because of {s}","Na última sessão, principalmente por {s}","Dernière séance, surtout à cause de {s}","Letzte Sitzung vor allem wegen {s}"],
+"off.msg":["No hay conexión y aún no tenemos datos guardados. Revisa tu internet.","No connection and no saved data yet. Check your internet.","Sem conexão e ainda sem dados salvos. Verifique sua internet.","Pas de connexion ni de données enregistrées. Vérifiez votre connexion.","Keine Verbindung und noch keine gespeicherten Daten. Prüfe dein Internet."],
+"off.retry":["Reintentar","Try again","Tentar de novo","Réessayer","Erneut versuchen"],
 "mv.title":["Tus movimientos ({n})","Your activity ({n})","Seus movimentos ({n})","Vos mouvements ({n})","Deine Bewegungen ({n})"],
 "mv.buy":["Compraste {q} de {s}","Bought {q} {s}","Comprou {q} de {s}","Achat {q} {s}","{q} {s} gekauft"],
 "mv.sell":["Vendiste {q} de {s}","Sold {q} {s}","Vendeu {q} de {s}","Vente {q} {s}","{q} {s} verkauft"],

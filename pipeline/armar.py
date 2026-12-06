@@ -41,7 +41,9 @@ def ics(eventos, lang):
         L += ["BEGIN:VEVENT", f"UID:{e['f']}-{slug}@proyecto-py", f"DTSTAMP:{ahora}"]
         if e.get("h"):
             h, m = map(int, e["h"].split(":"))
-            ini = d + timedelta(hours=h + 5, minutes=m)  # hora de Nueva York en invierno (UTC-5)
+            from zoneinfo import ZoneInfo
+            ny = datetime(d.year, d.month, d.day, h, m, tzinfo=ZoneInfo("America/New_York"))
+            ini = d + timedelta(hours=h, minutes=m) - ny.utcoffset()  # hora de Nueva York (verano UTC-4, invierno UTC-5)
             L += [f"DTSTART:{ini:%Y%m%dT%H%M%SZ}", f"DTEND:{ini + timedelta(hours=1):%Y%m%dT%H%M%SZ}"]
         else:
             L += [f"DTSTART;VALUE=DATE:{d:%Y%m%d}", f"DTEND;VALUE=DATE:{d + timedelta(days=1):%Y%m%d}"]

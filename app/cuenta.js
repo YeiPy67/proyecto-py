@@ -56,6 +56,6 @@ const PyCuenta=(()=>{
     if(CFG.googleLogin){send.className="btn";b.append(gBtn("btn pri g-btn"),el("div",{class:"note center"},t("acc.orMail")))}b.append(em,send,msg);
     b.append(mk,au);o.append(b);document.body.append(o)}
   addEventListener("hashchange",()=>{if(ready)muro()});
-  return{init,draw,changed,muro,ready:()=>ready,user:()=>user};
+  return{init,draw,changed,muro,push,hay:()=>!!(sb&&user),ready:()=>ready,user:()=>user};
 })();
 window.PyCuenta=PyCuenta; /* visible como window.PyCuenta para los demás módulos */
