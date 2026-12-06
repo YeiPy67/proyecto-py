@@ -55,9 +55,37 @@ def precios_yahoo(s):
     hace_un_ano = time.time() - 365 * 86400
     divs = (r.get("events") or {}).get("dividends") or {}
     div12 = round(sum(d["amount"] for d in divs.values() if d["date"] >= hace_un_ano), 4)
-    return {"nombre": m.get("longName") or m.get("shortName") or s, "precio": m["regularMarketPrice"],
-            "cambio": round(m.get("regularMarketChangePercent") or 0, 2), "max52": m.get("fiftyTwoWeekHigh"),
-            "min52": m.get("fiftyTwoWeekLow"), "serie": sr, "div12": div12}
+    out = {"nombre": m.get("longName") or m.get("shortName") or s, "precio": m["regularMarketPrice"],
+           "cambio": round(m.get("regularMarketChangePercent") or 0, 2), "max52": m.get("fiftyTwoWeekHigh"),
+           "min52": m.get("fiftyTwoWeekLow"), "serie": sr, "div12": div12}
+    ext = fuera_de_horario(s, m)
+    if ext:
+        out["ext"] = ext
+    return out
+
+
+def fuera_de_horario(s, m):
+    """Precio después del cierre (post) o antes de abrir (pre), como lo muestran los brókers.
+    Solo acciones y fondos de EE. UU.; cripto, monedas e índices no tienen ese horario."""
+    if "-" in s or "=" in s or s.startswith("^") or m.get("exchangeTimezoneName") != "America/New_York":
+        return None
+    try:
+        r = json.loads(pedir("https://query1.finance.yahoo.com/v8/finance/chart/" + urllib.parse.quote(s)
+                             + "?range=5d&interval=5m&includePrePost=true"))["chart"]["result"][0]
+        pts = [(t, c) for t, c in zip(r["timestamp"], r["indicators"]["quote"][0]["close"]) if c]
+        if not pts:
+            return None
+        t, c = pts[-1]
+        reg = m.get("regularMarketTime") or 0
+        if t <= reg + 120 or abs(c / m["regularMarketPrice"] - 1) > 0.3:
+            return None
+        from zoneinfo import ZoneInfo
+        ny = ZoneInfo("America/New_York")
+        k = "pre" if datetime.fromtimestamp(t, ny).date() > datetime.fromtimestamp(reg, ny).date() else "post"
+        return {"p": round(c, 4 if c < 10 else 2), "t": datetime.fromtimestamp(t, timezone.utc).isoformat(timespec="minutes"), "k": k}
+    except Exception as e:
+        print("fuera de horario", s, e, flush=True)
+        return None
 
 
 def _clave(env):

@@ -3,8 +3,8 @@
    Todo gratis y en el aparato. Más adelante se puede cambiar el analizador por uno con IA (config ia_importar). */
 
 const PyParse=(()=>{
-  const ALIAS={VOO:["voo","s&p 500","s&p500","sp500","sp 500","vanguard s&p"],QQQ:["qqq","nasdaq 100","nasdaq-100"],VT:["vanguard total world"],SCHD:["schd","schwab dividend"],GLD:["spdr gold"],
-    ANT:["anthropic"],NVDA:["nvidia","nvda"],GOOGL:["alphabet","google","googl","goog"],META:["meta platforms","meta","facebook"],AAPL:["apple","aapl"],MSFT:["microsoft","msft"],AMZN:["amazon","amzn"],
+  const ALIAS={VOO:["voo","vanguard s&p 500 etf","vanguard s&p 500","s&p 500","s&p500","sp500","sp 500","vanguard s&p"],QQQ:["qqq","nasdaq 100","nasdaq-100"],VT:["vanguard total world"],SCHD:["schd","schwab dividend"],GLD:["spdr gold"],
+    ANT:["anthropic"],NVDA:["nvidia","nvda"],GOOGL:["alphabet","google","googl","alphabet inc. class a","clase a","class a"],GOOG:["goog","alphabet inc. class c","clase c","class c"],META:["meta platforms","meta","facebook"],AAPL:["apple","aapl"],MSFT:["microsoft","msft"],AMZN:["amazon","amzn"],
     TSLA:["tesla","tsla"],NFLX:["netflix","nflx"],AMD:["advanced micro devices","amd"],AVGO:["broadcom","avgo"],TSM:["tsmc","taiwan semiconductor"],ASML:["asml"],PLTR:["palantir","pltr"],
     JPM:["jpmorgan","jp morgan","jpm"],V:["visa inc","visa"],KO:["coca-cola","coca cola","cocacola"],MELI:["mercadolibre","mercado libre","meli"],NU:["nubank","nu holdings"],EC:["ecopetrol"],CIB:["bancolombia"],
     "BTC-USD":["bitcoin","btc","btcusd","btc-usd","xbt"],"ETH-USD":["ethereum","ether","eth","ethusd","eth-usd"],"SOL-USD":["solana","solusd"],
@@ -19,6 +19,7 @@ const PyParse=(()=>{
   const NICE={ibkr:"Interactive Brokers",gbm:"GBM",xtb:"XTB",etoro:"eToro"};
   const CONN=/\s(?:y|and|e|et|und|plus)\s|[;\n]|,\s/;
   const UNITS=/^\s*(acciones?|accion|shares?|stocks?|acoes|acao|actions?|aktien?|unidades?|units?|titulos?|participaciones|cuotas?|coins?|monedas?|tokens?|btc|eth|sol)\b/;
+  const UNITS_BEFORE=/(acciones|cantidad|unidades|shares|quantity|qty|titulos|participaciones|cuotas|aktien|anzahl|quantite|quantidade|acoes)\s*:?\s*$/;
   const MONEY_AFTER=/^\s*(usd|us\$|u\$s|dolares?|dollars?|dolar|dollar|euros?|eur|reais|reales)\b/;
   const MONEY_BEFORE=/(\$|(?<![\/a-z])usd|us\$|u\$s|€)[ \t]*$/;
   const PRICE_BEFORE=/(\ba|\bat|\bpor|@|precio( promedio)?|price|average|avg|costo|cost|preco( medio)?|prix|preis|kurs|compre a|bought at|cada una a)\s*(de\s*)?\$?\s*$/;
@@ -44,7 +45,8 @@ const PyParse=(()=>{
       const before=ctx.slice(Math.max(0,m.index-24),m.index+(m[0].indexOf("$")>=0?m[0].indexOf("$")+1:0)),after=ctx.slice(m.index+m[0].length,m.index+m[0].length+22);
       if(/^\s*%/.test(after)||/[+\-]$/.test(ctx.slice(m.index-1,m.index))&&/^\s*%?/.test(after)&&/^[+-]/.test(m[0]))continue;
       if(/^\s*(dias?|days?|años?|anos|years?|meses|months?|h\b|min)/.test(after))continue;
-      let kind="";if(UNITS.test(after))kind="units";else if(PRICE_BEFORE.test(before))kind="price";else if(MONEY_BEFORE.test(before)||m[0].includes("$")||MONEY_AFTER.test(after))kind="money";
+      const dec=(raw.match(/[.,](\d+)$/)||[])[1]||"";
+      let kind="";if(UNITS.test(after)||UNITS_BEFORE.test(before))kind="units";else if(dec.length>=4&&!/[.,]\d{3}[.,]/.test(raw))kind="units";else if(PRICE_BEFORE.test(before))kind="price";else if(MONEY_BEFORE.test(before)||m[0].includes("$")||MONEY_AFTER.test(after))kind="money";
       else kind=(raw.split(/[.,]/)[1]||"").length>2?"units":"money";
       out.push({v,kind})}
     return out}
@@ -66,7 +68,8 @@ const PyParse=(()=>{
       else if(q==null&&money!=null&&cur){q=money/cur;note="value"}
       rows.push({s:m.s,q:q!=null?+q.toFixed(6):null,px:px!=null?+px.toFixed(4):null,acct:account(before+" "+after),note})});
     // Un mismo activo mencionado dos veces seguidas sin datos se junta
-    return rows.filter((r,i)=>!(r.q==null&&rows.some((o,j)=>j!==i&&o.s===r.s&&o.q!=null)))}
+    // ...y si el mismo activo trae unidades leídas, gana a la que se calculó con el dinero
+    return rows.filter((r,i)=>!((r.q==null||r.note==="value")&&rows.some((o,j)=>j!==i&&o.s===r.s&&o.q!=null&&o.note!=="value")))}
   return{parse,num};
 })();
 

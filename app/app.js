@@ -41,7 +41,7 @@ const PAL=["--p0","--p1","--p2","--p3","--p4","--p5","--p6","--p7"];
 /* ---------- Activos ---------- */
 const INFO={VOO:["Vanguard S&P 500","funds"],QQQ:["Invesco QQQ (Nasdaq 100)","funds"],VT:["Vanguard Total World","funds"],SCHD:["Schwab US Dividend","funds"],GLD:["SPDR Gold","funds"],"^VIX":["VIX","funds"],"BZ=F":["Brent","funds"],
   ANT:["Anthropic","ai"],NVDA:["Nvidia","ai"],AMD:["AMD","ai"],AVGO:["Broadcom","ai"],TSM:["TSMC","ai"],ASML:["ASML","ai"],PLTR:["Palantir","ai"],
-  GOOGL:["Alphabet","tech"],META:["Meta Platforms","tech"],AAPL:["Apple","tech"],MSFT:["Microsoft","tech"],AMZN:["Amazon","tech"],TSLA:["Tesla","tech"],NFLX:["Netflix","tech"],
+  GOOGL:["Alphabet","tech"],GOOG:["Alphabet (C)","tech"],META:["Meta Platforms","tech"],AAPL:["Apple","tech"],MSFT:["Microsoft","tech"],AMZN:["Amazon","tech"],TSLA:["Tesla","tech"],NFLX:["Netflix","tech"],
   JPM:["JPMorgan","fin"],V:["Visa","fin"],KO:["Coca-Cola","fin"],MELI:["MercadoLibre","latam"],NU:["Nu Holdings","latam"],EC:["Ecopetrol","latam"],CIB:["Bancolombia","latam"],
   "BTC-USD":["Bitcoin","crypto"],"ETH-USD":["Ethereum","crypto"],"SOL-USD":["Solana","crypto"],
   SPY:["SPDR S&P 500","funds"],IVV:["iShares Core S&P 500","funds"],VTI:["Vanguard Total Stock Market","funds"],VEA:["Vanguard Developed Markets","funds"],VWO:["Vanguard Emerging Markets","funds"],IWM:["iShares Russell 2000","funds"],DIA:["SPDR Dow Jones","funds"],ARKK:["ARK Innovation","funds"],IBIT:["iShares Bitcoin Trust","funds"],
@@ -276,7 +276,7 @@ function rHome(){const lv=level(),P=D.precios,tt=totals();
     top.append(l,chip);c.append(top);
     const hist=portfolioHistory();if(hist.length>3){const box=el("div",{class:"chartbox hm-chart",id:"hmBox"}),svgE=sv("svg",{class:"big",id:"hmChart"}),tip=el("div",{class:"tip",id:"hmTip",hidden:""});box.append(svgE,tip);c.append(box);
       requestAnimationFrame(()=>chart("hmChart","hmBox","hmTip",{h:120,anim:!window.LIVE_TICK,lines:[{pts:hist.map(p=>[p[0],p[1]*fxNow()]),c:hist.at(-1)[1]>=hist[0][1]?"var(--up)":"var(--down)",area:true}],yfmt:q=>short(q),xfmt:timeFmt,tipx:timeTip,tipy:(x,q)=>money(q[1])}))}
-    const foot=el("div",{class:"hm-foot"});foot.append(el("span",{class:"note"},t("home.30dNow")+" · "+t("home.in",{n:tt.places})),el("a",{class:"more-link",href:"#portfolio"},t("home.detail")+" ›"));c.id="homeMoney";c.addEventListener("click",e=>{if(!e.target.closest("button,a,.chartbox"))location.hash="#portfolio"});c.append(foot);c.classList.add("a-money");add(c)}
+    const foot=el("div",{class:"hm-foot"});foot.append(el("span",{class:"note"},t("home.30dNow")+" · "+t("home.in",{n:tt.places})+(holdings.some(h=>D.precios[h.s]?.extK&&!D.precios[h.s].live)?" · "+t("px.extShort"):"")),el("a",{class:"more-link",href:"#portfolio"},t("home.detail")+" ›"));c.id="homeMoney";c.addEventListener("click",e=>{if(!e.target.closest("button,a,.chartbox"))location.hash="#portfolio"});c.append(foot);c.classList.add("a-money");add(c)}
   else{const c=el("section",{class:"card start-card"});c.append(el("span",{class:"hand"},t("home.start")+" ↓"),el("p",{},t("home.startTxt")));const r=el("div",{class:"row"});
     [["photo","camera","imp.photo"],["voice","mic","imp.voice"],["text","keys","imp.text"]].filter(x=>x[0]!=="voice"||HAS_VOICE).forEach(([k,ic,l2],i)=>{const b=el("button",{class:"btn"+(i?"":" pri"),type:"button"});b.append(icoEl(ic,t(l2)));b.onclick=()=>PyImport.open(k);r.append(b)});c.append(r);c.classList.add("a-money");add(c)}
   // 2b) Cómo está repartido (se puede ocultar)
@@ -342,6 +342,7 @@ function linksFor(s){const y=`https://finance.yahoo.com/quote/${encodeURICompone
 function drawMarket(){ANIM=!window.LIVE_TICK;coRender(sel);const s=sel,p=D.precios[s];
   $("cName").textContent=`${lab(s)} · ${nm(s)}`;$("cPx").textContent=fmtPx(s,p.precio)+" "+unitOf(s);
   const cc=$("cChg");cc.innerHTML="";cc.append(chg(p.cambio),el("span",{class:"small muted",style:"margin-left:6px"},t("mkt.today")));if(p.live)cc.append(el("span",{class:"live",style:"margin-left:8px"},t("live")));
+  if(p.extK&&!p.live)cc.append(el("div",{class:"small muted px-ext"},t(p.extK==="pre"?"px.pre":"px.post",{c:fmtPx(s,p.cierre),x:pctf(p.cierreChg)})));
   if(CUR!=="USD"&&unitOf(s)==="USD")cc.append(el("span",{class:"small muted",style:"margin-left:8px"},"≈ "+money(p.precio*fxNow())));
   const L=$("cLinks");L.innerHTML="";linksFor(s).forEach(([tx,u])=>L.append(el("a",{class:"pill",href:u,target:"_blank",rel:"noopener"},tx+" ↗")));
   $("targetRow").hidden=mode==="cmp";$("target").value=targets[s]??"";targetMsg();$("legend").hidden=mode!=="cmp";drawChart()}
@@ -585,12 +586,17 @@ function onboarding(done){
   o.querySelectorAll("[data-onb]").forEach(b=>b.onclick=()=>{store.set("onboarded",true);o.hidden=true;const k=b.dataset.onb;done(k==="skip");if(k!=="skip")PyImport.open(k)});
   step(1);draw()}
 
+/* Precio fuera de horario (después del cierre o antes de abrir), como lo muestran los brókers.
+   Se guarda el cierre oficial en p.cierre y el cambio se cuenta desde el cierre anterior (post) o desde el de hoy (pre). */
+function applyExt(){Object.entries(D.precios).forEach(([s,p])=>{const e=p.ext;if(!e||!(e.p>0)||p.cierre)return;
+  const prev=e.k==="pre"?p.precio:p.precio/(1+p.cambio/100);p.cierre=p.precio;p.cierreChg=p.cambio;p.precio=e.p;p.cambio=+((e.p/prev-1)*100).toFixed(2);p.extK=e.k;
+  const sr=p.serie;if(sr?.length&&e.k==="post")sr[sr.length-1][1]=e.p})}
 /* ---------- Arranque ---------- */
 async function boot(){
   applyI18n();buildNav();
   const get=f=>fetch("data/"+f,{cache:"no-cache"}).then(r=>r.json());
   [D,NEWS,AN,BR,EV]=await Promise.all(["mercado.json","noticias.json","analisis.json","resumenes.json","eventos.json"].map(get));
-  document.body.classList.remove("loading");$("skel").remove();ALL=Object.keys(D.precios);END=Math.max(...ALL.map(s=>T(serie(s).at(-1)[0])));
+  applyExt();document.body.classList.remove("loading");$("skel").remove();ALL=Object.keys(D.precios);END=Math.max(...ALL.map(s=>T(serie(s).at(-1)[0])));
   CURS.splice(0,CURS.length,...[["USD","US$"],["EUR","€"],["GBP","£"],["MXN","MX$"],["BRL","R$"],["COP","COL$"],["ARS","AR$"],["CLP","CL$"],["PEN","S/"],["CAD","CA$"],["JPY","¥"]].filter(c=>c[0]==="USD"||D.fx[c[0]]));
   // Vista previa para capturas: ?shot=1 salta la bienvenida y el anuncio y usa compras de ejemplo (no guarda nada).
   const Q=new URLSearchParams(location.search),SHOT=Q.has("shot");if(SHOT&&!Q.has("anim"))document.documentElement.classList.add("noanim");

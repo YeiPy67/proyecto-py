@@ -19,7 +19,7 @@ CONFIG = json.loads((Path(__file__).resolve().parent / "config.json").read_text(
 
 SIMBOLOS = [
     "VOO", "QQQ", "VT", "SCHD", "GLD", "^VIX", "BZ=F",
-    "ANT", "NVDA", "GOOGL", "META", "AAPL", "MSFT", "AMZN", "TSLA", "NFLX",
+    "ANT", "NVDA", "GOOGL", "GOOG", "META", "AAPL", "MSFT", "AMZN", "TSLA", "NFLX",
     "AMD", "AVGO", "TSM", "ASML", "PLTR",
     "JPM", "V", "KO", "MELI", "NU", "EC", "CIB",
     "BTC-USD", "ETH-USD", "SOL-USD",
@@ -52,9 +52,20 @@ FILTRO = {
 }
 
 
+# Anuncios de venta, ofertas y spam que se cuelan como "noticias" (no son noticias).
+BASURA = re.compile(r"\bfor sale\b|\ben venta\b|\(\d+\s*(pieces|pcs|piezas|unidades)\)|\bunlocked\b|\bdesbloquead|\bbrand new\b|"
+                    r"\bfree shipping\b|\benv[ií]o gratis\b|\bcoupon\b|\bcup[oó]n\b|\bpromo code\b|\bdiscount code\b|"
+                    r"\bbest deals?\b|\bdeal alert\b|\b\d{2,4}\s?gb\b.*\$\s?\d|\$\s?\d[\d,.]*\s?(cad|aud|usd)\b|"
+                    r"\bgiveaway\b|\bsorteo\b|\bwholesale\b|\bal por mayor\b|\bbuy now\b|\bcompra ya\b", re.I)
+
+
+def es_basura(titulo):
+    return bool(BASURA.search(titulo or ""))
+
+
 def filtrar(clave, lista):
     patron = FILTRO.get(clave)
-    return [n for n in lista if not patron or re.search(patron, n["t"], re.I)][:15]
+    return [n for n in lista if not es_basura(n["t"]) and (not patron or re.search(patron, n["t"], re.I))][:15]
 
 
 def precios():
@@ -100,7 +111,8 @@ def noticias(generado):
         previo = json.loads(ruta.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         previo = {}
-    out = {"generado": generado, "fuente": CONFIG["noticias"], "temas": dict(previo.get("temas", {})),
+    out = {"generado": generado, "fuente": CONFIG["noticias"],
+           "temas": {k: [n for n in v if not es_basura(n.get("t"))] for k, v in previo.get("temas", {}).items()},
            "act": dict(previo.get("act", {}))}
     orden = sorted(CONSULTAS, key=lambda k: (bool(out["temas"].get(k)), out["act"].get(k, "")))
     hechas = 0
