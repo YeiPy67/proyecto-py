@@ -1811,3 +1811,13 @@ body{font-variant-numeric:tabular-nums}
 /* Números: dígitos de igual ancho y sin tracking raro */
 .big-n,.px,.price,.chg,.st-chg,.ss-chg,.sm-mv,.kpi .v,.co-rt,.cd,.evc .d,.stat b,.num,
 .t-buys td,.sx-opt b,.sm-tile b,.wi-list b{font-variant-numeric:tabular-nums!important;letter-spacing:0!important}
+/* Comunidad: ajustes tras prueba */
+.hide-money .so-total,.hide-money .so-row .r .note{filter:blur(9px);user-select:none;transition:filter .3s}
+.so-meta{display:flex!important;min-width:0}
+.so-handle{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.so-time{flex:none;white-space:nowrap}
+.so-rel{grid-column:1/-1;margin:0}
+.so-prow{flex-wrap:wrap}
+.so-blk summary{cursor:pointer;font-weight:600}
+.tabs a.mode-sw span:last-child{white-space:nowrap;font-size:.64rem}
+@media (max-width:380px){.so-prow .so-who{flex:1 1 100%}.so-prow{justify-content:flex-end}}

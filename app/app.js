@@ -226,9 +226,9 @@ function buildNav(){
   const add=(box,[id,ic,k])=>{const a=el("a",{href:HREF[id]||"#"+id,"data-v":id}),i=el("span",{class:"ic","aria-hidden":"true"});if(ic.startsWith("<"))i.innerHTML=ic;else i.textContent=ic;a.append(i,el("span",{},t(k)));
     if(id==="x-comm"||id==="x-money")a.classList.add("mode-sw");if(id==="x-post")a.onclick=e=>{e.preventDefault();PySocial.compose(()=>{if(VIEW==="social"||VIEW==="me")render()})};box.append(a)};
   side.append(el("h3",{class:"side-h"},t("so.nav.money")));NAV_MONEY.filter(n=>!["more","x-comm"].includes(n[0])).forEach(n=>add(side,n));add(side,["what",NI.what,"nav.what"]);
-  side.append(el("h3",{class:"side-h"},t("so.nav.comm")));NAV_SOC.filter(n=>!n[0].startsWith("x-")).forEach(n=>add(side,n));
+  side.append(el("h3",{class:"side-h"},t("so.nav.comm")));NAV_SOC.filter(n=>n[0]!=="x-money").forEach(n=>add(side,n));
   side.append(el("hr"));SIDE_EXTRA.forEach(n=>add(side,n));
-  const tabs=$("tabs");tabs.innerHTML="";tabs.classList.toggle("soc",NAV===NAV_SOC);tabs.append(el("span",{class:"ind","aria-hidden":"true"}));NAV.forEach(n=>add(tabs,n));
+  const tabs=$("tabs");tabs.innerHTML="";tabs.classList.toggle("soc",NAV===NAV_SOC);tabs.append(el("span",{class:"ind","aria-hidden":"true"}));NAV.forEach(n=>add(tabs,n));window.PySocial?.badge();
   const mg=$("moreGrid");mg.innerHTML="";
   MORE_GROUPS.forEach(([gk,items])=>{mg.append(el("h3",{class:"mg-h"},t(gk)));const box=el("div",{class:"mg-box"});
     items.forEach(([id,ic,k,sub])=>{const a=el("a",{class:"mg",href:"#"+id}),tx=el("span",{class:"stack0"});tx.append(el("b",{},t(k)),el("span",{class:"note"},t(sub)));
@@ -668,6 +668,7 @@ async function boot(){
   if(SHOT){if(Q.get("mode"))mode=Q.get("mode");document.documentElement.classList.toggle("hide-money",Q.has("hide"));if(Q.get("nivel"))store.set("nivel",Q.get("nivel"));if(Q.get("lang"))LANG=Q.get("lang");if(Q.get("cur"))CUR=Q.get("cur");premium=Q.has("premium");applyI18n();buildNav();
     if(!Q.has("empty")&&!holdings.length){holdings=[{id:"a",s:"VOO",q:.0944,px:635.54,d:"2026-11-20",acct:"Hapi",fx:fxAt("2026-11-20")},{id:"b",s:"ANT",q:.39,px:88.91,d:"2026-11-20",acct:"Hapi",fx:fxAt("2026-11-20")},{id:"c",s:"NVDA",q:.5,px:null,d:"2026-11-20",acct:"Hapi",fx:fxAt("2026-11-20")},{id:"d",s:"GOOGL",q:.13,px:190,d:"2025-11-20",acct:"eToro",fx:fxAt("2025-11-20")},{id:"e",s:"BTC-USD",q:.001,px:61000,d:"2026-10-01",acct:"Binance",fx:fxAt("2026-10-01")}];cash=[{id:"f",name:"CDT",amt:240000,cur:"COP",rate:13,acct:"Lulo"}]}}
   header();
+  setTimeout(()=>{if(IS_SHOT||window.PyCuenta?.cliente?.()?.user)PySocial.start().catch(()=>{})},4000);
   PyImport.init();PyCuenta.init();PyVivo.init();route();if(SHOT&&Q.has("an"))openAnalysis();if(SHOT&&Q.has("brokers"))openBrokers();if(SHOT&&Q.get("plan")){store.set("plan",Q.get("plan"));route()}if(SHOT&&Q.get("hold"))holdSheet(Q.get("hold"),Q.get("hm")||"buy");
   const start=(action)=>{applyI18n();buildNav();header();if(action==="learn"){location.hash="#learn";route();setTimeout(()=>openLesson(LECCIONES[0].id),500)}else{route();if(action&&action.startsWith("imp:"))setTimeout(()=>PyImport.open(action.slice(4)),400)}};
   if((SHOT&&Q.has("onb"))||(!SHOT&&!store.get("onboarded")))welcome(start,+(Q.get("welstep")||0));else if(SHOT&&Q.has("ad"))interstitial();else if(!SHOT)store.set("visits",store.get("visits",0)+1);
