@@ -1670,3 +1670,15 @@ button.an-lead:hover{text-decoration:underline;text-underline-offset:3px}
 .tip-card{border-left-color:var(--red)!important}
 .row.nowrap{flex-wrap:nowrap;gap:8px}
 .t-undo{margin-left:10px;background:none;border:0;color:inherit;font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;pointer-events:auto}#toast{pointer-events:auto}
+/* ronda 4 */
+#tip,.tip{pointer-events:none}
+#v-market #cLinks{display:none}
+details>summary{list-style:none}details>summary::-webkit-details-marker{display:none}
+.ev-past summary{text-align:left}
+.ev-past summary::after{content:none!important}
+@media (max-width:420px){
+  .t-buys tr{grid-template-columns:minmax(84px,1fr) minmax(0,auto) auto!important}
+  .t-buys td{min-width:0;overflow-wrap:anywhere}
+  .t-buys td:nth-child(6),.t-buys td:nth-child(7){white-space:normal}
+}
+.co-actions .btn,.home-actions .btn{white-space:nowrap}

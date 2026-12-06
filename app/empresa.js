@@ -34,7 +34,7 @@ Object.assign(TXT,{
 "home.own":["Tus inversiones","Your investments","Seus investimentos","Vos placements","Ihre Anlagen"],
 "home.watch":["Empresas que sigues","Companies you follow","Empresas que você segue","Entreprises suivies","Unternehmen, denen Sie folgen"],
 "home.tapHint":["Toca una para ver su precio y sus noticias","Tap one to see its price and news","Toque em uma para ver preço e notícias","Touchez-en une pour son prix et ses actualités","Antippen für Kurs und News"],
-"home.addMore":["Seguir otra empresa","Follow another company","Seguir outra empresa","Suivre une autre entreprise","Weiterem Unternehmen folgen"],
+"home.addMore":["Seguir empresa","Follow company","Seguir empresa","Suivre","Folgen"],
 "home.cash":["Efectivo", "Cash", "Dinheiro", "Liquidités", "Bargeld"],
 "home.detail":["Ver detalle","See details","Ver detalhes","Voir le détail","Details"],
 "home.noNews":["Sin noticias nuevas","No new news","Sem notícias novas","Pas de nouvelles","Keine neuen News"],
@@ -116,7 +116,7 @@ function coRender(s){const p=D.precios[s],own=ownQty(s);
   const fb=$("coFollow");fb.className="btn sm co-follow"+(own||isWatched(s)?" on":"");fb.disabled=!!own;
   fb.textContent=own?"✓ "+t("co.inPort"):isWatched(s)?"✓ "+t("co.following"):"＋ "+t("co.follow");fb.onclick=()=>{toggleWatch(s);coRender(s)};
   $("coBack").onclick=()=>{if(history.length>1&&coRender.from)history.back();else location.hash="#search"};
-  const body=$("coBody");body.innerHTML="";
+  $("coLeft")?.querySelectorAll("[data-moved]").forEach(x=>x.remove());const body=$("coBody");body.innerHTML="";
   // Lo que tienes
   if(own){const c=el("section",{class:"card pad co-yours"}),g=el("div",{class:"co-kpis"}),hs=holdings.filter(h=>h.s===s),v=own*p.precio;
     const k=(l,val,cls)=>{const d=el("div");d.append(el("span",{class:"lbl"},l),el("b",{class:cls||"","data-roll":""},val));g.append(d)};

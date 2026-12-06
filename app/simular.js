@@ -31,6 +31,7 @@ Object.assign(TXT,{
 "sm.noData":["Todavía no hay suficiente historia de {s} para calcular rangos. Usa «¿Y si sube o baja?».","Not enough {s} history yet to compute ranges. Use “What if it goes up or down?”.","Ainda não há história suficiente de {s}. Use “E se subir ou cair?”.","Pas assez d’historique pour {s}. Utilisez « Et si ça monte ou baisse ? ».","Noch zu wenig Historie für {s}. Nutzen Sie „Was, wenn es steigt oder fällt?“."],
 "sm.slide":["¿Y si sube o baja?","What if it goes up or down?","E se subir ou cair?","Et si ça monte ou baisse ?","Was, wenn es steigt oder fällt?"],
 "sm.slideS":["Mueve la barra y mira cómo quedarías.","Move the bar and see where you’d be.","Mova a barra e veja como ficaria.","Bougez la barre pour voir le résultat.","Regler bewegen und Ergebnis sehen."],
+"sm.move0":["Mueve la barra o toca un botón para ver cómo quedaría tu dinero.","Move the slider or tap a button to see your money.","Mova a barra ou toque num botão para ver seu dinheiro.","Bougez le curseur ou touchez un bouton pour voir votre argent.","Bewege den Regler oder tippe auf einen Knopf."],
 "sm.ifMove":["Si {s} {v} {x}, tu dinero ahí pasaría de {a} a {b}.","If {s} {v} {x}, your money there would go from {a} to {b}.","Se {s} {v} {x}, seu dinheiro ali iria de {a} para {b}.","Si {s} {v} de {x}, votre argent passerait de {a} à {b}.","Wenn {s} um {x} {v}, ginge Ihr Geld dort von {a} auf {b}."],
 "sm.up":["sube","goes up","subir","monte","steigt"],"sm.down":["baja","goes down","cair","baisse","fällt"],
 "sm.news":["Noticias que podrían moverla","News that could move it","Notícias que podem movê-la","Actualités qui pourraient la faire bouger","News, die sie bewegen könnten"],
@@ -94,7 +95,7 @@ function rWhat(soft){const st=SM||(SM=Object.assign({s:null,h:12,amt:null,c:null
     const g=el("div",{class:"sm-fields"});g.append(f1,f2);c.append(g,el("p",{class:"note sm-hint"},own?t("sm.amtHint",{v:money(own)}):t("sm.amtNone")));
     c.append(el("span",{class:"lbl"},t("sm.time")));const seg=el("div",{class:"seg sm-seg"});SM_H.forEach(x=>{const b=el("button",{type:"button","aria-pressed":String(x===h)},t("sm.h"+x));b.onclick=()=>{if(x!==st.h){st.h=x;save();rWhat(true)}};seg.append(b)});c.append(seg);
     c.append(el("span",{class:"lbl"},t("sm.cmp")));const cs=el("div",{class:"chips sm-cmp"});[["",t("sm.cmpNo")],["VOO","S&P 500"],["CASH",t("sm.cmpCash")],["BTC-USD","Bitcoin"]].filter(([k])=>k!==s).forEach(([k,l])=>{const b=el("button",{type:"button",class:"chip","aria-pressed":String((st.cmp||"")===k)},l);b.onclick=()=>{st.cmp=k;save();rWhat(true)};cs.append(b)});c.append(cs);L.append(c);
-    (()=>{moneyInput("smAmt");moneyInput("smC");i1.value=P0.toLocaleString(loc(),{maximumFractionDigits:2});i2.value=C?Math.round(C).toLocaleString(loc()):"";
+    (()=>{moneyInput("smAmt");moneyInput("smC");i1.value=P0.toLocaleString(loc(),{maximumFractionDigits:NODEC.includes(CUR)?0:2});i2.value=C?Math.round(C).toLocaleString(loc()):"";
       i1.addEventListener("change",()=>{st.amt=numVal("smAmt");rWhat(true)});i2.addEventListener("change",()=>{st.c=numVal("smC")||0;save();rWhat(true)})})()}
   // 2) Posibles resultados
   const tot=hasAny()?totals().totalUSD*fx:0,port=v=>tot-own+v;
@@ -115,7 +116,7 @@ function rWhat(soft){const st=SM||(SM=Object.assign({s:null,h:12,amt:null,c:null
   {const c=el("section",{class:"card pad sm-slide"});c.append(el("h3",{},t("sm.slide")),el("p",{class:"note"},t("sm.slideS")));
     const out=el("p",{class:"sm-out"}),r=el("input",{type:"range",min:"-60",max:"100",step:"1",value:String(st.mv||0),"aria-label":t("sm.slide")}),val=el("b",{class:"sm-mv"});
     const draw=()=>{const x=+r.value;st.mv=x;val.textContent=(x>0?"+":"")+x+" %";val.className="sm-mv "+(x>0?"up":x<0?"dn":"");const b=P0*(1+x/100);out.innerHTML="";
-      out.append(document.createTextNode(t("sm.ifMove",{s:nm(s),v:t(x>=0?"sm.up":"sm.down"),x:Math.abs(x)+" %",a:money(P0),b:money(b)})));
+      out.append(document.createTextNode(!x?t("sm.move0"):t("sm.ifMove",{s:nm(s),v:t(x>=0?"sm.up":"sm.down"),x:Math.abs(x)+" %",a:money(P0),b:money(b)})));
       if(tot)out.append(el("span",{class:"note sm-port"},t("sm.port",{a:money(tot),b:money(port(b))})))};
     r.oninput=draw;const q=el("div",{class:"sm-quick"});[-30,-10,10,30].forEach(x=>{const b=el("button",{type:"button",class:"btn sm"},(x>0?"+":"−")+Math.abs(x)+" %");b.onclick=()=>{r.value=x;draw()};q.append(b)});
     const top=el("div",{class:"sm-rt"});top.append(r,val);c.append(top,q,out);draw();L.append(c);const stx=R.querySelector(".sm-stats");if(stx)L.append(stx)}
