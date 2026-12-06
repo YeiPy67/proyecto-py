@@ -3,8 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Proyecto Py</title>
-<meta name="description" content="Proyecto Py">
+<title>Py — todo tu dinero invertido en un solo lugar</title>
+<meta name="description" content="Junta lo que tienes en Hapi, trii, eToro o cualquier bróker y entiéndelo: tu total en pesos, noticias explicadas en simple, análisis y simulador. Gratis. No es un bróker ni da consejos.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Proyecto Py">
+<meta property="og:title" content="Py — todo tu dinero invertido en un solo lugar">
+<meta property="og:description" content="Tu total, noticias explicadas en simple y un simulador. Gratis y en tu idioma.">
+<meta property="og:image" content="https://yeipy67.github.io/proyecto-py/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://yeipy67.github.io/proyecto-py/">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
@@ -95,7 +103,6 @@
         <div class="sh"><h1 data-t="nav.search"></h1><span class="note" data-t="srch.sub"></span></div>
         <div class="srch"><svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" id="sq" data-tp="srch.ph" autocomplete="off"></div>
         <div id="srBody"></div>
-        <div class="ad-slot" data-ad></div>
       </section>
 
       <!-- CARTERA -->
@@ -161,7 +168,6 @@
       <section class="view" id="v-more">
         <div class="sh"><h1 data-t="nav.more"></h1></div>
         <div class="more-grid" id="moreGrid"></div>
-        <div class="ad-slot" data-ad></div>
       </section>
 
       <!-- SIMULADOR -->
@@ -234,9 +240,9 @@
       <section class="view" id="v-premium">
         <div class="pr-hero card"><span class="pill-pr big">★ Premium</span><h1 class="wordmark">Proyecto <em>Py</em> Premium</h1><p data-t="pr.sub"></p></div>
         <div class="plans">
-          <div class="card pad plan-c"><span class="lbl" data-t="pr.free"></span><div class="price">0 US$</div><p class="small muted" data-t="pr.freeF"></p></div>
-          <div class="card pad plan-c hi"><span class="lbl" data-t="pr.monthly"></span><div class="price">67<small>/<span data-t="pr.price"></span></small></div><ul class="feat"><li data-t="pr.f1"></li><li data-t="pr.f2"></li><li data-t="pr.f3"></li><li data-t="pr.f4"></li></ul><button class="btn pri" type="button" data-ph="pay" data-t="pr.cta"></button></div>
-          <div class="card pad plan-c"><span class="lbl" data-t="pr.yearly"></span><div class="price">67<small>/<span data-t="pr.price"></span></small></div><ul class="feat"><li data-t="pr.f1"></li><li data-t="pr.f2"></li><li data-t="pr.f3"></li><li data-t="pr.f4"></li></ul><button class="btn" type="button" data-ph="pay" data-t="pr.cta"></button></div>
+          <div class="card pad plan-c"><span class="lbl" data-t="pr.free"></span><div class="price" id="pr0"></div><p class="small muted" data-t="pr.freeF"></p></div>
+          <div class="card pad plan-c hi"><span class="lbl" data-t="pr.monthly"></span><div class="price" id="prM"></div><ul class="feat"><li data-t="pr.f1"></li><li data-t="pr.f2"></li><li data-t="pr.f3"></li><li data-t="pr.f4"></li></ul><button class="btn pri" type="button" data-ph="pay" data-t="pr.cta"></button></div>
+          <div class="card pad plan-c"><span class="lbl" data-t="pr.yearly"></span><div class="price" id="prY"></div><ul class="feat"><li data-t="pr.f1"></li><li data-t="pr.f2"></li><li data-t="pr.f3"></li><li data-t="pr.f4"></li></ul><button class="btn" type="button" data-ph="pay" data-t="pr.cta"></button></div>
         </div>
         <p class="note center" id="prState"></p>
       </section>
@@ -338,12 +344,12 @@
 
 <!-- Anuncio al abrir -->
 <div class="overlay dark" id="inter" hidden>
-  <div class="inter"><span class="lbl" data-t="ad.label"></span><div class="ph67 huge"><b>67</b><span>tung tung tung sahur</span><small data-t="ph.ad"></small></div><button class="btn" id="interClose" type="button" disabled></button></div>
+  <div class="inter"><span class="lbl" data-t="ad.label"></span><button class="btn" id="interClose" type="button" disabled></button></div>
 </div>
 
 <!-- Ventana de marcador (pagos, afiliados) -->
 <div class="overlay" id="phModal" hidden>
-  <div class="card pad stack ph-card"><div class="ph67 huge"><b>67</b><span>tung tung tung sahur</span><small id="phMsg"></small></div><button class="btn pri" id="phClose" type="button" data-t="ad.close"></button></div>
+  <div class="card pad stack ph-card"><h3 data-t="ph.soon"></h3><p class="small muted" id="phMsg"></p><button class="btn pri" id="phClose" type="button" data-t="ad.close"></button></div>
 </div>
 <div class="toast" id="toast" hidden></div>
 

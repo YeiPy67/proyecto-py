@@ -1,10 +1,12 @@
 "use strict";
 /* Proyecto Py — anuncios reales (Google AdSense) listos para encender.
-   Mientras PY_CONFIG.adsense.client esté vacío, la app muestra los marcadores "67".
+   Mientras PY_CONFIG.adsense.client esté vacío, la app muestra anuncios PROPIOS de Py (promos de la casa)
+   con el mismo formato y etiqueta que un bloque de AdSense: así se ve cómo quedará y no se pierde el espacio.
    Para encender: crear cuenta en AdSense (necesita dominio propio), poner el id "ca-pub-..." en config.js
    y los ids de los bloques en adsense.slots. ads.txt va en la raíz del dominio (plantilla en app/ads.txt.ejemplo).
    Reglas de Google que se respetan aquí:
-   - Nada de anuncios dentro de ventanas emergentes propias: con anuncios reales se apaga el intersticial "67".
+   - Nada de anuncios dentro de ventanas emergentes propias ni intersticiales propios (los "entre páginas"
+     los pone Google con Anuncios automáticos › Viñetas, si se activan en AdSense).
    - Siempre con la etiqueta "Anuncio" y separados del contenido.
    - Personalizados solo si la persona lo aceptó (Ajustes › Privacidad); si no, no personalizados.
    - En Europa, Reino Unido y Suiza Google exige su propio aviso certificado (IAB TCF): se activa gratis en
@@ -20,6 +22,21 @@ const PyAnuncios=(()=>{
     const ins=el("ins",{class:"adsbygoogle",style:"display:block","data-ad-client":A.client,"data-ad-slot":(A.slots||{})[tipo]||(A.slots||{}).normal||"","data-ad-format":"auto","data-full-width-responsive":"true"});
     w.append(ins);requestAnimationFrame(()=>{try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch(e){}});return w}
   function cambio(){if(cargado)location.reload()}
-  return{real,bloque,cambio};
+  /* Promos de la casa (formato de anuncio de display). Rotan por pantalla y no repiten seguidas. */
+  const CASA=[["premium","#premium","ad.c.premT","ad.c.premS","ad.c.premB"],["learn","#learn","ad.c.lrnT","ad.c.lrnS","ad.c.lrnB"],
+    ["sim","#sim","ad.c.simT","ad.c.simS","ad.c.simB"],["share","","ad.c.shrT","ad.c.shrS","ad.c.shrB"],["dates","#dates","ad.c.dtT","ad.c.dtS","ad.c.dtB"]];
+  let k=Math.floor(Math.random()*CASA.length);
+  function casa(tipo){const [id,href,tt,ss,bb]=CASA[k++%CASA.length];
+    const w=el("a",{class:"ad-house ad-"+(tipo||"normal")+" adh-"+id,href:href||"#",rel:"nofollow"});
+    if(!href)w.addEventListener("click",e=>{e.preventDefault();window.sharePy?.()});
+    const art=el("span",{class:"adh-art","aria-hidden":"true"});art.innerHTML=ICONOS[id]||"";
+    const tx=el("span",{class:"adh-tx"});tx.append(el("b",{},t(tt)),el("span",{},t(ss)));
+    w.append(el("small",{class:"ad-lab"},t("ad.label")),art,tx,el("span",{class:"adh-cta"},t(bb)));return w}
+  const SVG=d=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+d+'"/></svg>';
+  const ICONOS={premium:SVG("M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"),learn:SVG("M4 5.5A1.5 1.5 0 0 1 5.5 4H12v16H5.5A1.5 1.5 0 0 1 4 18.5zM12 4h6.5A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5H12"),
+    sim:SVG("M3.5 20.5h17M5 17c3-1 5-4 7-7s4.5-4.5 7-5"),share:SVG("M12 15V3.5M7.5 8 12 3.5 16.5 8M5 12v7a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-7"),dates:SVG("M4 6h16v14H4zM4 10h16M8 3v4M16 3v4")};
+  /* Un espacio de anuncio: real si hay AdSense; si no, promo de la casa. */
+  function espacio(tipo){return real()?bloque(tipo):casa(tipo)}
+  return{real,bloque,cambio,casa,espacio};
 })();
 window.PyAnuncios=PyAnuncios; /* visible como window.PyAnuncios para los demás módulos */

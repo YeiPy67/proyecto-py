@@ -10,7 +10,7 @@ window.PY_CONFIG = {
   /* true = hay que crear cuenta para usar la app (después de la bienvenida). Ver explicación en el informe. */
   cuentaObligatoria: true,
   legal: { responsable: "", ciudad: "Colombia", correo: "" },
-  /* Anuncios reales: vacío = marcadores "67". Ej.: client "ca-pub-123...", slots {normal:"111", noticias:"222", lateral:"333"} */
+  /* Anuncios reales: vacío = promos propias de Py en el mismo espacio. Ej.: client "ca-pub-123...", slots {normal:"111", noticias:"222", lateral:"333"} */
   /* Enlaces de afiliado/referido por bróker: "" = web oficial sin comisión. Ej.: hapi: "https://…tu-enlace…",
      o { url: "…", patrocinado: true } si te pagan por aparecer. */
   afiliados: { hapi: "", ibkr: "", etoro: "", binance: "" },

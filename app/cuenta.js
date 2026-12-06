@@ -44,7 +44,7 @@ const PyCuenta=(()=>{
     const r2=el("div",{class:"row"}),sy=el("button",{class:"btn",type:"button"},"⟳ "+t("acc.sync")),out=el("button",{class:"btn danger",type:"button"},t("acc.out"));
     sy.onclick=push;out.onclick=async()=>{await sb.auth.signOut();user=null;draw()};r2.append(sy,out);c.append(who,st,r2)}
   /* Cuenta obligatoria: si PY_CONFIG.cuentaObligatoria es true, después de la bienvenida se pide crear cuenta. */
-  function muro(){const w=$("acctWall"),fz=/[?&]wall=/.test(location.search);if(!CFG.cuentaObligatoria||!ready||(typeof IS_SHOT!=="undefined"&&IS_SHOT&&!fz)){w?.remove();return}
+  function muro(){const w=$("acctWall"),fz=/[?&]wall=/.test(location.search);if(!CFG.cuentaObligatoria||!ready||(!fz&&/^#(learn|glos)/.test(location.hash))||(typeof IS_SHOT!=="undefined"&&IS_SHOT&&!fz)){w?.remove();return}
     if(user||(!store.get("onboarded")&&!fz)){w?.remove();return}if(w)return;
     document.querySelector(".tour")?.remove();const o=el("div",{id:"acctWall",class:"acct-wall",role:"dialog","aria-modal":"true"}),b=el("div",{class:"aw-box"});
     b.append(el("div",{class:"aw-logo"},"π"),el("h2",{},t("aw.title")),el("p",{class:"muted"},t("aw.sub")));
@@ -55,6 +55,7 @@ const PyCuenta=(()=>{
     const au=el("p",{class:"note"});au.append(t("acc.auth1")+" ",el("a",{href:"legal.html#terminos"},t("pv.terms"))," "+t("acc.auth2")+" ",el("a",{href:"legal.html#privacidad"},t("pv.policy")),".");
     if(CFG.googleLogin){send.className="btn";b.append(gBtn("btn pri g-btn"),el("div",{class:"note center"},t("acc.orMail")))}b.append(em,send,msg);
     b.append(mk,au);o.append(b);document.body.append(o)}
+  addEventListener("hashchange",()=>{if(ready)muro()});
   return{init,draw,changed,muro,ready:()=>ready,user:()=>user};
 })();
 window.PyCuenta=PyCuenta; /* visible como window.PyCuenta para los demás módulos */

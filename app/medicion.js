@@ -5,7 +5,7 @@
      Se mandan a la tabla "eventos" de Supabase (ver supabase/eventos.sql). Nunca montos, cantidades,
      correo ni nombre: solo qué pantallas y funciones se usan, idioma, tipo de aparato y zona horaria.
    - El id anónimo vive en "pya.*" (no en "py.*") para que NUNCA se sincronice con la cuenta.
-   - Anuncios personalizados: solo se guarda la elección; hoy los anuncios son marcadores "67". */
+   - Anuncios personalizados: solo se guarda la elección; hoy los anuncios son promos propias de Py. */
 const PyMedir=(()=>{
   const CFG=window.PY_CONFIG||{},VER="py-v15";
   const ls={get(k){try{return localStorage.getItem("pya."+k)}catch(e){return null}},set(k,v){try{localStorage.setItem("pya."+k,v)}catch(e){}},del(k){try{localStorage.removeItem("pya."+k)}catch(e){}}};

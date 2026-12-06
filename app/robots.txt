@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /_test.html
+Sitemap: https://yeipy67.github.io/proyecto-py/sitemap.xml

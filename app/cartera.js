@@ -49,7 +49,7 @@ function holdSheet(s,mode){const p=D.precios[s],fx=fxNow(),today=todayISO();
         else{let left=Math.min(r.q,ownQty(s));const lots=holdings.filter(h=>h.s===s).sort((a,b)=>(a.acct===acct?-1:1)-(b.acct===acct?-1:1)||(a.d||"").localeCompare(b.d||""));
           for(const h of lots){if(left<=1e-12)break;const take=Math.min(h.q,left);h.q-=take;left-=take}holdings=holdings.filter(h=>h.q>1e-9);
           if(useCash.checked){let c=cashOf(acct);if(!c){c={id:Math.random().toString(36).slice(2,9),name:acct||t("port.cashL"),amt:0,cur:CUR,rate:0,acct};cash.push(c)}c.amt+=toCashCur(usdAmt,c)}}
-        saveHoldings();PyMedir.ev(m==="buy"?"compra":"venta",s);close();toast(t(m==="buy"?"hold.savedBuy":"hold.savedSell"));route()};
+        logMove({k:m,s,q:r.q,v:usdAmt,acct});saveHoldings();PyMedir.ev(m==="buy"?"compra":"venta",s);close();toast(t(m==="buy"?"hold.savedBuy":"hold.savedSell"));route()};
       const g=el("div",{class:"sm-fields"});g.append(f1,f2);body.append(g);if(m==="sell")body.append(all);body.append(f3,lc,info,go,el("p",{class:"note"},t("hold.note")))};
     const drawEdit=()=>{const lots=holdings.filter(h=>h.s===s);if(!lots.length){body.append(el("p",{class:"note"},t("hold.none")));return}
       lots.forEach(h=>{const r=el("div",{class:"hold-lot"}),q=el("input",{type:"text",inputmode:"decimal",value:h.q.toLocaleString(loc(),{maximumFractionDigits:8,useGrouping:false})}),pr=el("input",{type:"text",inputmode:"decimal",value:h.px?(Math.round(h.px*100)/100).toLocaleString(loc(),{useGrouping:false}):"",placeholder:t("port.noCost")}),
@@ -106,11 +106,11 @@ const BROKERS=[
   {id:"etoro",n:"eToro",web:"https://www.etoro.com",perfil:"more",tags:["br.t.frac","br.t.easy","br.t.copy"]},
   {id:"binance",n:"Binance",web:"https://www.binance.com",perfil:"crypto",tags:["br.t.crypto","br.t.big"]}];
 function openBrokers(){PyMedir.ev("brokers","abrir");const A=(window.PY_CONFIG||{}).afiliados||{};
-  sheet((s,close)=>{s.append(el("h2",{},t("br.title")),el("p",{class:"sm-disc first"},t("br.disc")));
+  sheet((s,close)=>{s.append(el("h2",{},t("br.title")),el("p",{class:"sm-disc first"},t("br.disc")," ",el("a",{href:"https://www.superfinanciera.gov.co/",target:"_blank",rel:"noopener"},t("br.sfc"))));
     const amt=totals().totalUSD,plan=anPlan(),pm=planMonthly()/fxNow();
     const mine=amt>5000||pm>300?"more":"start";
     [["start","br.p.start","br.p.startS"],["more","br.p.more","br.p.moreS"],["crypto","br.p.crypto","br.p.cryptoS"]].forEach(([k,h,sub])=>{
-      const c=el("div",{class:"an-block"});const hd=el("h3",{},t(h));if(k===mine)hd.append(el("span",{class:"pill-auto"},t("br.forYou")));c.append(hd,el("p",{class:"small muted"},t(sub)));
+      const c=el("div",{class:"an-block"});const hd=el("h3",{},t(h));c.append(hd,el("p",{class:"small muted"},t(sub)));
       BROKERS.filter(b=>b.perfil===k).forEach(b=>{const cfg=A[b.id]||{},url=typeof cfg==="string"?cfg:cfg.url,aff=!!url,spon=!!cfg.patrocinado;
         const card=el("div",{class:"br-card"}),top=el("div",{class:"br-top"});top.append(el("b",{},b.n));
         const lb=el("span",{class:"br-labels"});if(spon)lb.append(el("span",{class:"br-lab spon"},t("br.spon")));if(aff)lb.append(el("span",{class:"br-lab"},t("br.aff")));top.append(lb);
@@ -120,10 +120,11 @@ function openBrokers(){PyMedir.ev("brokers","abrir");const A=(window.PY_CONFIG||
     s.append(el("p",{class:"sm-disc"},t("br.disc2")))})}
 Object.assign(TXT,{
 "br.title":["Dónde invertir","Where to invest","Onde investir","Où investir","Wo investieren"],
-"br.menu":["Apps y brókers según tu perfil","Apps and brokers for your profile","Apps e corretoras para seu perfil","Apps et courtiers selon votre profil","Apps und Broker nach Profil"],
+"br.menu":["Apps y brókers, comparados", "Apps and brokers, compared", "Apps e corretoras, comparadas", "Apps et courtiers, comparés", "Apps und Broker im Vergleich"],
+"br.sfc":["Verifica en la Superfinanciera ↗","Check the regulator ↗","Verifique no regulador ↗","Vérifiez auprès du régulateur ↗","Beim Regulator prüfen ↗"],
 "br.disc":["Info general, no consejo. Algunos enlaces nos dan comisión. Revisa que el bróker esté autorizado en tu país.", "General info, not advice. Some links earn us a commission. Check the broker is authorized in your country.", "Info geral, não conselho. Alguns links nos dão comissão. Verifique se a corretora é autorizada no seu país.", "Info générale, pas un conseil. Certains liens nous rapportent une commission. Vérifiez l'agrément du courtier.", "Allgemeine Info, keine Beratung. Manche Links bringen uns Provision. Prüfe die Zulassung des Brokers."],
 "br.disc2":["Las condiciones (costos, mínimos, promociones) cambian: confírmalas en la web de cada bróker. Invertir tiene riesgos.","Conditions (fees, minimums, promotions) change: confirm them on each broker's site. Investing involves risk.","As condições mudam: confirme no site de cada corretora. Investir tem riscos.","Les conditions changent : vérifiez-les sur le site de chaque courtier. Investir comporte des risques.","Konditionen ändern sich: auf der Website des Brokers prüfen. Geldanlage ist riskant."],
-"br.forYou":["para tu perfil","for your profile","para seu perfil","pour votre profil","für dein Profil"],
+"br.forYou":["más simple", "simplest", "mais simples", "plus simple", "am einfachsten"],
 "br.spon":["Patrocinado","Sponsored","Patrocinado","Sponsorisé","Gesponsert"],
 "br.aff":["Enlace de afiliado","Affiliate link","Link de afiliado","Lien affilié","Affiliate-Link"],
 "br.open":["Ir a {n}","Go to {n}","Ir para {n}","Aller sur {n}","Zu {n}"],
