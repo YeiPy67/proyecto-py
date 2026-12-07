@@ -50,7 +50,7 @@ const PySocial=(()=>{
     const c=Object.values(cost).reduce((a,b)=>a+b,0),v=Object.values(val).reduce((a,b)=>a+b,0);
     return{pesos,montos:[...Object.entries(by).map(([s,v])=>({s,v:+v.toFixed(2)})),...(cashT>0?[{s:"CASH",v:+cashT.toFixed(2)}]:[])],total:+all.toFixed(2),ganancia:c>0?+((v/c-1)*100).toFixed(1):null,racha:racha()}}
   /* Racha: meses seguidos (hasta este mes o el pasado) en los que anoté al menos una compra */
-  function racha(){const ms=new Set(holdings.map(h=>String(h.d||"").slice(0,7)).filter(Boolean)),d=new Date();d.setDate(1);const key=()=>d.toISOString().slice(0,7);
+  function racha(){const ms=new Set(holdings.map(h=>String(h.d||"").slice(0,7)).filter(Boolean)),d=new Date();d.setDate(1);const key=()=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");
     if(!ms.has(key()))d.setMonth(d.getMonth()-1);let k=0;while(ms.has(key())&&k<600){k++;d.setMonth(d.getMonth()-1)}return k}
   /* Ganancia en % de una inversión mía (para la historia) */
   const myGain=s=>{const P=D.precios[s];if(!P)return null;let c=0,v=0;holdings.filter(h=>h.s===s&&h.px>0).forEach(h=>{c+=h.q*h.px;v+=h.q*P.precio});return c>0?+((v/c-1)*100).toFixed(1):null};
@@ -313,7 +313,7 @@ const PySocial=(()=>{
   function postCard(p,prof,likes,cc){const mine=p.user_id===api.uid,c=el("article",{class:"so-post"}),hd=el("div",{class:"so-ph"});
     const who=el("a",{class:"so-who",href:mine?"#me":"#u?"+encodeURIComponent(prof?.usuario||"")}),av=ava(prof?{...prof,user_id:p.user_id}:null);
     if(storyBy[p.user_id])av.onclick=e=>{e.preventDefault();e.stopPropagation();stProfs[p.user_id]=prof;openStories([p.user_id],0)};
-    who.append(av,el("span",{class:"stack0"},el("b",{},prof?.nombre||"@"+(prof?.usuario||"?")),el("span",{class:"so-meta note"},el("span",{class:"so-handle"},"@"+(prof?.usuario||"?")),el("span",{class:"so-time"}," · "+ago(p.creado)))));
+    who.append(av,el("span",{class:"stack0"},el("b",{},prof?.nombre||"@"+(prof?.usuario||"?")),el("span",{class:"so-meta note"},el("span",{class:"so-handle"},"@"+(prof?.usuario||"?")),el("span",{class:"so-time"},"\u00a0· "+ago(p.creado)))));
     const more=el("button",{class:"ob so-more",type:"button","aria-label":t("so.opts")},"···");
     more.onclick=()=>{if(mine)confirmBtn(more,async()=>{await api.delPost(p.id);c.remove();toast(t("t.deleted"))});else reportSheet({usuario:p.user_id,post_id:realId(p.id)})};
     hd.append(who,more);c.append(hd);

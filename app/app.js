@@ -217,7 +217,7 @@ const navItems=()=>NAV;
 const MORE_GROUPS=[["more.money",[["what",NI.what,"nav.what","more.what"],["analysis",MI.analysis,"an.title","more.analysis"],["sim",MI.sim,"nav.sim","more.sim"],["steps",MI.steps,"nav.steps","more.steps"],["brokers",MI.brokers,"br.title","br.menu"]]],
   ["more.learn",[["search",MI.search,"nav.search","more.searchS"],["dates",MI.dates,"nav.dates","more.dates"],["learn",MI.learn,"nav.learn","more.learnS"],["glos",MI.glos,"glos.title","more.glosS"]]],
   ["more.app",[["share",MI.share,"more.share","more.shareS"],["tour",MI.tour,"more.tour","more.tourS"],["premium",MI.premium,"nav.premium","more.premium"],["settings",MI.settings,"nav.settings","more.settings"]]]];
-const SIDE_EXTRA=MORE_GROUPS.flatMap(g=>g[1]).filter(x=>!["tour","share","what"].includes(x[0]));
+const SIDE_EXTRA=MORE_GROUPS.flatMap(g=>g[1]).filter(x=>!["tour","share","what","analysis"].includes(x[0]));
 async function sharePy(){const url=location.origin+location.pathname,txt=t("share.txt");PyMedir.ev("compartir","");
   try{if(navigator.share){await navigator.share({title:"Py",text:txt,url});return}await navigator.clipboard.writeText(txt+" "+url);toast(t("share.copied"))}catch(e){}}
 const MORE_OF=new Set(["sim","analysis","learn","dates","steps","premium","settings","more","search","what"]);
@@ -261,8 +261,8 @@ function route(){const hs=(location.hash||"#home").slice(1).split("?");
       document.querySelectorAll('meta[name="theme-color"]').forEach(m=>{m.dataset.c??=m.content;m.content=soc?(/dark/.test(m.media)?"#06111f":"#eef5ff"):m.dataset.c})}
     route.did=true;if(want!==NAV||changed){NAV=want;buildNav()}modeBtn()}
   document.querySelectorAll(".view").forEach(v=>v.hidden=v.id!=="v-"+VIEW);
-  if(VIEW!=="market")route.tab=NAV.some(n=>n[0]===VIEW)?VIEW:MORE_OF.has(VIEW)?"more":"home";const tabOf=VIEW==="market"?(route.tab||"home"):TAB_OF[VIEW];
-  document.querySelectorAll("#sidenav a").forEach(a=>a.classList.toggle("on",a.dataset.v===VIEW||(VIEW==="market"&&a.dataset.v===tabOf)));
+  if(VIEW!=="market")route.tab=NAV.some(n=>n[0]===VIEW)?VIEW:MORE_OF.has(VIEW)?"more":"home";const tabOf=VIEW==="market"?(NAV.some(n=>n[0]===route.tab)?route.tab:"home"):TAB_OF[VIEW];
+  document.querySelectorAll("#sidenav a").forEach(a=>a.classList.toggle("on",a.dataset.v===VIEW||a.dataset.v===tabOf));
   const inTabs=NAV.some(n=>n[0]===VIEW);document.querySelectorAll("#tabs a").forEach(a=>a.classList.toggle("on",a.dataset.v===VIEW||a.dataset.v===tabOf||(a.dataset.v==="more"&&!inTabs&&MORE_OF.has(VIEW))));
   ROUTE_T=performance.now();render();window.scrollTo(0,0);
   const v=$("v-"+VIEW);[...v.children].forEach((c,i)=>c.style.setProperty("--i",Math.min(i,8)));v.classList.remove("enter");void v.offsetWidth;v.classList.add("enter");moveInd();route.last=VIEW+(ROUTE_ARG?"?"+ROUTE_ARG:"");PyTour.maybe(VIEW);PyMedir.vista(VIEW,ROUTE_ARG);PyMedir.quizas();interMaybe()}

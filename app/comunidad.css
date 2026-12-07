@@ -308,3 +308,6 @@ body,.top,.tabs,.side{transition:background-color .35s ease,color .35s ease}
 .so-aside .so-pcard{width:auto;flex-direction:row}
 .so-asrow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 0;text-decoration:none;color:inherit}
 .so-asrow b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+@media (prefers-color-scheme: dark){:root.soc-mode:not([data-theme="light"]) .so-ava{background:hsl(var(--h) 45% 25%)!important;color:hsl(var(--h) 80% 85%)!important}
+  :root.soc-mode:not([data-theme="light"]) .so-streak{background:#3a2412;color:#ffc58a}}
