@@ -488,8 +488,8 @@ language plpgsql set search_path = '' as $$
 declare n text; sq text;
 begin
   n := lower(regexp_replace(normalize(concat_ws(' ', to_jsonb(new)->>'texto', to_jsonb(new)->>'nombre', to_jsonb(new)->>'bio'), NFKD),
-             '[̀-ͯ​-‏⁠﻿­]', '', 'g'));
-  sq := regexp_replace(translate(n, '013457@$аеорсх', 'oieastasaeopcx'), '[^a-z]', '', 'g');
+             '[\u0300-\u036f\u200b-\u200f\u2060\ufeff\u00ad]', '', 'g'));
+  sq := regexp_replace(translate(n, '013457@$' || chr(1072) || chr(1077) || chr(1086) || chr(1088) || chr(1089) || chr(1093), 'oieastasaeopcx'), '[^a-z]', '', 'g');
   if sq ~ '(whatsapp|watsap|wasap|telegram|tlgrm|grupovip|vipgroup|canalvip|senal(es)?(de|para)?(compra|venta|comprar|vender)|(buy|sell|trading)signals?|signals?(group|channel|vip)|codigo(de)?(referid|invitaci|ref)|(mi|tu|link|enlace)(de)?referid|referral|reflink|invitecode)'
      or n ~ '(\m(wa|t)\s*\.\s*me\M|bit\s*\.\s*ly|\+\s*\d[\d\s().-]{7,}\d)'
   then raise exception 'texto no permitido' using errcode = '23514'; end if;
