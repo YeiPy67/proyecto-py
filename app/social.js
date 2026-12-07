@@ -24,7 +24,7 @@ const PySocial=(()=>{
   /* Nada de promesas de ganancia ni de contactos para sacar a la gente de la app */
   const BAD=/(garant|asegurad|seguro que (sube|gan)|sin (riesgo|p[ée]rdida)|no risk|risk[- ]free|sem (risco|perda)|sans risque|ohne risiko|risikofrei|x10|gana(r|s)? seguro|duplica(r|mos)? tu|whats ?app|telegram|wa\.me|t\.me\/|\+?\d[\d .-]{8,}\d)/i;
   const badText=x=>BAD.test(plain(x));
-  const needMe=()=>{if(me)return false;toast(t("so.needProfile"));location.hash="#me";return true};
+  const needMe=()=>{if(me)return false;toast(t("so.needProfile"));editMe(()=>route());return true};
 
   /* ---------- Lo que se comparte de mi cartera (calculado aquí, nunca el resto de datos) ---------- */
   function snapshot(){const P=D.precios,by={},cost={},val={};let tot=0;
@@ -41,7 +41,7 @@ const PySocial=(()=>{
   function realApi(sb,uid){const T=n=>sb.from(n),ok=r=>{if(r.error)throw r.error;return r.data};let v2=true;
     const since=()=>new Date(Date.now()-DAY).toISOString();
     return{demo:false,uid,get v2(){return v2},
-      check:async()=>{const r=await T("social_posts").select("tipo").limit(1);if(r.error)v2=false},
+      check:async()=>{const r=await T("social_posts").select("tipo").limit(1);if(r.error?.code==="42703")v2=false},
       me:async()=>ok(await T("social_perfiles").select("*").eq("user_id",uid).maybeSingle()),
       saveMe:async p=>ok(await T("social_perfiles").upsert({...p,user_id:uid,actualizado:new Date().toISOString()}).select().single()),
       profiles:async ids=>ids.length?ok(await T("social_perfiles").select("user_id,usuario,nombre,bio,publico,mostrar").in("user_id",ids)):[],
@@ -62,7 +62,7 @@ const PySocial=(()=>{
       montos:async id=>ok(await T("social_montos").select("montos,total").eq("user_id",id).maybeSingle()),
       publish:async s=>{const now=new Date().toISOString();ok(await T("social_cartera").upsert({user_id:uid,pesos:s.pesos,ganancia:s.ganancia,actualizado:now}));ok(await T("social_montos").upsert({user_id:uid,montos:s.montos,total:s.total,actualizado:now}))},
       posts:async ids=>{let q=T("social_posts").select(v2?"id,user_id,texto,simbolo,mov,creado":"id,user_id,texto,simbolo,creado").order("creado",{ascending:false}).limit(60);if(v2)q=q.eq("tipo","post");if(ids)q=q.in("user_id",ids);return ok(await q)},
-      stories:async ids=>{if(!v2)return[];let q=T("social_posts").select("id,user_id,texto,simbolo,mov,creado").eq("tipo","historia").gte("creado",since()).order("creado",{ascending:true}).limit(150);if(ids)q=q.in("user_id",ids);return ok(await q)},
+      stories:async ids=>{if(!v2)return[];let q=T("social_posts").select("id,user_id,texto,simbolo,mov,creado").eq("tipo","historia").gte("creado",since()).order("creado",{ascending:false}).limit(150);if(ids)q=q.in("user_id",ids);return ok(await q).reverse()},
       likes:async pids=>pids.length?ok(await T("social_likes").select(v2?"post_id,user_id,emoji":"post_id,user_id").in("post_id",pids)).map(l=>({emoji:"util",...l})):[],
       like:async(pid,emoji)=>{ok(emoji?await T("social_likes").upsert(v2?{post_id:pid,user_id:uid,emoji}:{post_id:pid,user_id:uid}):await T("social_likes").delete().eq("post_id",pid).eq("user_id",uid))},
       post:async(texto,simbolo)=>ok(await T("social_posts").insert({user_id:uid,texto,simbolo:simbolo||null}).select().single()),
@@ -155,13 +155,13 @@ const PySocial=(()=>{
     for(const k in seen)if(Date.now()-seen[k]>2*DAY)delete seen[k];store.set("socSeen",seen);badge();return ss}
   const unseenStories=()=>Object.entries(storyBy).some(([u,l])=>u!==api?.uid&&l.some(s=>!seen[s.id]));
   function badge(){const n=rel.entrantes.size;
-    document.querySelectorAll('a[data-v="friends"],#modeBtn').forEach(a=>{a.querySelector(".so-badge")?.remove();if(n)a.append(el("span",{class:"so-badge","aria-label":t("so.reqN",{n})},String(n)))});
-    const mb=document.getElementById("modeBtn");if(mb)mb.classList.toggle("dot",!n&&!!api&&unseenStories())}
+    document.querySelectorAll('a[data-v="friends"],#modeBtn').forEach(a=>{a.querySelector(".so-badge")?.remove();if(n&&!(a.id==="modeBtn"&&document.documentElement.classList.contains("soc-mode")))a.append(el("span",{class:"so-badge","aria-label":t("so.reqN",{n})},String(n)))});
+    const mb=document.getElementById("modeBtn");if(mb)mb.classList.toggle("dot",!document.documentElement.classList.contains("soc-mode")&&!n&&!!api&&unseenStories())}
   /* Mi cartera compartida se actualiza sola (si tengo perfil), con calma para no escribir en cada clic */
   let pubT=null;function changed(){if(!api||api.demo||!me)return;clearTimeout(pubT);pubT=setTimeout(()=>api.publish(snapshot()).catch(()=>{}),4000)}
 
   /* ---------- Piezas ---------- */
-  const shell=id=>{const v=$("v-"+id);v.innerHTML="";return v};
+  let RT=0;const shell=id=>{const v=$("v-"+id);v.innerHTML="";v._t=++RT;return v},live=v=>v._t===RT;
   /* Esqueleto mientras carga (se ve más vivo que "Cargando…") */
   const loading=v=>{const s=el("div",{class:"so-skel","aria-label":t("so.loading")});for(let i=0;i<3;i++)s.append(el("div",{class:"sk-post"},el("i",{class:"sk-a"}),el("i",{class:"sk-l"}),el("i",{class:"sk-l s"}),el("i",{class:"sk-b"})));v.append(s);return s};
   function demoNote(v){if(!api?.demo)return;v.append(el("p",{class:"so-demo small"},t("so.demo")))}
@@ -186,7 +186,7 @@ const PySocial=(()=>{
   async function doBlock(p){await api.block(p.user_id);const bl=store.get("socBlk",{});bl[p.user_id]=p.usuario;store.set("socBlk",bl);delete storyBy[p.user_id];await loadRel();toast(t("so.blocked"));if(VIEW==="friends")rFriends();else location.hash="#friends"}
   function moreSheet(p){sheet((s,close)=>{s.append(el("h2",{},p.nombre||"@"+p.usuario));const box=el("div",{class:"stack"});
     const r=el("button",{class:"btn",type:"button"},t("so.report"));r.onclick=()=>{close();setTimeout(()=>reportSheet({usuario:p.user_id}),350)};
-    const b=el("button",{class:"btn",type:"button"},t("so.block"));b.onclick=e=>confirmBtn(e.currentTarget,async()=>{close();await doBlock(p)});box.append(r,b);s.append(box)})}
+    const b=el("button",{class:"btn danger",type:"button"},t("so.block"));b.onclick=e=>confirmBtn(e.currentTarget,async()=>{close();await doBlock(p)});box.append(r,b,el("p",{class:"note"},t("s2.blockD")));s.append(box)})}
   function reportSheet(o){sheet((s,close)=>{s.append(el("h2",{},t("so.report")),el("p",{class:"small muted"},t("so.reportS")));
     const box=el("div",{class:"stack"});["so.r.scam","so.r.spam","so.r.abuse","so.r.other"].forEach(k=>{const b=el("button",{class:"btn",type:"button"},t(k));
       b.onclick=async()=>{try{await api.report({...o,motivo:t(k)})}catch(e){}close();toast(t("so.reported"))};box.append(b)});s.append(box)})}
@@ -203,14 +203,14 @@ const PySocial=(()=>{
     bar._ids=ids;return bar}
   let stProfs={};
   /* Visor a pantalla completa: toca a la derecha/izquierda, mantén para pausar, desliza abajo para cerrar */
-  function openStories(order,gi){if(!order.length)return;const ov=el("div",{class:"st-ov",role:"dialog","aria-modal":"true"}),box=el("div",{class:"st-box"});ov.append(box);
-    document.body.append(ov);document.documentElement.classList.add("sheet-open");requestAnimationFrame(()=>ov.classList.add("open"));
+  function openStories(order,gi){if(!order.length||document.querySelector(".st-ov"))return;const back=document.activeElement,shellEl=document.querySelector(".shell");const ov=el("div",{class:"st-ov",role:"dialog","aria-modal":"true","aria-label":t("s2.storyOf",{n:""}).trim()}),box=el("div",{class:"st-box"});ov.append(box);
+    document.body.append(ov);document.documentElement.classList.add("sheet-open");requestAnimationFrame(()=>ov.classList.add("open"));if(shellEl)shellEl.inert=true;
     let g=gi,i=0,raf=0,el0=0,last=0,paused=false,dead=false;const DUR=5500;
     const firstUnseen=l=>{const k=l.findIndex(s=>!seen[s.id]);return k<0?0:k};i=firstUnseen(storyBy[order[g]]||[]);
-    const close=()=>{if(dead)return;dead=true;cancelAnimationFrame(raf);ov.classList.remove("open");removeEventListener("keydown",key);removeEventListener("hashchange",close);
+    const close=()=>{if(dead)return;dead=true;clearTimeout(hcT);if(shellEl)shellEl.inert=false;back?.focus?.();cancelAnimationFrame(raf);ov.classList.remove("open");removeEventListener("keydown",key);removeEventListener("hashchange",close);
       setTimeout(()=>{ov.remove();if(!document.querySelector(".sheet-wrap,.st-ov"))document.documentElement.classList.remove("sheet-open")},250);
       refreshRings()};
-    const key=e=>{if(e.key==="Escape")close();else if(e.key==="ArrowRight")next();else if(e.key==="ArrowLeft")prev()};addEventListener("keydown",key);setTimeout(()=>addEventListener("hashchange",close),0);
+    const key=e=>{if(e.key==="Escape")close();else if(e.key==="ArrowRight")next();else if(e.key==="ArrowLeft")prev()};addEventListener("keydown",key);const hcT=setTimeout(()=>addEventListener("hashchange",close),0);
     function next(){const l=storyBy[order[g]]||[];if(i<l.length-1){i++;show()}else if(g<order.length-1){g++;i=firstUnseen(storyBy[order[g]]||[]);show()}else close()}
     function prev(){if(i>0){i--;show()}else if(g>0){g--;i=0;show()}else{el0=0}}
     function tick(now){if(dead)return;if(!paused)el0+=now-last;last=now;const f=box.querySelector(".st-seg.cur i");if(f)f.style.width=Math.min(100,el0/DUR*100)+"%";if(el0>=DUR){next();return}raf=requestAnimationFrame(tick)}
@@ -222,22 +222,24 @@ const PySocial=(()=>{
       const body=el("div",{class:"st-body"});body.append(el("div",{class:"st-mood","aria-hidden":"true"},MOODS[m.k]||"🧘"),el("div",{class:"st-kind"},t("s2.m."+(MOODS[m.k]?m.k:"aguanto"))));
       if(m.s){const tk=el("div",{class:"st-tk"},el("b",{},lab(m.s)),el("span",{},nm(m.s)));body.append(tk)}
       if(m.g!=null)body.append(el("div",{class:"st-g num"},pctf(m.g),el("small",{}," "+t("s2.gain"))));
-      if(s.texto&&s.texto!==t("s2.m."+m.k))body.append(el("p",{class:"st-tx"},s.texto));
+      if(s.texto&&!(TXT["s2.m."+m.k]||[]).includes(s.texto))body.append(el("p",{class:"st-tx"},s.texto));
       const foot=el("div",{class:"st-foot"});
       if(mine){const info=el("div",{class:"st-mine"},el("span",{},t("s2.yourReacts")+" …"));foot.append(info);
         api.likes([s.id]).then(L=>{info.innerHTML="";info.append(el("span",{},L.length?L.map(r=>REACT[r.emoji]||"💡").join(" "):t("s2.noReacts")))}).catch(()=>{});
-        const del=el("button",{class:"st-del",type:"button"},t("s2.delStory"));del.onclick=e=>{e.stopPropagation();confirmBtn(del,async()=>{await api.delPost(s.id);storyBy[uid]=l.filter(z=>z.id!==s.id);if(!storyBy[uid].length)delete storyBy[uid];
+        const del=el("button",{class:"st-del",type:"button"},t("s2.delStory"));del.onclick=e=>{e.stopPropagation();paused=true;del.onblur=()=>{paused=false};confirmBtn(del,async()=>{await api.delPost(s.id);storyBy[uid]=l.filter(z=>z.id!==s.id);if(!storyBy[uid].length)delete storyBy[uid];
           toast(t("t.deleted"));if(storyBy[uid]){i=Math.min(i,storyBy[uid].length-1);show()}else close()})};foot.append(del)}
-      else{const rx=el("div",{class:"st-react"});Object.entries(REACT).forEach(([k,e])=>{const b=el("button",{type:"button","aria-label":t("s2.r."+k)},e);
-          b.onclick=async ev=>{ev.stopPropagation();if(needMe()){close();return}fly(e,b);try{await api.like(s.id,k);toast(t("s2.reacted"))}catch(er){toast(t("so.err"))}};rx.append(b)});foot.append(rx)}
-      box.append(segs,el("div",{class:"st-hd"},who,x),body,foot);el0=0;last=performance.now();raf=requestAnimationFrame(tick)}
+      else{const rx=el("div",{class:"st-react"}),mark=k=>rx.querySelectorAll("button").forEach(z=>z.setAttribute("aria-pressed",String(z.dataset.k===k)));
+        Object.entries(REACT).forEach(([k,e])=>{const b=el("button",{type:"button","aria-label":t("s2.r."+k),"data-k":k,"aria-pressed":"false"},e);
+          b.onclick=async ev=>{ev.stopPropagation();if(!me){close();needMe();return}if(b.getAttribute("aria-pressed")==="true")return;fly(e,b);mark(k);paused=false;try{await api.like(s.id,k);toast(t("s2.reacted"))}catch(er){mark(null);toast(t("so.err"))}};rx.append(b)});
+        foot.append(rx);if(me)api.likes([s.id]).then(L=>{const m=L.find(l=>l.user_id===api.uid);if(m&&!dead)mark(m.emoji)}).catch(()=>{})}
+      box.append(segs,el("div",{class:"st-hd"},who,x),body,foot);el0=0;last=performance.now();raf=requestAnimationFrame(tick);x.focus({preventScroll:true})}
     /* gestos */
     let sx=0,sy=0,st0=0;
     box.addEventListener("pointerdown",e=>{if(e.target.closest("button,a"))return;sx=e.clientX;sy=e.clientY;st0=Date.now();paused=true});
     box.addEventListener("pointerup",e=>{if(e.target.closest("button,a")){paused=false;return}paused=false;const dy=e.clientY-sy,dx=e.clientX-sx;
-      if(dy>90&&Math.abs(dx)<80){close();return}if(Math.abs(dx)>70){dx<0?(g<order.length-1?(g++,i=0,show()):close()):(g>0?(g--,i=0,show()):0);return}
+      if(dy>90&&Math.abs(dx)<80){close();return}if(Math.abs(dx)>70){dx<0?(g<order.length-1?(g++,i=firstUnseen(storyBy[order[g]]||[]),show()):close()):(g>0?(g--,i=0,show()):0);return}
       if(Date.now()-st0<300){const r=box.getBoundingClientRect();if(e.clientX-r.left<r.width/3)prev();else next()}});
-    box.addEventListener("pointercancel",()=>{paused=false});box.addEventListener("contextmenu",e=>e.preventDefault());
+    box.addEventListener("pointercancel",()=>{paused=false});box.addEventListener("pointerleave",()=>{paused=false});box.addEventListener("contextmenu",e=>e.preventDefault());
     show()}
   /* El emoji sube flotando (como en las redes) */
   function fly(e,from){const r=from.getBoundingClientRect(),f=el("span",{class:"fly","aria-hidden":"true"},e);f.style.left=r.left+r.width/2+"px";f.style.top=r.top+"px";document.body.append(f);setTimeout(()=>f.remove(),1100)}
@@ -245,22 +247,22 @@ const PySocial=(()=>{
     const bar=document.querySelector("#v-social .st-bar");if(bar&&!storyBy[api.uid]){const a=bar.querySelector(".st-item .so-ava");if(a&&!a.querySelector(".st-plus"))a.append(el("b",{class:"st-plus","aria-hidden":"true"},"+"))}badge()}
 
   /* Crear: historia de un movimiento o publicación */
-  function create(after){if(needMe())return;sheet((s,close)=>{s.append(el("h2",{},t("s2.create")));const box=el("div",{class:"cr-opts"});
+  function create(after){start().then(()=>{if(needMe())return;sheet((s,close)=>{s.append(el("h2",{},t("s2.create")));const box=el("div",{class:"cr-opts"});
     const o=(ic,k,d,fn)=>{const b=el("button",{class:"cr-opt",type:"button"},el("span",{class:"cr-ic","aria-hidden":"true"},ic),el("span",{class:"stack0"},el("b",{},t(k)),el("span",{class:"note"},t(d))));b.onclick=()=>{close();setTimeout(fn,300)};box.append(b)};
-    o("⚡","s2.cStory","s2.cStoryD",()=>storyComposer(after));o("✍️","s2.cPost","s2.cPostD",()=>compose(after));s.append(box)})}
+    o("⚡","s2.cStory","s2.cStoryD",()=>storyComposer(after));o("✍️","s2.cPost","s2.cPostD",()=>compose(after));s.append(box)})}).catch(()=>toast(t("so.err")))}
   function storyComposer(after){if(needMe())return;start().then(()=>{const syms=[...new Set(holdings.map(h=>h.s))].filter(x=>D.precios[x]);
     sheet((s,close)=>{s.append(el("h2",{},t("s2.cStory")));if(!syms.length){s.append(el("p",{class:"muted"},t("s2.noHold")),el("a",{class:"btn pri",href:"#portfolio"},t("so.nav.money")));return}
       let sym=syms[0],k="bien";const pv=el("div",{class:"st-prev"});
       const symBox=el("div",{class:"cr-chips","data-noswipe":""});syms.forEach(x=>{const b=el("button",{type:"button",class:"chip","aria-pressed":String(x===sym)},lab(x));b.onclick=()=>{sym=x;symBox.querySelectorAll("button").forEach(z=>z.setAttribute("aria-pressed",String(z===b)));draw()};symBox.append(b)});
       const mBox=el("div",{class:"cr-chips"});Object.entries(MOODS).forEach(([m,e])=>{const b=el("button",{type:"button",class:"chip","aria-pressed":String(m===k)},e+" "+t("s2.m."+m));b.onclick=()=>{k=m;mBox.querySelectorAll("button").forEach(z=>z.setAttribute("aria-pressed",String(z===b)));draw()};mBox.append(b)});
-      const ta=el("input",{class:"so-in",maxlength:String(SLIM),placeholder:t("s2.storyPh")}),pc=el("label",{class:"so-switch"}),ck=el("input",{type:"checkbox"});ck.checked=true;
+      const ta=el("input",{class:"so-in",maxlength:String(SLIM),placeholder:t("s2.storyPh")}),pc=el("label",{class:"so-switch"}),ck=el("input",{type:"checkbox"});ck.checked=false;
       pc.append(ck,el("span",{},el("b",{},t("s2.showPct"))));ta.oninput=draw;ck.onchange=draw;
       function draw(){const g=ck.checked?myGain(sym):null;pv.className="st-prev mood-"+k;pv.innerHTML="";pv.append(el("div",{class:"st-mood"},MOODS[k]),el("div",{class:"st-kind"},t("s2.m."+k)),el("div",{class:"st-tk"},el("b",{},lab(sym)),el("span",{},nm(sym))));
         if(g!=null)pv.append(el("div",{class:"st-g num"},pctf(g),el("small",{}," "+t("s2.gain"))));if(ta.value.trim())pv.append(el("p",{class:"st-tx"},ta.value.trim()))}
       const go=el("button",{class:"btn pri big",type:"button"},t("s2.upload"));
       go.onclick=async()=>{const tx=ta.value.trim();if(tx&&badText(tx)){toast(t("so.noPromise"));return}go.disabled=true;
         const g=ck.checked?myGain(sym):null,mov={s:sym,k,...(g!=null?{g}:{})};
-        try{const st=await api.story(tx||t("s2.m."+k),mov);(storyBy[api.uid]??=[]).push(st);close();toast(t("s2.uploaded"));after?.();if(VIEW==="social")rFeed(true)}catch(e){go.disabled=false;toast(t("so.err"))}};
+        try{const st=await api.story(tx||t("s2.m."+k),mov);(storyBy[api.uid]??=[]).push(st);close();toast(t("s2.uploaded"));if(after)after();else if(VIEW==="social")rFeed(true)}catch(e){go.disabled=false;toast(t("so.err"))}};
       s.append(pv,el("label",{class:"lbl"},t("s2.pickSym")),symBox,el("label",{class:"lbl"},t("s2.pickMood")),mBox,ta,pc,el("p",{class:"note"},t("so.rules")),go);draw()})}).catch(()=>toast(t("so.err")))}
 
   /* ---------- Publicaciones ---------- */
@@ -302,7 +304,7 @@ const PySocial=(()=>{
       list.innerHTML="";onCount(cs.length);if(!cs.length){list.append(el("p",{class:"so-empty muted"},t("s2.noComments")));return}
       cs.forEach(c=>{const u=by[c.user_id]||{usuario:"…"},r=el("div",{class:"so-cm"}),tx=el("p",{});tx.append(el("b",{},u.nombre||"@"+u.usuario)," ");tx.append(document.createTextNode(c.texto));
         const meta=el("span",{class:"note"},ago(c.creado));r.append(ava({...u,user_id:null},"sm"),el("div",{class:"stack0"},tx,meta));
-        if(c.user_id===api.uid||p.user_id===api.uid){const d=el("button",{class:"ob so-more",type:"button","aria-label":t("t.deleted")},"✕");d.onclick=()=>confirmBtn(d,async()=>{await api.delComment(c.id);toast(t("t.deleted"));draw()});r.append(d)}
+        if(c.user_id===api.uid||p.user_id===api.uid){const d=el("button",{class:"ob so-more",type:"button","aria-label":t("mkt.del")},"✕");d.onclick=()=>confirmBtn(d,async()=>{await api.delComment(c.id);toast(t("t.deleted"));draw()});r.append(d)}
         else{const rp=el("button",{class:"ob so-more",type:"button","aria-label":t("so.report")},"···");rp.onclick=()=>reportSheet({usuario:c.user_id,post_id:realId(p.id)});r.append(rp)}list.append(r)})};
     const form=el("form",{class:"so-cform"}),inp=el("input",{class:"so-in",maxlength:String(CLIM),placeholder:t("s2.commentPh"),"aria-label":t("s2.commentPh")}),go=el("button",{class:"btn pri",type:"submit"},t("s2.send"));
     form.append(ava(me?{...me,user_id:null}:null,"sm"),inp,go);s.append(form);
@@ -317,14 +319,14 @@ const PySocial=(()=>{
     catch(e){box.innerHTML="";errBox(box,e)}}
 
   /* Escribir una publicación */
-  function compose(after){if(needMe())return;
+  function compose(after){start().then(()=>{if(needMe())return;
     sheet((s,close)=>{s.append(el("h2",{},t("so.newPost")));const ta=el("textarea",{class:"so-ta",maxlength:String(LIM),rows:"5",placeholder:t("so.postPh")}),cnt=el("span",{class:"note num"},"0 / "+LIM);
       const sel=el("select",{class:"so-symsel"});sel.append(el("option",{value:""},t("so.noSym")));mySyms().forEach(x=>sel.append(el("option",{value:x},lab(x)+" · "+nm(x))));
       const go=el("button",{class:"btn pri big",type:"button",disabled:""},t("so.publish"));
       ta.oninput=()=>{const n=ta.value.trim().length;cnt.textContent=ta.value.length+" / "+LIM;go.disabled=!n};
       go.onclick=async()=>{const tx=ta.value.trim();if(!tx||go.disabled)return;if(badText(tx)){toast(t("so.noPromise"));return}
         go.disabled=true;try{await api.post(tx.slice(0,LIM),sel.value);close();toast(t("so.posted"));after?.()}catch(e){go.disabled=false;toast(t("so.err"))}};
-      const lb=el("label",{class:"lbl"},t("so.symQ"));s.append(ta,el("div",{class:"row between"},el("span",{class:"note"},t("so.rules")),cnt),lb,sel,go);setTimeout(()=>ta.focus(),300)})}
+      const lb=el("label",{class:"lbl"},t("so.symQ"));s.append(ta,el("div",{class:"row between"},el("span",{class:"note"},t("so.rules")),cnt),lb,sel,go);setTimeout(()=>ta.focus(),300)})}).catch(()=>toast(t("so.err")))}
 
   /* Reparto de una persona (lo que yo puedo ver) */
   function holdingsBox(c,m,nivel){const box=el("div",{class:"so-hold"});
@@ -361,15 +363,15 @@ const PySocial=(()=>{
   async function rFeed(quiet){const v=shell("social");
     const top=el("div",{class:"so-feedtop"});top.append(el("h1",{class:"so-logo"},t("so.nav.comm")),tabsUnder([["friends","so.tabFriends"],["discover","so.tabDiscover"]],feedTab,k=>{feedTab=k;store.set("socTab",k);rFeed(true)}));v.append(top);
     const sk=quiet?null:loading(v);
-    try{await start();await loadStories()}catch(e){sk?.remove();errBox(v,e);return}sk?.remove();demoNote(v);
-    const sids=Object.keys(storyBy).filter(u=>u!==api.uid),profs=Object.fromEntries((await api.profiles(sids).catch(()=>[])).map(p=>[p.user_id,p]));Object.assign(stProfs,profs);
+    try{await start();await loadStories()}catch(e){sk?.remove();errBox(v,e);return}if(!live(v))return;sk?.remove();demoNote(v);
+    const sids=Object.keys(storyBy).filter(u=>u!==api.uid),profs=Object.fromEntries((await api.profiles(sids).catch(()=>[])).map(p=>[p.user_id,p]));Object.assign(stProfs,profs);if(!live(v))return;
     v.append(storyBar(profs));
     if(!me)v.append(onbCard());
     else{const cp=el("button",{class:"so-compose",type:"button"});cp.append(ava(me),el("span",{class:"muted"},t("so.postPh")),el("span",{class:"so-cpic","aria-hidden":"true"},"⚡"));cp.onclick=()=>create(()=>rFeed(true));v.append(cp)}
     if(feedTab==="discover"){const ppl=el("div",{class:"so-people","data-noswipe":""});const hh=el("h3",{class:"so-h"},t("so.people"));v.append(hh,ppl);
       api.discover().then(ps=>{ps.filter(p=>!rel.amigos[p.user_id]).slice(0,10).forEach(p=>ppl.append(personCard(p)));if(!ppl.children.length){hh.remove();ppl.remove()}}).catch(()=>{})}
     const box=el("div",{class:"so-feed"});v.append(box);
-    await postList(box,feedTab==="friends"?[api.uid,...friendIds()]:null,feedTab==="friends"?"so.emptyFriends":"so.emptyAll",true,true);
+    await postList(box,feedTab==="friends"?[api.uid,...friendIds()]:null,feedTab==="friends"?"so.emptyFriends":"so.emptyAll",true,true);if(!live(v))return;
     if(!store.get("socDblTip",false)&&box.querySelector(".so-post")){store.set("socDblTip",true);setTimeout(()=>toast(t("s2.dbl")),1500)}}
   /* Tarjeta de "personas para seguir" (como las sugerencias de Instagram) */
   function personCard(p){const c=el("div",{class:"so-pcard"}),a=el("a",{class:"so-pc-who",href:"#u?"+encodeURIComponent(p.usuario)});a.append(ava(p,"mid"),el("b",{},p.nombre||p.usuario),el("span",{class:"note"},"@"+p.usuario));
@@ -378,12 +380,12 @@ const PySocial=(()=>{
     a.append(ava(p),el("span",{class:"stack0"},el("b",{},p.nombre||"@"+p.usuario),el("span",{class:"note"},"@"+p.usuario)));r.append(a);extra.forEach(x=>r.append(x));return r}
 
   async function rFriends(){const v=shell("friends");v.append(el("h1",{class:"so-logo"},t("s2.nav.search")));const sk=loading(v);
-    try{await start();await loadRel()}catch(e){sk.remove();errBox(v,e);return}sk.remove();demoNote(v);
+    try{await start();await loadRel()}catch(e){sk.remove();errBox(v,e);return}if(!live(v))return;sk.remove();demoNote(v);
     const q=el("input",{type:"search",class:"so-search",placeholder:t("so.searchPh"),"aria-label":t("so.searchPh"),autocomplete:"off"}),res=el("div",{class:"so-list"});let qt=null;
     q.oninput=()=>{clearTimeout(qt);qt=setTimeout(async()=>{res.innerHTML="";if(cleanQ(q.value).length<2)return;const ps=await api.search(q.value).catch(()=>[]);
       if(!ps.length){res.append(el("p",{class:"muted small"},t("so.noFound")));return}ps.forEach(p=>res.append(personRow(p,[relBtn(p,rFriends)])))},300)};
     v.append(q,res);
-    const ids=[...rel.entrantes,...rel.salientes,...friendIds()],profs=await api.profiles(ids).catch(()=>[]),by=Object.fromEntries(profs.map(p=>[p.user_id,p]));
+    const ids=[...rel.entrantes,...rel.salientes,...friendIds()],profs=await api.profiles(ids).catch(()=>[]),by=Object.fromEntries(profs.map(p=>[p.user_id,p]));if(!live(v))return;
     const sec=(k,list,mk)=>{if(!list.length)return;const c=el("section",{class:"so-sec"});c.append(el("h3",{},t(k,{n:list.length})));list.forEach(id=>by[id]&&c.append(mk(by[id])));v.append(c)};
     sec("so.incoming",[...rel.entrantes],p=>{const no=el("button",{class:"btn sm ghost",type:"button"},t("so.reject"));no.onclick=async()=>{await api.dropReq(p.user_id,api.uid);await loadRel();toast(t("so.rejected"));rFriends()};return personRow(p,[relBtn(p,rFriends),no])});
     {const ppl=el("div",{class:"so-people","data-noswipe":""}),hh=el("h3",{class:"so-h"},t("so.people"));v.append(hh,ppl);
@@ -392,15 +394,15 @@ const PySocial=(()=>{
     if(fr.length)sec("so.yourFriends",fr,p=>{const lv=el("span",{class:"note so-lvl"},t("so.youShow",{l:t(rel.amigos[p.user_id]==="cercano"?"so.lv.closeS":"so.lv.friendS")}));return personRow(p,[lv,relBtn(p,rFriends)])});
     else v.append(el("section",{class:"so-sec"},el("h3",{},t("so.noFriendsT")),el("p",{class:"small muted"},t("so.noFriends"))));
     sec("so.outgoing",[...rel.salientes],p=>personRow(p,[relBtn(p,rFriends)]));
-    {const bl=await api.blocks().catch(()=>[]),names=store.get("socBlk",{});if(bl.length){const c=el("details",{class:"so-sec so-blk"});c.append(el("summary",{},t("so.blockedN",{n:bl.length})));
+    {const bl=await api.blocks().catch(()=>[]),names=store.get("socBlk",{});if(!live(v))return;if(bl.length){const c=el("details",{class:"so-sec so-blk"});c.append(el("summary",{},t("so.blockedN",{n:bl.length})));
       bl.forEach(id=>{const un=el("button",{class:"btn sm",type:"button"},t("so.unblock"));un.onclick=async()=>{await api.unblock(id);const nb=store.get("socBlk",{});delete nb[id];store.set("socBlk",nb);toast(t("so.unblocked"));rFriends()};
         const r=el("div",{class:"so-prow"});r.append(el("span",{class:"so-who"},"@"+(names[id]||"…")),un);c.append(r)});v.append(c)}}
     v.append(el("section",{class:"so-sec so-explain"},el("h3",{},t("so.levelsT")),el("p",{class:"small"},el("b",{},t("so.lv.friendS")+": "),t("so.lv.friendD")),el("p",{class:"small"},el("b",{},t("so.lv.closeS")+": "),t("so.lv.closeD")),el("p",{class:"small muted"},t("so.levelsNote"))))}
 
   /* Top: podio de los que mejor les va + lo que viene (fondos y verificados) */
   async function rTop(){const v=shell("top");v.append(el("h1",{class:"so-logo"},t("s2.topT")),el("p",{class:"muted small so-sub"},t("s2.topSub")));const sk=loading(v);
-    let rows=[];try{await start();rows=await api.top()}catch(e){sk.remove();errBox(v,e);return}sk.remove();demoNote(v);
-    rows=rows.filter(r=>r.ganancia!=null).slice(0,10);const ids=rows.map(r=>r.user_id).filter(u=>u!==api.uid),by=Object.fromEntries((await api.profiles(ids).catch(()=>[])).map(p=>[p.user_id,p]));if(me)by[api.uid]=me;
+    let rows=[];try{await start();rows=await api.top()}catch(e){sk.remove();errBox(v,e);return}if(!live(v))return;sk.remove();demoNote(v);
+    rows=rows.filter(r=>r.ganancia!=null).slice(0,10);const ids=rows.map(r=>r.user_id).filter(u=>u!==api.uid),by=Object.fromEntries((await api.profiles(ids).catch(()=>[])).map(p=>[p.user_id,p]));if(me)by[api.uid]=me;if(!live(v))return;
     rows=rows.filter(r=>by[r.user_id]);
     if(rows.length<2){v.append(el("p",{class:"so-empty muted"},t("s2.topEmpty")))}
     else{const pod=el("div",{class:"so-podium"});[1,0,2].forEach(k=>{const r=rows[k];if(!r)return;const p=by[r.user_id],a=el("a",{class:"pd pd"+(k+1),href:r.user_id===api.uid?"#me":"#u?"+encodeURIComponent(p.usuario)});
@@ -416,15 +418,15 @@ const PySocial=(()=>{
   const style=r=>{const ps=(r.pesos||[]).filter(x=>x.s!=="CASH"),mx=Math.max(0,...ps.map(x=>x.p));return (mx>=60?t("s2.conc"):t("s2.varied"))+" · "+ps.slice(0,3).map(x=>lab(x.s)).join(", ")};
 
   async function rProfile(user){const isMe=!user,v=shell(isMe?"me":"u");const sk=loading(v);
-    try{await start()}catch(e){v.innerHTML="";errBox(v,e);return}sk.remove();demoNote(v);
+    try{await start()}catch(e){v.innerHTML="";errBox(v,e);return}if(!live(v))return;sk.remove();demoNote(v);
     if(isMe&&!me){v.append(el("h1",{class:"so-logo"},t("so.myProfile")),onbCard());return}
-    const p=isMe?me:await api.byUser(String(user).toLowerCase()).catch(()=>null);
+    const p=isMe?me:await api.byUser(String(user).toLowerCase()).catch(()=>null);if(!live(v))return;
     if(!p){v.append(el("h1",{},t("so.notFound")),el("a",{class:"btn",href:"#friends"},t("s2.nav.search")));return}
     if(!isMe&&p.user_id===api.uid){location.replace("#me");return}
     const uid=isMe?api.uid:p.user_id,again=()=>rProfile(user);
     const nivel=isMe?"yo":(api.demo?api._nivel(p.user_id):rel.dan[p.user_id]||(p.publico?"publico":null));
     const [c,m,ps]=await Promise.all([api.cartera(uid).catch(()=>null),["yo","cercano"].includes(nivel)?api.montos(uid).catch(()=>null):null,nivel?api.posts([uid]).catch(()=>[]):[]]);
-    const hold=(c?.pesos||[]).filter(x=>x.s!=="CASH").length;
+    if(!live(v))return;const hold=(c?.pesos||[]).filter(x=>x.s!=="CASH").length;
     v.append(profHead(p,isMe,again,[[String(ps.length),"s2.stPosts"],[nivel?String(hold):"–","s2.stHold"],[c?.ganancia!=null?pctf(c.ganancia):"–","s2.stGain",c?.ganancia!=null?(c.ganancia>=0?"up":"dn"):""]]));
     if(isMe)v.append(el("p",{class:"small muted so-seeas"},t("so.seeAs")));
     v.append(tabsUnder([["port","s2.tabPort"],["posts","s2.tabPosts"]],profTab,k=>{profTab=k;store.set("socProfTab",k);again()}));

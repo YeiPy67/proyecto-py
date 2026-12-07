@@ -326,11 +326,20 @@ alter table public.social_posts add column if not exists mov jsonb;
 do $$ begin
   alter table public.social_posts add constraint social_posts_tipo check (tipo in ('post','historia'));
 exception when duplicate_object then null; end $$;
-do $$ begin
-  alter table public.social_posts add constraint social_posts_mov check (mov is null or (jsonb_typeof(mov) = 'object' and pg_column_size(mov) < 300));
-exception when duplicate_object then null; end $$;
+alter table public.social_posts drop constraint if exists social_posts_mov;
+alter table public.social_posts add constraint social_posts_mov check (mov is null or coalesce(
+  jsonb_typeof(mov) = 'object' and pg_column_size(mov) < 200
+  and (mov - array['s','k','g']) = '{}'::jsonb
+  and jsonb_typeof(mov->'s') = 'string' and char_length(mov->>'s') <= 12
+  and mov->>'k' in ('bien','mal','compre','vendi','aguanto')
+  and (mov->'g' is null or jsonb_typeof(mov->'g') = 'number'), false));
 create index if not exists social_posts_tipo on public.social_posts (tipo, creado desc);
 grant insert (user_id, texto, simbolo, tipo, mov) on public.social_posts to authenticated;
+-- Las historias vencidas (más de 24 h) ya no se pueden leer por la API (salvo las tuyas).
+drop policy if exists "ver" on public.social_posts;
+create policy "ver" on public.social_posts for select to authenticated
+  using (user_id in (select private.social_visibles())
+         and (tipo = 'post' or user_id = (select auth.uid()) or creado > now() - interval '24 hours'));
 
 -- Reacciones: una por persona y publicación ("me sirvió" = 'util').
 alter table public.social_likes add column if not exists emoji text not null default 'util';
@@ -384,3 +393,23 @@ begin
 end $$;
 revoke all on function public.social_bloquear(uuid) from public, anon;
 grant execute on function public.social_bloquear(uuid) to authenticated;
+
+-- Límite contra spam: máximo 5 publicaciones/historias y 10 comentarios por minuto por persona.
+create or replace function private.social_limite() returns trigger
+language plpgsql security definer set search_path = '' as $$
+declare n int;
+begin
+  if tg_table_name = 'social_comentarios' then
+    select count(*) into n from public.social_comentarios where user_id = new.user_id and creado > now() - interval '1 minute';
+    if n >= 10 then raise exception 'espera un minuto'; end if;
+  else
+    select count(*) into n from public.social_posts where user_id = new.user_id and creado > now() - interval '1 minute';
+    if n >= 5 then raise exception 'espera un minuto'; end if;
+  end if;
+  return new;
+end $$;
+revoke all on function private.social_limite() from public, anon, authenticated;
+drop trigger if exists limite on public.social_posts;
+create trigger limite before insert on public.social_posts for each row execute function private.social_limite();
+drop trigger if exists limite on public.social_comentarios;
+create trigger limite before insert on public.social_comentarios for each row execute function private.social_limite();

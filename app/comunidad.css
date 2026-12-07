@@ -2,6 +2,7 @@
    Todo lo de aquí solo aplica con <html class="soc-mode"> (vistas social, friends, me, u, top). */
 
 /* ---------- Colores del modo social ---------- */
+:root{--grad:linear-gradient(135deg,#1f7aec 0%,#38b6ff 55%,#7b8cff 100%)}
 :root.soc-mode{
   --bg:#eef5ff; --surface:#ffffff; --sunk:#e2edfc; --fg:#0b1a33; --muted:#4f6280; --faint:#8aa0bf; --line:#d3e2f7;
   --accent:#1f7aec; --accent-soft:#dcebff; --red:#ff3b5c;
@@ -241,3 +242,16 @@ body,.top,.tabs,.side{transition:background-color .35s ease,color .35s ease}
 .hide-money .so-dmid .so-total{filter:blur(9px)}
 
 .soc-mode .so-demo{margin:0!important;padding:6px 12px!important;font-size:.74rem!important;border-radius:99px!important;text-align:center;line-height:1.35}
+
+/* tras la prueba de experiencia */
+.soc-mode .sidenav a.on{box-shadow:inset 3px 0 0 var(--accent)!important}
+.so-csheet>.grab{align-self:center}.so-csheet>.x{align-self:flex-end}
+.soc-mode .toast{bottom:auto;top:calc(70px + env(safe-area-inset-top,0px))}
+@media (max-width:480px){.so-prow .so-lvl{display:none}}
+.pd-style{white-space:normal!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+@media (max-width:420px){.status{display:none}}
+.soc-mode .btn.pri{background:var(--grad)!important;border-color:transparent!important;color:#fff!important}
+.sheet .btn.big{position:sticky;bottom:0;box-shadow:0 -8px 16px var(--surface)}
+.st-react button[aria-pressed="true"]{background:rgba(255,255,255,.35);transform:scale(1.15)}
+.st-react:has([aria-pressed="true"]) button[aria-pressed="false"]{opacity:.5}
+.btn.danger{color:var(--red,#e4271b)!important}

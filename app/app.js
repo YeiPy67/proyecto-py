@@ -225,9 +225,9 @@ const TAB_OF={market:"home",u:"friends"};
 /* Dos modos: Tu dinero (negro/blanco/rojo) y Comunidad (azul). Se cambia con el botón de la esquina o deslizando. */
 const MODE_LAST={money:"#home",soc:"#social"};
 const isSoc=()=>document.documentElement.classList.contains("soc-mode");
-function goMode(soc){if(soc===isSoc())return;if(!store.get("swipeTip",false)&&matchMedia("(pointer:coarse)").matches){store.set("swipeTip",true);setTimeout(()=>toast(t("s2.swipeTip")),900)}
+function goMode(soc,btn){if(soc===isSoc())return;if(btn&&!store.get("swipeTip",false)&&matchMedia("(pointer:coarse)").matches){store.set("swipeTip",true);setTimeout(()=>toast(t("s2.swipeTip")),900)}
   location.hash=soc?MODE_LAST.soc:MODE_LAST.money}
-function modeBtn(){let b=$("modeBtn");if(!b){b=el("button",{id:"modeBtn",class:"mode-btn",type:"button"});b.onclick=()=>goMode(!isSoc());document.querySelector(".top-actions").prepend(b)}
+function modeBtn(){let b=$("modeBtn");if(!b){b=el("button",{id:"modeBtn",class:"mode-btn",type:"button"});b.onclick=()=>goMode(!isSoc(),true);document.querySelector(".top-actions").prepend(b)}
   const soc=isSoc();b.innerHTML="";const i=el("span",{class:"ic","aria-hidden":"true"});i.innerHTML=soc?SI.money:SI.people;b.append(i,el("span",{class:"lb"},t(soc?"so.nav.money":"so.nav.comm")));
   b.setAttribute("aria-label",t(soc?"so.nav.money":"so.nav.comm"));window.PySocial?.badge()}
 /* Deslizar de lado (celular): a la izquierda → Comunidad; a la derecha → Tu dinero */
@@ -244,7 +244,7 @@ function buildNav(){
   const add=(box,[id,ic,k])=>{const a=el("a",{href:HREF[id]||"#"+id,"data-v":id}),i=el("span",{class:"ic","aria-hidden":"true"});if(ic.startsWith("<"))i.innerHTML=ic;else i.textContent=ic;a.append(i,el("span",{},t(k)));
     if(id==="x-post"){a.classList.add("cta");a.onclick=e=>{e.preventDefault();PySocial.create(()=>{if(VIEW==="social"||VIEW==="me")render()})}}box.append(a)};
   side.append(el("h3",{class:"side-h"},t("so.nav.money")));NAV_MONEY.filter(n=>n[0]!=="more").forEach(n=>add(side,n));add(side,["what",NI.what,"nav.what"]);
-  side.append(el("h3",{class:"side-h"},t("so.nav.comm")));NAV_SOC.forEach(n=>add(side,n));
+  side.append(el("h3",{class:"side-h"},t("so.nav.comm")));NAV_SOC.map(n=>n[0]==="social"?[n[0],n[1],"s2.side.feed"]:n[0]==="friends"?[n[0],n[1],"s2.side.search"]:n).forEach(n=>add(side,n));
   side.append(el("hr"));SIDE_EXTRA.forEach(n=>add(side,n));
   const tabs=$("tabs");tabs.innerHTML="";tabs.classList.toggle("soc",NAV===NAV_SOC);tabs.append(el("span",{class:"ind","aria-hidden":"true"}));NAV.forEach(n=>add(tabs,n));window.PySocial?.badge();
   const mg=$("moreGrid");mg.innerHTML="";
