@@ -6,7 +6,7 @@ const PyCuenta=(()=>{
   const CFG=window.PY_CONFIG||{};const ready=!!(CFG.supabaseUrl&&CFG.supabaseKey);
   let sb=null,user=null,pushT=null,lastSync=store.get("lastSync",null),applying=false;
   const AVATARS=["∑","π","∞","√","∫","Δ","φ","λ","≈","±","∂","θ"];
-  const dump=()=>{const o={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith("py.")&&k!=="py.lastSync")o[k]=localStorage.getItem(k)}return o};
+  const dump=()=>{const o={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith("py.")&&k!=="py.lastSync"&&!/^py\.soc(Demo|Seen|PubAt)$/.test(k))o[k]=localStorage.getItem(k)}return o};
   async function load(){if(window.supabase)return;await new Promise((ok,ko)=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js";s.onload=ok;s.onerror=ko;document.head.append(s)})}
   async function init(){if(!ready)return;try{await load();sb=window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseKey);
       const {data}=await sb.auth.getSession();user=data.session?.user||null;if(user){await pull();perfil()}

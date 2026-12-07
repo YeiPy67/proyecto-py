@@ -444,3 +444,59 @@ create policy "crear" on public.social_vistas for insert to authenticated
   with check (user_id = (select auth.uid()) and exists (select 1 from public.social_posts p where p.id = post_id));
 grant select on public.social_vistas to authenticated;
 grant insert (post_id, user_id) on public.social_vistas to authenticated;
+
+-- =====================================================================
+-- 13) Endurecimiento tras prueba adversarial.
+-- =====================================================================
+-- Vistas: el dueño no ve las de gente con bloqueo; solo se registran en historias ajenas.
+drop policy if exists "ver" on public.social_vistas;
+create policy "ver" on public.social_vistas for select to authenticated
+  using (user_id = (select auth.uid())
+         or (exists (select 1 from public.social_posts p where p.id = post_id and p.user_id = (select auth.uid()))
+             and user_id not in (select private.social_bloqueados())));
+drop policy if exists "crear" on public.social_vistas;
+create policy "crear" on public.social_vistas for insert to authenticated
+  with check (user_id = (select auth.uid())
+              and exists (select 1 from public.social_posts p where p.id = post_id and p.tipo = 'historia' and p.user_id <> (select auth.uid())));
+
+-- Historias de máximo 120 caracteres (como en la app).
+alter table public.social_posts drop constraint if exists social_posts_hist_largo;
+alter table public.social_posts add constraint social_posts_hist_largo check (tipo <> 'historia' or char_length(texto) <= 120);
+
+-- Bloquear también borra las vistas cruzadas.
+create or replace function public.social_bloquear(otro uuid) returns void
+language plpgsql security definer set search_path = '' as $$
+declare yo uuid := auth.uid();
+begin
+  if yo is null or otro is null or otro = yo then raise exception 'no válido'; end if;
+  delete from public.social_amigos      where (de = yo and a = otro) or (de = otro and a = yo);
+  delete from public.social_solicitudes where (de = yo and a = otro) or (de = otro and a = yo);
+  delete from public.social_likes l using public.social_posts p
+    where l.post_id = p.id and ((l.user_id = otro and p.user_id = yo) or (l.user_id = yo and p.user_id = otro));
+  delete from public.social_comentarios c using public.social_posts p
+    where c.post_id = p.id and ((c.user_id = otro and p.user_id = yo) or (c.user_id = yo and p.user_id = otro));
+  delete from public.social_vistas v using public.social_posts p
+    where v.post_id = p.id and ((v.user_id = otro and p.user_id = yo) or (v.user_id = yo and p.user_id = otro));
+  insert into public.social_bloqueos (quien, bloqueado) values (yo, otro) on conflict do nothing;
+end $$;
+revoke all on function public.social_bloquear(uuid) from public, anon;
+grant execute on function public.social_bloquear(uuid) to authenticated;
+
+-- Filtro en la base (por si alguien escribe sin pasar por la app): contactos externos, señales y referidos.
+create or replace function private.social_filtro() returns trigger
+language plpgsql set search_path = '' as $$
+declare n text; sq text;
+begin
+  n := lower(regexp_replace(normalize(concat_ws(' ', to_jsonb(new)->>'texto', to_jsonb(new)->>'nombre', to_jsonb(new)->>'bio'), NFKD),
+             '[̀-ͯ​-‏⁠﻿­]', '', 'g'));
+  sq := regexp_replace(translate(n, '013457@$аеорсх', 'oieastasaeopcx'), '[^a-z]', '', 'g');
+  if sq ~ '(whatsapp|watsap|wasap|telegram|tlgrm|grupovip|vipgroup|canalvip|senal(es)?(de|para)?(compra|venta|comprar|vender)|(buy|sell|trading)signals?|signals?(group|channel|vip)|codigo(de)?(referid|invitaci|ref)|(mi|tu|link|enlace)(de)?referid|referral|reflink|invitecode)'
+     or n ~ '(\m(wa|t)\s*\.\s*me\M|bit\s*\.\s*ly|\+\s*\d[\d\s().-]{7,}\d)'
+  then raise exception 'texto no permitido' using errcode = '23514'; end if;
+  return new;
+end $$;
+do $$ declare t text; begin
+  foreach t in array array['social_posts','social_comentarios','social_perfiles'] loop
+    execute format('drop trigger if exists filtro on public.%I', t);
+    execute format('create trigger filtro before insert or update on public.%I for each row execute function private.social_filtro()', t);
+  end loop; end $$;
