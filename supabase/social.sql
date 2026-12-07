@@ -500,3 +500,11 @@ do $$ declare t text; begin
     execute format('drop trigger if exists filtro on public.%I', t);
     execute format('create trigger filtro before insert or update on public.%I for each row execute function private.social_filtro()', t);
   end loop; end $$;
+
+-- =====================================================================
+-- 14) Actividad: fecha en las reacciones (para "Valentina reaccionó hace 5 min").
+-- =====================================================================
+alter table public.social_likes add column if not exists creado timestamptz not null default now();
+drop trigger if exists sellar on public.social_likes;
+create trigger sellar before insert or update on public.social_likes for each row execute function private.social_sellar();
+create index if not exists social_comentarios_fecha on public.social_comentarios (creado desc);
