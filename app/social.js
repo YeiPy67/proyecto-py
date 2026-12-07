@@ -1,20 +1,30 @@
 "use strict";
-/* Proyecto Py — Comunidad: perfil, amigos, cartera compartida y publicaciones cortas.
+/* Proyecto Py — Comunidad (modo social, azul): historias de movimientos, feed, reacciones, comentarios, top y perfiles.
    Quién ve qué (lo hace cumplir la base, ver supabase/social.sql):
      público/amigo → reparto en % y ganancia en %; amigo cercano → además los montos; bloqueado → nada.
    Sin la base lista (o en ?shot=1 / ?social=demo) funciona con personas de EJEMPLO, marcadas como tales. */
 const PySocial=(()=>{
   /* el() con varios hijos (texto o nodos) */
   const el=(tg,a={},...k)=>{const e=document.createElement(tg);for(const x in a)e.setAttribute(x,a[x]);k.forEach(c=>c!=null&&e.append(c));return e};
-  const LIM=500,SOC_VIEWS=new Set(["social","friends","me","u"]);
-  let api=null,me=null,rel={amigos:{},dan:{},entrantes:new Set(),salientes:new Set()},cache={},feedTab=store.get("socTab","friends");
+  const PAL=[210,262,190,300,232,170,280,200],col=k=>`hsl(${PAL[k%PAL.length]} 78% ${56+(k%2)*8}%)`;
+  const LIM=500,CLIM=300,SLIM=120,DAY=864e5,SOC_VIEWS=new Set(["social","friends","me","u","top"]);
+  const MOODS={bien:"🚀",mal:"🤦",compre:"🛒",vendi:"👋",aguanto:"🧘"},REACT={util:"💡",fuego:"🔥",aplauso:"👏",cerebro:"🧠",ups:"😬",abrazo:"🫂"};
+  let api=null,me=null,rel={amigos:{},dan:{},entrantes:new Set(),salientes:new Set()},feedTab=store.get("socTab","friends"),profTab=store.get("socProfTab","port");
+  let storyBy={},seen=store.get("socSeen",{});
   const ini=n=>(String(n||"?").trim().split(/\s+/).slice(0,2).map(w=>w[0]).join("")||"?").toUpperCase();
-  const ava=(p,cls="")=>el("span",{class:"so-ava "+cls,"aria-hidden":"true"},ini(p?.nombre||p?.usuario));
+  const hue=s=>{let h=0;for(const c of String(s||""))h=(h*31+c.charCodeAt(0))%360;return h};
+  /* Avatar con iniciales y color propio; con aro azul si tiene historia (gris si ya la viste) */
+  const ava=(p,cls="")=>{const id=p?.user_id,st=id&&storyBy[id],a=el("span",{class:"so-ava "+cls+(st?" ring"+(st.every(x=>seen[x.id])?" seen":""):""),"aria-hidden":"true",...(st?{"data-u":id}:{})});
+    a.style.setProperty("--h",hue(p?.usuario||p?.nombre));a.append(el("i",{},ini(p?.nombre||p?.usuario)));return a};
   const ago=d=>{const s=(Date.now()-new Date(d))/1e3,rt=new Intl.RelativeTimeFormat(loc(),{numeric:"auto",style:"short"});
     return s<60?t("so.now"):s<3600?rt.format(-Math.round(s/60),"minute"):s<86400?rt.format(-Math.round(s/3600),"hour"):s<604800?rt.format(-Math.round(s/86400),"day"):new Date(d).toLocaleDateString(loc(),{day:"numeric",month:"short"})};
-  const plain=x=>String(x||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+  const plain=x=>String(x||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
   const cleanQ=q=>plain(q).replace(/[^a-z0-9_ ]/g,"").trim().slice(0,30);
   const validUser=u=>/^[a-z0-9_]{3,20}$/.test(u);
+  /* Nada de promesas de ganancia ni de contactos para sacar a la gente de la app */
+  const BAD=/(garant|asegurad|seguro que (sube|gan)|sin (riesgo|p[ée]rdida)|no risk|risk[- ]free|sem (risco|perda)|sans risque|ohne risiko|risikofrei|x10|gana(r|s)? seguro|duplica(r|mos)? tu|whats ?app|telegram|wa\.me|t\.me\/|\+?\d[\d .-]{8,}\d)/i;
+  const badText=x=>BAD.test(plain(x));
+  const needMe=()=>{if(me)return false;toast(t("so.needProfile"));location.hash="#me";return true};
 
   /* ---------- Lo que se comparte de mi cartera (calculado aquí, nunca el resto de datos) ---------- */
   function snapshot(){const P=D.precios,by={},cost={},val={};let tot=0;
@@ -24,10 +34,14 @@ const PySocial=(()=>{
     if(cashT>0)pesos.push({s:"CASH",p:+(cashT/all*100).toFixed(1),g:null});pesos.sort((a,b)=>b.p-a.p);
     const c=Object.values(cost).reduce((a,b)=>a+b,0),v=Object.values(val).reduce((a,b)=>a+b,0);
     return{pesos,montos:[...Object.entries(by).map(([s,v])=>({s,v:+v.toFixed(2)})),...(cashT>0?[{s:"CASH",v:+cashT.toFixed(2)}]:[])],total:+all.toFixed(2),ganancia:c>0?+((v/c-1)*100).toFixed(1):null}}
+  /* Ganancia en % de una inversión mía (para la historia) */
+  const myGain=s=>{const P=D.precios[s];if(!P)return null;let c=0,v=0;holdings.filter(h=>h.s===s&&h.px>0).forEach(h=>{c+=h.q*h.px;v+=h.q*P.precio});return c>0?+((v/c-1)*100).toFixed(1):null};
 
   /* ---------- Acceso a datos: Supabase real ---------- */
-  function realApi(sb,uid){const T=n=>sb.from(n),ok=r=>{if(r.error)throw r.error;return r.data};
-    return{demo:false,uid,
+  function realApi(sb,uid){const T=n=>sb.from(n),ok=r=>{if(r.error)throw r.error;return r.data};let v2=true;
+    const since=()=>new Date(Date.now()-DAY).toISOString();
+    return{demo:false,uid,get v2(){return v2},
+      check:async()=>{const r=await T("social_posts").select("tipo").limit(1);if(r.error)v2=false},
       me:async()=>ok(await T("social_perfiles").select("*").eq("user_id",uid).maybeSingle()),
       saveMe:async p=>ok(await T("social_perfiles").upsert({...p,user_id:uid,actualizado:new Date().toISOString()}).select().single()),
       profiles:async ids=>ids.length?ok(await T("social_perfiles").select("user_id,usuario,nombre,bio,publico,mostrar").in("user_id",ids)):[],
@@ -47,11 +61,18 @@ const PySocial=(()=>{
       cartera:async id=>ok(await T("social_cartera").select("pesos,ganancia,actualizado").eq("user_id",id).maybeSingle()),
       montos:async id=>ok(await T("social_montos").select("montos,total").eq("user_id",id).maybeSingle()),
       publish:async s=>{const now=new Date().toISOString();ok(await T("social_cartera").upsert({user_id:uid,pesos:s.pesos,ganancia:s.ganancia,actualizado:now}));ok(await T("social_montos").upsert({user_id:uid,montos:s.montos,total:s.total,actualizado:now}))},
-      posts:async ids=>{let q=T("social_posts").select("id,user_id,texto,simbolo,creado").order("creado",{ascending:false}).limit(60);if(ids)q=q.in("user_id",ids);return ok(await q)},
-      likes:async pids=>pids.length?ok(await T("social_likes").select("post_id,user_id").in("post_id",pids)):[],
-      like:async(pid,on)=>{ok(on?await T("social_likes").upsert({post_id:pid,user_id:uid}):await T("social_likes").delete().eq("post_id",pid).eq("user_id",uid))},
+      posts:async ids=>{let q=T("social_posts").select(v2?"id,user_id,texto,simbolo,mov,creado":"id,user_id,texto,simbolo,creado").order("creado",{ascending:false}).limit(60);if(v2)q=q.eq("tipo","post");if(ids)q=q.in("user_id",ids);return ok(await q)},
+      stories:async ids=>{if(!v2)return[];let q=T("social_posts").select("id,user_id,texto,simbolo,mov,creado").eq("tipo","historia").gte("creado",since()).order("creado",{ascending:true}).limit(150);if(ids)q=q.in("user_id",ids);return ok(await q)},
+      likes:async pids=>pids.length?ok(await T("social_likes").select(v2?"post_id,user_id,emoji":"post_id,user_id").in("post_id",pids)).map(l=>({emoji:"util",...l})):[],
+      like:async(pid,emoji)=>{ok(emoji?await T("social_likes").upsert(v2?{post_id:pid,user_id:uid,emoji}:{post_id:pid,user_id:uid}):await T("social_likes").delete().eq("post_id",pid).eq("user_id",uid))},
       post:async(texto,simbolo)=>ok(await T("social_posts").insert({user_id:uid,texto,simbolo:simbolo||null}).select().single()),
-      delPost:async id=>{ok(await T("social_posts").delete().eq("id",id).eq("user_id",uid))}}}
+      story:async(texto,mov)=>ok(await T("social_posts").insert({user_id:uid,texto,simbolo:mov.s,tipo:"historia",mov}).select().single()),
+      delPost:async id=>{ok(await T("social_posts").delete().eq("id",id).eq("user_id",uid))},
+      cCounts:async pids=>{if(!v2||!pids.length)return{};const r=ok(await T("social_comentarios").select("post_id").in("post_id",pids).limit(2000)),o={};r.forEach(x=>o[x.post_id]=(o[x.post_id]||0)+1);return o},
+      comments:async pid=>ok(await T("social_comentarios").select("id,post_id,user_id,texto,creado").eq("post_id",pid).order("creado",{ascending:true}).limit(200)),
+      comment:async(pid,texto)=>ok(await T("social_comentarios").insert({post_id:pid,user_id:uid,texto}).select().single()),
+      delComment:async id=>{ok(await T("social_comentarios").delete().eq("id",id))},
+      top:async()=>ok(await T("social_cartera").select("user_id,pesos,ganancia").not("ganancia","is",null).order("ganancia",{ascending:false}).limit(30))}}
 
   /* ---------- Acceso a datos: personas de EJEMPLO (sin base o para probar) ---------- */
   function demoApi(){const uid="yo",H=d=>new Date(Date.now()-d*36e5).toISOString();
@@ -60,17 +81,28 @@ const PySocial=(()=>{
       .map(([user_id,usuario,nombre,bio,publico])=>({user_id,usuario,nombre,bio,publico,mostrar:{reparto:true,ganancia:true}}));
     const C={u1:[["VOO",45,38.2],["NVDA",25,310.4],["BTC-USD",15,121.5],["CASH",15,null]],u2:[["VOO",70,22.1],["QQQ",20,30.8],["CASH",10,null]],u3:[["BTC-USD",40,85.3],["ETH-USD",30,-12.4],["SOL-USD",15,44.0],["CASH",15,null]],
       u4:[["VOO",100,4.2]],u5:[["NVDA",30,95.0],["MSFT",25,41.7],["AAPL",20,18.3],["GOOGL",15,27.9],["AMZN",10,-3.1]]},TOT={u1:6200,u2:2400,u3:3100,u4:180,u5:8900};
-    const st=store.get("socDemo",null)||{amigos:[["u1","yo","cercano"],["yo","u1","amigo"],["u2","yo","amigo"],["yo","u2","amigo"]],sol:[["u4","yo"]],posts:[],likes:[],blocks:[]};
+    const st=store.get("socDemo",null)||{};
+    st.amigos??=[["u1","yo","cercano"],["yo","u1","amigo"],["u2","yo","amigo"],["yo","u2","amigo"]];st.sol??=[["u4","yo"]];st.posts??=[];st.likes??=[];st.blocks??=[];st.stories??=[];st.comments??=[];
+    st.likes=st.likes.map(l=>l.length===2?[l[0],l[1],"util"]:l);
     const save=()=>store.set("socDemo",st);
-    const base=[["u1","Compré Nvidia en 2023 sin saber mucho. Hoy va +310 %, pero aprendí que fue más suerte que análisis: ya es el 25 % de mi cartera y eso me preocupa.","NVDA",5],
-      ["u2","Llevo 2 años metiendo lo mismo cada mes en el S&P 500. Lo que más me sirvió fue no mirar el precio todos los días.","VOO",20],
-      ["u3","El día que Ethereum bajó 12 % no vendí. Me recordé por qué lo compré y que solo es el 30 % de lo que tengo.","ETH-USD",30],
-      ["u5","Leí el último informe de Microsoft: la nube creció de nuevo. Lo anoté en mis notas antes de decidir nada.","MSFT",50],
-      ["u1","Consejo que me dieron y me sirvió: primero un fondo de emergencia, después invertir.",null,80]].map(([user_id,texto,simbolo,h],i)=>({id:"d"+i,user_id,texto,simbolo,creado:H(h)}));
+    const base=[["u1","Compré Nvidia en 2023 sin saber mucho. Hoy va +310 %, pero aprendí que fue más suerte que análisis: ya es el 25 % de mi cartera y eso me preocupa.","NVDA",5,{s:"NVDA",k:"bien",g:310.4}],
+      ["u2","Llevo 2 años metiendo lo mismo cada mes en el S&P 500. Lo que más me sirvió fue no mirar el precio todos los días.","VOO",20,null],
+      ["u3","El día que Ethereum bajó 12 % no vendí. Me recordé por qué lo compré y que solo es el 30 % de lo que tengo.","ETH-USD",30,{s:"ETH-USD",k:"aguanto",g:-12.4}],
+      ["u5","Leí el último informe de Microsoft: la nube creció de nuevo. Lo anoté en mis notas antes de decidir nada.","MSFT",50,null],
+      ["u1","Consejo que me dieron y me sirvió: primero un fondo de emergencia, después invertir.",null,80,null]].map(([user_id,texto,simbolo,h,mov],i)=>({id:"d"+i,user_id,texto,simbolo,mov,creado:H(h)}));
+    const baseSt=[["u1","Nvidia me tiene feliz, pero ya pesa mucho. Pensando en repartir.",{s:"NVDA",k:"bien",g:310.4},2],["u1","Mi aporte de cada mes, puntual.",{s:"VOO",k:"compre",g:38.2},1],
+      ["u3","Compré Ethereum justo en el pico. Qué cagada, pero aguanto.",{s:"ETH-USD",k:"mal",g:-12.4},4],["u5","Microsoft sigue firme.",{s:"MSFT",k:"compre",g:41.7},7],["u2","Ni miro el precio.",{s:"VOO",k:"aguanto",g:22.1},10]]
+      .map(([user_id,texto,mov,h],i)=>({id:"h"+i,user_id,texto,simbolo:mov.s,mov,creado:H(h)}));
+    const baseC=[["d0","u2","Me pasó igual con Apple. Repartir me dejó dormir tranquilo.",3],["d0","u3","¿Y vas a vender una parte o solo dejar de comprar?",2],["d2","u1","Bien ahí. Eso es lo más difícil.",20],["d1","u5","Lo de no mirar el precio a diario es clave.",15]]
+      .map(([post_id,user_id,texto,h],i)=>({id:"c"+i,post_id,user_id,texto,creado:H(h)}));
+    const baseL=[["d0","u2","util"],["d0","u3","fuego"],["d0","u5","cerebro"],["d1","u1","util"],["d1","u5","util"],["d2","u1","aplauso"],["d2","u5","abrazo"],["d3","u1","cerebro"],["h0","u2","fuego"]];
     const blocked=id=>st.blocks.includes(id);
     const nivel=id=>id===uid?"yo":blocked(id)?null:(st.amigos.find(r=>r[0]===id&&r[1]===uid)?.[2])||(P.find(p=>p.user_id===id)?.publico?"publico":null);
     const w=x=>new Promise(r=>setTimeout(()=>r(x),120));
-    return{demo:true,uid,
+    const allPosts=()=>[...st.posts,...base].filter(p=>p.user_id===uid||nivel(p.user_id));
+    const allSt=()=>[...baseSt,...st.stories].filter(p=>(p.user_id===uid||nivel(p.user_id))&&Date.now()-new Date(p.creado)<DAY);
+    const gainOf=id=>{const ps=(C[id]||[]).filter(x=>x[2]!=null),sw=ps.reduce((a,x)=>a+x[1],0);return sw?+(ps.reduce((a,x)=>a+x[1]*x[2],0)/sw).toFixed(1):null};
+    return{demo:true,uid,v2:true,check:async()=>{},
       me:async()=>w(store.get("socMe",null)),saveMe:async p=>{if(P.some(x=>x.usuario===p.usuario))throw{code:"23505"};const m={...p,user_id:uid};store.set("socMe",m);return w(m)},
       profiles:async ids=>w(P.filter(p=>ids.includes(p.user_id)&&!blocked(p.user_id))),byUser:async u=>w(P.find(p=>p.usuario===u&&!blocked(p.user_id))||null),
       search:async q=>{q=cleanQ(q);return w(q.length<2?[]:P.filter(p=>!blocked(p.user_id)&&(p.usuario.includes(q.replace(/ /g,"_"))||plain(p.nombre).includes(q))))},
@@ -85,15 +117,23 @@ const PySocial=(()=>{
       blocks:async()=>w(st.blocks),unblock:async id=>{st.blocks=st.blocks.filter(x=>x!==id);save();return w()},
       report:async()=>w(),
       cartera:async id=>{if(id===uid){const s=snapshot();return w({pesos:s.pesos,ganancia:s.ganancia})}if(!nivel(id))return w(null);
-        const pesos=(C[id]||[]).filter(([s])=>s==="CASH"||D.precios[s]).map(([s,p,g])=>({s,p,g}));const gp=pesos.filter(x=>x.g!=null),sw=gp.reduce((a,x)=>a+x.p,0);return w({pesos,ganancia:sw?+(gp.reduce((a,x)=>a+x.p*x.g,0)/sw).toFixed(1):null,actualizado:new Date(Date.now()-3*36e5).toISOString()})},
+        const pesos=(C[id]||[]).filter(([s])=>s==="CASH"||D.precios[s]).map(([s,p,g])=>({s,p,g}));return w({pesos,ganancia:gainOf(id),actualizado:new Date(Date.now()-3*36e5).toISOString()})},
       montos:async id=>{if(id===uid){const s=snapshot();return w({montos:s.montos,total:s.total})}if(!["yo","cercano"].includes(nivel(id)))return w(null);
         return w({montos:(C[id]||[]).map(([s,p])=>({s,v:+(TOT[id]*p/100).toFixed(2)})),total:TOT[id]})},
       publish:async()=>w(),
-      posts:async ids=>w([...st.posts,...base].filter(p=>nivel(p.user_id)&&(!ids||ids.includes(p.user_id))).sort((a,b)=>b.creado.localeCompare(a.creado))),
-      likes:async pids=>w([...st.likes.map(([post_id,user_id])=>({post_id,user_id})),{post_id:"d0",user_id:"u2"},{post_id:"d0",user_id:"u3"},{post_id:"d1",user_id:"u1"}].filter(l=>pids.includes(l.post_id))),
-      like:async(pid,on)=>{st.likes=st.likes.filter(l=>!(l[0]===pid&&l[1]===uid));if(on)st.likes.push([pid,uid]);save();return w()},
-      post:async(texto,simbolo)=>{const p={id:"m"+Date.now(),user_id:uid,texto,simbolo:simbolo||null,creado:new Date().toISOString()};st.posts.unshift(p);save();return w(p)},
-      delPost:async id=>{st.posts=st.posts.filter(p=>p.id!==id);save();return w()},
+      posts:async ids=>w(allPosts().filter(p=>!ids||ids.includes(p.user_id)).sort((a,b)=>b.creado.localeCompare(a.creado))),
+      stories:async ids=>w(allSt().filter(p=>!ids||ids.includes(p.user_id)).sort((a,b)=>a.creado.localeCompare(b.creado))),
+      likes:async pids=>w([...st.likes,...baseL.filter(l=>!blocked(l[1]))].map(([post_id,user_id,emoji])=>({post_id,user_id,emoji})).filter(l=>pids.includes(l.post_id))),
+      like:async(pid,emoji)=>{st.likes=st.likes.filter(l=>!(l[0]===pid&&l[1]===uid));if(emoji)st.likes.push([pid,uid,emoji]);save();return w()},
+      post:async(texto,simbolo)=>{const p={id:"m"+Date.now(),user_id:uid,texto,simbolo:simbolo||null,mov:null,creado:new Date().toISOString()};st.posts.unshift(p);save();return w(p)},
+      story:async(texto,mov)=>{const p={id:"s"+Date.now(),user_id:uid,texto,simbolo:mov.s,mov,creado:new Date().toISOString()};st.stories.push(p);save();return w(p)},
+      delPost:async id=>{st.posts=st.posts.filter(p=>p.id!==id);st.stories=st.stories.filter(p=>p.id!==id);save();return w()},
+      cCounts:async pids=>{const o={};[...baseC,...st.comments].filter(c=>pids.includes(c.post_id)&&!blocked(c.user_id)).forEach(c=>o[c.post_id]=(o[c.post_id]||0)+1);return w(o)},
+      comments:async pid=>w([...baseC,...st.comments].filter(c=>c.post_id===pid&&!blocked(c.user_id)).sort((a,b)=>a.creado.localeCompare(b.creado))),
+      comment:async(pid,texto)=>{const c={id:"k"+Date.now(),post_id:pid,user_id:uid,texto,creado:new Date().toISOString()};st.comments.push(c);save();return w(c)},
+      delComment:async id=>{st.comments=st.comments.filter(c=>c.id!==id);save();return w()},
+      top:async()=>{const r=P.filter(p=>nivel(p.user_id)).map(p=>({user_id:p.user_id,pesos:(C[p.user_id]||[]).map(([s,p])=>({s,p})),ganancia:gainOf(p.user_id)}));
+        if(store.get("socMe",null)){const s=snapshot();if(s.ganancia!=null)r.push({user_id:uid,pesos:s.pesos,ganancia:s.ganancia})}return w(r.filter(x=>x.ganancia!=null).sort((a,b)=>b.ganancia-a.ganancia))},
       _nivel:nivel}}
 
   /* ---------- Arranque perezoso: solo cuando la persona entra a Comunidad ---------- */
@@ -103,160 +143,309 @@ const PySocial=(()=>{
     if(api?.demo&&!IS_SHOT&&!/[?&]social=demo/.test(location.search)&&window.PyCuenta?.cliente?.()?.user&&!start.tried){start.tried=true;api=null;starting=null}
     if(api)return api;if(starting)return starting;
     starting=(async()=>{const forceDemo=IS_SHOT||/[?&]social=demo/.test(location.search),c=window.PyCuenta?.cliente?.();
-      if(!forceDemo&&c?.sb&&c.user){const r=realApi(c.sb,c.user.id);try{me=await r.me();api=r}catch(e){console.warn("comunidad: base sin tablas, uso ejemplo",e?.message)}}
-      if(!api){api=demoApi();me=await api.me()}await loadRel();
+      if(!forceDemo&&c?.sb&&c.user){const r=realApi(c.sb,c.user.id);try{me=await r.me();await r.check();api=r}catch(e){console.warn("comunidad: base sin tablas, uso ejemplo",e?.message)}}
+      if(!api){api=demoApi();me=await api.me()}await loadRel();loadStories().catch(()=>{});
       if(!api.demo&&me&&Date.now()-store.get("socPubAt",0)>36e5){store.set("socPubAt",Date.now());api.publish(snapshot()).catch(()=>{})}return api})();
     return starting}
   async function loadRel(){const r=await api.rel(),uid=api.uid;rel={amigos:{},dan:{},entrantes:new Set(),salientes:new Set()};
     r.amigos.forEach(x=>{if(x.de===uid)rel.amigos[x.a]=x.nivel;else rel.dan[x.de]=x.nivel});r.sol.forEach(x=>{if(x.a===uid)rel.entrantes.add(x.de);else rel.salientes.add(x.a)});badge()}
   const friendIds=()=>Object.keys(rel.amigos);
-  function badge(){const n=rel.entrantes.size;document.querySelectorAll('a[data-v="friends"],a[data-v="x-comm"]').forEach(a=>{a.querySelector(".so-badge")?.remove();if(n)a.append(el("span",{class:"so-badge","aria-label":t("so.reqN",{n})},String(n)))})}
+  /* Historias de las últimas 24 h, agrupadas por persona (mías y de quienes puedo ver) */
+  async function loadStories(){const ss=await api.stories(null);storyBy={};ss.forEach(s=>(storyBy[s.user_id]??=[]).push(s));
+    for(const k in seen)if(Date.now()-seen[k]>2*DAY)delete seen[k];store.set("socSeen",seen);badge();return ss}
+  const unseenStories=()=>Object.entries(storyBy).some(([u,l])=>u!==api?.uid&&l.some(s=>!seen[s.id]));
+  function badge(){const n=rel.entrantes.size;
+    document.querySelectorAll('a[data-v="friends"],#modeBtn').forEach(a=>{a.querySelector(".so-badge")?.remove();if(n)a.append(el("span",{class:"so-badge","aria-label":t("so.reqN",{n})},String(n)))});
+    const mb=document.getElementById("modeBtn");if(mb)mb.classList.toggle("dot",!n&&!!api&&unseenStories())}
   /* Mi cartera compartida se actualiza sola (si tengo perfil), con calma para no escribir en cada clic */
   let pubT=null;function changed(){if(!api||api.demo||!me)return;clearTimeout(pubT);pubT=setTimeout(()=>api.publish(snapshot()).catch(()=>{}),4000)}
 
   /* ---------- Piezas ---------- */
   const shell=id=>{const v=$("v-"+id);v.innerHTML="";return v};
-  const loading=v=>v.append(el("div",{class:"so-load muted small"},t("so.loading")));
+  /* Esqueleto mientras carga (se ve más vivo que "Cargando…") */
+  const loading=v=>{const s=el("div",{class:"so-skel","aria-label":t("so.loading")});for(let i=0;i<3;i++)s.append(el("div",{class:"sk-post"},el("i",{class:"sk-a"}),el("i",{class:"sk-l"}),el("i",{class:"sk-l s"}),el("i",{class:"sk-b"})));v.append(s);return s};
   function demoNote(v){if(!api?.demo)return;v.append(el("p",{class:"so-demo small"},t("so.demo")))}
-  function errBox(v,e){console.warn(e);v.append(el("p",{class:"card pad small muted"},t("so.err")))}
+  function errBox(v,e){console.warn(e);v.append(el("p",{class:"so-empty muted"},t("so.err")))}
   const lvlTxt=n=>t({yo:"so.lv.yo",cercano:"so.lv.close",amigo:"so.lv.friend",publico:"so.lv.public"}[n]||"so.lv.none");
   function relBtn(p,after){const id=p.user_id,b=el("button",{class:"btn sm",type:"button"});
     const set=()=>{b.className="btn sm";b.disabled=false;
       if(rel.amigos[id]){b.textContent=t("so.friendsBtn")+" ▾";b.onclick=()=>friendMenu(p,after)}
-      else if(rel.entrantes.has(id)){b.classList.add("pri");b.textContent=t("so.accept");b.onclick=async()=>{b.disabled=true;await api.accept(id);await loadRel();toast(t("so.nowFriends",{n:p.nombre||p.usuario}));set();after?.()}}
-      else if(rel.salientes.has(id)){b.textContent=t("so.sent");b.onclick=async()=>{b.disabled=true;await api.dropReq(api.uid,id);rel.salientes.delete(id);toast(t("so.canceled"));set()}}
-      else{b.classList.add("pri");b.textContent=t("so.add");b.onclick=async()=>{if(!me){toast(t("so.needProfile"));location.hash="#me";return}b.disabled=true;
+      else if(rel.entrantes.has(id)){b.classList.add("pri");b.textContent=t("so.accept");b.onclick=async()=>{b.disabled=true;try{await api.accept(id);await loadRel();toast(t("so.nowFriends",{n:p.nombre||p.usuario}));pop(b)}catch(e){toast(t("so.err"))}set();after?.()}}
+      else if(rel.salientes.has(id)){b.textContent=t("so.sent");b.onclick=async()=>{b.disabled=true;try{await api.dropReq(api.uid,id);rel.salientes.delete(id);toast(t("so.canceled"))}catch(e){toast(t("so.err"))}set()}}
+      else{b.classList.add("pri");b.textContent=t("so.add");b.onclick=async()=>{if(needMe())return;b.disabled=true;
         try{await api.request(id);rel.salientes.add(id);toast(t("so.reqSent"))}catch(e){toast(t("so.err"))}set()}}};
     set();return b}
+  const pop=n=>{n.classList.remove("pop");void n.offsetWidth;n.classList.add("pop")};
   function friendMenu(p,after){const id=p.user_id;sheet((s,close)=>{s.append(el("h2",{},p.nombre||"@"+p.usuario),el("p",{class:"small muted"},t("so.lvAsk")));
     const seg=el("div",{class:"so-levels"});[["amigo","so.lv.friendS","so.lv.friendD"],["cercano","so.lv.closeS","so.lv.closeD"]].forEach(([k,l,d])=>{
       const o=el("button",{type:"button",class:"so-level","aria-pressed":String(rel.amigos[id]===k)});o.append(el("b",{},t(l)),el("span",{class:"note"},t(d)));
-      o.onclick=async()=>{await api.setLevel(id,k);rel.amigos[id]=k;toast(t("t.saved"));close();after?.()};seg.append(o)});
+      o.onclick=async()=>{try{await api.setLevel(id,k);rel.amigos[id]=k;toast(t("t.saved"))}catch(e){toast(t("so.err"))}close();after?.()};seg.append(o)});
     const rm=el("button",{class:"btn",type:"button"},t("so.unfriend"));rm.onclick=e=>confirmBtn(e.currentTarget,async()=>{await api.unfriend(id);await loadRel();close();toast(t("so.removed"));after?.()});
     const bl=el("button",{class:"btn ghost",type:"button"},t("so.block"));bl.onclick=e=>confirmBtn(e.currentTarget,async()=>{await doBlock(p);close()});
     s.append(seg,el("div",{class:"row wrap so-actions"},rm,bl))})}
-  async function doBlock(p){await api.block(p.user_id);const bl=store.get("socBlk",{});bl[p.user_id]=p.usuario;store.set("socBlk",bl);await loadRel();toast(t("so.blocked"));if(VIEW==="friends")rFriends();else location.hash="#friends"}
+  async function doBlock(p){await api.block(p.user_id);const bl=store.get("socBlk",{});bl[p.user_id]=p.usuario;store.set("socBlk",bl);delete storyBy[p.user_id];await loadRel();toast(t("so.blocked"));if(VIEW==="friends")rFriends();else location.hash="#friends"}
   function moreSheet(p){sheet((s,close)=>{s.append(el("h2",{},p.nombre||"@"+p.usuario));const box=el("div",{class:"stack"});
     const r=el("button",{class:"btn",type:"button"},t("so.report"));r.onclick=()=>{close();setTimeout(()=>reportSheet({usuario:p.user_id}),350)};
     const b=el("button",{class:"btn",type:"button"},t("so.block"));b.onclick=e=>confirmBtn(e.currentTarget,async()=>{close();await doBlock(p)});box.append(r,b);s.append(box)})}
   function reportSheet(o){sheet((s,close)=>{s.append(el("h2",{},t("so.report")),el("p",{class:"small muted"},t("so.reportS")));
     const box=el("div",{class:"stack"});["so.r.scam","so.r.spam","so.r.abuse","so.r.other"].forEach(k=>{const b=el("button",{class:"btn",type:"button"},t(k));
       b.onclick=async()=>{try{await api.report({...o,motivo:t(k)})}catch(e){}close();toast(t("so.reported"))};box.append(b)});s.append(box)})}
+  const realId=id=>/^\d+$/.test(String(id))?id:null;
 
-  /* Tarjeta de una publicación */
-  function postCard(p,prof,likes){const mine=p.user_id===api.uid,c=el("article",{class:"so-post card"}),hd=el("div",{class:"so-ph"});
-    const who=el("a",{class:"so-who",href:mine?"#me":"#u?"+encodeURIComponent(prof?.usuario||"")});who.append(ava(prof),el("span",{class:"stack0"},el("b",{},prof?.nombre||"@"+(prof?.usuario||"?")),el("span",{class:"so-meta note"},el("span",{class:"so-handle"},"@"+(prof?.usuario||"?")),el("span",{class:"so-time"}," · "+ago(p.creado)))));
+  /* ---------- Historias (movimientos de 24 h) ---------- */
+  function storyBar(profs){const bar=el("div",{class:"st-bar",role:"list","data-noswipe":""});
+    const mine=storyBy[api.uid]||[],meP=me||{usuario:"?",user_id:api.uid};
+    const add=el("button",{class:"st-item",type:"button",role:"listitem"});const a=ava(meP,"st");if(!mine.length)a.append(el("b",{class:"st-plus","aria-hidden":"true"},"+"));
+    add.append(a,el("span",{},t("s2.yourStory")));add.onclick=()=>{if(mine.length)openStories([api.uid],0);else storyComposer()};bar.append(add);
+    const ids=Object.keys(storyBy).filter(u=>u!==api.uid&&profs[u]).sort((x,y)=>{const ux=storyBy[x].some(s=>!seen[s.id]),uy=storyBy[y].some(s=>!seen[s.id]);return ux===uy?storyBy[y].at(-1).creado.localeCompare(storyBy[x].at(-1).creado):ux?-1:1});
+    ids.forEach((u,i)=>{const b=el("button",{class:"st-item",type:"button",role:"listitem"});b.append(ava(profs[u],"st"),el("span",{},profs[u].nombre?.split(" ")[0]||profs[u].usuario));
+      b.onclick=()=>openStories(ids,i);bar.append(b)});
+    bar._ids=ids;return bar}
+  let stProfs={};
+  /* Visor a pantalla completa: toca a la derecha/izquierda, mantén para pausar, desliza abajo para cerrar */
+  function openStories(order,gi){if(!order.length)return;const ov=el("div",{class:"st-ov",role:"dialog","aria-modal":"true"}),box=el("div",{class:"st-box"});ov.append(box);
+    document.body.append(ov);document.documentElement.classList.add("sheet-open");requestAnimationFrame(()=>ov.classList.add("open"));
+    let g=gi,i=0,raf=0,el0=0,last=0,paused=false,dead=false;const DUR=5500;
+    const firstUnseen=l=>{const k=l.findIndex(s=>!seen[s.id]);return k<0?0:k};i=firstUnseen(storyBy[order[g]]||[]);
+    const close=()=>{if(dead)return;dead=true;cancelAnimationFrame(raf);ov.classList.remove("open");removeEventListener("keydown",key);removeEventListener("hashchange",close);
+      setTimeout(()=>{ov.remove();if(!document.querySelector(".sheet-wrap,.st-ov"))document.documentElement.classList.remove("sheet-open")},250);
+      refreshRings()};
+    const key=e=>{if(e.key==="Escape")close();else if(e.key==="ArrowRight")next();else if(e.key==="ArrowLeft")prev()};addEventListener("keydown",key);setTimeout(()=>addEventListener("hashchange",close),0);
+    function next(){const l=storyBy[order[g]]||[];if(i<l.length-1){i++;show()}else if(g<order.length-1){g++;i=firstUnseen(storyBy[order[g]]||[]);show()}else close()}
+    function prev(){if(i>0){i--;show()}else if(g>0){g--;i=0;show()}else{el0=0}}
+    function tick(now){if(dead)return;if(!paused)el0+=now-last;last=now;const f=box.querySelector(".st-seg.cur i");if(f)f.style.width=Math.min(100,el0/DUR*100)+"%";if(el0>=DUR){next();return}raf=requestAnimationFrame(tick)}
+    function show(){cancelAnimationFrame(raf);const uid=order[g],l=storyBy[uid]||[],s=l[i];if(!s){close();return}seen[s.id]=Date.now();store.set("socSeen",seen);
+      const p=uid===api.uid?(me||{usuario:"?"}):stProfs[uid]||{usuario:"?"},mine=uid===api.uid,m=s.mov||{s:s.simbolo,k:"aguanto"};box.innerHTML="";box.className="st-box mood-"+(MOODS[m.k]?m.k:"aguanto");
+      const segs=el("div",{class:"st-segs"});l.forEach((x,k)=>{const sg=el("span",{class:"st-seg"+(k<i?" done":k===i?" cur":"")});sg.append(el("i"));segs.append(sg)});
+      const who=el("a",{class:"st-who",href:mine?"#me":"#u?"+encodeURIComponent(p.usuario)});who.append(ava({...p,user_id:null},"sm"),el("b",{},p.nombre||"@"+p.usuario),el("span",{},ago(s.creado)));
+      const x=el("button",{class:"st-x",type:"button","aria-label":t("s2.close")},"✕");x.onclick=e=>{e.stopPropagation();close()};
+      const body=el("div",{class:"st-body"});body.append(el("div",{class:"st-mood","aria-hidden":"true"},MOODS[m.k]||"🧘"),el("div",{class:"st-kind"},t("s2.m."+(MOODS[m.k]?m.k:"aguanto"))));
+      if(m.s){const tk=el("div",{class:"st-tk"},el("b",{},lab(m.s)),el("span",{},nm(m.s)));body.append(tk)}
+      if(m.g!=null)body.append(el("div",{class:"st-g num"},pctf(m.g),el("small",{}," "+t("s2.gain"))));
+      if(s.texto&&s.texto!==t("s2.m."+m.k))body.append(el("p",{class:"st-tx"},s.texto));
+      const foot=el("div",{class:"st-foot"});
+      if(mine){const info=el("div",{class:"st-mine"},el("span",{},t("s2.yourReacts")+" …"));foot.append(info);
+        api.likes([s.id]).then(L=>{info.innerHTML="";info.append(el("span",{},L.length?L.map(r=>REACT[r.emoji]||"💡").join(" "):t("s2.noReacts")))}).catch(()=>{});
+        const del=el("button",{class:"st-del",type:"button"},t("s2.delStory"));del.onclick=e=>{e.stopPropagation();confirmBtn(del,async()=>{await api.delPost(s.id);storyBy[uid]=l.filter(z=>z.id!==s.id);if(!storyBy[uid].length)delete storyBy[uid];
+          toast(t("t.deleted"));if(storyBy[uid]){i=Math.min(i,storyBy[uid].length-1);show()}else close()})};foot.append(del)}
+      else{const rx=el("div",{class:"st-react"});Object.entries(REACT).forEach(([k,e])=>{const b=el("button",{type:"button","aria-label":t("s2.r."+k)},e);
+          b.onclick=async ev=>{ev.stopPropagation();if(needMe()){close();return}fly(e,b);try{await api.like(s.id,k);toast(t("s2.reacted"))}catch(er){toast(t("so.err"))}};rx.append(b)});foot.append(rx)}
+      box.append(segs,el("div",{class:"st-hd"},who,x),body,foot);el0=0;last=performance.now();raf=requestAnimationFrame(tick)}
+    /* gestos */
+    let sx=0,sy=0,st0=0;
+    box.addEventListener("pointerdown",e=>{if(e.target.closest("button,a"))return;sx=e.clientX;sy=e.clientY;st0=Date.now();paused=true});
+    box.addEventListener("pointerup",e=>{if(e.target.closest("button,a")){paused=false;return}paused=false;const dy=e.clientY-sy,dx=e.clientX-sx;
+      if(dy>90&&Math.abs(dx)<80){close();return}if(Math.abs(dx)>70){dx<0?(g<order.length-1?(g++,i=0,show()):close()):(g>0?(g--,i=0,show()):0);return}
+      if(Date.now()-st0<300){const r=box.getBoundingClientRect();if(e.clientX-r.left<r.width/3)prev();else next()}});
+    box.addEventListener("pointercancel",()=>{paused=false});box.addEventListener("contextmenu",e=>e.preventDefault());
+    show()}
+  /* El emoji sube flotando (como en las redes) */
+  function fly(e,from){const r=from.getBoundingClientRect(),f=el("span",{class:"fly","aria-hidden":"true"},e);f.style.left=r.left+r.width/2+"px";f.style.top=r.top+"px";document.body.append(f);setTimeout(()=>f.remove(),1100)}
+  function refreshRings(){document.querySelectorAll(".so-ava[data-u]").forEach(a=>{const l=storyBy[a.dataset.u];if(!l){a.classList.remove("ring","seen");return}a.classList.toggle("seen",l.every(x=>seen[x.id]))});
+    const bar=document.querySelector("#v-social .st-bar");if(bar&&!storyBy[api.uid]){const a=bar.querySelector(".st-item .so-ava");if(a&&!a.querySelector(".st-plus"))a.append(el("b",{class:"st-plus","aria-hidden":"true"},"+"))}badge()}
+
+  /* Crear: historia de un movimiento o publicación */
+  function create(after){if(needMe())return;sheet((s,close)=>{s.append(el("h2",{},t("s2.create")));const box=el("div",{class:"cr-opts"});
+    const o=(ic,k,d,fn)=>{const b=el("button",{class:"cr-opt",type:"button"},el("span",{class:"cr-ic","aria-hidden":"true"},ic),el("span",{class:"stack0"},el("b",{},t(k)),el("span",{class:"note"},t(d))));b.onclick=()=>{close();setTimeout(fn,300)};box.append(b)};
+    o("⚡","s2.cStory","s2.cStoryD",()=>storyComposer(after));o("✍️","s2.cPost","s2.cPostD",()=>compose(after));s.append(box)})}
+  function storyComposer(after){if(needMe())return;start().then(()=>{const syms=[...new Set(holdings.map(h=>h.s))].filter(x=>D.precios[x]);
+    sheet((s,close)=>{s.append(el("h2",{},t("s2.cStory")));if(!syms.length){s.append(el("p",{class:"muted"},t("s2.noHold")),el("a",{class:"btn pri",href:"#portfolio"},t("so.nav.money")));return}
+      let sym=syms[0],k="bien";const pv=el("div",{class:"st-prev"});
+      const symBox=el("div",{class:"cr-chips","data-noswipe":""});syms.forEach(x=>{const b=el("button",{type:"button",class:"chip","aria-pressed":String(x===sym)},lab(x));b.onclick=()=>{sym=x;symBox.querySelectorAll("button").forEach(z=>z.setAttribute("aria-pressed",String(z===b)));draw()};symBox.append(b)});
+      const mBox=el("div",{class:"cr-chips"});Object.entries(MOODS).forEach(([m,e])=>{const b=el("button",{type:"button",class:"chip","aria-pressed":String(m===k)},e+" "+t("s2.m."+m));b.onclick=()=>{k=m;mBox.querySelectorAll("button").forEach(z=>z.setAttribute("aria-pressed",String(z===b)));draw()};mBox.append(b)});
+      const ta=el("input",{class:"so-in",maxlength:String(SLIM),placeholder:t("s2.storyPh")}),pc=el("label",{class:"so-switch"}),ck=el("input",{type:"checkbox"});ck.checked=true;
+      pc.append(ck,el("span",{},el("b",{},t("s2.showPct"))));ta.oninput=draw;ck.onchange=draw;
+      function draw(){const g=ck.checked?myGain(sym):null;pv.className="st-prev mood-"+k;pv.innerHTML="";pv.append(el("div",{class:"st-mood"},MOODS[k]),el("div",{class:"st-kind"},t("s2.m."+k)),el("div",{class:"st-tk"},el("b",{},lab(sym)),el("span",{},nm(sym))));
+        if(g!=null)pv.append(el("div",{class:"st-g num"},pctf(g),el("small",{}," "+t("s2.gain"))));if(ta.value.trim())pv.append(el("p",{class:"st-tx"},ta.value.trim()))}
+      const go=el("button",{class:"btn pri big",type:"button"},t("s2.upload"));
+      go.onclick=async()=>{const tx=ta.value.trim();if(tx&&badText(tx)){toast(t("so.noPromise"));return}go.disabled=true;
+        const g=ck.checked?myGain(sym):null,mov={s:sym,k,...(g!=null?{g}:{})};
+        try{const st=await api.story(tx||t("s2.m."+k),mov);(storyBy[api.uid]??=[]).push(st);close();toast(t("s2.uploaded"));after?.();if(VIEW==="social")rFeed(true)}catch(e){go.disabled=false;toast(t("so.err"))}};
+      s.append(pv,el("label",{class:"lbl"},t("s2.pickSym")),symBox,el("label",{class:"lbl"},t("s2.pickMood")),mBox,ta,pc,el("p",{class:"note"},t("so.rules")),go);draw()})}).catch(()=>toast(t("so.err")))}
+
+  /* ---------- Publicaciones ---------- */
+  function postCard(p,prof,likes,cc){const mine=p.user_id===api.uid,c=el("article",{class:"so-post"}),hd=el("div",{class:"so-ph"});
+    const who=el("a",{class:"so-who",href:mine?"#me":"#u?"+encodeURIComponent(prof?.usuario||"")}),av=ava(prof?{...prof,user_id:p.user_id}:null);
+    if(storyBy[p.user_id])av.onclick=e=>{e.preventDefault();e.stopPropagation();stProfs[p.user_id]=prof;openStories([p.user_id],0)};
+    who.append(av,el("span",{class:"stack0"},el("b",{},prof?.nombre||"@"+(prof?.usuario||"?")),el("span",{class:"so-meta note"},el("span",{class:"so-handle"},"@"+(prof?.usuario||"?")),el("span",{class:"so-time"}," · "+ago(p.creado)))));
     const more=el("button",{class:"ob so-more",type:"button","aria-label":t("so.opts")},"···");
-    more.onclick=()=>{if(mine)confirmBtn(more,async()=>{await api.delPost(p.id);c.remove();toast(t("t.deleted"))});else reportSheet({usuario:p.user_id,post_id:/^\d+$/.test(String(p.id))?p.id:null})};
-    hd.append(who,more);const tx=el("p",{class:"so-text"});tx.textContent=p.texto;c.append(hd,tx);
-    const ft=el("div",{class:"so-pf"});if(p.simbolo&&D.precios[p.simbolo]){const pc=D.precios[p.simbolo];
-      const a=el("a",{class:"so-sym",href:"#market?"+encodeURIComponent(p.simbolo)});a.append(el("b",{},lab(p.simbolo)),el("span",{class:"num "+(pc.cambio>=0?"up":"dn")},t("so.today")+" "+pctf(pc.cambio)));ft.append(a)}
-    const L=likes.filter(l=>l.post_id===p.id),on=L.some(l=>l.user_id===api.uid),lk=el("button",{class:"so-like",type:"button","aria-pressed":String(on)});
-    const draw=(n,o)=>{lk.textContent=t("so.useful")+(n?" · "+n:"");lk.setAttribute("aria-pressed",String(o))};let n=L.length,o=on;draw(n,o);
-    let busy=false;lk.onclick=async()=>{if(!me){toast(t("so.needProfile"));location.hash="#me";return}if(busy)return;busy=true;o=!o;n+=o?1:-1;draw(n,o);try{await api.like(p.id,o)}catch(e){o=!o;n+=o?1:-1;draw(n,o)}busy=false};ft.append(lk);c.append(ft);return c}
-  async function postList(box,ids,emptyKey,ads){box.innerHTML="";loading(box);
-    try{const ps=await api.posts(ids),uids=[...new Set(ps.map(p=>p.user_id))],[profs,likes]=await Promise.all([api.profiles(uids.filter(u=>u!==api.uid)),api.likes(ps.map(p=>p.id))]);
-      const by=Object.fromEntries(profs.map(p=>[p.user_id,p]));if(me)by[api.uid]=me;box.innerHTML="";
-      if(!ps.length){box.append(el("p",{class:"so-empty muted"},t(emptyKey)));return}ps.forEach((p,i)=>{box.append(postCard(p,by[p.user_id],likes));if(ads&&i===2&&window.PyAnuncios)box.append(PyAnuncios.espacio("normal"))})}
+    more.onclick=()=>{if(mine)confirmBtn(more,async()=>{await api.delPost(p.id);c.remove();toast(t("t.deleted"))});else reportSheet({usuario:p.user_id,post_id:realId(p.id)})};
+    hd.append(who,more);c.append(hd);
+    /* "Foto" de la publicación: el movimiento o la acción mencionada, grande y con color */
+    const sym=p.mov?.s||p.simbolo;if(sym&&D.precios[sym]){const m=p.mov,pc=D.precios[sym],mt=el("a",{class:"so-media mood-"+(m&&MOODS[m.k]?m.k:pc.cambio>=0?"up":"down"),href:"#market?"+encodeURIComponent(sym)});
+      mt.append(el("span",{class:"md-tk"},el("b",{},lab(sym)),el("span",{},nm(sym))));
+      if(m&&MOODS[m.k])mt.append(el("span",{class:"md-mood"},MOODS[m.k]+" "+t("s2.m."+m.k)));
+      mt.append(m?.g!=null?el("span",{class:"md-big num"},pctf(m.g),el("small",{}," "+t("s2.gain"))):el("span",{class:"md-big num"},pctf(pc.cambio),el("small",{}," "+t("so.today"))));c.append(mt)}
+    const tx=el("p",{class:"so-text"+(p.texto.length<90&&!sym?" big":"")});tx.textContent=p.texto;c.append(tx);
+    /* reacciones: 💡 me sirvió (también con doble toque) + otras */
+    const L=likes.filter(l=>l.post_id===p.id);let my=L.find(l=>l.user_id===api.uid)?.emoji||null;const others=L.filter(l=>l.user_id!==api.uid);
+    const acts=el("div",{class:"so-acts"}),lk=el("button",{class:"so-act",type:"button"}),rx=el("button",{class:"so-act",type:"button","aria-label":t("s2.react")}),cm=el("button",{class:"so-act",type:"button","aria-label":t("s2.comments")}),sum=el("span",{class:"so-sum note"});
+    const draw=()=>{const all=[...others.map(l=>l.emoji),...(my?[my]:[])],nU=all.filter(e=>e==="util").length;lk.innerHTML="";lk.append(el("span",{class:"e"},"💡"),el("span",{},t("s2.r.util")+(nU?" · "+nU:"")));lk.setAttribute("aria-pressed",String(my==="util"));
+      rx.innerHTML="";rx.append(el("span",{class:"e"},my&&my!=="util"?REACT[my]:"☺"),el("span",{},my&&my!=="util"?t("s2.r."+my):"+"));rx.setAttribute("aria-pressed",String(!!my&&my!=="util"));
+      const cnt={};all.filter(e=>e!=="util").forEach(e=>cnt[e]=(cnt[e]||0)+1);const ks=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]);sum.textContent=ks.length?ks.slice(0,3).map(k=>REACT[k]).join("")+" "+Object.values(cnt).reduce((a,b)=>a+b,0):""};
+    let busy=false;const setR=async e=>{if(needMe()||busy)return;busy=true;const old=my;my=my===e?null:e;draw();try{await api.like(p.id,my)}catch(er){my=old;draw();toast(t("so.err"))}busy=false};
+    lk.onclick=()=>{setR("util");if(my==="util")pop(lk)};
+    rx.onclick=()=>picker(rx,e=>{setR(e);fly(REACT[e],rx)});
+    let n=cc||0;const drawC=()=>{cm.innerHTML="";cm.append(el("span",{class:"e"},"💬"),el("span",{},n?String(n):t("s2.comments")))};drawC();
+    cm.onclick=()=>commentsSheet(p,prof,k=>{n=k;drawC();drawV()});
+    const vc=el("button",{class:"so-vc",type:"button"});const drawV=()=>{vc.hidden=!n;vc.textContent=n===1?t("s2.viewC1"):t("s2.viewCN",{n})};drawV();vc.onclick=cm.onclick;
+    draw();if(api.v2)acts.append(lk,rx,cm,sum);else acts.append(lk,sum);c.append(acts);if(api.v2)c.append(vc);
+    /* doble toque = me sirvió, con corazón… bueno, bombillo grande */
+    let lastTap=0;c.addEventListener("click",e=>{if(e.target.closest("a,button"))return;const now=Date.now();if(now-lastTap<320){lastTap=0;if(my!=="util")setR("util");const b=el("span",{class:"so-burst","aria-hidden":"true"},"💡");c.append(b);setTimeout(()=>b.remove(),900)}else lastTap=now});
+    return c}
+  function picker(anchor,cb){document.querySelector(".so-pick")?.remove();const pk=el("div",{class:"so-pick",role:"menu"});
+    Object.entries(REACT).filter(([k])=>k!=="util").forEach(([k,e])=>{const b=el("button",{type:"button",role:"menuitem","aria-label":t("s2.r."+k),title:t("s2.r."+k)},e);b.onclick=ev=>{ev.stopPropagation();pk.remove();cb(k)};pk.append(b)});
+    anchor.closest(".so-acts").append(pk);const off=e=>{if(!pk.contains(e.target)){pk.remove();removeEventListener("pointerdown",off,true)}};setTimeout(()=>addEventListener("pointerdown",off,true),0)}
+  function commentsSheet(p,prof,onCount){sheet((s,close)=>{s.classList.add("so-csheet");s.append(el("h2",{},t("s2.comments")));const list=el("div",{class:"so-clist"});s.append(list);
+    const by={};if(me)by[api.uid]=me;if(prof)by[p.user_id]=prof;
+    const draw=async()=>{list.innerHTML="";loading(list);let cs=[];try{cs=await api.comments(p.id);const need=[...new Set(cs.map(c=>c.user_id))].filter(u=>!by[u]);if(need.length)(await api.profiles(need)).forEach(x=>by[x.user_id]=x)}catch(e){list.innerHTML="";errBox(list,e);return}
+      list.innerHTML="";onCount(cs.length);if(!cs.length){list.append(el("p",{class:"so-empty muted"},t("s2.noComments")));return}
+      cs.forEach(c=>{const u=by[c.user_id]||{usuario:"…"},r=el("div",{class:"so-cm"}),tx=el("p",{});tx.append(el("b",{},u.nombre||"@"+u.usuario)," ");tx.append(document.createTextNode(c.texto));
+        const meta=el("span",{class:"note"},ago(c.creado));r.append(ava({...u,user_id:null},"sm"),el("div",{class:"stack0"},tx,meta));
+        if(c.user_id===api.uid||p.user_id===api.uid){const d=el("button",{class:"ob so-more",type:"button","aria-label":t("t.deleted")},"✕");d.onclick=()=>confirmBtn(d,async()=>{await api.delComment(c.id);toast(t("t.deleted"));draw()});r.append(d)}
+        else{const rp=el("button",{class:"ob so-more",type:"button","aria-label":t("so.report")},"···");rp.onclick=()=>reportSheet({usuario:c.user_id,post_id:realId(p.id)});r.append(rp)}list.append(r)})};
+    const form=el("form",{class:"so-cform"}),inp=el("input",{class:"so-in",maxlength:String(CLIM),placeholder:t("s2.commentPh"),"aria-label":t("s2.commentPh")}),go=el("button",{class:"btn pri",type:"submit"},t("s2.send"));
+    form.append(ava(me?{...me,user_id:null}:null,"sm"),inp,go);s.append(form);
+    form.onsubmit=async e=>{e.preventDefault();if(needMe()){close();return}const tx=inp.value.trim();if(!tx)return;if(badText(tx)){toast(t("so.noPromise"));return}go.disabled=true;
+      try{await api.comment(p.id,tx.slice(0,CLIM));inp.value="";toast(t("s2.commented"));await draw()}catch(er){toast(t("so.err"))}go.disabled=false};
+    draw()})}
+  async function postList(box,ids,emptyKey,ads,end){box.innerHTML="";loading(box);
+    try{const ps=await api.posts(ids),uids=[...new Set(ps.map(p=>p.user_id))],pids=ps.map(p=>p.id),[profs,likes,cc]=await Promise.all([api.profiles(uids.filter(u=>u!==api.uid)),api.likes(pids),api.cCounts(pids).catch(()=>({}))]);
+      const by=Object.fromEntries(profs.map(p=>[p.user_id,p]));if(me)by[api.uid]=me;box.innerHTML="";Object.assign(stProfs,by);
+      if(!ps.length){box.append(el("p",{class:"so-empty muted"},t(emptyKey)));return}ps.forEach((p,i)=>{box.append(postCard(p,by[p.user_id],likes,cc[p.id]));if(ads&&i===2&&window.PyAnuncios)box.append(PyAnuncios.espacio("normal"))});
+      if(end)box.append(el("div",{class:"so-end"},el("span",{class:"so-endic","aria-hidden":"true"},"✓"),el("b",{},t("s2.caught")),el("span",{class:"note"},t("s2.caughtS")),el("a",{class:"btn sm",href:"#top"},t("s2.topT"))))}
     catch(e){box.innerHTML="";errBox(box,e)}}
 
   /* Escribir una publicación */
-  function compose(after){if(!me){toast(t("so.needProfile"));location.hash="#me";return}
+  function compose(after){if(needMe())return;
     sheet((s,close)=>{s.append(el("h2",{},t("so.newPost")));const ta=el("textarea",{class:"so-ta",maxlength:String(LIM),rows:"5",placeholder:t("so.postPh")}),cnt=el("span",{class:"note num"},"0 / "+LIM);
       const sel=el("select",{class:"so-symsel"});sel.append(el("option",{value:""},t("so.noSym")));mySyms().forEach(x=>sel.append(el("option",{value:x},lab(x)+" · "+nm(x))));
-      const go=el("button",{class:"btn pri",type:"button",disabled:""},t("so.publish"));
+      const go=el("button",{class:"btn pri big",type:"button",disabled:""},t("so.publish"));
       ta.oninput=()=>{const n=ta.value.trim().length;cnt.textContent=ta.value.length+" / "+LIM;go.disabled=!n};
-      go.onclick=async()=>{const tx=ta.value.trim();if(!tx||go.disabled)return;if(/(garant|asegurad|seguro que (sube|gan)|sin (riesgo|p[ée]rdida)|no risk|risk[- ]free|sem (risco|perda)|sans risque|ohne risiko|risikofrei|x10|gana(r|s)? seguro|duplica(r|mos)? tu|whats ?app|telegram|wa\.me|t\.me\/|\+?\d[\d .-]{8,}\d)/i.test(plain(tx))){toast(t("so.noPromise"));return}
+      go.onclick=async()=>{const tx=ta.value.trim();if(!tx||go.disabled)return;if(badText(tx)){toast(t("so.noPromise"));return}
         go.disabled=true;try{await api.post(tx.slice(0,LIM),sel.value);close();toast(t("so.posted"));after?.()}catch(e){go.disabled=false;toast(t("so.err"))}};
       const lb=el("label",{class:"lbl"},t("so.symQ"));s.append(ta,el("div",{class:"row between"},el("span",{class:"note"},t("so.rules")),cnt),lb,sel,go);setTimeout(()=>ta.focus(),300)})}
 
   /* Reparto de una persona (lo que yo puedo ver) */
-  function holdingsBox(c,m,nivel){const box=el("div",{class:"card pad so-hold"});
-    box.append(el("div",{class:"row between"},el("h3",{},t("so.portfolio")),el("span",{class:"note"},lvlTxt(nivel))));
+  function holdingsBox(c,m,nivel){const box=el("div",{class:"so-hold"});
+    box.append(el("div",{class:"row between"},el("h3",{},t("so.portfolio")),el("span",{class:"so-lvpill note"},lvlTxt(nivel))));
     if(!c||!c.pesos?.length){box.append(el("p",{class:"muted small"},t(c?"so.noHold":"so.private")));return box}
     const mv=Object.fromEntries((m?.montos||[]).map(x=>[x.s,x.v])),best=c.pesos.filter(x=>x.g!=null).sort((a,b)=>b.g-a.g)[0];
     const yo=nivel==="yo",K=k=>t(yo&&TXT[k+"Me"]?k+"Me":k);
-    if(m?.total!=null)box.append(el("div",{class:"so-total num"},money(m.total*fxNow())));
-    if(c.ganancia!=null)box.append(el("div",{class:"note"},K("so.gainAll")+" ",el("b",{class:"num "+(c.ganancia>=0?"up":"dn")},pctf(c.ganancia))));
-    const list=el("div",{class:"so-rows"});c.pesos.forEach(x=>{const cash=x.s==="CASH",r=el(cash?"div":"a",{class:"so-row",...(cash?{}:{href:"#market?"+encodeURIComponent(x.s)})});
-      const bar=el("span",{class:"so-bar"});bar.style.setProperty("--w",Math.max(2,Math.min(100,x.p))+"%");
+    /* dona con el reparto: se entiende de un vistazo */
+    const don=el("div",{class:"so-donut"});let acc=0;const stops=c.pesos.map((x,k)=>{const a=acc;acc+=x.p;return`${col(k)} ${a}% ${acc}%`});don.style.background=`conic-gradient(${stops.join(",")}${acc<100?`,var(--sunk) ${acc}% 100%`:""})`;
+    const mid=el("div",{class:"so-dmid"});if(m?.total!=null)mid.append(el("b",{class:"so-total num"},money(m.total*fxNow())));if(c.ganancia!=null)mid.append(el("span",{class:"num "+(c.ganancia>=0?"up":"dn")},pctf(c.ganancia)));
+    don.append(mid);box.append(don);
+    if(c.ganancia!=null)box.append(el("div",{class:"note so-gl"},K("so.gainAll")+" ",el("b",{class:"num "+(c.ganancia>=0?"up":"dn")},pctf(c.ganancia))));
+    const list=el("div",{class:"so-rows"});c.pesos.forEach((x,k)=>{const cash=x.s==="CASH",r=el(cash?"div":"a",{class:"so-row",...(cash?{}:{href:"#market?"+encodeURIComponent(x.s)})});
+      const bar=el("span",{class:"so-bar"});bar.style.setProperty("--w",Math.max(2,Math.min(100,x.p))+"%");bar.style.setProperty("--c",col(k));
       const nmEl=el("span",{class:"stack0"},el("b",{},cash?t("so.cash"):lab(x.s)),el("span",{class:"note"},cash?"":nm(x.s)));
       const right=el("span",{class:"r stack0"},el("b",{class:"num"},fix(x.p,1)+" %"));if(mv[x.s]!=null)right.append(el("span",{class:"note num"},money(mv[x.s]*fxNow())));
       const g=x.g!=null?el("span",{class:"num so-g "+(x.g>=0?"up":"dn")},pctf(x.g)):el("span",{class:"so-g"});r.append(nmEl,bar,g,right);list.append(r)});box.append(list);
     if(best&&best.g>=20)box.append(el("a",{class:"so-best",href:"#market?"+encodeURIComponent(best.s)},t(yo?"so.bestMe":"so.best",{s:lab(best.s),g:pctf(best.g)})));
     if(c.actualizado&&!yo)box.append(el("p",{class:"note"},t("so.updated",{x:ago(c.actualizado)})));box.append(el("p",{class:"note so-disc"},K("so.disc")));return box}
 
-  /* Cabecera de perfil */
-  function profHead(p,isMe,after){const h=el("div",{class:"so-head"}),tx=el("div",{class:"stack0"});
-    tx.append(el("h1",{},p.nombre||"@"+p.usuario),el("span",{class:"note"},"@"+p.usuario+" · "+t(p.publico?"so.public":"so.privateP")));if(p.bio)tx.append(el("p",{class:"so-bio"},p.bio));
-    h.append(ava(p,"big"),tx);const act=el("div",{class:"row so-hact"});
-    if(isMe){const ed=el("button",{class:"btn sm",type:"button"},t("so.edit"));ed.onclick=()=>editMe(after);act.append(ed)}
+  /* Cabecera de perfil, estilo red social: foto, números, nombre, bio y botones */
+  function profHead(p,isMe,after,stats){const h=el("div",{class:"so-head"}),av=ava({...p,user_id:isMe?api.uid:p.user_id},"big");
+    const sid=isMe?api.uid:p.user_id;if(storyBy[sid]){av.classList.add("tap");av.onclick=()=>{stProfs[sid]=p;openStories([sid],0)}}
+    const nums=el("div",{class:"so-stats"});stats.forEach(([v,k,cls])=>nums.append(el("div",{},el("b",{class:"num "+(cls||"")},v),el("span",{},t(k)))));
+    h.append(av,nums);const tx=el("div",{class:"so-hname"});tx.append(el("h1",{},p.nombre||"@"+p.usuario),el("span",{class:"note"},"@"+p.usuario+" · "+t(p.publico?"so.public":"so.privateP")));if(p.bio)tx.append(el("p",{class:"so-bio"},p.bio));h.append(tx);
+    const act=el("div",{class:"so-hact"});
+    if(isMe){const ed=el("button",{class:"btn sm",type:"button"},t("so.edit"));ed.onclick=()=>editMe(after);const cr=el("button",{class:"btn sm pri",type:"button"},"+ "+t("s2.nav.create"));cr.onclick=()=>create(after);act.append(ed,cr)}
     else{act.append(relBtn(p,after));const mo=el("button",{class:"btn sm ghost",type:"button","aria-label":t("so.opts")},"···");mo.onclick=()=>moreSheet(p);act.append(mo)}
-    if(!isMe&&rel.amigos[p.user_id])h.append(el("p",{class:"note so-rel"},t("so.youShowL",{l:t(rel.amigos[p.user_id]==="cercano"?"so.lvShowClose":"so.lvShowFriend")})));
-    h.append(act);return h}
+    h.append(act);if(!isMe&&rel.amigos[p.user_id])h.append(el("p",{class:"note so-rel"},t("so.youShowL",{l:t(rel.amigos[p.user_id]==="cercano"?"so.lvShowClose":"so.lvShowFriend")})));
+    return h}
 
   /* ---------- Vistas ---------- */
-  async function rFeed(){const v=shell("social");v.append(el("div",{class:"sh"},el("h1",{},t("so.title")),el("p",{class:"muted small"},t("so.sub"))));loading(v);
-    try{await start()}catch(e){v.lastChild.remove();errBox(v,e);return}v.lastChild.remove();demoNote(v);
+  function tabsUnder(items,cur,on){const tb=el("div",{class:"so-tabs",role:"tablist"});items.forEach(([k,l])=>{const b=el("button",{type:"button",role:"tab","aria-selected":String(cur===k)},t(l));b.onclick=()=>on(k);tb.append(b)});return tb}
+  async function rFeed(quiet){const v=shell("social");
+    const top=el("div",{class:"so-feedtop"});top.append(el("h1",{class:"so-logo"},t("so.nav.comm")),tabsUnder([["friends","so.tabFriends"],["discover","so.tabDiscover"]],feedTab,k=>{feedTab=k;store.set("socTab",k);rFeed(true)}));v.append(top);
+    const sk=quiet?null:loading(v);
+    try{await start();await loadStories()}catch(e){sk?.remove();errBox(v,e);return}sk?.remove();demoNote(v);
+    const sids=Object.keys(storyBy).filter(u=>u!==api.uid),profs=Object.fromEntries((await api.profiles(sids).catch(()=>[])).map(p=>[p.user_id,p]));Object.assign(stProfs,profs);
+    v.append(storyBar(profs));
     if(!me)v.append(onbCard());
-    else{const cp=el("button",{class:"so-compose",type:"button"});cp.append(ava(me),el("span",{class:"muted"},t("so.postPh")));cp.onclick=()=>compose(rFeed);v.append(cp)}
-    const seg=el("div",{class:"seg so-seg",role:"tablist"});[["friends","so.tabFriends"],["discover","so.tabDiscover"]].forEach(([k,l])=>{const b=el("button",{type:"button","aria-pressed":String(feedTab===k)},t(l));
-      b.onclick=()=>{feedTab=k;store.set("socTab",k);rFeed()};seg.append(b)});v.append(seg);
-    if(feedTab==="discover"){const ppl=el("div",{class:"so-people"});v.append(el("h3",{class:"so-h"},t("so.people")),ppl);
-      api.discover().then(ps=>{ps.filter(p=>!rel.amigos[p.user_id]).slice(0,8).forEach(p=>ppl.append(personChip(p)));if(!ppl.children.length)ppl.previousSibling.remove()}).catch(()=>{})}
+    else{const cp=el("button",{class:"so-compose",type:"button"});cp.append(ava(me),el("span",{class:"muted"},t("so.postPh")),el("span",{class:"so-cpic","aria-hidden":"true"},"⚡"));cp.onclick=()=>create(()=>rFeed(true));v.append(cp)}
+    if(feedTab==="discover"){const ppl=el("div",{class:"so-people","data-noswipe":""});const hh=el("h3",{class:"so-h"},t("so.people"));v.append(hh,ppl);
+      api.discover().then(ps=>{ps.filter(p=>!rel.amigos[p.user_id]).slice(0,10).forEach(p=>ppl.append(personCard(p)));if(!ppl.children.length){hh.remove();ppl.remove()}}).catch(()=>{})}
     const box=el("div",{class:"so-feed"});v.append(box);
-    await postList(box,feedTab==="friends"?[api.uid,...friendIds()]:null,feedTab==="friends"?"so.emptyFriends":"so.emptyAll",true)}
-  function personChip(p){const a=el("a",{class:"so-chip card",href:"#u?"+encodeURIComponent(p.usuario)});a.append(ava(p),el("b",{},p.nombre||p.usuario),el("span",{class:"note"},"@"+p.usuario));return a}
+    await postList(box,feedTab==="friends"?[api.uid,...friendIds()]:null,feedTab==="friends"?"so.emptyFriends":"so.emptyAll",true,true);
+    if(!store.get("socDblTip",false)&&box.querySelector(".so-post")){store.set("socDblTip",true);setTimeout(()=>toast(t("s2.dbl")),1500)}}
+  /* Tarjeta de "personas para seguir" (como las sugerencias de Instagram) */
+  function personCard(p){const c=el("div",{class:"so-pcard"}),a=el("a",{class:"so-pc-who",href:"#u?"+encodeURIComponent(p.usuario)});a.append(ava(p,"mid"),el("b",{},p.nombre||p.usuario),el("span",{class:"note"},"@"+p.usuario));
+    c.append(a,relBtn(p,()=>{}));return c}
   function personRow(p,extra){const r=el("div",{class:"so-prow"}),a=el("a",{class:"so-who",href:"#u?"+encodeURIComponent(p.usuario)});
     a.append(ava(p),el("span",{class:"stack0"},el("b",{},p.nombre||"@"+p.usuario),el("span",{class:"note"},"@"+p.usuario)));r.append(a);extra.forEach(x=>r.append(x));return r}
 
-  async function rFriends(){const v=shell("friends");v.append(el("div",{class:"sh"},el("h1",{},t("so.friends"))));loading(v);
-    try{await start();await loadRel()}catch(e){v.lastChild.remove();errBox(v,e);return}v.lastChild.remove();demoNote(v);
+  async function rFriends(){const v=shell("friends");v.append(el("h1",{class:"so-logo"},t("s2.nav.search")));const sk=loading(v);
+    try{await start();await loadRel()}catch(e){sk.remove();errBox(v,e);return}sk.remove();demoNote(v);
     const q=el("input",{type:"search",class:"so-search",placeholder:t("so.searchPh"),"aria-label":t("so.searchPh"),autocomplete:"off"}),res=el("div",{class:"so-list"});let qt=null;
     q.oninput=()=>{clearTimeout(qt);qt=setTimeout(async()=>{res.innerHTML="";if(cleanQ(q.value).length<2)return;const ps=await api.search(q.value).catch(()=>[]);
       if(!ps.length){res.append(el("p",{class:"muted small"},t("so.noFound")));return}ps.forEach(p=>res.append(personRow(p,[relBtn(p,rFriends)])))},300)};
     v.append(q,res);
     const ids=[...rel.entrantes,...rel.salientes,...friendIds()],profs=await api.profiles(ids).catch(()=>[]),by=Object.fromEntries(profs.map(p=>[p.user_id,p]));
-    const sec=(k,list,mk)=>{if(!list.length)return;const c=el("div",{class:"card pad so-sec"});c.append(el("h3",{},t(k,{n:list.length})));list.forEach(id=>by[id]&&c.append(mk(by[id])));v.append(c)};
+    const sec=(k,list,mk)=>{if(!list.length)return;const c=el("section",{class:"so-sec"});c.append(el("h3",{},t(k,{n:list.length})));list.forEach(id=>by[id]&&c.append(mk(by[id])));v.append(c)};
     sec("so.incoming",[...rel.entrantes],p=>{const no=el("button",{class:"btn sm ghost",type:"button"},t("so.reject"));no.onclick=async()=>{await api.dropReq(p.user_id,api.uid);await loadRel();toast(t("so.rejected"));rFriends()};return personRow(p,[relBtn(p,rFriends),no])});
+    {const ppl=el("div",{class:"so-people","data-noswipe":""}),hh=el("h3",{class:"so-h"},t("so.people"));v.append(hh,ppl);
+      api.discover().then(ps=>{ps.filter(p=>!rel.amigos[p.user_id]&&!rel.salientes.has(p.user_id)&&!rel.entrantes.has(p.user_id)).slice(0,10).forEach(p=>ppl.append(personCard(p)));if(!ppl.children.length){hh.remove();ppl.remove()}}).catch(()=>{})}
     const fr=friendIds();
     if(fr.length)sec("so.yourFriends",fr,p=>{const lv=el("span",{class:"note so-lvl"},t("so.youShow",{l:t(rel.amigos[p.user_id]==="cercano"?"so.lv.closeS":"so.lv.friendS")}));return personRow(p,[lv,relBtn(p,rFriends)])});
-    else v.append(el("div",{class:"card pad so-sec"},el("h3",{},t("so.noFriendsT")),el("p",{class:"small muted"},t("so.noFriends"))));
+    else v.append(el("section",{class:"so-sec"},el("h3",{},t("so.noFriendsT")),el("p",{class:"small muted"},t("so.noFriends"))));
     sec("so.outgoing",[...rel.salientes],p=>personRow(p,[relBtn(p,rFriends)]));
-    {const bl=await api.blocks().catch(()=>[]),names=store.get("socBlk",{});if(bl.length){const c=el("details",{class:"card pad so-sec so-blk"});c.append(el("summary",{},t("so.blockedN",{n:bl.length})));
+    {const bl=await api.blocks().catch(()=>[]),names=store.get("socBlk",{});if(bl.length){const c=el("details",{class:"so-sec so-blk"});c.append(el("summary",{},t("so.blockedN",{n:bl.length})));
       bl.forEach(id=>{const un=el("button",{class:"btn sm",type:"button"},t("so.unblock"));un.onclick=async()=>{await api.unblock(id);const nb=store.get("socBlk",{});delete nb[id];store.set("socBlk",nb);toast(t("so.unblocked"));rFriends()};
         const r=el("div",{class:"so-prow"});r.append(el("span",{class:"so-who"},"@"+(names[id]||"…")),un);c.append(r)});v.append(c)}}
-    v.append(el("div",{class:"card pad so-explain"},el("h3",{},t("so.levelsT")),el("p",{class:"small"},el("b",{},t("so.lv.friendS")+": "),t("so.lv.friendD")),el("p",{class:"small"},el("b",{},t("so.lv.closeS")+": "),t("so.lv.closeD")),el("p",{class:"small muted"},t("so.levelsNote"))))}
+    v.append(el("section",{class:"so-sec so-explain"},el("h3",{},t("so.levelsT")),el("p",{class:"small"},el("b",{},t("so.lv.friendS")+": "),t("so.lv.friendD")),el("p",{class:"small"},el("b",{},t("so.lv.closeS")+": "),t("so.lv.closeD")),el("p",{class:"small muted"},t("so.levelsNote"))))}
 
-  async function rProfile(user){const isMe=!user,v=shell(isMe?"me":"u");loading(v);
-    try{await start()}catch(e){v.innerHTML="";errBox(v,e);return}v.innerHTML="";demoNote(v);
-    if(isMe&&!me){v.append(el("div",{class:"sh"},el("h1",{},t("so.myProfile"))),onbCard());return}
+  /* Top: podio de los que mejor les va + lo que viene (fondos y verificados) */
+  async function rTop(){const v=shell("top");v.append(el("h1",{class:"so-logo"},t("s2.topT")),el("p",{class:"muted small so-sub"},t("s2.topSub")));const sk=loading(v);
+    let rows=[];try{await start();rows=await api.top()}catch(e){sk.remove();errBox(v,e);return}sk.remove();demoNote(v);
+    rows=rows.filter(r=>r.ganancia!=null).slice(0,10);const ids=rows.map(r=>r.user_id).filter(u=>u!==api.uid),by=Object.fromEntries((await api.profiles(ids).catch(()=>[])).map(p=>[p.user_id,p]));if(me)by[api.uid]=me;
+    rows=rows.filter(r=>by[r.user_id]);
+    if(rows.length<2){v.append(el("p",{class:"so-empty muted"},t("s2.topEmpty")))}
+    else{const pod=el("div",{class:"so-podium"});[1,0,2].forEach(k=>{const r=rows[k];if(!r)return;const p=by[r.user_id],a=el("a",{class:"pd pd"+(k+1),href:r.user_id===api.uid?"#me":"#u?"+encodeURIComponent(p.usuario)});
+        a.append(el("span",{class:"pd-medal","aria-hidden":"true"},["🥇","🥈","🥉"][k]),ava(p,"mid"),el("b",{},p.nombre?.split(" ")[0]||p.usuario),el("span",{class:"num "+(r.ganancia>=0?"up":"dn")},pctf(r.ganancia)),el("span",{class:"pd-base"},String(k+1)));pod.append(a)});v.append(pod);
+      const list=el("div",{class:"so-toplist"});rows.slice(3).forEach((r,k)=>{const p=by[r.user_id];const a=el("a",{class:"so-trow",href:r.user_id===api.uid?"#me":"#u?"+encodeURIComponent(p.usuario)});
+        a.append(el("span",{class:"so-rank num"},String(k+4)),ava(p),el("span",{class:"stack0"},el("b",{},p.nombre||"@"+p.usuario),el("span",{class:"note"},style(r))),el("b",{class:"num "+(r.ganancia>=0?"up":"dn")},pctf(r.ganancia)));list.append(a)});
+      rows.slice(0,3).forEach((r,k)=>pod.children[[1,0,2].indexOf(k)]?.append(el("span",{class:"pd-style note"},style(r))));
+      v.append(list)}
+    v.append(el("p",{class:"so-warn small"},t("s2.topNote")));
+    const fam=el("section",{class:"so-sec"});fam.append(el("h3",{},t("s2.famousT")));
+    [["🏦","s2.funds","s2.fundsD"],["✔︎","s2.verified","s2.verifiedD"]].forEach(([ic,k,d])=>fam.append(el("div",{class:"so-soon"},el("span",{class:"cr-ic","aria-hidden":"true"},ic),el("span",{class:"stack0"},el("b",{},t(k)),el("span",{class:"note"},t(d))),el("span",{class:"so-soonp"},t("s2.soon")))));
+    v.append(fam)}
+  const style=r=>{const ps=(r.pesos||[]).filter(x=>x.s!=="CASH"),mx=Math.max(0,...ps.map(x=>x.p));return (mx>=60?t("s2.conc"):t("s2.varied"))+" · "+ps.slice(0,3).map(x=>lab(x.s)).join(", ")};
+
+  async function rProfile(user){const isMe=!user,v=shell(isMe?"me":"u");const sk=loading(v);
+    try{await start()}catch(e){v.innerHTML="";errBox(v,e);return}sk.remove();demoNote(v);
+    if(isMe&&!me){v.append(el("h1",{class:"so-logo"},t("so.myProfile")),onbCard());return}
     const p=isMe?me:await api.byUser(String(user).toLowerCase()).catch(()=>null);
-    if(!p){v.append(el("div",{class:"sh"},el("h1",{},t("so.notFound"))),el("a",{class:"btn",href:"#friends"},t("so.friends")));return}
+    if(!p){v.append(el("h1",{},t("so.notFound")),el("a",{class:"btn",href:"#friends"},t("s2.nav.search")));return}
     if(!isMe&&p.user_id===api.uid){location.replace("#me");return}
-    const again=()=>rProfile(user);v.append(profHead(p,isMe,again));
+    const uid=isMe?api.uid:p.user_id,again=()=>rProfile(user);
     const nivel=isMe?"yo":(api.demo?api._nivel(p.user_id):rel.dan[p.user_id]||(p.publico?"publico":null));
-    if(isMe){const pv=el("p",{class:"small muted so-seeas"},t("so.seeAs"));v.append(pv)}
-    const [c,m]=await Promise.all([api.cartera(p.user_id).catch(()=>null),["yo","cercano"].includes(nivel)?api.montos(p.user_id).catch(()=>null):null]);
-    v.append(holdingsBox(c,m,nivel));
-    const pb=el("div",{class:"so-feed"});v.append(el("h3",{class:"so-h"},t("so.posts")));
-    if(isMe){const cp=el("button",{class:"so-compose",type:"button"});cp.append(ava(me),el("span",{class:"muted"},t("so.postPh")));cp.onclick=()=>compose(again);v.append(cp)}
-    v.append(pb);if(!nivel){pb.append(el("p",{class:"so-empty muted"},t("so.privatePosts")));return}await postList(pb,[p.user_id],"so.noPosts");if(isMe)changed()}
+    const [c,m,ps]=await Promise.all([api.cartera(uid).catch(()=>null),["yo","cercano"].includes(nivel)?api.montos(uid).catch(()=>null):null,nivel?api.posts([uid]).catch(()=>[]):[]]);
+    const hold=(c?.pesos||[]).filter(x=>x.s!=="CASH").length;
+    v.append(profHead(p,isMe,again,[[String(ps.length),"s2.stPosts"],[nivel?String(hold):"–","s2.stHold"],[c?.ganancia!=null?pctf(c.ganancia):"–","s2.stGain",c?.ganancia!=null?(c.ganancia>=0?"up":"dn"):""]]));
+    if(isMe)v.append(el("p",{class:"small muted so-seeas"},t("so.seeAs")));
+    v.append(tabsUnder([["port","s2.tabPort"],["posts","s2.tabPosts"]],profTab,k=>{profTab=k;store.set("socProfTab",k);again()}));
+    if(profTab==="port")v.append(holdingsBox(c,m,nivel));
+    else{const pb=el("div",{class:"so-feed"});v.append(pb);if(!nivel){pb.append(el("p",{class:"so-empty muted"},t("so.privatePosts")))}else await postList(pb,[uid],"so.noPosts")}
+    if(isMe)changed()}
 
   /* Crear / editar mi perfil (sin pasos extra al crear la cuenta: solo si entras a Comunidad) */
-  function onbCard(){const c=el("div",{class:"card pad so-onb"});c.append(el("h2",{},t("so.onbT")),el("p",{class:"muted small"},t("so.onbS")));
-    const b=el("button",{class:"btn pri",type:"button"},t("so.onbGo"));b.onclick=()=>editMe(()=>{route()});c.append(b);return c}
+  function onbCard(){const c=el("div",{class:"so-onb"});c.append(el("div",{class:"so-onbart","aria-hidden":"true"},"👋"),el("h2",{},t("so.onbT")),el("p",{class:"muted small"},t("so.onbS")));
+    const b=el("button",{class:"btn pri big",type:"button"},t("so.onbGo"));b.onclick=()=>editMe(()=>{route()});c.append(b);return c}
   function editMe(after){sheet((s,close)=>{const p=me||{usuario:"",nombre:"",bio:"",publico:false};s.append(el("h2",{},t(me?"so.edit":"so.onbT")));
     const f=(k,l,a)=>{const i=el(a.tag||"input",{id:"so_"+k,class:"so-in",...a});i.value=p[k]||"";s.append(el("label",{class:"lbl",for:"so_"+k},t(l)),i);return i};
     const u=f("usuario","so.user",{maxlength:"20",autocomplete:"off",autocapitalize:"none",spellcheck:"false",placeholder:"tu_nombre"}),hint=el("span",{class:"note"},t("so.userHint"));s.append(hint);
     u.oninput=()=>{u.value=plain(u.value).replace(/\s+/g,"_").replace(/[^a-z0-9_]/g,"").slice(0,20)};
     const n=f("nombre","so.name",{maxlength:"40",autocomplete:"name"}),bio=f("bio","so.bio",{tag:"textarea",maxlength:"160",rows:"2"});
     const pub=el("label",{class:"so-switch"}),ck=el("input",{type:"checkbox"});ck.checked=!!p.publico;pub.append(ck,el("span",{class:"stack0"},el("b",{},t("so.publicQ")),el("span",{class:"note"},t("so.publicD"))));s.append(pub);
-    const go=el("button",{class:"btn pri",type:"button"},t(me?"so.save":"so.create"));s.append(el("p",{class:"note"},t("so.terms")),go);
-    go.onclick=async()=>{if(!validUser(u.value)){toast(t("so.badUser"));u.focus();return}go.disabled=true;
+    const go=el("button",{class:"btn pri big",type:"button"},t(me?"so.save":"so.create"));s.append(el("p",{class:"note"},t("so.terms")),go);
+    go.onclick=async()=>{if(!validUser(u.value)){toast(t("so.badUser"));u.focus();return}if(badText(bio.value)||badText(n.value)){toast(t("so.noPromise"));return}go.disabled=true;
       try{me=await api.saveMe({usuario:u.value,nombre:n.value.trim().slice(0,40)||null,bio:bio.value.trim().slice(0,160)||null,publico:ck.checked,mostrar:{reparto:true,ganancia:true}});
         if(!api.demo)await api.publish(snapshot()).catch(()=>{});close();toast(t("t.saved"));after?.()}
       catch(e){go.disabled=false;toast(String(e?.code)==="23505"?t("so.taken"):t("so.err"))}}})}
 
-  return{SOC_VIEWS,badge,rFeed,rFriends,rProfile,compose,changed,snapshot,start,_api:()=>api}
+  return{SOC_VIEWS,badge,rFeed,rFriends,rProfile,rTop,compose,create,changed,snapshot,start,_api:()=>api}
 })();

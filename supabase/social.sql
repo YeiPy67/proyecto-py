@@ -313,3 +313,74 @@ end $$;
 
 revoke all on function public.social_aceptar(uuid), public.social_quitar(uuid), public.social_bloquear(uuid) from public, anon;
 grant execute on function public.social_aceptar(uuid), public.social_quitar(uuid), public.social_bloquear(uuid) to authenticated;
+
+-- =====================================================================
+-- 11) Comunidad v2: historias de 24 h ("movimientos"), reacciones y comentarios.
+--     Se puede volver a correr sin problema (todo es "if not exists" / "or replace").
+-- =====================================================================
+
+-- Historias = publicaciones con tipo 'historia' (la app solo muestra las de las últimas 24 h).
+-- mov = el movimiento que la persona eligió compartir: {"s":"NVDA","k":"bien","g":42.1} (sin montos).
+alter table public.social_posts add column if not exists tipo text not null default 'post';
+alter table public.social_posts add column if not exists mov jsonb;
+do $$ begin
+  alter table public.social_posts add constraint social_posts_tipo check (tipo in ('post','historia'));
+exception when duplicate_object then null; end $$;
+do $$ begin
+  alter table public.social_posts add constraint social_posts_mov check (mov is null or (jsonb_typeof(mov) = 'object' and pg_column_size(mov) < 300));
+exception when duplicate_object then null; end $$;
+create index if not exists social_posts_tipo on public.social_posts (tipo, creado desc);
+grant insert (user_id, texto, simbolo, tipo, mov) on public.social_posts to authenticated;
+
+-- Reacciones: una por persona y publicación ("me sirvió" = 'util').
+alter table public.social_likes add column if not exists emoji text not null default 'util';
+do $$ begin
+  alter table public.social_likes add constraint social_likes_emoji check (emoji in ('util','fuego','aplauso','ups','abrazo','cerebro'));
+exception when duplicate_object then null; end $$;
+grant insert (post_id, user_id, emoji), update (post_id, user_id, emoji) on public.social_likes to authenticated;
+
+-- Comentarios: los ve quien ve la publicación (menos los de gente con bloqueo); borra el autor o el dueño del post.
+create table if not exists public.social_comentarios (
+  id      bigint generated always as identity primary key,
+  post_id bigint not null references public.social_posts(id) on delete cascade,
+  user_id uuid not null references auth.users(id) on delete cascade,
+  texto   text not null check (char_length(texto) between 1 and 300),
+  creado  timestamptz not null default now()
+);
+create index if not exists social_comentarios_post on public.social_comentarios (post_id, creado);
+create index if not exists social_comentarios_user on public.social_comentarios (user_id);
+alter table public.social_comentarios enable row level security;
+revoke all on public.social_comentarios from public, anon, authenticated;
+revoke all on sequence public.social_comentarios_id_seq from public, anon, authenticated;
+drop trigger if exists sellar on public.social_comentarios;
+create trigger sellar before insert or update on public.social_comentarios for each row execute function private.social_sellar();
+drop policy if exists "ver" on public.social_comentarios;
+drop policy if exists "crear" on public.social_comentarios;
+drop policy if exists "borrar" on public.social_comentarios;
+create policy "ver" on public.social_comentarios for select to authenticated
+  using (exists (select 1 from public.social_posts p where p.id = post_id)
+         and (user_id = (select auth.uid()) or user_id not in (select private.social_bloqueados())));
+create policy "crear" on public.social_comentarios for insert to authenticated
+  with check (user_id = (select auth.uid()) and exists (select 1 from public.social_posts p where p.id = post_id));
+create policy "borrar" on public.social_comentarios for delete to authenticated
+  using (user_id = (select auth.uid())
+         or exists (select 1 from public.social_posts p where p.id = post_id and p.user_id = (select auth.uid())));
+grant select, delete on public.social_comentarios to authenticated;
+grant insert (post_id, user_id, texto) on public.social_comentarios to authenticated;
+
+-- Al bloquear, también se borran los comentarios cruzados.
+create or replace function public.social_bloquear(otro uuid) returns void
+language plpgsql security definer set search_path = '' as $$
+declare yo uuid := auth.uid();
+begin
+  if yo is null or otro is null or otro = yo then raise exception 'no válido'; end if;
+  delete from public.social_amigos      where (de = yo and a = otro) or (de = otro and a = yo);
+  delete from public.social_solicitudes where (de = yo and a = otro) or (de = otro and a = yo);
+  delete from public.social_likes l using public.social_posts p
+    where l.post_id = p.id and ((l.user_id = otro and p.user_id = yo) or (l.user_id = yo and p.user_id = otro));
+  delete from public.social_comentarios c using public.social_posts p
+    where c.post_id = p.id and ((c.user_id = otro and p.user_id = yo) or (c.user_id = yo and p.user_id = otro));
+  insert into public.social_bloqueos (quien, bloqueado) values (yo, otro) on conflict do nothing;
+end $$;
+revoke all on function public.social_bloquear(uuid) from public, anon;
+grant execute on function public.social_bloquear(uuid) to authenticated;

@@ -207,8 +207,10 @@ const SI={people:'<svg viewBox="0 0 24 24" class="ico"><circle cx="9" cy="8" r="
   post:'<svg viewBox="0 0 24 24" class="ico"><path d="M12 5v14M5 12h14"/></svg>',
   me:'<svg viewBox="0 0 24 24" class="ico"><circle cx="12" cy="8.5" r="4"/><path d="M4 20.5c.8-4 4-6 8-6s7.2 2 8 6"/></svg>',
   money:'<svg viewBox="0 0 24 24" class="ico"><path d="M3.5 18.5 9 13l4 4 7.5-8.5"/><path d="M15 8.5h5.5V14"/></svg>'};
-const NAV_MONEY=[["home",NI.home,"nav.home"],["portfolio",MI.portfolio,"nav.portfolio"],["x-comm",SI.people,"so.nav.comm"],["news",NI.news,"nav.news"],["more",NI.more,"nav.more"]];
-const NAV_SOC=[["social",SI.feed,"so.nav.feed"],["friends",SI.people,"so.nav.friends"],["x-money",SI.money,"so.nav.money"],["x-post",SI.post,"so.nav.post"],["me",SI.me,"so.nav.me"]];
+SI.search='<svg viewBox="0 0 24 24" class="ico"><circle cx="11" cy="11" r="6.5"/><path d="M20.5 20.5 16 16"/></svg>';
+SI.top='<svg viewBox="0 0 24 24" class="ico"><path d="M7.5 4h9v5a4.5 4.5 0 0 1-9 0z"/><path d="M7.5 6H4.5a3 3 0 0 0 3 4M16.5 6h3a3 3 0 0 1-3 4M12 13.5V17M8.5 20.5h7M10 17h4"/></svg>';
+const NAV_MONEY=[["home",NI.home,"nav.home"],["portfolio",MI.portfolio,"nav.portfolio"],["news",NI.news,"nav.news"],["analysis",MI.analysis,"nav.analysis"],["more",NI.more,"nav.more"]];
+const NAV_SOC=[["social",NI.home,"s2.nav.feed"],["friends",SI.search,"s2.nav.search"],["x-post",SI.post,"s2.nav.create"],["top",SI.top,"s2.nav.top"],["me",SI.me,"s2.nav.me"]];
 let NAV=NAV_MONEY;
 const navItems=()=>NAV;
 /* Más, ordenado en grupos: tu dinero · entender · la app */
@@ -220,13 +222,29 @@ async function sharePy(){const url=location.origin+location.pathname,txt=t("shar
   try{if(navigator.share){await navigator.share({title:"Py",text:txt,url});return}await navigator.clipboard.writeText(txt+" "+url);toast(t("share.copied"))}catch(e){}}
 const MORE_OF=new Set(["sim","analysis","learn","dates","steps","premium","settings","more","search","what"]);
 const TAB_OF={market:"home",u:"friends"};
+/* Dos modos: Tu dinero (negro/blanco/rojo) y Comunidad (azul). Se cambia con el botón de la esquina o deslizando. */
+const MODE_LAST={money:"#home",soc:"#social"};
+const isSoc=()=>document.documentElement.classList.contains("soc-mode");
+function goMode(soc){if(soc===isSoc())return;if(!store.get("swipeTip",false)&&matchMedia("(pointer:coarse)").matches){store.set("swipeTip",true);setTimeout(()=>toast(t("s2.swipeTip")),900)}
+  location.hash=soc?MODE_LAST.soc:MODE_LAST.money}
+function modeBtn(){let b=$("modeBtn");if(!b){b=el("button",{id:"modeBtn",class:"mode-btn",type:"button"});b.onclick=()=>goMode(!isSoc());document.querySelector(".top-actions").prepend(b)}
+  const soc=isSoc();b.innerHTML="";const i=el("span",{class:"ic","aria-hidden":"true"});i.innerHTML=soc?SI.money:SI.people;b.append(i,el("span",{class:"lb"},t(soc?"so.nav.money":"so.nav.comm")));
+  b.setAttribute("aria-label",t(soc?"so.nav.money":"so.nav.comm"));window.PySocial?.badge()}
+/* Deslizar de lado (celular): a la izquierda → Comunidad; a la derecha → Tu dinero */
+(()=>{let sx=0,sy=0,st=0,ok=false;
+  const blocked=n=>{for(;n&&n!==document.body;n=n.parentElement){if(n.matches?.("input,textarea,select,canvas,.sheet-wrap,.st-ov,[data-noswipe],.tabs,.chartbox"))return true;
+    if(n.tagName==="svg"&&n.getBoundingClientRect().width>120)return true;const cs=getComputedStyle(n);if(/(auto|scroll)/.test(cs.overflowX)&&n.scrollWidth>n.clientWidth+2)return true}return false};
+  addEventListener("touchstart",e=>{ok=false;if(e.touches.length!==1)return;const p=e.touches[0];sx=p.clientX;sy=p.clientY;st=Date.now();
+    ok=sx>18&&sx<innerWidth-18&&!document.querySelector(".sheet-wrap,.st-ov")&&!blocked(e.target)},{passive:true});
+  addEventListener("touchend",e=>{if(!ok)return;ok=false;const p=e.changedTouches[0],dx=p.clientX-sx,dy=p.clientY-sy;
+    if(Date.now()-st>650||Math.abs(dx)<70||Math.abs(dy)>Math.abs(dx)*.55)return;if(dx<0&&!isSoc())goMode(true);else if(dx>0&&isSoc())goMode(false)},{passive:true})})();
 function buildNav(){
   const side=$("sidenav");side.innerHTML="";
-  const HREF={"x-comm":"#social","x-money":"#home","x-post":"#social"};
+  const HREF={"x-post":"#social"};
   const add=(box,[id,ic,k])=>{const a=el("a",{href:HREF[id]||"#"+id,"data-v":id}),i=el("span",{class:"ic","aria-hidden":"true"});if(ic.startsWith("<"))i.innerHTML=ic;else i.textContent=ic;a.append(i,el("span",{},t(k)));
-    if(id==="x-comm"||id==="x-money")a.classList.add("mode-sw");if(id==="x-post")a.onclick=e=>{e.preventDefault();PySocial.compose(()=>{if(VIEW==="social"||VIEW==="me")render()})};box.append(a)};
-  side.append(el("h3",{class:"side-h"},t("so.nav.money")));NAV_MONEY.filter(n=>!["more","x-comm"].includes(n[0])).forEach(n=>add(side,n));add(side,["what",NI.what,"nav.what"]);
-  side.append(el("h3",{class:"side-h"},t("so.nav.comm")));NAV_SOC.filter(n=>n[0]!=="x-money").forEach(n=>add(side,n));
+    if(id==="x-post"){a.classList.add("cta");a.onclick=e=>{e.preventDefault();PySocial.create(()=>{if(VIEW==="social"||VIEW==="me")render()})}}box.append(a)};
+  side.append(el("h3",{class:"side-h"},t("so.nav.money")));NAV_MONEY.filter(n=>n[0]!=="more").forEach(n=>add(side,n));add(side,["what",NI.what,"nav.what"]);
+  side.append(el("h3",{class:"side-h"},t("so.nav.comm")));NAV_SOC.forEach(n=>add(side,n));
   side.append(el("hr"));SIDE_EXTRA.forEach(n=>add(side,n));
   const tabs=$("tabs");tabs.innerHTML="";tabs.classList.toggle("soc",NAV===NAV_SOC);tabs.append(el("span",{class:"ind","aria-hidden":"true"}));NAV.forEach(n=>add(tabs,n));window.PySocial?.badge();
   const mg=$("moreGrid");mg.innerHTML="";
@@ -238,7 +256,10 @@ let VIEW="home";
 let ROUTE_ARG="";
 function route(){const hs=(location.hash||"#home").slice(1).split("?");
   if(hs[0]==="brokers"||hs[0]==="glos"){history.replaceState(null,"","#"+(route.last||"home"));if(hs[0]==="glos")PyGlos.open();else openBrokers();if(route.last)return;hs[0]="home"}VIEW=hs[0];ROUTE_ARG=hs[1]||"";if(!$("v-"+VIEW))VIEW="home";
-  {const want=PySocial.SOC_VIEWS.has(VIEW)?NAV_SOC:NAV_MONEY;if(want!==NAV){NAV=want;buildNav()}}
+  {const soc=PySocial.SOC_VIEWS.has(VIEW),want=soc?NAV_SOC:NAV_MONEY,changed=soc!==isSoc();MODE_LAST[soc?"soc":"money"]="#"+VIEW+(ROUTE_ARG?"?"+ROUTE_ARG:"");
+    if(changed){document.documentElement.classList.toggle("soc-mode",soc);const vs=$("views");vs.classList.remove("sw-l","sw-r");void vs.offsetWidth;if(route.did)vs.classList.add(soc?"sw-l":"sw-r");
+      document.querySelectorAll('meta[name="theme-color"]').forEach(m=>{m.dataset.c??=m.content;m.content=soc?(/dark/.test(m.media)?"#06111f":"#eef5ff"):m.dataset.c})}
+    route.did=true;if(want!==NAV||changed){NAV=want;buildNav()}modeBtn()}
   document.querySelectorAll(".view").forEach(v=>v.hidden=v.id!=="v-"+VIEW);
   if(VIEW!=="market")route.tab=NAV.some(n=>n[0]===VIEW)?VIEW:MORE_OF.has(VIEW)?"more":"home";const tabOf=VIEW==="market"?(route.tab||"home"):TAB_OF[VIEW];
   document.querySelectorAll("#sidenav a").forEach(a=>a.classList.toggle("on",a.dataset.v===VIEW||(VIEW==="market"&&a.dataset.v===tabOf)));
@@ -248,7 +269,7 @@ function route(){const hs=(location.hash||"#home").slice(1).split("?");
 function moveInd(){const tb=$("tabs"),a=tb.querySelector("a.on"),ind=tb.querySelector(".ind");if(!a||!ind)return;ind.style.width=(a.offsetWidth-12)+"px";ind.style.transform=`translateX(${a.offsetLeft+6}px)`}
 addEventListener("resize",()=>moveInd());
 addEventListener("hashchange",route);
-function render(){({home:rHome,market:rMarket,search:rSearch,what:rWhat,portfolio:rPortfolio,news:rNews,sim:rSim,analysis:rAnalysis,learn:rLearn,dates:rDates,steps:rSteps,premium:rPremium,settings:rSettings,social:PySocial.rFeed,friends:PySocial.rFriends,me:()=>PySocial.rProfile(),u:()=>PySocial.rProfile(safeDec(ROUTE_ARG)),more:()=>{}})[VIEW]?.();fillAds()}
+function render(){({home:rHome,market:rMarket,search:rSearch,what:rWhat,portfolio:rPortfolio,news:rNews,sim:rSim,analysis:rAnalysis,learn:rLearn,dates:rDates,steps:rSteps,premium:rPremium,settings:rSettings,social:PySocial.rFeed,friends:PySocial.rFriends,me:()=>PySocial.rProfile(),top:PySocial.rTop,u:()=>PySocial.rProfile(safeDec(ROUTE_ARG)),more:()=>{}})[VIEW]?.();fillAds()}
 
 
 /* ---------- Encabezado ---------- */
