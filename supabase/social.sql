@@ -413,3 +413,34 @@ drop trigger if exists limite on public.social_posts;
 create trigger limite before insert on public.social_posts for each row execute function private.social_limite();
 drop trigger if exists limite on public.social_comentarios;
 create trigger limite before insert on public.social_comentarios for each row execute function private.social_limite();
+
+-- =====================================================================
+-- 12) Comunidad v3: racha de constancia y "Visto por" en historias.
+-- =====================================================================
+-- Racha = meses seguidos en los que la persona anotó al menos una compra (la calcula la app).
+alter table public.social_cartera add column if not exists racha smallint;
+alter table public.social_cartera drop constraint if exists social_cartera_racha;
+alter table public.social_cartera add constraint social_cartera_racha check (racha is null or racha between 0 and 600);
+grant insert (user_id, pesos, ganancia, actualizado, racha), update (user_id, pesos, ganancia, actualizado, racha) on public.social_cartera to authenticated;
+
+-- Vistas de historias: cada quien registra solo la suya y solo en lo que puede ver; las lee solo el dueño de la historia.
+create table if not exists public.social_vistas (
+  post_id bigint not null references public.social_posts(id) on delete cascade,
+  user_id uuid not null references auth.users(id) on delete cascade,
+  creado  timestamptz not null default now(),
+  primary key (post_id, user_id)
+);
+create index if not exists social_vistas_user on public.social_vistas (user_id);
+alter table public.social_vistas enable row level security;
+revoke all on public.social_vistas from public, anon, authenticated;
+drop trigger if exists sellar on public.social_vistas;
+create trigger sellar before insert or update on public.social_vistas for each row execute function private.social_sellar();
+drop policy if exists "ver" on public.social_vistas;
+drop policy if exists "crear" on public.social_vistas;
+create policy "ver" on public.social_vistas for select to authenticated
+  using (user_id = (select auth.uid())
+         or exists (select 1 from public.social_posts p where p.id = post_id and p.user_id = (select auth.uid())));
+create policy "crear" on public.social_vistas for insert to authenticated
+  with check (user_id = (select auth.uid()) and exists (select 1 from public.social_posts p where p.id = post_id));
+grant select on public.social_vistas to authenticated;
+grant insert (post_id, user_id) on public.social_vistas to authenticated;
