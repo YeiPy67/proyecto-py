@@ -55,7 +55,7 @@ function newsSheet(n){PyMedir.ev("noticia",n.k+" "+(n.f||""));const s=nKey(n),p=
     const hd=el("div",{class:"ss-hd"});hd.append(el("span",{class:"st-tile "+(p?(p.cambio>=0?"up":"dn"):"")},n.k==="MERCADO"?"WS":n.k==="MUNDO"?"🌐":lab(s).slice(0,5)));
     const who=el("div",{class:"stack0"});who.append(el("b",{},n.k==="MERCADO"?t("st.market"):n.k==="MUNDO"?t("st.world"):nm(s)),el("span",{class:"note"},n.f+" · "+ago(n)));hd.append(who);
     if(p)hd.append(el("span",{class:"ss-chg "+(p.cambio>=0?"up":"dn")},(p.cambio>=0?"▲ ":"▼ ")+fix(Math.abs(p.cambio),1)+" %"));
-    sh.append(hd,el("h2",{class:"ss-h"},nT(n)));
+    sh.append(hd,el("h2",{class:"ss-h"},nT(n)));{const sb=el("button",{class:"btn sm ss-share",type:"button"},"➤ "+t("m.sendFriend"));sb.onclick=()=>window.PyMsg?.share({t:"news",h:String(nT(n)).slice(0,200),f:n.f||"",u:n.u||"",k:n.k},n.u?{title:nT(n),url:n.u}:null);sh.append(sb)}
     // 1) En resumen
     {const x=nX(n),c=el("div",{class:"ss-box"});c.append(el("span",{class:"ss-lbl"},t("st.sum")));
       c.append(el("p",{},x||t("st.noSum")));if(x&&nSrc(n)!==LANG)c.append(el("small",{class:"note"},t("st.autoTr")));sh.append(c)}

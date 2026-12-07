@@ -115,6 +115,11 @@ function coRender(s){const p=D.precios[s],own=ownQty(s);
   $("coName").textContent=nm(s);$("coSub").textContent=lab(s)+" · "+t("cat."+(INFO[s]?.[1]||"funds"));
   const fb=$("coFollow");fb.className="btn sm co-follow"+(own||isWatched(s)?" on":"");fb.disabled=!!own;
   fb.textContent=own?"✓ "+t("co.inPort"):isWatched(s)?"✓ "+t("co.following"):"＋ "+t("co.follow");fb.onclick=()=>{toggleWatch(s);coRender(s)};
+  {let sh=$("coShare");if(!sh){sh=el("button",{class:"btn sm",id:"coShare",type:"button"});fb.before(sh)}sh.textContent="➤ "+t("m.sendFriend");sh.onclick=()=>window.PyMsg?.share({t:"asset",s},{title:nm(s),url:location.origin+location.pathname+"#market?"+encodeURIComponent(s)})}
+  {let fr=$("coFriends");if(!fr){fr=el("div",{class:"co-friends",id:"coFriends"});document.querySelector("#v-market .co-head")?.after(fr)}fr.innerHTML="";const tok=coRender.tok=(coRender.tok||0)+1;
+    if(own){const b=el("button",{class:"co-fr-btn",type:"button"},"⚡ "+t("m.tellComm"));b.onclick=()=>PySocial.create(()=>{});fr.append(b)}
+    if(typeof PySocial!=="undefined")PySocial.holders(s).then(ps=>{if(tok!==coRender.tok||!ps.length)return;const a=el("a",{class:"co-fr",href:"#u?"+encodeURIComponent(ps[0].usuario)}),st=el("span",{class:"co-fr-av"});
+      ps.slice(0,3).forEach(p=>st.append(PySocial.ava(p,"sm")));a.append(st,el("span",{},ps.length===1?t("m.fr1",{n:ps[0].nombre||"@"+ps[0].usuario,s:lab(s)}):t("m.frN",{n:ps[0].nombre||"@"+ps[0].usuario,k:ps.length-1,s:lab(s)})),el("span",{"aria-hidden":"true"},"›"));fr.prepend(a)}).catch(()=>{})}
   $("coBack").onclick=()=>{if(history.length>1&&coRender.from)history.back();else location.hash="#search"};
   $("coLeft")?.querySelectorAll("[data-moved]").forEach(x=>x.remove());const body=$("coBody");body.innerHTML="";
   // Lo que tienes
