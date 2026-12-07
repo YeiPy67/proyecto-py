@@ -76,18 +76,16 @@ function anIdeas(){const plan=anPlan(),own=ownSyms(),first=own[0]||mySyms()[0]||
 const goTo=h=>{document.querySelector(".sheet-wrap .sheet-x, .sheet-wrap [data-close]")?.click();setTimeout(()=>location.hash=h,180)};
 
 /* Tarjeta del Inicio */
-function homeAnalysis(){if(!mySyms().length)return null;const ins=anInsights();const c=el("section",{class:"card an-home",id:"homeAn"});
-  const hd=el("div",{class:"an-h"});hd.append(el("span",{class:"lbl"},t("an.title")),el("span",{class:"pill-auto"},t("an.auto")));c.append(hd);
-  const top=ins[0];{const ld=el(top?"button":"p",{class:"an-lead"+(top?.cls?" "+top.cls:""),...(top?{type:"button"}:{})},top?t(top.k,top.v)+" ›":t("an.calm"));if(top)ld.onclick=()=>insightSheet(top);c.append(ld)}
-  const ul=el("ul",{class:"an-list"});ins.slice(1,2).forEach(i=>{const li=el("li",{});const b=el("button",{type:"button"});b.append(el("span",{class:"an-ic "+(i.cls||"")},i.ic),el("span",{},t(i.k,i.v)));
-    b.onclick=()=>insightSheet(i);li.append(b);ul.append(li)});if(ul.children.length)c.append(ul);
-  // plan
-  const plan=anPlan();
-  if(!plan||(plan==="more"&&!planAmt()?.a)){const q=el("button",{type:"button",class:"an-ask"});q.append(el("span",{},t("an.planQ")),el("b",{},"›"));q.onclick=()=>openAnalysis("plan");c.append(q)}
-  else{const id=anIdeas()[0];if(id){const box=el("div",{class:"an-idea"});box.append(el("small",{class:"lbl"},t("an.try")),el("p",{},t(id.k,id.v||{})));
-      const b=el("button",{class:"btn sm",type:"button"},t(id.btn)+" ›");b.onclick=()=>{id.pre?.();location.hash=id.go};box.append(b);c.append(box)}}
-  const f=el("div",{class:"an-foot"}),all=el("button",{class:"btn pri sm",type:"button"},t("an.open"));all.onclick=()=>openAnalysis();
-  f.append(all,el("span",{class:"note"},t("an.notAdvice")));c.append(f);return c}
+function homeAnalysis(){if(!mySyms().length)return null;const ins=anInsights().slice(0,4);const c=el("section",{class:"card an-home an-v2",id:"homeAn"});
+  const hd=el("div",{class:"an-h"}),ht=el("div",{class:"stack0"});ht.append(el("h2",{},t("an.title")),el("span",{class:"note"},t("an.homeSub")));hd.append(ht,el("span",{class:"pill-pr"},"★ Premium"));c.append(hd);
+  if(!ins.length){c.append(el("p",{class:"an-calm"},"😌 "+t("an.calm")));return c}
+  const grid=el("div",{class:"an-tiles"});
+  ins.forEach((i,k)=>{const lock=!premium&&k>0,b=el("button",{type:"button",class:"an-tile "+(i.cls||"")+(lock?" locked":""),...(lock?{tabindex:"-1","aria-hidden":"true"}:{})});
+    b.append(el("span",{class:"an-tic"},i.ic||"•"),el("span",{class:"an-ttx"},t(i.k,i.v)));if(!lock){b.append(el("span",{class:"an-go","aria-hidden":"true"},"›"));b.onclick=()=>insightSheet(i)}grid.append(b)});
+  c.append(grid);
+  if(!premium&&ins.length>1){const g=el("a",{class:"an-gate",href:"#premium"});g.append(el("b",{},"🔒 "+t("an.gateT",{n:ins.length-1})),el("span",{class:"note"},t("an.gateS")),el("span",{class:"btn pri sm"},t("an.gateBtn")));c.append(g)}
+  else{const f=el("div",{class:"an-foot"}),all=el("button",{class:"btn pri sm",type:"button"},t("an.open"));all.onclick=()=>openAnalysis();f.append(all,el("span",{class:"note"},t("an.notAdvice")));c.append(f)}
+  return c}
 
 /* "Ver análisis completo" lleva a la página (antes era una ventana). */
 function openAnalysis(focus){PyMedir.ev("analisis",focus||"");const go=()=>{if(focus==="plan")$("anPlanBlk")?.scrollIntoView({behavior:"smooth",block:"start"});else scrollTo({top:0,behavior:"smooth"})};

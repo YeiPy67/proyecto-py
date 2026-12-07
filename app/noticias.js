@@ -26,10 +26,10 @@ function homeStories(){const own=ownSyms(),mine=[...new Set([...own,...mySyms()]
   const list=el("div",{class:"st-list"});pick.slice(0,6).forEach(n=>list.append(storyCard(n,true)));c.append(list);return c}
 
 /* "Cómo te afecta": lo que tienes, lo de hoy, cuánto pesa y una semana muy buena / muy mala. */
-function youBox(s){const p=D.precios[s],fx=fxNow(),c=el("div",{class:"ss-box you"});c.append(el("span",{class:"ss-lbl"},t("st.you")));const q=ownQty(s);
+function youBox(s,o){o=o||{};const p=D.precios[s],fx=fxNow(),c=el("div",{class:"ss-box you"});c.append(el("span",{class:"ss-lbl"},t("st.you")));const q=ownQty(s);
   if(q>0){const v=q*p.precio,day=v*p.cambio/(100+p.cambio),tot=totals().totalUSD,sh2=tot?v/tot*100:0;
     const g=el("div",{class:"ss-kpis"});const k=(l,val,cls)=>{const d=el("div");d.append(el("span",{class:"lbl"},l),el("b",{class:cls||""},val));g.append(d)};
-    k(t("st.youHave"),money(v*fx));k(t("st.youToday"),(day>=0?"+":"−")+money(Math.abs(day)*fx),day>=0?"up":"dn");k(t("st.youShare"),fix(sh2,0)+" %");c.append(g);
+    if(!o.scenOnly){k(t("st.youHave"),money(v*fx));k(t("st.youToday"),(day>=0?"+":"−")+money(Math.abs(day)*fx),day>=0?"up":"dn");k(t("st.youShare"),fix(sh2,0)+" %");c.append(g);}else c.querySelector(".ss-lbl").textContent=t("ns.ifCont");
     const wm=weekMoves(s);if(wm){const r=el("div",{class:"ss-scen"});[[wm[1],"st.ifGood","up"],[wm[0],"st.ifBad","dn"]].forEach(([m,l,cls])=>{const d=el("div",{class:"ss-sc "+cls});
         d.append(el("span",{},t(l)),el("b",{},(m>=0?"+":"−")+money(Math.abs(v*m)*fx)),el("small",{class:"note"},t("st.yourTotal",{v:money((tot+v*m)*fx)})));r.append(d)});c.append(r)}}
   else{c.append(el("p",{},t("st.notOwn",{s:nm(s)})));const r=el("div",{class:"row"});
@@ -51,33 +51,37 @@ function homeByCo(){if(!NEWS?.temas)return null;const own=ownSyms(),mine=[...new
 
 /* La historia completa (reemplaza la hoja anterior de noticia). */
 function newsSheet(n){PyMedir.ev("noticia",n.k+" "+(n.f||""));const s=nKey(n),p=s&&D.precios[s],tn=toneOf(n.t),fx=fxNow();
-  sheet((sh,close)=>{sh.classList.add("story-sheet");
-    // Cabecera: empresa y cuánto se movió hoy
+  sheet((sh,close)=>{sh.classList.add("story-sheet","ns2");
+    // Cabecera: quién y de dónde (el número va una sola vez, abajo)
     const hd=el("div",{class:"ss-hd"});hd.append(el("span",{class:"st-tile "+(p?(p.cambio>=0?"up":"dn"):"")},n.k==="MERCADO"?"WS":n.k==="MUNDO"?"🌐":lab(s).slice(0,5)));
-    const who=el("div",{class:"stack0"});who.append(el("b",{},n.k==="MERCADO"?t("st.market"):n.k==="MUNDO"?t("st.world"):nm(s)),el("span",{class:"note"},n.f+" · "+ago(n)));hd.append(who);
-    if(p)hd.append(el("span",{class:"ss-chg "+(p.cambio>=0?"up":"dn")},(p.cambio>=0?"▲ ":"▼ ")+fix(Math.abs(p.cambio),1)+" %"));
-    sh.append(hd,el("h2",{class:"ss-h"},nT(n)));{const sb=el("button",{class:"btn sm ss-share",type:"button"},"➤ "+t("m.sendFriend"));sb.onclick=()=>window.PyMsg?.share({t:"news",h:String(nT(n)).slice(0,200),f:n.f||"",u:n.u||"",k:n.k},n.u?{title:nT(n),url:n.u}:null);sh.append(sb)}{const cm=el("button",{class:"btn sm pri ss-comm",type:"button"},"💬 "+t("s2.newsComm"));cm.onclick=()=>{close();goSoc("#tema?"+encodeURIComponent(s||"")+"|"+encodeURIComponent(n.u||""))};sh.lastChild.before(cm)}
+    const who=el("div",{class:"stack0"});who.append(el("b",{},n.k==="MERCADO"?t("st.market"):n.k==="MUNDO"?t("st.world"):nm(s)),el("span",{class:"note"},(n.f||"")+" · "+ago(n)));hd.append(who);
+    sh.append(hd,el("h2",{class:"ss-h"},nT(n)));
+    // Lo importante en una franja: cuánto se movió y cuánto te toca a ti
+    if(p){const im=el("div",{class:"ns-imp"}),a=el("div",{class:"ns-k"});a.append(el("span",{class:"lbl"},t("ns.today",{s:n.k==="MERCADO"?"S&P 500":lab(s)})),el("b",{class:"num "+(p.cambio>=0?"up":"dn")},pctf(p.cambio)));im.append(a);
+      const q=ownQty(s);if(q>0){const v=q*p.precio,day=v*p.cambio/(100+p.cambio),tot=totals().totalUSD,k=el("div",{class:"ns-k"});
+        k.append(el("span",{class:"lbl"},t("ns.yours")),el("b",{class:"num "+(day>=0?"up":"dn")},(day>=0?"+":"−")+money(Math.abs(day)*fx)),el("span",{class:"note"},t("ns.share",{x:fix(tot?v/tot*100:0,0)+" %"})));im.append(k)}
+      sh.append(im)}
+    // Tres acciones claras
+    {const r=el("div",{class:"ns-acts"});const B=(ic,l,f,cls)=>{const b=el("button",{type:"button",class:"ns-a"+(cls?" "+cls:"")});b.append(el("span",{class:"ns-ai","aria-hidden":"true"},ic),el("span",{},l));b.onclick=f;r.append(b)};
+      B("💬",t("ns.comm"),()=>{close();goSoc("#tema?"+encodeURIComponent(s||"")+"|"+encodeURIComponent(n.u||""))},"pri");
+      B("➤",t("ns.send"),()=>window.PyMsg?.share({t:"news",h:String(nT(n)).slice(0,200),f:n.f||"",u:n.u||"",k:n.k},n.u?{title:nT(n),url:n.u}:null));
+      if(/^https?:\/\//.test(n.u))B("↗",t("ns.read"),()=>open(n.u,"_blank","noopener"));sh.append(r)}
     // 1) En resumen
-    {const x=nX(n),c=el("div",{class:"ss-box"});c.append(el("span",{class:"ss-lbl"},t("st.sum")));
+    {const x=nX(n),c=el("div",{class:"ss-box ns-sum"});c.append(el("span",{class:"ss-lbl"},t("st.sum")));
       c.append(el("p",{},x||t("st.noSum")));if(x&&nSrc(n)!==LANG)c.append(el("small",{class:"note"},t("st.autoTr")));sh.append(c)}
-    // 2) ¿Por qué se movió?
-    if(p){const c=el("div",{class:"ss-box why "+toneTxt(tn)});c.append(el("span",{class:"ss-lbl"},t("st.why")));
+    // 2) ¿Qué significa? (sin repetir el porcentaje)
+    if(p){const c=el("div",{class:"ss-box why "+toneTxt(tn)});c.append(el("span",{class:"ss-lbl"},t("ns.mean")));
       const same=newsOf(s).filter(o=>o.u!==n.u&&Date.now()-nDate(o)<2*864e5),pos=same.filter(o=>toneOf(o.t)>0).length,neg=same.filter(o=>toneOf(o.t)<0).length;
-      const move=t(p.cambio>=0.05?"st.wentUp":p.cambio<=-0.05?"st.wentDn":"st.flat",{s:nm(s),x:fix(Math.abs(p.cambio),1)+" %"});
-      const tone=t(tn>0?"st.toneGood":tn<0?"st.toneBad":"st.toneNeu");
       const agree=(tn>0&&p.cambio>0)||(tn<0&&p.cambio<0);
-      c.append(el("p",{class:"ss-big"},move),el("p",{},tone+" "+(tn&&agree?t("st.fits"):tn?t("st.notFits"):"")));
+      c.append(el("p",{},t(tn>0?"st.toneGood":tn<0?"st.toneBad":"st.toneNeu")+" "+(tn&&agree?t("st.fits"):tn?t("st.notFits"):"")));
       if(Date.now()-nDate(n)>30*36e5)c.append(el("p",{class:"ss-old"},t("st.old",{a:ago(n)})));
       if(same.length)c.append(el("p",{class:"note"},t("st.others",{n:same.length,p:pos,q:neg})));
       c.append(el("small",{class:"note"},t("st.maybe")));sh.append(c)}
-    // 3) Cómo te afecta
-    if(s)sh.append(youBox(s));
-    // 4) Acciones
-    {const r=el("div",{class:"ss-act"});if(/^https?:\/\//.test(n.u))r.append(el("a",{class:"btn pri",href:n.u,target:"_blank",rel:"noopener"},t("st.read")+" ↗"));
-      if(s){const sim=el("button",{class:"btn",type:"button"},t("st.sim"));sim.onclick=()=>simSheet(s,{n});r.append(sim);
-        const co=el("button",{class:"btn",type:"button"},t("st.company"));co.onclick=()=>{close();setTimeout(()=>location.hash="#market?"+encodeURIComponent(s),220)};r.append(co)}
-      sh.append(r)}
-    // 5) Plegado: título original, comprobar y relacionadas
+    // 3) Si sigue así (solo si la tienes)
+    if(s&&ownQty(s)>0){const yb=youBox(s,{scenOnly:true});yb.classList.add("ns-you");sh.append(yb)}
+    // 4) Más (secundario)
+    if(s){const r=el("div",{class:"ns-more"});const sim=el("button",{class:"btn sm",type:"button"},t("st.sim"));sim.onclick=()=>simSheet(s,{n});
+      const co=el("button",{class:"btn sm",type:"button"},t("st.company"));co.onclick=()=>{close();setTimeout(()=>location.hash="#market?"+encodeURIComponent(s),220)};r.append(sim,co);sh.append(r)}
     {const d=el("details",{class:"ss-more"});d.append(el("summary",{},t("st.moreData")));
       if(nTr(n)){const o=el("p",{class:"small"});o.append(el("b",{},t("st.orig")+": "),document.createTextNode(n.t));d.append(o)}
       d.append(verifyBox(n));
@@ -87,6 +91,14 @@ function newsSheet(n){PyMedir.ev("noticia",n.k+" "+(n.f||""));const s=nKey(n),p=
     sh.append(el("p",{class:"sm-disc"},t("st.disc")))})}
 
 Object.assign(TXT,{
+"ns.today":["{s} hoy","{s} today","{s} hoje","{s} aujourd’hui","{s} heute"],
+"ns.yours":["Lo tuyo hoy","Yours today","O seu hoje","Le vôtre aujourd’hui","Deins heute"],
+"ns.share":["es el {x} de tu dinero","is {x} of your money","é {x} do seu dinheiro","représente {x} de votre argent","sind {x} deines Geldes"],
+"ns.comm":["Comentar","Comment","Comentar","Commenter","Kommentieren"],
+"ns.send":["Enviar","Send","Enviar","Envoyer","Senden"],
+"ns.read":["Leer","Read","Ler","Lire","Lesen"],
+"ns.ifCont":["Si esta semana sigue así","If this week keeps going","Se esta semana continuar","Si la semaine continue","Wenn die Woche so weitergeht"],
+"ns.mean":["¿Qué significa?","What does it mean?","O que significa?","Qu’est-ce que ça veut dire ?","Was bedeutet das?"],
 "st.today":["Lo último de lo tuyo", "Latest on your companies", "O mais recente do que é seu", "Le plus récent chez vous", "Neuestes zu deinen Werten"],
 "st.byCo":["Noticias de tus empresas","News on your companies","Notícias das suas empresas","Actualités de vos entreprises","News zu deinen Unternehmen"],
 "st.all":["Todas","All","Todas","Toutes","Alle"],

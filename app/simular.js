@@ -77,7 +77,7 @@ function weekMoves(s){const sr=dailyOf(s),W=Math.round(5*CK(s));if(sr.length<5)r
 function grow2(P0,C,h,R){const g=Math.pow(1+R,1/h)-1;return{end:P0*(1+R)+(Math.abs(g)<1e-9?C*h:C*(Math.pow(1+g,h)-1)/g),path:m=>P0*Math.pow(1+g,m)+(Math.abs(g)<1e-9?C*m:C*(Math.pow(1+g,m)-1)/g)}}
 
 let SM=null;
-function rWhat(soft){const st=SM||(SM=Object.assign({s:null,h:12,amt:null,c:null,mv:0,cmp:""},store.get("sm",{})));
+function rWhat(soft){if(!soft){const h=$("esWhat");if(h&&typeof PyEstres!=="undefined")h.replaceChildren(PyEstres.card())}const st=SM||(SM=Object.assign({s:null,h:12,amt:null,c:null,mv:0,cmp:""},store.get("sm",{})));
   /* La empresa de la dirección (#what?NVDA) se aplica una sola vez; después mandan los botones. */
   const a=safeDec((ROUTE_ARG||"").split("&")[0]);if(a&&D.precios[a]&&a!==rWhat.arg){rWhat.arg=a;if(a!==st.s){st.s=a;st.amt=null;st.mv=0}}
   if(st.c==null){const pl=typeof planMonthly==="function"?planMonthly():0;st.c=pl||0}

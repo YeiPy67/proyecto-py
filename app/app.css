@@ -1824,3 +1824,52 @@ body{font-variant-numeric:tabular-nums}
 
 .st-dot.neg{background:var(--muted)}
 .hm-since{margin:2px 0 0}
+/* Simular con crisis reales */
+.es-card{display:grid;gap:12px}
+.es-hd{display:grid;gap:2px}.es-hd h2{margin:0;font:700 1.25rem/1.2 var(--display)}
+.es-list{display:grid;gap:10px}
+.es-row{display:grid;gap:6px;padding:12px 14px;border-radius:14px;background:var(--sunk)}
+.es-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.es-pct{font:800 1.15rem var(--display);color:var(--down,#e5484d)}
+.es-bar{height:8px;border-radius:99px;background:color-mix(in srgb,var(--down,#e5484d) 14%,transparent);overflow:hidden}
+.es-bar i{display:block;height:100%;border-radius:99px;background:var(--down,#e5484d)}
+.es-txt{margin:0;font-size:.9rem}
+.es-sum{margin:0;padding:12px 14px;border-radius:14px;border:1px solid var(--line);font-size:.9rem;line-height:1.45}
+.es-drv{display:grid;gap:8px;margin-top:6px}.es-drv h3{margin:0}
+.es-lg{display:flex;gap:16px;font-size:.78rem;color:var(--muted)}.es-lg span{display:inline-flex;align-items:center;gap:6px}
+.es-lg i{width:10px;height:10px;border-radius:3px}.es-lg i.w{background:var(--fg)}.es-lg i.r{background:var(--down,#e5484d)}
+.es-dr{display:grid;grid-template-columns:56px 1fr;gap:10px;align-items:center}
+.es-bars{display:grid;gap:4px}
+.es-b{position:relative;display:flex;align-items:center;gap:6px;height:14px}
+.es-b i{display:block;height:8px;border-radius:99px;min-width:3px}.es-b.w i{background:var(--fg)}.es-b.r i{background:var(--down,#e5484d)}
+.es-b span{font:600 .72rem var(--body);color:var(--muted)}
+/* Tu análisis v2: visual y con Premium */
+.an-v2{display:grid;gap:12px}
+.an-v2 .an-h{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.an-v2 .an-h h2{margin:0;font:700 1.2rem var(--display)}
+.an-tiles{display:grid;gap:8px;position:relative}
+.an-tile{display:grid;grid-template-columns:40px 1fr auto;gap:12px;align-items:center;text-align:left;border:0;border-radius:16px;padding:12px 14px;background:var(--sunk);color:var(--fg);font:inherit;cursor:pointer;line-height:1.35}
+.an-tile:first-child{padding:16px 14px;font-size:1.02rem;font-weight:600}
+.an-tic{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--surface);font-size:1.1rem;font-weight:800}
+.an-tile.up .an-tic{color:var(--up)}.an-tile.dn .an-tic{color:var(--down,#e5484d)}
+.an-go{font-size:1.3rem;color:var(--muted)}
+.an-tile.locked{filter:blur(5px);opacity:.6;pointer-events:none;user-select:none}
+.an-gate{display:grid;gap:4px;justify-items:start;padding:14px;border-radius:16px;border:1px dashed var(--line);text-decoration:none;color:var(--fg);margin-top:-4px}
+.an-gate .btn{margin-top:6px}
+.an-calm{margin:0;padding:14px;border-radius:14px;background:var(--sunk)}
+/* Noticia v2: alta, ordenada, el número una sola vez */
+.sheet.story-sheet{max-height:94vh;max-height:94dvh;min-height:min(80dvh,720px)}
+.ns2 .ss-h{font-size:1.3rem;line-height:1.25;margin:2px 0 0}
+.ns-imp{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.ns-k{display:grid;gap:2px;padding:12px 14px;border-radius:16px;background:var(--sunk)}
+.ns-k b{font:800 1.45rem var(--display)}.ns-k b.up{color:var(--up)}.ns-k b.dn{color:var(--down,#e5484d)}
+.ns-acts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ns-a{display:grid;justify-items:center;gap:4px;padding:10px 4px;border-radius:16px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font:600 .82rem var(--body);cursor:pointer;min-height:58px}
+.ns-a.pri{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.ns-ai{font-size:1.1rem;line-height:1}
+.ns-sum p{font-size:1rem;line-height:1.5}
+.ns-more{display:flex;gap:8px;flex-wrap:wrap}
+/* Con una ventana abierta, los avisos salen arriba para no tapar botones */
+body:has(.sheet-wrap.open) .toast{bottom:auto;top:calc(14px + env(safe-area-inset-top,0px))}
+.ss-more summary::before,.an-det summary::before{content:none!important}.ss-more summary{display:flex;justify-content:space-between;align-items:center}
+.es-pct{white-space:nowrap}

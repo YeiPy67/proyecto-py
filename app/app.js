@@ -370,11 +370,11 @@ function rHome(){const lv=level(),P=D.precios,tt=totals();
     const foot=el("div",{class:"hm-foot"});foot.append(el("span",{class:"note"},t("home.30d")+" · "+t("home.in",{n:tt.places})+(holdings.some(h=>D.precios[h.s]?.extK&&!D.precios[h.s].live)?" · "+t("px.extShort"):"")),el("a",{class:"more-link",href:"#portfolio"},t("home.detail")+" ›"));c.id="homeMoney";c.addEventListener("click",e=>{if(!e.target.closest("button,a,.chartbox"))location.hash="#portfolio"});c.append(foot);c.classList.add("a-money");add(c)}
   else{const c=el("section",{class:"card start-card"});c.append(el("span",{class:"hand"},t("home.start")+" ↓"),el("p",{},t("home.startTxt")));const r=el("div",{class:"row"});
     [["photo","camera","imp.photo"],["voice","mic","imp.voice"],["text","keys","imp.text"]].filter(x=>x[0]!=="voice"||HAS_VOICE).forEach(([k,ic,l2],i)=>{const b=el("button",{class:"btn"+(i?"":" pri"),type:"button"});b.append(icoEl(ic,t(l2)));b.onclick=()=>PyImport.open(k);r.append(b)});c.append(r);c.classList.add("a-money");add(c)}
-  // 2b) Cómo está repartido (se puede ocultar)
-  if(WIDE.matches)add(homePie());
+  // (el reparto va después de las noticias)
   // 3) Tu análisis (lo que da valor) y 4) las noticias en islas. Tus inversiones ya están en "Cómo está repartido" y en Cartera.
-  add(homeAnalysis());
   add(homeStories());
+  add(homePie());
+  add(homeAnalysis());
   // (Lo importante hoy: ahora vive dentro de "Tu análisis")
 
   // 5) Según el nivel
@@ -383,7 +383,7 @@ function rHome(){const lv=level(),P=D.precios,tt=totals();
     k(t("home.market"),pctf(P.VOO.cambio),P.VOO.cambio>=0?"up":"dn");if(P["^VIX"])k(t("home.fear"),fix(P["^VIX"].precio,1),P["^VIX"].precio>=30?"dn":"");if(CUR!=="USD"&&D.fx[CUR])k(t("home.fx",{c:CUR}),money(D.fx[CUR].precio));k("Bitcoin",usd(P["BTC-USD"].precio));c.classList.add("a-side");add(c)}
   [...body.children].forEach((c,i)=>c.style.setProperty("--i",i));
   // En computador: dos columnas independientes (sin huecos negros entre tarjetas de distinta altura)
-  body.classList.toggle("two",WIDE.matches);if(WIDE.matches){const Lc=el("div",{class:"hcol hcol-l"}),Rc=el("div",{class:"hcol hcol-r"}),right=new Set(["homePie","homeWatch"]);
+  body.classList.toggle("two",WIDE.matches);if(WIDE.matches){const Lc=el("div",{class:"hcol hcol-l"}),Rc=el("div",{class:"hcol hcol-r"}),right=new Set(["homePie","homeAn","homeWatch"]);
     [...body.children].forEach(c=>{if(c.classList.contains("a-day"))return;(right.has(c.id)||c.classList.contains("a-side")?Rc:Lc).append(c)});body.append(Lc,Rc)}}
 const WIDE=matchMedia("(min-width:1100px)");WIDE.addEventListener?.("change",()=>{if(VIEW==="home")rHome()});
 window.homeLive=()=>{const tt=totals(),n=$("homeTotal");if(n)countUp(n,tt.totalUSD*fxNow(),q=>money(q),"home")};
@@ -547,7 +547,7 @@ function simDefaults(){const f=fxNow(),r=v=>{const m=Math.pow(10,Math.max(0,Math
 function grow(P,M,r,Y,up,meta){const o=[P];let v=P,m=M,hit=null;const mr=Math.pow(1+r/100,1/12)-1;
   for(let k=1;k<=Y*12;k++){v=v*(1+mr)+m;if(meta&&hit==null&&v>=meta)hit=k;if(k%12===0){o.push(v);m*=1+up/100}}
   if(meta&&hit==null){let k=Y*12;while(v<meta&&k<1200){k++;v=v*(1+mr)+m;if(k%12===0)m*=1+up/100}if(v>=meta)hit=k}return{o,hit}}
-function rSim(){document.querySelectorAll(".cur").forEach(e=>e.textContent=CUR);if(!rSim.init){simDefaults();["sIni","sMes","sMeta"].forEach(moneyInput);rSim.init=true}drawProj();rTM()}
+function rSim(){document.querySelectorAll(".cur").forEach(e=>e.textContent=CUR);if(!rSim.init){simDefaults();["sIni","sMes","sMeta"].forEach(moneyInput);rSim.init=true}drawProj();rTM();{const h=$("esSim");if(h)h.replaceChildren(PyEstres.card())}}
 function drawProj(){if(VIEW!=="sim")return;
   const P=Math.max(0,numVal("sIni")||0),M=Math.max(0,numVal("sMes")||0),Y=+$("sAnios").value,up=Math.max(0,+$("sSube").value||0),meta=Math.max(0,numVal("sMeta")||0);
   $("sAniosL").textContent=t("sim.years",{n:Y});const res=SC.map(s=>grow(P,M,s.r,Y,up,meta));let put=P,m=M;for(let k=1;k<=Y*12;k++){put+=m;if(k%12===0)m*=1+up/100}
@@ -560,9 +560,7 @@ function drawProj(){if(VIEW!=="sim")return;
     d.append(el("i",{style:`background:${["var(--faint)","var(--p2)","var(--fg)","var(--p1)"][k]}`}),el("span",{},t(s.k)),pc,el("b",{},short(res[k].o.at(-1))));box.append(d);
     if(meta){const h=res[k].hit;box.append(el("span",{class:"note",style:"padding-left:26px;margin-top:-4px"},h?t("sim.reachX",{x:[Math.floor(h/12)?t(Math.floor(h/12)===1?"u.y1":"u.yN",{n:Math.floor(h/12)}):"",h%12?t(h%12===1?"u.m1":"u.mN",{n:h%12}):""].filter(Boolean).join(" "+t("u.and")+" ")||t("u.mN",{n:0})}):t("sim.noReach")))}});
   const rs=el("button",{class:"btn sm",type:"button",style:"justify-self:start"},t("sim.reset"));rs.addEventListener("click",()=>{store.del("scen");SC=SC0();drawProj()});box.append(rs);
-  const cr=$("crash");cr.innerHTML="";const by={};holdings.forEach(b=>{if(D.precios[b.s])by[b.s]=(by[b.s]||0)+b.q*D.precios[b.s].precio});const tot=Object.values(by).reduce((a,b)=>a+b,0);
-  if(!tot)cr.append(el("span",{class:"small muted"},t("sim.crashEmpty")));else{let after=0;Object.entries(by).forEach(([s,v])=>after+=v*(1-(CAT_DROP[INFO[s]?.[1]]??.5)));
-    {const b=money(after*fxNow()),tx=t("sim.crashRes",{a:money(tot*fxNow()),b}),i=tx.lastIndexOf(b);cr.textContent="";if(i>=0)cr.append(document.createTextNode(tx.slice(0,i)),el("b",{class:"mark dn"},b),document.createTextNode(tx.slice(i+b.length)));else cr.textContent=tx}}}
+}
 ["sIni","sMes","sSube","sMeta","sAnios"].forEach(id=>$(id).addEventListener("input",()=>{store.set("sim",{ini:numVal("sIni"),mes:numVal("sMes"),sube:+$("sSube").value,meta:$("sMeta").value,y:+$("sAnios").value});drawProj()}));
 /* Máquina del tiempo: con historia larga (data/historia.json, mensual y con dividendos) llega hasta 60 años atrás */
 let HIST=null,histP=null;const loadHist=()=>histP||(histP=fetch("data/historia.json",{cache:"no-cache"}).then(r=>r.json()).then(h=>{HIST=h.series;HIST._g=h.generado.slice(0,10);return HIST}).catch(()=>null));
