@@ -18,11 +18,12 @@ function storyCard(n,big){const s=nKey(n),p=s&&D.precios[s],tn=toneOf(n.t);
 
 /* Inicio: las noticias más importantes de lo tuyo, una por empresa, primero lo que tienes. */
 function homeStories(){const own=ownSyms(),mine=[...new Set([...own,...mySyms()])];if(!NEWS?.temas)return null;
-  const pick=[];mine.forEach(s=>{const n=newsOf(s)[0];if(n&&Date.now()-nDate(n)<4*864e5)pick.push(n)});
+  const pick=[];mine.forEach(s=>{newsOf(s).slice(0,2).forEach(n=>{if(n&&Date.now()-nDate(n)<4*864e5)pick.push(n)})});
+  if(pick.length<6)["MERCADO","MUNDO"].forEach(k=>newsOf(k).slice(0,3).forEach(z=>{if(pick.length<6&&Date.now()-nDate(z)<4*864e5&&!pick.some(q=>q.u===z.u))pick.push(z)}));
   pick.sort((a,b)=>(own.includes(nKey(b))-own.includes(nKey(a)))||Math.abs(D.precios[nKey(b)]?.cambio||0)-Math.abs(D.precios[nKey(a)]?.cambio||0));
   if(!pick.length)return null;const c=el("section",{class:"st-home",id:"homeStories"});
   const hd=el("div",{class:"st-hd"});hd.append(el("h2",{},t("st.today")),el("a",{class:"more-link",href:"#news"},t("st.all")+" ›"));c.append(hd);
-  const list=el("div",{class:"st-list"});pick.slice(0,5).forEach(n=>list.append(storyCard(n,true)));c.append(list);return c}
+  const list=el("div",{class:"st-list"});pick.slice(0,6).forEach(n=>list.append(storyCard(n,true)));c.append(list);return c}
 
 /* "Cómo te afecta": lo que tienes, lo de hoy, cuánto pesa y una semana muy buena / muy mala. */
 function youBox(s){const p=D.precios[s],fx=fxNow(),c=el("div",{class:"ss-box you"});c.append(el("span",{class:"ss-lbl"},t("st.you")));const q=ownQty(s);
@@ -55,7 +56,7 @@ function newsSheet(n){PyMedir.ev("noticia",n.k+" "+(n.f||""));const s=nKey(n),p=
     const hd=el("div",{class:"ss-hd"});hd.append(el("span",{class:"st-tile "+(p?(p.cambio>=0?"up":"dn"):"")},n.k==="MERCADO"?"WS":n.k==="MUNDO"?"🌐":lab(s).slice(0,5)));
     const who=el("div",{class:"stack0"});who.append(el("b",{},n.k==="MERCADO"?t("st.market"):n.k==="MUNDO"?t("st.world"):nm(s)),el("span",{class:"note"},n.f+" · "+ago(n)));hd.append(who);
     if(p)hd.append(el("span",{class:"ss-chg "+(p.cambio>=0?"up":"dn")},(p.cambio>=0?"▲ ":"▼ ")+fix(Math.abs(p.cambio),1)+" %"));
-    sh.append(hd,el("h2",{class:"ss-h"},nT(n)));{const sb=el("button",{class:"btn sm ss-share",type:"button"},"➤ "+t("m.sendFriend"));sb.onclick=()=>window.PyMsg?.share({t:"news",h:String(nT(n)).slice(0,200),f:n.f||"",u:n.u||"",k:n.k},n.u?{title:nT(n),url:n.u}:null);sh.append(sb)}
+    sh.append(hd,el("h2",{class:"ss-h"},nT(n)));{const sb=el("button",{class:"btn sm ss-share",type:"button"},"➤ "+t("m.sendFriend"));sb.onclick=()=>window.PyMsg?.share({t:"news",h:String(nT(n)).slice(0,200),f:n.f||"",u:n.u||"",k:n.k},n.u?{title:nT(n),url:n.u}:null);sh.append(sb)}{const cm=el("button",{class:"btn sm pri ss-comm",type:"button"},"💬 "+t("s2.newsComm"));cm.onclick=()=>{close();goSoc("#tema?"+encodeURIComponent(s||"")+"|"+encodeURIComponent(n.u||""))};sh.lastChild.before(cm)}
     // 1) En resumen
     {const x=nX(n),c=el("div",{class:"ss-box"});c.append(el("span",{class:"ss-lbl"},t("st.sum")));
       c.append(el("p",{},x||t("st.noSum")));if(x&&nSrc(n)!==LANG)c.append(el("small",{class:"note"},t("st.autoTr")));sh.append(c)}

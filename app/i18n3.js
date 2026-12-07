@@ -105,7 +105,7 @@ Object.assign(window.TXT,{
 "so.noPosts":["Sin publicaciones todavía.","No posts yet.","Sem publicações ainda.","Pas encore de publications.","Noch keine Beiträge."],
 "so.onbT":["Crea tu perfil","Create your profile","Crie seu perfil","Créez votre profil","Erstelle dein Profil"],
 "so.onbS":["Agrega amigos, mira en qué invierten y comparte lo que aprendes. Tú decides qué ve cada quien.","Add friends, see what they invest in and share what you learn. You decide who sees what.","Adicione amigos, veja em que investem e compartilhe o que aprende. Você decide quem vê o quê.","Ajoutez des amis, voyez leurs investissements et partagez ce que vous apprenez. Vous décidez qui voit quoi.","Füge Freunde hinzu, sieh ihre Investments und teile, was du lernst. Du entscheidest, wer was sieht."],
-"so.onbGo":["Crear perfil","Create profile","Criar perfil","Créer le profil","Profil erstellen"],
+"so.onbGo":["Entrar a Comunidad","Join the Community","Entrar na Comunidade","Rejoindre la Communauté","Der Community beitreten"],
 "so.create":["Crear perfil","Create profile","Criar perfil","Créer le profil","Profil erstellen"],
 "so.save":["Guardar","Save","Salvar","Enregistrer","Speichern"],
 "so.user":["Usuario","Username","Usuário","Pseudo","Nutzername"],

@@ -221,42 +221,30 @@ const SIDE_EXTRA=MORE_GROUPS.flatMap(g=>g[1]).filter(x=>!["tour","share","what",
 async function sharePy(){const url=location.origin+location.pathname,txt=t("share.txt");PyMedir.ev("compartir","");
   try{if(navigator.share){await navigator.share({title:"Py",text:txt,url});return}await navigator.clipboard.writeText(txt+" "+url);toast(t("share.copied"))}catch(e){}}
 const MORE_OF=new Set(["sim","analysis","learn","dates","steps","premium","settings","more","search","what"]);
-const TAB_OF={market:"home",u:"friends",msgs:"social",chat:"social"};
+const TAB_OF={market:"home",u:"friends",msgs:"social",chat:"social",tema:"social"};
 /* Dos modos: Tu dinero (negro/blanco/rojo) y Comunidad (azul). Se cambia con el botón de la esquina o deslizando. */
 const MODE_LAST={money:"#home",soc:"#social"};
 const isSoc=()=>document.documentElement.classList.contains("soc-mode");
+function goSoc(h){MODE_LAST.soc=h;if(isSoc())location.hash=h;else goMode(true)}
 function goMode(soc,btn){if(soc===isSoc()||goMode.busy)return;if(btn&&!store.get("swipeTip",false)&&matchMedia("(pointer:coarse)").matches){store.set("swipeTip",true);setTimeout(()=>toast(t("s2.swipeTip")),1400)}
   const go=()=>{location.hash=soc?MODE_LAST.soc:MODE_LAST.money};
   if(RM.matches||document.hidden){go();return}goMode.busy=true;dropFx(soc,go).finally(()=>{goMode.busy=false})}
-/* Animación de gota: cae desde el interruptor, salpica y la otra mitad de la app se esparce como líquido. */
-async function dropFx(soc,go){const sw=$("modeBtn"),r=sw?.getBoundingClientRect(),W=innerWidth,H=innerHeight,dark=matchMedia("(prefers-color-scheme: dark)").matches&&document.documentElement.dataset.theme!=="light"||document.documentElement.dataset.theme==="dark";
-  const x0=r?r.left+r.width*(soc?.75:.25):W/2,y0=r?r.bottom:56,x=Math.min(Math.max(x0,W*.3),W*.7),y=Math.min(H*.46,y0+H*.4);
-  const col=soc?"linear-gradient(160deg,#38b6ff,#1a6fd8 55%,#4f5bd5)":(dark?"radial-gradient(circle at 35% 30%,#fff,#d9d9d9)":"radial-gradient(circle at 35% 30%,#444,#0a0a0a 60%)");
-  const fx=el("div",{class:"dropfx","aria-hidden":"true"});document.body.append(fx);sw?.classList.add("flip");
-  const d=el("i",{class:"dfx-drop"});d.style.background=col;d.style.left=x0+"px";d.style.top=y0+"px";fx.append(d);
-  // 1) La gota se forma, se estira y cae con gravedad
-  await d.animate([{transform:"translate(-50%,-50%) scale(0)",offset:0},{transform:"translate(-50%,-50%) scale(1,1.08)",offset:.28},
-    {transform:`translate(calc(-50% + ${x-x0}px),calc(-50% + ${y-y0}px)) scale(.82,1.35)`,offset:1}],{duration:520,easing:"cubic-bezier(.5,0,.9,.55)",fill:"forwards"}).finished;
-  // 2) Impacto: se aplasta y suelta gotitas
-  d.animate([{transform:`translate(calc(-50% + ${x-x0}px),calc(-50% + ${y-y0}px)) scale(1.9,.35)`,opacity:1},{transform:`translate(calc(-50% + ${x-x0}px),calc(-50% + ${y-y0}px)) scale(2.6,.1)`,opacity:0}],{duration:200,easing:"ease-out",fill:"forwards"});
-  navigator.vibrate?.(8);
-  const R=Math.hypot(Math.max(x,W-x),Math.max(y,H-y))*1.12,N=72,K=16,ph=Math.random()*6.28,ease=k=>1-Math.pow(1-k,3);
-  const frames=[];for(let k=0;k<=K;k++){const f=k/K,rad=Math.max(1,R*ease(f)),amp=(1-f)*Math.min(26,rad*.22),pts=[];
-    for(let i=0;i<N;i++){const a=i/N*6.2832,w=Math.sin(a*5+ph+f*4)*.55+Math.sin(a*3-ph*1.3-f*6)*.3+Math.sin(a*9+ph*2)*.15,rr=rad+amp*w;pts.push(`${(x+Math.cos(a)*rr).toFixed(1)}px ${(y+Math.sin(a)*rr).toFixed(1)}px`)}
+/* Cambio de modo: el otro color se esparce como líquido desde el interruptor hasta la esquina opuesta (sin gota visible). */
+async function dropFx(soc,go){const sw=$("modeBtn"),r=sw?.getBoundingClientRect(),W=innerWidth,H=innerHeight,dark=document.documentElement.dataset.theme==="dark"||(document.documentElement.dataset.theme!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches);
+  const x=r?r.left+r.width*(soc?.75:.25):W-60,y=r?r.top+r.height/2:30;sw?.classList.add("flip");
+  const R=Math.hypot(Math.max(x,W-x),Math.max(y,H-y))*1.08,N=90,K=18,ph=Math.random()*6.28,ease=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
+  const frames=[];for(let k=0;k<=K;k++){const f=k/K,rad=Math.max(2,R*ease(f)),amp=Math.sin(Math.PI*f)*Math.min(34,rad*.16),pts=[];
+    for(let i=0;i<N;i++){const a=i/N*6.2832,w=Math.sin(a*4+ph+f*5)*.5+Math.sin(a*7-ph*1.3-f*7)*.3+Math.sin(a*11+ph*2+f*3)*.2,rr=Math.max(0,rad+amp*w);pts.push(`${(x+Math.cos(a)*rr).toFixed(1)}px ${(y+Math.sin(a)*rr).toFixed(1)}px`)}
     frames.push({clipPath:`polygon(${pts.join(",")})`})}
-  const splash=()=>{for(let i=0;i<9;i++){const g=el("i",{class:"dfx-dot"}),a=-Math.PI*(.08+.84*i/8),v=60+Math.random()*80,sz=5+Math.random()*7;g.style.cssText=`left:${x}px;top:${y}px;width:${sz}px;height:${sz}px;background:${col}`;fx.append(g);
-      g.animate([{transform:"translate(-50%,-50%) scale(1)",opacity:1},{transform:`translate(calc(-50% + ${Math.cos(a)*v}px),calc(-50% + ${Math.sin(a)*v*.9}px)) scale(.9)`,opacity:1,offset:.55},{transform:`translate(calc(-50% + ${Math.cos(a)*v*1.25}px),calc(-50% + ${Math.sin(a)*v*.4+40}px)) scale(.2)`,opacity:0}],{duration:620+Math.random()*200,easing:"cubic-bezier(.2,.7,.4,1)",fill:"forwards"})}
-    for(let i=0;i<3;i++){const ring=el("i",{class:"dfx-ring"});ring.style.cssText=`left:${x}px;top:${y}px;border-color:${soc?"#38b6ff":dark?"#fff":"#0a0a0a"}`;fx.append(ring);
-      ring.animate([{transform:"translate(-50%,-50%) scale(.1)",opacity:.7},{transform:"translate(-50%,-50%) scale(1)",opacity:0}],{duration:900+i*220,delay:i*130,easing:"cubic-bezier(.2,.8,.2,1)",fill:"forwards"})}};
-  const done=()=>setTimeout(()=>{fx.remove();sw?.classList.remove("flip")},1300);
+  const done=()=>setTimeout(()=>sw?.classList.remove("flip"),300);
   if(document.startViewTransition){document.documentElement.classList.add("vt-drop");
     const vt=document.startViewTransition(()=>new Promise(res=>{addEventListener("hashchange",()=>setTimeout(res,40),{once:true});setTimeout(res,600);go()}));
-    try{await vt.ready;splash();document.documentElement.animate(frames,{duration:760,easing:"cubic-bezier(.25,.75,.3,1)",pseudoElement:"::view-transition-new(root)"});await vt.finished}catch(e){}
+    try{await vt.ready;document.documentElement.animate(frames,{duration:900,easing:"linear",pseudoElement:"::view-transition-new(root)"});await vt.finished}catch(e){}
     document.documentElement.classList.remove("vt-drop");done();return}
   // Sin View Transitions: una capa del color de destino se esparce, se cambia debajo y se desvanece
-  const lay=el("i",{class:"dfx-layer"});lay.style.background=soc?(dark?"#06111f":"#eef5ff"):(dark?"#0d131a":"#f4f6f8");fx.append(lay);splash();
-  await lay.animate(frames,{duration:620,easing:"cubic-bezier(.25,.75,.3,1)",fill:"forwards"}).finished;go();await new Promise(r=>setTimeout(r,120));
-  await lay.animate([{opacity:1},{opacity:0}],{duration:280,fill:"forwards"}).finished;done()}
+  const fx=el("div",{class:"dropfx","aria-hidden":"true"}),lay=el("i",{class:"dfx-layer"});lay.style.background=soc?(dark?"#06111f":"#eef5ff"):(dark?"#0d131a":"#f4f6f8");fx.append(lay);document.body.append(fx);
+  await lay.animate(frames,{duration:700,easing:"linear",fill:"forwards"}).finished;go();await new Promise(r=>setTimeout(r,120));
+  await lay.animate([{opacity:1},{opacity:0}],{duration:260,fill:"forwards"}).finished;fx.remove();done()}
 /* Interruptor tipo barrita: se toca o se arrastra el botón */
 function modeBtn(){let b=$("modeBtn");if(!b){b=el("button",{id:"modeBtn",class:"mode-sw",type:"button",role:"switch"});
     const th=el("span",{class:"ms-thumb","aria-hidden":"true"}),m=el("span",{class:"ms-opt ms-m","aria-hidden":"true"}),c=el("span",{class:"ms-opt ms-s","aria-hidden":"true"});
@@ -310,7 +298,7 @@ function moveInd(){const tb=$("tabs"),a=tb.querySelector("a.on"),ind=tb.querySel
 addEventListener("resize",()=>moveInd());
 addEventListener("hashchange",route);
 {const tb=document.querySelector(".tabs");if(tb&&window.ResizeObserver)new ResizeObserver(()=>document.documentElement.style.setProperty("--tabs-h",(getComputedStyle(tb).display==="none"?0:tb.getBoundingClientRect().height)+"px")).observe(tb)}{const tp=document.querySelector(".top");if(tp&&window.ResizeObserver)new ResizeObserver(()=>document.documentElement.style.setProperty("--top-h",tp.offsetHeight+"px")).observe(tp)}
-function render(){({home:rHome,market:rMarket,search:rSearch,what:rWhat,portfolio:rPortfolio,news:rNews,sim:rSim,analysis:rAnalysis,learn:rLearn,dates:rDates,steps:rSteps,premium:rPremium,settings:rSettings,social:PySocial.rFeed,friends:PySocial.rFriends,me:()=>PySocial.rProfile(),top:PySocial.rTop,msgs:PyMsg.rList,chat:PyMsg.rChat,u:()=>PySocial.rProfile(safeDec(ROUTE_ARG)),more:()=>{}})[VIEW]?.();fillAds()}
+function render(){({home:rHome,market:rMarket,search:rSearch,what:rWhat,portfolio:rPortfolio,news:rNews,sim:rSim,analysis:rAnalysis,learn:rLearn,dates:rDates,steps:rSteps,premium:rPremium,settings:rSettings,social:PySocial.rFeed,friends:PySocial.rFriends,me:()=>PySocial.rProfile(),top:PySocial.rTop,msgs:PyMsg.rList,tema:PySocial.rTema,chat:PyMsg.rChat,u:()=>PySocial.rProfile(safeDec(ROUTE_ARG)),more:()=>{}})[VIEW]?.();fillAds()}
 
 
 /* ---------- Encabezado ---------- */
@@ -384,11 +372,9 @@ function rHome(){const lv=level(),P=D.precios,tt=totals();
     [["photo","camera","imp.photo"],["voice","mic","imp.voice"],["text","keys","imp.text"]].filter(x=>x[0]!=="voice"||HAS_VOICE).forEach(([k,ic,l2],i)=>{const b=el("button",{class:"btn"+(i?"":" pri"),type:"button"});b.append(icoEl(ic,t(l2)));b.onclick=()=>PyImport.open(k);r.append(b)});c.append(r);c.classList.add("a-money");add(c)}
   // 2b) Cómo está repartido (se puede ocultar)
   if(WIDE.matches)add(homePie());
-  // 3) Tus empresas: lo que tienes y lo que sigues (justo bajo el total)
-  body.append(homeCompanies());
-  // 4) Tu análisis y lo último de lo tuyo (en computador, noticias por empresa a la derecha)
+  // 3) Tu análisis (lo que da valor) y 4) las noticias en islas. Tus inversiones ya están en "Cómo está repartido" y en Cartera.
   add(homeAnalysis());
-  if(WIDE.matches)add(homeByCo());else add(homeStories());
+  add(homeStories());
   // (Lo importante hoy: ahora vive dentro de "Tu análisis")
 
   // 5) Según el nivel
@@ -397,7 +383,7 @@ function rHome(){const lv=level(),P=D.precios,tt=totals();
     k(t("home.market"),pctf(P.VOO.cambio),P.VOO.cambio>=0?"up":"dn");if(P["^VIX"])k(t("home.fear"),fix(P["^VIX"].precio,1),P["^VIX"].precio>=30?"dn":"");if(CUR!=="USD"&&D.fx[CUR])k(t("home.fx",{c:CUR}),money(D.fx[CUR].precio));k("Bitcoin",usd(P["BTC-USD"].precio));c.classList.add("a-side");add(c)}
   [...body.children].forEach((c,i)=>c.style.setProperty("--i",i));
   // En computador: dos columnas independientes (sin huecos negros entre tarjetas de distinta altura)
-  body.classList.toggle("two",WIDE.matches);if(WIDE.matches){const Lc=el("div",{class:"hcol hcol-l"}),Rc=el("div",{class:"hcol hcol-r"}),right=new Set(["homePie","homeAn","homeByCo","homeWatch"]);
+  body.classList.toggle("two",WIDE.matches);if(WIDE.matches){const Lc=el("div",{class:"hcol hcol-l"}),Rc=el("div",{class:"hcol hcol-r"}),right=new Set(["homePie","homeWatch"]);
     [...body.children].forEach(c=>{if(c.classList.contains("a-day"))return;(right.has(c.id)||c.classList.contains("a-side")?Rc:Lc).append(c)});body.append(Lc,Rc)}}
 const WIDE=matchMedia("(min-width:1100px)");WIDE.addEventListener?.("change",()=>{if(VIEW==="home")rHome()});
 window.homeLive=()=>{const tt=totals(),n=$("homeTotal");if(n)countUp(n,tt.totalUSD*fxNow(),q=>money(q),"home")};
