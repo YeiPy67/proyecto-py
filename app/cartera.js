@@ -32,6 +32,9 @@ function holdSheet(s,mode){const p=D.precios[s],fx=fxNow(),today=todayISO();
       const amt=el("input",{type:"text",inputmode:"decimal",placeholder:"0",id:"hAmt"}),px=el("input",{type:"text",inputmode:"decimal",placeholder:money(p.precio*fx),id:"hPx"});
       const f1=el("label",{class:"field"});f1.append(el("span",{},t(m==="buy"?"hold.amtBuy":"hold.amtSell",{c:CUR})),amt);
       const f2=el("label",{class:"field"});f2.append(el("span",{},t("hold.px",{c:CUR})),px);
+      const dt=el("input",{type:"date",max:today,min:p.serie?.[0]?.[0]||"",value:today}),fD=el("label",{class:"field"});fD.append(el("span",{},t("hold.date")),dt);
+      const day=()=>m==="buy"&&dt.value&&dt.value<today?dt.value:today,fxD=()=>day()===today?fx:fxAt(day()),pxD=()=>day()===today?p.precio*fxD():valAt(p.serie,day())*fxD();
+      dt.oninput=()=>{if(dt.value>today)dt.value=today;px.placeholder=money(pxD());calc()};
       const ac=el("select",{});const list=accts();const def=holdings.find(h=>h.s===s)?.acct||list[0]||"";
       [...new Set([def,...list])].filter(x=>x!=null).forEach(a=>ac.append(el("option",{value:a},a||"—")));ac.append(el("option",{value:"__new"},t("hold.newAcct")));ac.value=def;
       const f3=el("label",{class:"field"});f3.append(el("span",{},t("hold.acct")),ac);
@@ -40,17 +43,17 @@ function holdSheet(s,mode){const p=D.precios[s],fx=fxNow(),today=todayISO();
       const all=el("button",{type:"button",class:"btn sm"},t("hold.all"));all.onclick=()=>{amt.value=Math.round(ownQty(s)*p.precio*fx*100)/100};
       const info=el("p",{class:"note"}),go=el("button",{class:"btn pri",type:"button"},t(m==="buy"?"hold.saveBuy":"hold.saveSell"));
       const num=v=>PyParse?.num?PyParse.num(v):+String(v).replace(/[^\d.,-]/g,"").replace(",",".");
-      const calc=()=>{const a=num(amt.value),pr=num(px.value)||p.precio*fx;if(!(a>0)){info.textContent="";return null}const q=a/pr;info.textContent=t("hold.equals",{q:q.toLocaleString(loc(),{maximumFractionDigits:6}),s:lab(s)});return{a,pr,q}};
+      const calc=()=>{const a=num(amt.value),pr=num(px.value)||pxD();if(!(a>0)){info.textContent="";return null}const q=a/pr;info.textContent=t("hold.equals",{q:q.toLocaleString(loc(),{maximumFractionDigits:6}),s:lab(s)});return{a,pr,q}};
       amt.oninput=px.oninput=calc;
       go.onclick=()=>{if(go.disabled)return;const r=calc();if(!r||!(r.a<1e13)){amt.focus();return}
-        if(m==="sell"&&r.q>ownQty(s)*1.005){info.textContent=t("hold.tooMuch",{q:ownQty(s).toLocaleString(loc(),{maximumFractionDigits:6}),v:money(ownQty(s)*p.precio*fx)});info.classList.add("err");amt.focus();return}const acct=ac.value==="__new"?"":ac.value,usdAmt=r.a/fx,pxUSD=r.pr/fx;
-        if(m==="buy"){holdings.push({id:Math.random().toString(36).slice(2,9),s,q:r.q,px:pxUSD,d:today,acct,fx:fxAt(today),cur:CUR});
+        if(m==="sell"&&r.q>ownQty(s)*1.005){info.textContent=t("hold.tooMuch",{q:ownQty(s).toLocaleString(loc(),{maximumFractionDigits:6}),v:money(ownQty(s)*p.precio*fx)});info.classList.add("err");amt.focus();return}const acct=ac.value==="__new"?"":ac.value,usdAmt=r.a/fxD(),pxUSD=r.pr/fxD();
+        if(m==="buy"){holdings.push({id:Math.random().toString(36).slice(2,9),s,q:r.q,px:pxUSD,d:day(),acct,fx:fxD(),cur:CUR});
           if(useCash.checked&&!lc.hidden){const c=cashOf(acct);c.amt=Math.max(0,c.amt-toCashCur(usdAmt,c))}}
         else{let left=Math.min(r.q,ownQty(s));const lots=holdings.filter(h=>h.s===s).sort((a,b)=>(a.acct===acct?-1:1)-(b.acct===acct?-1:1)||(a.d||"").localeCompare(b.d||""));
           for(const h of lots){if(left<=1e-12)break;const take=Math.min(h.q,left);h.q-=take;left-=take}holdings=holdings.filter(h=>h.q>1e-9);
           if(useCash.checked){let c=cashOf(acct);if(!c){c={id:Math.random().toString(36).slice(2,9),name:acct||t("port.cashL"),amt:0,cur:CUR,rate:0,acct};cash.push(c)}c.amt+=toCashCur(usdAmt,c)}}
         go.disabled=true;logMove({k:m,s,q:r.q,v:usdAmt,acct});saveHoldings();PyMedir.ev(m==="buy"?"compra":"venta",s);close();toast(t(m==="buy"?"hold.savedBuy":"hold.savedSell"));route()};
-      const g=el("div",{class:"sm-fields"});g.append(f1,f2);body.append(g);if(m==="sell")body.append(all);body.append(f3,lc,info,go,el("p",{class:"note"},t("hold.note")))};
+      const g=el("div",{class:"sm-fields"});g.append(f1,f2);body.append(g);if(m==="buy")body.append(fD);if(m==="sell")body.append(all);body.append(f3,lc,info,go,el("p",{class:"note"},t("hold.note")))};
     const drawEdit=()=>{const lots=holdings.filter(h=>h.s===s);if(!lots.length){body.append(el("p",{class:"note"},t("hold.none")));return}
       lots.forEach(h=>{const r=el("div",{class:"hold-lot"}),q=el("input",{type:"text",inputmode:"decimal",value:h.q.toLocaleString(loc(),{maximumFractionDigits:8,useGrouping:false})}),pr=el("input",{type:"text",inputmode:"decimal",value:h.px?(Math.round(h.px*100)/100).toLocaleString(loc(),{useGrouping:false}):"",placeholder:t("port.noCost")}),
         ac=el("input",{type:"text",value:h.acct||"",placeholder:t("hold.acct")}),del=el("button",{type:"button",class:"btn sm danger"},t("mkt.del"));
@@ -74,6 +77,7 @@ Object.assign(TXT,{
 "hold.now":["Precio hoy {p} · tienes {q}","Price today {p} · you have {q}","Preço hoje {p} · você tem {q}","Prix {p} · vous avez {q}","Kurs heute {p} · du hast {q}"],
 "hold.amtBuy":["¿Cuánto dinero pusiste? ({c})","How much did you put in? ({c})","Quanto você colocou? ({c})","Combien avez-vous mis ? ({c})","Wie viel hast du investiert? ({c})"],
 "hold.amtSell":["¿Por cuánto vendiste? ({c})","How much did you sell? ({c})","Quanto você vendeu? ({c})","Pour combien avez-vous vendu ? ({c})","Für wie viel verkauft? ({c})"],
+"hold.date":["Fecha de la compra","Purchase date","Data da compra","Date d’achat","Kaufdatum"],
 "hold.px":["Precio por unidad ({c}, opcional)","Price per unit ({c}, optional)","Preço por unidade ({c}, opcional)","Prix unitaire ({c}, facultatif)","Preis pro Stück ({c}, optional)"],
 "hold.pxUSD":["Precio de compra (US$)","Purchase price (US$)","Preço de compra (US$)","Prix d'achat ($US)","Kaufpreis (US$)"],
 "hold.acct":["¿En qué app o bróker?","Which app or broker?","Em qual app ou corretora?","Quelle app ou quel courtier ?","Welche App / welcher Broker?"],

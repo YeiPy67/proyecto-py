@@ -311,7 +311,7 @@ $("interClose").addEventListener("click",()=>$("inter").hidden=true);
 /* ---------- Inicio: tu día en una frase · tu dinero · accesos · lo importante · extra según nivel ---------- */
 function portfolioHistory(days=30){const cashU=cash.reduce((a,c)=>a+cashUSD(c),0);if(!holdings.length)return[];
   const lim=END-days*864e5,dates=serie("VOO").filter(p=>T(p[0])>=lim).map(p=>p[0]);
-  return dates.map(d=>[T(d),cashU+holdings.reduce((a,h)=>D.precios[h.s]?a+h.q*valAt(serie(h.s),d):a,0)])}
+  return dates.map(d=>[T(d),cashU+holdings.reduce((a,h)=>D.precios[h.s]&&(!h.d||T(d)>=T(h.d))?a+h.q*valAt(serie(h.s),d):a,0)])}
 function rHome(){const lv=level(),P=D.precios,tt=totals();
   const h=new Date().getHours(),pf=store.get("profile",{});const hl=$("hello");hl.innerHTML="";
   hl.append(document.createTextNode(t(h<12?"home.morning":h<19?"home.afternoon":"home.evening")+(pf.name?", "+pf.name:"")));
