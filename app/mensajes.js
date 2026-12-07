@@ -102,8 +102,9 @@ window.PyMsg=(()=>{
         xs.forEach(p=>{const r=E("div",{class:"m-row"}),b=E("button",{type:"button",class:"btn sm pri"},t("m.send"));r.append(S().ava(p),E("span",{class:"stack0"},E("b",{},p.nombre||"@"+p.usuario),E("span",{class:"note"},"@"+p.usuario)),b);
           b.onclick=async()=>{b.disabled=true;try{await A.send(p.user_id,note.value.trim().slice(0,300),adj);b.textContent="✓ "+t("m.sent");b.classList.remove("pri");navigator.vibrate?.(10)}catch(e){console.warn(e);b.disabled=false;toast(t("so.err"))}};list.append(r)})};
       q.oninput=draw;draw();
+      if(ext?.url){const wa=E("a",{class:"btn m-ext m-wa",href:"https://wa.me/?text="+encodeURIComponent((ext.title?ext.title+" ":"")+ext.url),target:"_blank",rel:"noopener"},"🟢 "+t("m.wa"));s.append(wa)}
       if(ext&&navigator.share){const o=E("button",{type:"button",class:"btn m-ext"},"↗ "+t("m.outside"));o.onclick=()=>{navigator.share(ext).catch(()=>{})};s.append(o)}})}
   /* Botón de mensajes para la cabecera de Comunidad */
-  function dmButton(){const b=E("a",{class:"so-bell so-dm",href:"#msgs","aria-label":t("m.title")});b.innerHTML='<svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M21 3 10 14"/><path d="M21 3 14.5 21l-4.5-7-7-4.5z"/></svg>';
+  function dmButton(){const b=E("a",{class:"so-bell so-dm",href:"#msgs","aria-label":t("m.title"),title:t("m.title")});b.innerHTML='<svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M21 3 10 14"/><path d="M21 3 14.5 21l-4.5-7-7-4.5z"/></svg>';
     start().then(()=>paintBadges()).catch(()=>{});return b}
   return{rList,rChat,share,dmButton,start,refresh:refreshUnread}})();

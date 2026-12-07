@@ -20,6 +20,7 @@ const PyParse=(()=>{
   const CONN=/\s(?:y|and|e|et|und|plus)\s|[;\n]|,\s/;
   const UNITS=/^\s*(acciones?|accion|shares?|stocks?|acoes|acao|actions?|aktien?|unidades?|units?|titulos?|participaciones|cuotas?|coins?|monedas?|tokens?|btc|eth|sol)\b/;
   const UNITS_BEFORE=/(acciones|cantidad|unidades|shares|quantity|qty|titulos|participaciones|cuotas|aktien|anzahl|quantite|quantidade|acoes)\s*:?\s*$/;
+  const LOCAL_AFTER=/^\s*(mil\s+)?(pesos?|cop|mxn|clp|ars|pen|soles?|bolivianos?|lucas?|barras?)\b/;
   const MONEY_AFTER=/^\s*(usd|us\$|u\$s|dolares?|dollars?|dolar|dollar|euros?|eur|reais|reales)\b/;
   const MONEY_BEFORE=/(\$|(?<![\/a-z])usd|us\$|u\$s|€)[ \t]*$/;
   const PRICE_BEFORE=/(\ba|\bat|\bpor|@|precio( promedio)?|price|average|avg|costo|cost|preco( medio)?|prix|preis|kurs|compre a|bought at|cada una a)\s*(de\s*)?\$?\s*$/;
@@ -41,14 +42,14 @@ const PyParse=(()=>{
     return res}
   function account(ctx){for(const a of APPS){const i=ctx.indexOf(a);if(i>=0&&!isW(ctx[i-1])&&!isW(ctx[i+a.length]))return NICE[a]||a.replace(/\b\w/g,c=>c.toUpperCase())}return""}
   function numbers(ctx){const out=[],re=/[+-]?\$?\s?\d[\d.,]*/g;let m;
-    while((m=re.exec(ctx))){const raw=m[0].replace(/^[+\-$\s]+/,""),v=num(raw);if(v==null)continue;
+    while((m=re.exec(ctx))){const raw=m[0].replace(/^[+\-$\s]+/,"");let v=num(raw);if(v==null)continue;
       const before=ctx.slice(Math.max(0,m.index-24),m.index+(m[0].indexOf("$")>=0?m[0].indexOf("$")+1:0)),after=ctx.slice(m.index+m[0].length,m.index+m[0].length+22);
       if(/^\s*%/.test(after)||/[+\-]$/.test(ctx.slice(m.index-1,m.index))&&/^\s*%?/.test(after)&&/^[+-]/.test(m[0]))continue;
       if(/^\s*(dias?|days?|años?|anos|years?|meses|months?|h\b|min)/.test(after))continue;
       const dec=(raw.match(/[.,](\d+)$/)||[])[1]||"";
-      let kind="";if(UNITS.test(after)||UNITS_BEFORE.test(before))kind="units";else if(dec.length>=4&&!/[.,]\d{3}[.,]/.test(raw))kind="units";else if(PRICE_BEFORE.test(before))kind="price";else if(MONEY_BEFORE.test(before)||m[0].includes("$")||MONEY_AFTER.test(after))kind="money";
+      let kind="";let lc=null;if(LOCAL_AFTER.test(after)){kind="lmoney";if(/^\s*mil\b/.test(after))v*=1000;const w=(after.match(LOCAL_AFTER)[2]||"").toUpperCase();lc=/^(COP|MXN|CLP|ARS|PEN)$/.test(w)?w:/^SOL/.test(w)?"PEN":(typeof CUR!=="undefined"&&!/^(USD|EUR)$/.test(CUR)?CUR:"COP")}else if(UNITS.test(after)||UNITS_BEFORE.test(before))kind="units";else if(dec.length>=4&&!/[.,]\d{3}[.,]/.test(raw))kind="units";else if(PRICE_BEFORE.test(before))kind="price";else if(MONEY_BEFORE.test(before)||m[0].includes("$")||MONEY_AFTER.test(after))kind="money";
       else kind=(raw.split(/[.,]/)[1]||"").length>2?"units":"money";
-      out.push({v,kind})}
+      out.push({v,kind,lc})}
     return out}
   function parse(text,mode,priceOf){
     const orig=strip(text),low=orig.toLowerCase(),ms=mentions(low,orig),rows=[];
@@ -62,7 +63,7 @@ const PyParse=(()=>{
       if(glued){q=num(glued[1]);before=before.slice(0,glued.index)}
       const ctx=before+" § "+after;
       if(q==null&&HALF.test(ctx))q=.5;else if(q==null&&ONE.test(before))q=1;
-      numbers(ctx).forEach(n=>{if(n.kind==="units"&&q==null)q=n.v;else if(n.kind==="price"&&px==null)px=n.v;else if(n.kind==="money"&&money==null)money=n.v});
+      numbers(ctx).forEach(n=>{if(n.kind==="units"&&q==null)q=n.v;else if(n.kind==="price"&&px==null)px=n.v;else if(n.kind==="money"&&money==null)money=n.v;else if(n.kind==="lmoney"&&money==null)money=n.v/((typeof CUR!=="undefined"&&n.lc===CUR&&typeof fxNow==="function"?fxNow():(typeof D!=="undefined"&&D.fx?.[n.lc]?.precio))||1)});
       const cur=priceOf(m.s);let note="";
       if(q==null&&money!=null&&px)q=money/px;
       else if(q==null&&money!=null&&cur){q=money/cur;note="value"}
@@ -105,7 +106,7 @@ const PyImport=(()=>{
   function review(text,mode,app){rows=PyParse.parse(text||"",mode,priceOf);
     if(mode!=="photo"){const ac=[...new Set(rows.map(r=>r.acct).filter(Boolean))];if(ac.length===1)rows.forEach(r=>{if(!r.acct)r.acct=ac[0]});
       const sold=/(?<!\p{L})(vend[ií]|vendo|sold|sell|vendu|verkauft|vendi)(?!\p{L})/iu.test(text||"");if(sold)rows=[];
-      const hint=sold?"imp.sellHint":/(?<!\p{L})(pesos|cop|efectivo|ahorro|cash|cajita|bolsillo)(?!\p{L})/iu.test(text||"")?"imp.cashHint":"";if(hint)setTimeout(()=>toast(t(hint)),400)}SRC=mode;dupMode=mode!=="photo"&&/compr|bought|buy|achet|kauf|gekauft/i.test(text||"")?"add":"replace";if(app)rows.forEach(r=>{if(!r.acct)r.acct=app});
+      const hint=sold?"imp.sellHint":!rows.length&&/(?<!\p{L})(pesos|cop|efectivo|ahorro|cash|cajita|bolsillo)(?!\p{L})/iu.test(text||"")?"imp.cashHint":"";if(hint)setTimeout(()=>toast(t(hint)),400)}SRC=mode;dupMode=mode!=="photo"&&/compr|bought|buy|achet|kauf|gekauft/i.test(text||"")?"add":"replace";if(app)rows.forEach(r=>{if(!r.acct)r.acct=app});
     $("impRaw").textContent=text.trim();show("review");drawRows()}
   function drawRows(){const box=$("impRows");box.innerHTML="";
     $("impNone").hidden=!!rows.length;

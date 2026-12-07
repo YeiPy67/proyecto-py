@@ -20,7 +20,7 @@ let LANG=store.get("lang")||(LCODES.includes(navigator.language.slice(0,2))?navi
 const t=(k,v={})=>{const row=TXT[k];let s=row?row[LCODES.indexOf(LANG)]||row[1]:k;for(const x in v)s=s.replace("{"+x+"}",v[x]);return s};
 function applyI18n(){document.documentElement.lang=LANG;if(typeof PyGlos!=="undefined")PyGlos.label();
   document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));
-  document.querySelectorAll("[data-tp]").forEach(e=>e.placeholder=t(e.dataset.tp))}
+  document.querySelectorAll("[data-tp]").forEach(e=>e.placeholder=t(e.dataset.tp));try{const m=document.getElementById("bMoneyL");if(m)m.textContent=t("imp.orMoney",{c:CUR})}catch(e){}}
 
 /* ---------- Formatos ---------- */
 const loc=()=>LOCALE[LANG];
@@ -169,7 +169,7 @@ function setHide(h){document.documentElement.classList.toggle("hide-money",h);st
 const RM=matchMedia("(prefers-reduced-motion: reduce)");
 function sheet(build){const w=el("div",{class:"sheet-wrap"}),s=el("div",{class:"sheet",role:"dialog","aria-modal":"true"}),back=document.activeElement,sh=document.querySelector(".shell");if(sh)sh.inert=true;
   const x=el("button",{class:"ob x",type:"button","aria-label":t("ad.close")},"✕");s.append(el("div",{class:"grab"}),x);
-  let closed=false;const close=()=>{if(closed)return;closed=true;w.classList.remove("open");removeEventListener("keydown",esc);removeEventListener("hashchange",close);if(sh&&![...document.querySelectorAll(".sheet-wrap")].some(z=>z!==w)&&!document.querySelector(".st-ov"))sh.inert=false;if(back?.isConnected)back.focus?.({preventScroll:true});setTimeout(()=>{w.remove();if(!document.querySelector(".sheet-wrap"))document.documentElement.classList.remove("sheet-open")},RM.matches?0:480)};
+  let closed=false;const close=()=>{if(closed)return;closed=true;w.classList.remove("open");removeEventListener("keydown",esc);removeEventListener("hashchange",close);if(sh&&![...document.querySelectorAll(".sheet-wrap.open")].some(z=>z!==w)&&!document.querySelector(".st-ov"))sh.inert=false;if(back?.isConnected)back.focus?.({preventScroll:true});setTimeout(()=>{w.remove();if(!document.querySelector(".sheet-wrap"))document.documentElement.classList.remove("sheet-open")},RM.matches?0:480)};
   const esc=e=>{if(e.key==="Escape"&&[...document.querySelectorAll(".sheet-wrap")].at(-1)===w)close()};addEventListener("keydown",esc);setTimeout(()=>addEventListener("hashchange",close),0);w.onclick=e=>{if(e.target===w)close()};x.onclick=close;
   build(s,close);{const h=s.querySelector("h2");if(h){h.id||="sh"+Date.now();s.setAttribute("aria-labelledby",h.id)}}w.append(s);document.body.append(w);document.documentElement.classList.add("sheet-open");requestAnimationFrame(()=>requestAnimationFrame(()=>w.classList.add("open")));
   let y0=null;s.addEventListener("touchstart",e=>{y0=s.scrollTop<=0?e.touches[0].clientY:null},{passive:true});
@@ -297,7 +297,7 @@ function route(){const hs=(location.hash||"#home").slice(1).split("?");
 function moveInd(){const tb=$("tabs"),a=tb.querySelector("a.on"),ind=tb.querySelector(".ind");if(!a||!ind)return;ind.style.width=(a.offsetWidth-12)+"px";ind.style.transform=`translateX(${a.offsetLeft+6}px)`}
 addEventListener("resize",()=>moveInd());
 addEventListener("hashchange",route);
-{const tb=document.querySelector(".tabs");if(tb&&window.ResizeObserver)new ResizeObserver(()=>document.documentElement.style.setProperty("--tabs-h",(getComputedStyle(tb).display==="none"?0:tb.getBoundingClientRect().height)+"px")).observe(tb)}{const tp=document.querySelector(".top");if(tp&&window.ResizeObserver)new ResizeObserver(()=>document.documentElement.style.setProperty("--top-h",tp.offsetHeight+"px")).observe(tp)}
+addEventListener("hashchange",()=>setTimeout(()=>{const sh=document.querySelector(".shell");if(sh?.inert&&!document.querySelector(".sheet-wrap.open,.st-ov"))sh.inert=false},500));{const tb=document.querySelector(".tabs");if(tb&&window.ResizeObserver)new ResizeObserver(()=>document.documentElement.style.setProperty("--tabs-h",(getComputedStyle(tb).display==="none"?0:tb.getBoundingClientRect().height)+"px")).observe(tb)}{const tp=document.querySelector(".top");if(tp&&window.ResizeObserver)new ResizeObserver(()=>document.documentElement.style.setProperty("--top-h",tp.offsetHeight+"px")).observe(tp)}
 function render(){({home:rHome,market:rMarket,search:rSearch,what:rWhat,portfolio:rPortfolio,news:rNews,sim:rSim,analysis:rAnalysis,learn:rLearn,dates:rDates,steps:rSteps,premium:rPremium,settings:rSettings,social:PySocial.rFeed,friends:PySocial.rFriends,me:()=>PySocial.rProfile(),top:PySocial.rTop,msgs:PyMsg.rList,tema:PySocial.rTema,chat:PyMsg.rChat,u:()=>PySocial.rProfile(safeDec(ROUTE_ARG)),more:()=>{}})[VIEW]?.();fillAds()}
 
 
@@ -446,7 +446,7 @@ $("alertBtn").addEventListener("click",()=>{if(!premium){location.hash="#premium
 
 /* ---------- Cartera ---------- */
 const CAT_DROP={funds:.3,tech:.5,ai:.5,fin:.5,latam:.5,crypto:.7};
-function rPortfolio(){
+function rPortfolio(){{const m=$("bMoneyL");if(m)m.textContent=t("imp.orMoney",{c:CUR})}
   {const empty=!holdings.length&&!cash.length;document.querySelector("#v-portfolio .donutcard").hidden=empty;$("v-portfolio").classList.toggle("is-empty",empty)}
   const sel2=$("bSym");if(!sel2.options.length){ALL.filter(s=>!["^VIX","BZ=F"].includes(s)).forEach(s=>sel2.append(el("option",{value:s},`${lab(s)} · ${nm(s)}`)));sel2.value="VOO"}
   else[...sel2.options].forEach(o=>o.textContent=`${lab(o.value)} · ${nm(o.value)}`);
@@ -498,9 +498,10 @@ function rPortfolio(){
       const b=el("button",{class:"btn sm",type:"button","aria-label":t("mkt.tAlert")});b.innerHTML=ICON.bell;b.onclick=()=>{const v=+inp.value;if(v)alerts[s]=v;else delete alerts[s];store.set("alerts",alerts);toast(t("t.saved"));PyAvisos.trasAlerta()};
       r.append(el("span",{},`${lab(s)} · ${fmtPx(s,D.precios[s].precio)} USD`),inp,b);ab.append(r)})}
 }
-$("bAdd").addEventListener("click",()=>{const s=$("bSym").value,q=PyParse.num(String($("bQ").value))||0,px0=String($("bPx").value).trim()?PyParse.num(String($("bPx").value)):null;
+$("bAdd").addEventListener("click",()=>{const s=$("bSym").value,px0=String($("bPx").value).trim()?PyParse.num(String($("bPx").value)):null,mon=PyParse.num(String($("bMoney")?.value||""))||0;let q=PyParse.num(String($("bQ").value))||0;
+  if(!q&&mon>0&&D.precios[s])q=mon/fxNow()/(px0||D.precios[s].precio);
   if(!(q>0&&q<1e9)||(px0!=null&&!(px0>0&&px0<1e7))){toast(t("hold.badNum"));return}const px=px0||null;
-  const d=todayISO();holdings.push({id:Math.random().toString(36).slice(2,9),s,q,px,d,acct:$("bAcct").value.trim(),fx:fxNow(),cur:CUR});saveHoldings();$("bQ").value="";$("bPx").value="";rPortfolio();toast(t("port.added"))});
+  const d=todayISO();holdings.push({id:Math.random().toString(36).slice(2,9),s,q,px,d,acct:$("bAcct").value.trim(),fx:fxNow(),cur:CUR});saveHoldings();$("bQ").value="";$("bPx").value="";if($("bMoney"))$("bMoney").value="";rPortfolio();toast(t("port.added"))});
 $("cCur").addEventListener("change",()=>$("cAmtL").textContent=t("cash.amount",{c:$("cCur").value}));
 $("cAdd").addEventListener("click",()=>{const name=$("cNameIn").value.trim()||t("port.cashL"),amt=numVal("cAmt");if(!(amt>0)){toast(t("port.need"));return}
   cash.push({id:Math.random().toString(36).slice(2,9),name,amt,cur:$("cCur").value||CUR,rate:+$("cRate").value||0,acct:$("cAcct").value.trim()});saveHoldings();["cNameIn","cAmt","cRate","cAcct"].forEach(i=>$(i).value="");rPortfolio();toast(t("t.saved"))});

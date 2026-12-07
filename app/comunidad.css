@@ -95,8 +95,8 @@ body,.top,.tabs,.side{transition:background-color .35s ease,color .35s ease}
 .st-seg i{display:block;height:100%;width:0;background:#fff}
 .st-seg.done i{width:100%}
 .st-hd{display:flex;align-items:center;justify-content:space-between;padding:10px 0}
-.st-who{display:flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font-size:.85rem;min-width:0}
-.st-who span:last-child{opacity:.8}
+.st-ov .st-who{display:flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font-size:.85rem;min-width:0}
+.st-ov .st-who span:last-child{opacity:.8}
 .st-who .so-ava{box-shadow:0 0 0 2px rgba(255,255,255,.7)}
 .st-x{border:0;background:rgba(255,255,255,.18);color:#fff;width:34px;height:34px;border-radius:50%;font-size:1rem;cursor:pointer}
 .st-body,.st-prev{display:grid;align-content:center;justify-items:center;text-align:center;gap:8px;padding:10px 8px}
@@ -439,3 +439,14 @@ body,.top,.tabs,.side{transition:background-color .35s ease,color .35s ease}
 .so-tema-co{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;background:var(--sunk);color:inherit;text-decoration:none}
 .so-tema-co .num{margin-left:auto;font-weight:700}.so-tema-co .up{color:var(--up)}.so-tema-co .dn{color:var(--down,#e5484d)}
 .ss-comm{justify-self:start;margin:0 0 6px}
+.wel-opt.on,.wel-card.on{color:var(--fg)!important}
+.so-pick{z-index:8}
+.so-pick.down{bottom:auto;top:100%}
+/* v7: etiquetas visibles y título que no se corta */
+.so-feedtop .so-logo{flex:1 1 auto;min-width:0;font-size:clamp(1.05rem,4.6vw,1.6rem)!important}
+@media (max-width:420px){.so-feedtop .so-tabs button{padding:0 9px;font-size:.8rem}.so-feedtop{gap:6px}}
+@media (max-width:360px){.so-feedtop .so-logo{display:none}}
+.so-ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.so-bell{color:var(--fg)}
+@media (max-width:420px){.mode-sw .lb{display:inline}.mode-sw{width:auto}.mode-sw .ms-opt .ico{display:none}.mode-sw .ms-opt{padding:0 8px;font-size:.74rem}}
+@media (max-width:350px){.mode-sw .lb{display:none}.mode-sw .ms-opt .ico{display:block}}

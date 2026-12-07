@@ -169,6 +169,8 @@ Object.assign(window.TXT,{
 "s2.temaT":["Comunidad · {s}","Community · {s}","Comunidade · {s}","Communauté · {s}","Community · {s}"],
 "s2.temaPh":["¿Qué opinas? Cuéntale a la comunidad…","What do you think? Tell the community…","O que acha? Conte à comunidade…","Votre avis ? Dites-le à la communauté…","Was meinst du? Sag es der Community…"],
 "s2.temaEmpty":["Nadie ha comentado todavía. ¡Sé el primero!","No comments yet. Be the first!","Ninguém comentou ainda. Seja o primeiro!","Aucun commentaire. Soyez le premier !","Noch keine Kommentare. Sei die erste Person!"],
+"m.wa":["Compartir por WhatsApp","Share on WhatsApp","Compartilhar no WhatsApp","Partager sur WhatsApp","Per WhatsApp teilen"],
+"imp.orMoney":["…o cuánto dinero pusiste ({c})","…or how much money you put in ({c})","…ou quanto dinheiro investiu ({c})","…ou combien vous avez investi ({c})","…oder wie viel Geld ({c})"],
 "s2.close":["Cerrar","Close","Fechar","Fermer","Schließen"],
 "s2.newStories":["Historias nuevas en Comunidad","New stories in Community","Histórias novas na Comunidade","Nouvelles stories dans Communauté","Neue Storys in der Community"],
 "s2.dbl":["Toca dos veces una publicación para decir que te sirvió","Double-tap a post to mark it helpful","Toque duas vezes num post para dizer que ajudou","Touchez deux fois une publication pour dire qu’elle est utile","Tippe doppelt auf einen Beitrag, um ihn als hilfreich zu markieren"],
