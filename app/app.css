@@ -1821,3 +1821,6 @@ body{font-variant-numeric:tabular-nums}
 .so-blk summary{cursor:pointer;font-weight:600}
 .tabs a.mode-sw span:last-child{white-space:nowrap;font-size:.64rem}
 @media (max-width:380px){.so-prow .so-who{flex:1 1 100%}.so-prow{justify-content:flex-end}}
+
+.st-dot.neg{background:var(--muted)}
+.hm-since{margin:2px 0 0}

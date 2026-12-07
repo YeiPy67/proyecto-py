@@ -329,8 +329,10 @@ function rHome(){const lv=level(),P=D.precios,tt=totals();
   // 2) Tu dinero, con su curva de 30 días
   if(hasAny()){const c=el("section",{class:"card hero-money"}),top=el("div",{class:"hm-top"}),l=el("div",{class:"stack0"}),bn=el("div",{class:"big-n",id:"homeTotal"});
     {const lr=el("span",{class:"lbl lbl-eye"});lr.append(document.createTextNode(t("home.money")),eyeBtn());l.append(lr,bn)}countUp(bn,tt.totalUSD*fxNow(),q=>money(q),"home");
-    const dc=tt.dayUSD,pc=tt.totalUSD>dc?dc/(tt.totalUSD-dc)*100:0,chip=el("span",{class:"chg "+(dc>=0?"up":"dn"),id:"homeChg"},(dc>=0?"+":"−")+money(Math.abs(dc)*fxNow())+" · "+pctf(pc));
+    const dc=tt.dayUSD,pc=tt.investUSD>dc?dc/(tt.investUSD-dc)*100:0,chip=el("span",{class:"chg "+(dc>=0?"up":"dn"),id:"homeChg"},(dc>=0?"+":"−")+money(Math.abs(dc)*fxNow())+" · "+pctf(pc));
     top.append(l,chip);c.append(top);
+    {const lt=store.get("lastTot",null),now=tt.totalUSD*fxNow(),old=lt&&Date.now()-lt.ts>6*36e5;if(old&&lt.cur===CUR&&Date.now()-lt.ts<30*864e5){const d=now-lt.v;if(Math.abs(d)>=0.01)c.append(el("p",{class:"note hm-since"},t("home.since",{d:new Date(lt.ts).toLocaleDateString(loc(),{weekday:"long"}),v:(d>=0?"+":"−")+money(Math.abs(d))})))}
+      if(!lt||old||lt.cur!==CUR)store.set("lastTot",{v:now,ts:Date.now(),cur:CUR})}
     {const by={};holdings.forEach(h=>{const p=D.precios[h.s];if(p)by[h.s]=(by[h.s]||0)+h.q*p.precio*p.cambio/(100+p.cambio)});
       const k=Object.keys(by).sort((a,b)=>(dc>=0?by[b]-by[a]:by[a]-by[b]))[0];
       if(k&&Math.abs(pc)>=.1&&Math.sign(by[k])===Math.sign(dc)){const w=el("a",{class:"hm-why",href:"#market?"+encodeURIComponent(k)});w.append(document.createTextNode(t([0,6].includes(new Date(new Date().toLocaleString("en-US",{timeZone:"America/New_York"})).getDay())?"home.whyLast":"home.why",{s:nm(k)})+" "),el("b",{class:D.precios[k].cambio>=0?"up":"dn"},pctf(D.precios[k].cambio)));c.append(w)}}
@@ -368,18 +370,6 @@ function totals(){const P=D.precios;let investUSD=0,dayUSD=0,cUSD=0;const byAcct
   holdings.forEach(h=>{const p=P[h.s];if(!p)return;const v=h.q*p.precio;investUSD+=v;dayUSD+=v*p.cambio/(100+p.cambio);const a=h.acct||other;byAcct[a]=(byAcct[a]||0)+v});
   cash.forEach(c=>{const v=cashUSD(c);cUSD+=v;const a=c.acct||c.name;byAcct[a]=(byAcct[a]||0)+v});
   return{investUSD,dayUSD,cashUSD:cUSD,totalUSD:investUSD+cUSD,byAcct,places:Object.keys(byAcct).length}}
-function personalText(){
-  const P=D.precios;if(!holdings.length)return t("home.empty");
-  let now=0,day=0;const by={};holdings.forEach(b=>{if(!P[b.s])return;const v=b.q*P[b.s].precio;now+=v;by[b.s]=(by[b.s]||0)+v});
-  Object.entries(by).forEach(([s,v])=>day+=v*P[s].cambio/100);
-  const top=Object.entries(by).sort((a,b)=>b[1]-a[1])[0];const sh=top[1]/now*100;
-  const L={es:`Hoy tu cartera se movió ${pctf(day/now*100)} (${usd(day)}). ${lab(top[0])} es ${fix(sh,0)} % de todo lo que tienes, así que lo que le pase pesa mucho. En la versión final esto lo escribe la IA cada mañana con las noticias de tus activos.`,
-    en:`Your portfolio moved ${pctf(day/now*100)} today (${usd(day)}). ${lab(top[0])} is ${fix(sh,0)}% of everything you own, so what happens to it matters a lot. In the final version, AI writes this every morning from your assets’ news.`,
-    pt:`Hoje sua carteira variou ${pctf(day/now*100)} (${usd(day)}). ${lab(top[0])} é ${fix(sh,0)}% de tudo o que você tem, então o que acontecer com ele pesa muito. Na versão final a IA escreve isto toda manhã com as notícias dos seus ativos.`,
-    fr:`Votre portefeuille a varié de ${pctf(day/now*100)} aujourd’hui (${usd(day)}). ${lab(top[0])} représente ${fix(sh,0)} % de vos avoirs : ce qui lui arrive pèse lourd. Dans la version finale, l’IA rédige ceci chaque matin à partir des actualités de vos actifs.`,
-    de:`Ihr Portfolio bewegte sich heute um ${pctf(day/now*100)} (${usd(day)}). ${lab(top[0])} macht ${fix(sh,0)} % Ihres Vermögens aus, daher zählt jede Bewegung. In der finalen Version schreibt die KI dies jeden Morgen aus den News Ihrer Werte.`};
-  return L[LANG];
-}
 
 /* ---------- Mercado ---------- */
 const DMAX=1826,DMIN=7,lnR=Math.log(DMAX/DMIN),v2d=v=>Math.round(DMIN*Math.exp(lnR*v/1000)),d2v=d=>Math.round(1000*Math.log(d/DMIN)/lnR);

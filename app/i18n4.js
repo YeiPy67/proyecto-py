@@ -125,6 +125,7 @@ Object.assign(window.TXT,{
 "s2.b.r12D":["12 meses o más seguidos anotando compras","12+ months in a row","12+ meses seguidos","12+ mois d’affilée","12+ Monate in Folge"],
 "s2.b.writer":["Comparte lo que aprende","Shares what they learn","Compartilha o que aprende","Partage ce qu’il apprend","Teilt Gelerntes"],
 "s2.b.writerD":["5 o más publicaciones","5+ posts","5+ publicações","5+ publications","5+ Beiträge"],
+"home.since":["Desde tu visita del {d}: {v}","Since your visit on {d}: {v}","Desde sua visita de {d}: {v}","Depuis votre visite de {d} : {v}","Seit deinem Besuch am {d}: {v}"],
 "s2.close":["Cerrar","Close","Fechar","Fermer","Schließen"],
 "s2.newStories":["Historias nuevas en Comunidad","New stories in Community","Histórias novas na Comunidade","Nouvelles stories dans Communauté","Neue Storys in der Community"],
 "s2.dbl":["Toca dos veces una publicación para decir que te sirvió","Double-tap a post to mark it helpful","Toque duas vezes num post para dizer que ajudou","Touchez deux fois une publication pour dire qu’elle est utile","Tippe doppelt auf einen Beitrag, um ihn als hilfreich zu markieren"],

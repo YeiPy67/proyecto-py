@@ -13,7 +13,7 @@ function storyCard(n,big){const s=nKey(n),p=s&&D.precios[s],tn=toneOf(n.t);
   const who=el("span",{class:"st-who"},n.k==="MERCADO"?t("st.market"):n.k==="MUNDO"?t("st.world"):nm(s));
   top.append(tile,who);if(p)top.append(el("span",{class:"st-chg "+(p.cambio>=0?"up":"dn"),"data-live":s,"data-kind":"arrow"},(p.cambio>=0?"▲ ":"▼ ")+fix(Math.abs(p.cambio),1)+" %"));
   b.append(top,el("span",{class:"st-h"},nT(n)));
-  const ft=el("span",{class:"st-ft"});ft.append(el("i",{class:"st-dot "+toneTxt(tn)}),document.createTextNode(t(tn>0?"st.good":tn<0?"st.bad":"st.neutral")+" · "+ago(n)));b.append(ft);
+  const ft=el("span",{class:"st-ft"});ft.append(el("i",{class:"st-dot "+(tn>0?"up":tn<0?"neg":"")}),document.createTextNode(t(tn>0?"st.good":tn<0?"st.bad":"st.neutral")+" · "+ago(n)));b.append(ft);
   b.onclick=()=>newsSheet(n);return b}
 
 /* Inicio: las noticias más importantes de lo tuyo, una por empresa, primero lo que tienes. */
@@ -91,8 +91,8 @@ Object.assign(TXT,{
 "st.all":["Todas","All","Todas","Toutes","Alle"],
 "st.market":["Wall Street","Wall Street","Wall Street","Wall Street","Wall Street"],
 "st.world":["Economía mundial","World economy","Economia mundial","Économie mondiale","Weltwirtschaft"],
-"st.good":["Parece buena","Looks good","Parece boa","Semble bonne","Wirkt gut"],
-"st.bad":["Parece mala","Looks bad","Parece ruim","Semble mauvaise","Wirkt schlecht"],
+"st.good":["Tono positivo","Positive tone","Tom positivo","Ton positif","Positiver Ton"],
+"st.bad":["Tono negativo","Negative tone","Tom negativo","Ton négatif","Negativer Ton"],
 "st.neutral":["Neutral","Neutral","Neutra","Neutre","Neutral"],
 "st.sum":["En resumen","In short","Em resumo","En bref","Kurz gesagt"],
 "st.noSum":["El medio no publicó un resumen. Toca «Leer la noticia» para verla completa.","The outlet didn't publish a summary. Tap “Read the story” to see it in full.","O veículo não publicou resumo. Toque em «Ler a notícia» para ver completa.","Le média n'a pas publié de résumé. Touchez « Lire l'article ».","Das Medium hat keine Zusammenfassung. Tippe auf „Artikel lesen“."],
