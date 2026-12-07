@@ -167,11 +167,11 @@ document.documentElement.classList.toggle("hide-money",!!store.get("hide",false)
 function setHide(h){document.documentElement.classList.toggle("hide-money",h);store.set("hide",h);document.querySelectorAll(".eye").forEach(x=>x.dispatchEvent(new Event("sync")));const c=document.getElementById("setHide");if(c)c.checked=h}
 /* ---------- Ventana emergente (hoja) y animaciones ---------- */
 const RM=matchMedia("(prefers-reduced-motion: reduce)");
-function sheet(build){const w=el("div",{class:"sheet-wrap"}),s=el("div",{class:"sheet",role:"dialog","aria-modal":"true"});
+function sheet(build){const w=el("div",{class:"sheet-wrap"}),s=el("div",{class:"sheet",role:"dialog","aria-modal":"true"}),back=document.activeElement,sh=document.querySelector(".shell");if(sh)sh.inert=true;
   const x=el("button",{class:"ob x",type:"button","aria-label":t("ad.close")},"✕");s.append(el("div",{class:"grab"}),x);
-  let closed=false;const close=()=>{if(closed)return;closed=true;w.classList.remove("open");removeEventListener("keydown",esc);removeEventListener("hashchange",close);setTimeout(()=>{w.remove();if(!document.querySelector(".sheet-wrap"))document.documentElement.classList.remove("sheet-open")},RM.matches?0:480)};
+  let closed=false;const close=()=>{if(closed)return;closed=true;w.classList.remove("open");removeEventListener("keydown",esc);removeEventListener("hashchange",close);if(sh&&![...document.querySelectorAll(".sheet-wrap")].some(z=>z!==w)&&!document.querySelector(".st-ov"))sh.inert=false;if(back?.isConnected)back.focus?.({preventScroll:true});setTimeout(()=>{w.remove();if(!document.querySelector(".sheet-wrap"))document.documentElement.classList.remove("sheet-open")},RM.matches?0:480)};
   const esc=e=>{if(e.key==="Escape"&&[...document.querySelectorAll(".sheet-wrap")].at(-1)===w)close()};addEventListener("keydown",esc);setTimeout(()=>addEventListener("hashchange",close),0);w.onclick=e=>{if(e.target===w)close()};x.onclick=close;
-  build(s,close);w.append(s);document.body.append(w);document.documentElement.classList.add("sheet-open");requestAnimationFrame(()=>requestAnimationFrame(()=>w.classList.add("open")));
+  build(s,close);{const h=s.querySelector("h2");if(h){h.id||="sh"+Date.now();s.setAttribute("aria-labelledby",h.id)}}w.append(s);document.body.append(w);document.documentElement.classList.add("sheet-open");requestAnimationFrame(()=>requestAnimationFrame(()=>w.classList.add("open")));
   let y0=null;s.addEventListener("touchstart",e=>{y0=s.scrollTop<=0?e.touches[0].clientY:null},{passive:true});
   s.addEventListener("touchmove",e=>{if(y0==null)return;const dy=e.touches[0].clientY-y0;if(dy>0){s.style.transition="none";s.style.transform=`translateY(${dy}px)`}},{passive:true});
   s.addEventListener("touchend",e=>{if(y0==null)return;const dy=e.changedTouches[0].clientY-y0;s.style.transition="";s.style.transform="";y0=null;if(dy>110)close()});

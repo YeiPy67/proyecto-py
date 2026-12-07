@@ -15,7 +15,7 @@ const PySocial=(()=>{
   const hue=s=>{let h=0;for(const c of String(s||""))h=(h*31+c.charCodeAt(0))%360;return h};
   /* Avatar con iniciales y color propio; con aro azul si tiene historia (gris si ya la viste) */
   const ava=(p,cls="")=>{const id=p?.user_id,st=id&&storyBy[id],a=el("span",{class:"so-ava "+cls+(st?" ring"+(st.every(x=>seen[x.id])?" seen":""):""),"aria-hidden":"true",...(st?{"data-u":id}:{})});
-    a.style.setProperty("--h",hue(p?.usuario||p?.nombre));a.append(el("i",{},ini(p?.nombre||p?.usuario)));return a};
+    const av=p?.mostrar?.ava;a.style.setProperty("--h",av?.h??hue(p?.usuario||p?.nombre));a.append(el("i",{},av?.e||ini(p?.nombre||p?.usuario)));if(av?.e)a.classList.add("emo");return a};
   const ago=d=>{const s=(Date.now()-new Date(d))/1e3,rt=new Intl.RelativeTimeFormat(loc(),{numeric:"auto",style:"short"});
     return s<60?t("so.now"):s<3600?rt.format(-Math.round(s/60),"minute"):s<86400?rt.format(-Math.round(s/3600),"hour"):s<604800?rt.format(-Math.round(s/86400),"day"):new Date(d).toLocaleDateString(loc(),{day:"numeric",month:"short"})};
   const plain=x=>String(x||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
@@ -64,8 +64,8 @@ const PySocial=(()=>{
       saveMe:async p=>ok(await T("social_perfiles").upsert({...p,user_id:uid,actualizado:new Date().toISOString()}).select().single()),
       profiles:async ids=>ids.length?ok(await T("social_perfiles").select("user_id,usuario,nombre,bio,publico,mostrar").in("user_id",ids)):[],
       byUser:async u=>ok(await T("social_perfiles").select("user_id,usuario,nombre,bio,publico,mostrar").eq("usuario",u).maybeSingle()),
-      search:async q=>{q=cleanQ(q);if(q.length<2)return[];return ok(await T("social_perfiles").select("user_id,usuario,nombre,bio,publico").or(`usuario.ilike.%${q.replace(/ /g,"_")}%,nombre.ilike.%${q}%`).neq("user_id",uid).limit(20))},
-      discover:async()=>ok(await T("social_perfiles").select("user_id,usuario,nombre,bio,publico").eq("publico",true).neq("user_id",uid).order("actualizado",{ascending:false}).limit(20)),
+      search:async q=>{q=cleanQ(q);if(q.length<2)return[];return ok(await T("social_perfiles").select("user_id,usuario,nombre,bio,publico,mostrar").or(`usuario.ilike.%${q.replace(/ /g,"_")}%,nombre.ilike.%${q}%`).neq("user_id",uid).limit(20))},
+      discover:async()=>ok(await T("social_perfiles").select("user_id,usuario,nombre,bio,publico,mostrar").eq("publico",true).neq("user_id",uid).order("actualizado",{ascending:false}).limit(20)),
       rel:async()=>{const [a,s]=await Promise.all([T("social_amigos").select("de,a,nivel").or(`de.eq.${uid},a.eq.${uid}`),T("social_solicitudes").select("de,a").or(`de.eq.${uid},a.eq.${uid}`)]);return{amigos:ok(a),sol:ok(s)}},
       request:async id=>{ok(await T("social_solicitudes").insert({de:uid,a:id}))},
       accept:async id=>{ok(await sb.rpc("social_aceptar",{otro:id}))},
@@ -160,7 +160,7 @@ const PySocial=(()=>{
       top:async()=>{const r=P.filter(p=>nivel(p.user_id)).map(p=>({user_id:p.user_id,pesos:(C[p.user_id]||[]).map(([s,p])=>({s,p})),ganancia:gainOf(p.user_id),racha:RA[p.user_id]}));
         if(store.get("socMe",null)){const s=snapshot();if(s.ganancia!=null)r.push({user_id:uid,pesos:s.pesos,ganancia:s.ganancia,racha:s.racha})}return w(r.filter(x=>x.ganancia!=null).sort((a,b)=>b.ganancia-a.ganancia))},
       view:async pid=>{if(!st.views.includes(pid)){st.views.push(pid);save()}return w()},
-      views:async pid=>w(pid.startsWith("s")?["u1","u2"].filter(u=>nivel(u)):[]),
+      views:async pid=>w(pid.startsWith("s")&&Date.now()-Number(pid.slice(1))>3e5?["u1","u2"].filter(u=>nivel(u)):[]),
       activity:async()=>{const mine=[...st.posts,...st.stories.filter(x=>Date.now()-new Date(x.creado)<DAY)],ids=mine.map(p=>p.id),plus=(d,m)=>new Date(new Date(d).getTime()+m*6e4).toISOString();
         const likes=[...mine.slice(0,3).map((p,i)=>({post_id:p.id,user_id:["u1","u2","u5"][i],emoji:["fuego","util","aplauso"][i],creado:plus(p.creado,7+i*9)}))].filter(l=>Date.now()>new Date(l.creado)&&!blocked(l.user_id));
         const comments=mine.slice(0,1).map(p=>({id:"ka",post_id:p.id,user_id:"u1",texto:"¡Qué bien! Gracias por compartirlo.",creado:plus(p.creado,15)})).filter(c=>Date.now()>new Date(c.creado)&&!blocked(c.user_id));
@@ -196,7 +196,7 @@ const PySocial=(()=>{
   let RT=0;const shell=id=>{const v=$("v-"+id);v.innerHTML="";v._t=++RT;return v},live=v=>v._t===RT;
   /* Esqueleto mientras carga (se ve más vivo que "Cargando…") */
   const loading=v=>{const s=el("div",{class:"so-skel","aria-label":t("so.loading")});for(let i=0;i<3;i++)s.append(el("div",{class:"sk-post"},el("i",{class:"sk-a"}),el("i",{class:"sk-l"}),el("i",{class:"sk-l s"}),el("i",{class:"sk-b"})));v.append(s);return s};
-  function demoNote(v){if(!api?.demo)return;v.append(el("p",{class:"so-demo small"},t("so.demo")))}
+  function demoNote(v){if(!api?.demo)return;if(v.id==="v-social"){if(sessionStorage.getItem("socDemoN"))return;sessionStorage.setItem("socDemoN","1")}v.append(el("p",{class:"so-demo small"},t("so.demo")))}
   function errBox(v,e){console.warn(e);v.append(el("p",{class:"so-empty muted"},t("so.err")))}
   const lvlTxt=n=>t({yo:"so.lv.yo",cercano:"so.lv.close",amigo:"so.lv.friend",publico:"so.lv.public"}[n]||"so.lv.none");
   function relBtn(p,after){const id=p.user_id,b=el("button",{class:"btn sm",type:"button"});
@@ -235,7 +235,7 @@ const PySocial=(()=>{
     bar._ids=ids;return bar}
   let stProfs={};
   /* Visor a pantalla completa: toca a la derecha/izquierda, mantén para pausar, desliza abajo para cerrar */
-  function openStories(order,gi){if(!order.length||document.querySelector(".st-ov"))return;const back=document.activeElement,shellEl=document.querySelector(".shell");const ov=el("div",{class:"st-ov",role:"dialog","aria-modal":"true","aria-label":t("s2.storyOf",{n:""}).trim()}),box=el("div",{class:"st-box"});ov.append(box);
+  function openStories(order,gi){if(!order.length||document.querySelector(".st-ov"))return;const back=document.activeElement,shellEl=document.querySelector(".shell");const ov=el("div",{class:"st-ov",role:"dialog","aria-modal":"true","aria-label":t("s2.storyOf",{n:""}).trim()}),box=el("div",{class:"st-box"});ov.append(box);box.addEventListener("focusin",e=>{if(e.target.closest(".st-foot"))paused=true});box.addEventListener("focusout",e=>{if(!e.relatedTarget?.closest?.(".st-foot")&&!document.activeElement?.closest?.(".st-in"))paused=false});
     document.body.append(ov);document.documentElement.classList.add("sheet-open");requestAnimationFrame(()=>ov.classList.add("open"));if(shellEl)shellEl.inert=true;
     let g=gi,i=0,raf=0,el0=0,last=0,paused=false,dead=false;const DUR=5500;
     const firstUnseen=l=>{const k=l.findIndex(s=>!seen[s.id]);return k<0?0:k};i=firstUnseen(storyBy[order[g]]||[]);
@@ -327,18 +327,18 @@ const PySocial=(()=>{
     more.onclick=()=>{if(mine)confirmBtn(more,async()=>{await api.delPost(p.id);c.remove();toast(t("t.deleted"))});else reportSheet({usuario:p.user_id,post_id:realId(p.id)})};
     hd.append(who,more);c.append(hd);
     /* "Foto" de la publicación: el movimiento o la acción mencionada, grande y con color */
-    const sym=p.mov?.s||p.simbolo;if(sym&&D.precios[sym]){const m=p.mov,pc=D.precios[sym],mt=el("a",{class:"so-media mood-"+(m&&MOODS[m.k]?m.k:pc.cambio>=0?"up":"down"),href:"#market?"+encodeURIComponent(sym)});
+    const sym=p.mov?.s||p.simbolo;if(sym&&D.precios[sym]){const m=p.mov,pc=D.precios[sym],mt=el("div",{class:"so-media mood-"+(m&&MOODS[m.k]?m.k:pc.cambio>=0?"up":"down")});
       mt.append(el("span",{class:"md-tk"},el("b",{},lab(sym)),el("span",{},nm(sym))));
       if(m&&MOODS[m.k])mt.append(el("span",{class:"md-mood"},MOODS[m.k]+" "+t("s2.m."+m.k)));
-      mt.append(m?.g!=null?el("span",{class:"md-big num"},pctf(m.g),el("small",{}," "+t("s2.gain"))):el("span",{class:"md-big num"},pctf(pc.cambio),el("small",{}," "+t("so.today"))));c.append(mt)}
+      mt.append(m?.g!=null?el("span",{class:"md-big num"},pctf(m.g),el("small",{}," "+t("s2.gain"))):el("span",{class:"md-big num"},pctf(pc.cambio),el("small",{}," "+t("so.today"))));mt.append(el("a",{class:"md-link",href:"#market?"+encodeURIComponent(sym)},t("s2.seeCo",{s:lab(sym)})+" ›"));c.append(mt)}
     const tx=el("p",{class:"so-text"+(p.texto.length<90&&!sym?" big":"")});richText(tx,p.texto);c.append(tx);
     /* reacciones: 💡 me sirvió (también con doble toque) + otras */
     const L=likes.filter(l=>l.post_id===p.id);let my=L.find(l=>l.user_id===api.uid)?.emoji||null;const others=L.filter(l=>l.user_id!==api.uid);
-    const acts=el("div",{class:"so-acts"}),lk=el("button",{class:"so-act",type:"button"}),rx=el("button",{class:"so-act",type:"button","aria-label":t("s2.react")}),cm=el("button",{class:"so-act",type:"button","aria-label":t("s2.comments")}),sum=el("span",{class:"so-sum note"});
+    const acts=el("div",{class:"so-acts"}),lk=el("button",{class:"so-act",type:"button"}),rx=el("button",{class:"so-act",type:"button","aria-label":t("s2.react"),"aria-haspopup":"menu","aria-expanded":"false"}),cm=el("button",{class:"so-act",type:"button","aria-label":t("s2.comments")}),sum=el("span",{class:"so-sum note"});
     const draw=()=>{const all=[...others.map(l=>l.emoji),...(my?[my]:[])],nU=all.filter(e=>e==="util").length;lk.innerHTML="";lk.append(el("span",{class:"e"},"💡"),el("span",{},t("s2.r.util")+(nU?" · "+nU:"")));lk.setAttribute("aria-pressed",String(my==="util"));
       rx.innerHTML="";rx.append(el("span",{class:"e"},my&&my!=="util"?REACT[my]:"☺"),el("span",{},my&&my!=="util"?t("s2.r."+my):"+"));rx.setAttribute("aria-pressed",String(!!my&&my!=="util"));
       const cnt={};all.filter(e=>e!=="util").forEach(e=>cnt[e]=(cnt[e]||0)+1);const ks=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]);sum.textContent=ks.length?ks.slice(0,3).map(k=>REACT[k]).join("")+" "+Object.values(cnt).reduce((a,b)=>a+b,0):""};
-    let busy=false;const setR=async e=>{if(needMe()||busy)return;busy=true;const old=my;my=my===e?null:e;draw();try{await api.like(p.id,my)}catch(er){my=old;draw();toast(t("so.err"))}busy=false};
+    let busy=false;const setR=async e=>{if(needMe()||busy)return;busy=true;const old=my;my=my===e?null:e;draw();if(my)navigator.vibrate?.(12);try{await api.like(p.id,my)}catch(er){my=old;draw();toast(t("so.err"))}busy=false};
     lk.onclick=()=>{setR("util");if(my==="util")pop(lk)};
     rx.onclick=()=>picker(rx,e=>{setR(e);fly(REACT[e],rx)});
     let n=cc||0;const drawC=()=>{cm.innerHTML="";cm.append(el("span",{class:"e"},"💬"),el("span",{},n?String(n):t("s2.comments")))};drawC();
@@ -352,7 +352,7 @@ const PySocial=(()=>{
     return c}
   function picker(anchor,cb){document.querySelector(".so-pick")?.remove();const pk=el("div",{class:"so-pick",role:"menu"});
     Object.entries(REACT).filter(([k])=>k!=="util").forEach(([k,e])=>{const b=el("button",{type:"button",role:"menuitem","aria-label":t("s2.r."+k),title:t("s2.r."+k)},e);b.onclick=ev=>{ev.stopPropagation();pk.remove();cb(k)};pk.append(b)});
-    anchor.closest(".so-acts").append(pk);const off=e=>{if(!pk.contains(e.target)){pk.remove();removeEventListener("pointerdown",off,true)}};setTimeout(()=>addEventListener("pointerdown",off,true),0)}
+    anchor.closest(".so-acts").append(pk);anchor.setAttribute("aria-expanded","true");pk.firstChild?.focus({preventScroll:true});pk.onkeydown=e=>{const b=[...pk.querySelectorAll("button")],i=b.indexOf(document.activeElement);if(e.key==="Escape"){e.stopPropagation();pk.remove();anchor.setAttribute("aria-expanded","false");anchor.focus()}else if(/Arrow(Right|Left)/.test(e.key)){e.preventDefault();b[(i+(e.key==="ArrowRight"?1:b.length-1))%b.length].focus()}};const off=e=>{if(!pk.contains(e.target)){pk.remove();anchor.setAttribute("aria-expanded","false");removeEventListener("pointerdown",off,true)}};setTimeout(()=>addEventListener("pointerdown",off,true),0)}
   function commentsSheet(p,prof,onCount){sheet((s,close)=>{s.classList.add("so-csheet");s.append(el("h2",{},t("s2.comments")));const list=el("div",{class:"so-clist"});s.append(list);
     const by={};if(me)by[api.uid]=me;if(prof)by[p.user_id]=prof;
     const draw=async()=>{list.innerHTML="";loading(list);let cs=[];try{cs=await api.comments(p.id);const need=[...new Set(cs.map(c=>c.user_id))].filter(u=>!by[u]);if(need.length)(await api.profiles(need)).forEach(x=>by[x.user_id]=x)}catch(e){list.innerHTML="";errBox(list,e);return}
@@ -370,6 +370,7 @@ const PySocial=(()=>{
     try{const ps=await api.posts(ids),uids=[...new Set(ps.map(p=>p.user_id))],pids=ps.map(p=>p.id),[profs,likes,cc]=await Promise.all([api.profiles(uids.filter(u=>u!==api.uid)),api.likes(pids),api.cCounts(pids).catch(()=>({}))]);
       const by=Object.fromEntries(profs.map(p=>[p.user_id,p]));if(me)by[api.uid]=me;box.innerHTML="";Object.assign(stProfs,by);
       if(!ps.length){box.append(el("p",{class:"so-empty muted"},t(emptyKey)));return}ps.forEach((p,i)=>{box.append(postCard(p,by[p.user_id],likes,cc[p.id]));if(ads&&!premium&&(i===3||(i>3&&(i-3)%8===0))&&i<ps.length-1&&window.PyAnuncios)box.append(PyAnuncios.espacio("normal"))});
+      if(end&&ps.length<6){const car=el("div",{class:"so-people","data-noswipe":""});api.discover().then(xs=>{xs.filter(x=>!rel.amigos[x.user_id]&&!rel.salientes.has(x.user_id)).slice(0,8).forEach(x=>car.append(personCard(x)));if(car.children.length)car.before(el("h3",{class:"so-h"},t("s2.moreFeed")))}).catch(()=>{});box.append(car)}
       if(end)box.append(el("div",{class:"so-end"},el("span",{class:"so-endic","aria-hidden":"true"},"✓"),el("b",{},t("s2.caught")),el("span",{class:"note"},t("s2.caughtS")),el("a",{class:"btn sm",href:"#top"},t("s2.topT"))),el("p",{class:"note so-legal"},t("s2.legal")))}
     catch(e){box.innerHTML="";errBox(box,e)}}
 
@@ -430,7 +431,7 @@ const PySocial=(()=>{
     const as=el("aside",{class:"so-aside"});v.append(as);if(matchMedia("(min-width:1100px)").matches)fillAside(as);
     const box=el("div",{class:"so-feed"});v.append(box);
     await postList(box,feedTab==="friends"?[api.uid,...friendIds()]:null,feedTab==="friends"?"so.emptyFriends":"so.emptyAll",true,true);if(!live(v))return;
-    if(!store.get("socDblTip",false)&&box.querySelector(".so-post")){const f=()=>{if(scrollY<300)return;removeEventListener("scroll",f);if(VIEW!=="social"||store.get("socDblTip",false))return;store.set("socDblTip",true);toast(t("s2.dbl"))};addEventListener("scroll",f,{passive:true})}}
+    if(!store.get("socDblTip",false)&&box.querySelector(".so-post")){if(dblF)removeEventListener("scroll",dblF);const f=dblF=()=>{if(scrollY<300)return;removeEventListener("scroll",f);if(VIEW!=="social"||store.get("socDblTip",false))return;store.set("socDblTip",true);toast(t("s2.dbl"))};addEventListener("scroll",f,{passive:true})}}
   /* Columna derecha (computador): quizá conozcas + top de constancia */
   async function fillAside(as){try{const [ps,top]=await Promise.all([api.discover(),api.top()]);const sug=ps.filter(p=>!rel.amigos[p.user_id]&&!rel.salientes.has(p.user_id)).slice(0,4);
       if(sug.length){const c=el("section",{class:"so-sec"});c.append(el("h3",{},t("so.people")));sug.forEach(p=>c.append(personRow(p,[relBtn(p,()=>{})])));as.append(c)}
@@ -514,7 +515,7 @@ const PySocial=(()=>{
     if(!live(v))return;if(!isMe&&!premium&&window.PyAnuncios&&profTab==="port")v.append(PyAnuncios.espacio("normal"));
     if(isMe)changed()}
   /* ---------- Actividad: reacciones, comentarios y menciones para mí ---------- */
-  let actCache=null;
+  let actCache=null,dblF=null;
   async function loadAct(){const a=await api.activity();const items=[];const P=Object.fromEntries(a.mine.map(p=>[p.id,p]));
     a.likes.forEach(l=>items.push({k:"like",u:l.user_id,e:l.emoji,p:P[l.post_id],at:l.creado||P[l.post_id]?.creado}));
     a.comments.forEach(c=>items.push({k:"com",u:c.user_id,tx:c.texto,p:P[c.post_id],at:c.creado}));
@@ -529,7 +530,7 @@ const PySocial=(()=>{
       items.slice(0,60).forEach(i=>{const p=by[i.u];if(!p)return;const r=el("button",{class:"so-actrow"+((!i.at||i.at>last)?" new":""),type:"button"}),tx=el("span",{class:"stack0"}),line=el("span",{});
         line.append(el("b",{},p.nombre||"@"+p.usuario)," ",i.k==="like"?t("s2.a.like",{e:REACT[i.e]||"💡"}):i.k==="com"?t("s2.a.com"):i.k==="men"?t("s2.a.men"):t("s2.a.req"));tx.append(line);
         if(i.tx)tx.append(el("span",{class:"note so-actq"},"«"+i.tx.slice(0,90)+"»"));else if(i.p)tx.append(el("span",{class:"note so-actq"},"«"+String(i.p.texto).slice(0,60)+"»"));if(i.at)tx.append(el("span",{class:"note"},ago(i.at)));
-        r.append(ava(p),tx);r.onclick=()=>{close();setTimeout(()=>{if(i.k==="req")location.hash="#friends";else if(i.p&&i.k!=="men")commentsSheet(i.p,me,()=>{});else location.hash="#u?"+encodeURIComponent(p.usuario)},300)};list.append(r)})}
+        r.append(ava(p),tx);r.onclick=()=>{close();setTimeout(()=>{if(i.k==="req")location.hash="#friends";else if(i.p&&i.k!=="men")commentsSheet(i.p,me,()=>{});else if(i.k==="men"&&i.pid)commentsSheet({id:i.pid,user_id:null},null,()=>{});else location.hash="#u?"+encodeURIComponent(p.usuario)},300)};list.append(r)})}
     catch(e){list.innerHTML="";errBox(list,e)}})}
   /* Autocompletar @ con amigos (y personas que ya cargaste) */
   function mentionAC(inp){const box=el("div",{class:"so-ac",role:"listbox"});box.hidden=true;let pool=null;
@@ -561,6 +562,11 @@ const PySocial=(()=>{
     row("s2.cmpBoth",both,x=>fix(M[x.s],0)+" % · "+fix(x.p,0)+" %");row("s2.cmpTheirs",their.filter(x=>M[x.s]==null),x=>fix(x.p,0)+" %");row("s2.cmpMine",mine.filter(x=>O[x.s]==null),x=>fix(x.p,0)+" %");
     s.append(el("p",{class:"note"},t("so.disc")))})}
 
+  /* Bienvenida: sigue a gente y sube tu primer movimiento */
+  async function welcome(){const ps=await api.discover().catch(()=>[]);sheet((s,close)=>{s.append(el("div",{class:"so-onbart","aria-hidden":"true"},"🎉"),el("h2",{},t("s2.welT")),el("p",{class:"muted small"},t("s2.welS")));
+    const steps=el("ol",{class:"so-steps"});steps.append(el("li",{},el("b",{},t("s2.wel1"))));const car=el("div",{class:"so-people","data-noswipe":""});ps.filter(p=>!rel.amigos[p.user_id]).slice(0,8).forEach(p=>car.append(personCard(p)));
+    steps.firstChild.append(car);const st=el("button",{class:"btn pri",type:"button"},"⚡ "+t("s2.cStory"));st.onclick=()=>{close();setTimeout(()=>storyComposer(()=>rFeed(true)),300)};steps.append(el("li",{},el("b",{},t("s2.wel2")),el("div",{},st)));
+    s.append(steps)})}
   /* Crear / editar mi perfil (sin pasos extra al crear la cuenta: solo si entras a Comunidad) */
   function onbCard(){const c=el("div",{class:"so-onb"});c.append(el("div",{class:"so-onbart","aria-hidden":"true"},"👋"),el("h2",{},t("so.onbT")),el("p",{class:"muted small"},t("so.onbS")));
     const b=el("button",{class:"btn pri big",type:"button"},t("so.onbGo"));b.onclick=()=>editMe(()=>{route()});c.append(b);return c}
@@ -569,11 +575,16 @@ const PySocial=(()=>{
     const u=f("usuario","so.user",{maxlength:"20",autocomplete:"off",autocapitalize:"none",spellcheck:"false",placeholder:"tu_nombre"}),hint=el("span",{class:"note"},t("so.userHint"));s.append(hint);
     u.oninput=()=>{u.value=plain(u.value).replace(/\s+/g,"_").replace(/[^a-z0-9_]/g,"").slice(0,20)};
     const n=f("nombre","so.name",{maxlength:"40",autocomplete:"name"}),bio=f("bio","so.bio",{tag:"textarea",maxlength:"160",rows:"2"});
+    let pick={...(p.mostrar?.ava||{})};const prev=el("div",{class:"so-avapick"}),drawA=()=>{prev.querySelector(".so-ava")?.remove();prev.prepend(ava({usuario:u.value||p.usuario,nombre:n.value,mostrar:{ava:pick}},"big"))};
+    const EM=["","🦊","🐼","🦉","🐢","🚀","🌱","🌊","☕","🎧","⚽","📚","🎨"],HU=[210,262,190,300,330,20,45,150];
+    const er=el("div",{class:"cr-chips"});EM.forEach(e=>{const b=el("button",{type:"button",class:"chip","aria-pressed":String((pick.e||"")===e)},e||"Aa");b.onclick=()=>{pick.e=e||undefined;er.querySelectorAll("button").forEach(z=>z.setAttribute("aria-pressed",String(z===b)));drawA()};er.append(b)});
+    const hr=el("div",{class:"cr-chips"});HU.forEach(h=>{const b=el("button",{type:"button",class:"chip so-hue","aria-pressed":String(pick.h===h),"aria-label":"color"});b.style.setProperty("--h",h);b.onclick=()=>{pick.h=h;hr.querySelectorAll("button").forEach(z=>z.setAttribute("aria-pressed",String(z===b)));drawA()};hr.append(b)});
+    prev.append(el("div",{class:"stack0"},er,hr));{const L=[...s.children].find(z=>z.matches("label,.field"));L?s.insertBefore(prev,L):s.append(prev)}n.addEventListener("input",drawA);drawA();
     const pub=el("label",{class:"so-switch"}),ck=el("input",{type:"checkbox"});ck.checked=!!p.publico;pub.append(ck,el("span",{class:"stack0"},el("b",{},t("so.publicQ")),el("span",{class:"note"},t("so.publicD"))));s.append(pub);
     const go=el("button",{class:"btn pri big",type:"button"},t(me?"so.save":"so.create"));if(!me)s.append(el("p",{class:"note"},t("so.terms")));s.append(go);
     go.onclick=async()=>{if(!validUser(u.value)){toast(t("so.badUser"));u.focus();return}if(badText(bio.value)||badText(n.value)){toast(t("so.noPromise"));return}go.disabled=true;
-      try{me=await api.saveMe({usuario:u.value,nombre:n.value.trim().slice(0,40)||null,bio:bio.value.trim().slice(0,160)||null,publico:ck.checked,mostrar:{reparto:true,ganancia:true}});
-        if(!api.demo)await api.publish(snapshot()).catch(()=>{});close();toast(t("t.saved"));after?.()}
+      try{me=await api.saveMe({usuario:u.value,nombre:n.value.trim().slice(0,40)||null,bio:bio.value.trim().slice(0,160)||null,publico:ck.checked,mostrar:{reparto:true,ganancia:true,...((pick.e||pick.h!=null)?{ava:{...(pick.e?{e:pick.e}:{}),...(pick.h!=null?{h:pick.h}:{})}}:{})}});
+        const nuevo=!store.get("socOnb",0);if(!api.demo)await api.publish(snapshot()).catch(()=>{});close();toast(t("t.saved"));after?.();if(nuevo){store.set("socOnb",1);setTimeout(welcome,500)}}
       catch(e){go.disabled=false;toast(String(e?.code)==="23505"?t("so.taken"):t("so.err"))}}})}
 
   return{SOC_VIEWS,badge,rFeed,rFriends,rProfile,rTop,compose,create,changed,snapshot,start,_api:()=>api}

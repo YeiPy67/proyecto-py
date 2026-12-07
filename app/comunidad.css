@@ -2,11 +2,11 @@
    Todo lo de aquí solo aplica con <html class="soc-mode"> (vistas social, friends, me, u, top). */
 
 /* ---------- Colores del modo social ---------- */
-:root{--grad:linear-gradient(135deg,#1f7aec 0%,#38b6ff 55%,#7b8cff 100%)}
+:root{--grad:linear-gradient(135deg,#0f5fc0 0%,#1a6fd8 55%,#4f5bd5 100%)}
 :root.soc-mode{
   --bg:#eef5ff; --surface:#ffffff; --sunk:#e2edfc; --fg:#0b1a33; --muted:#4f6280; --faint:#8aa0bf; --line:#d3e2f7;
   --accent:#1f7aec; --accent-soft:#dcebff; --red:#ff3b5c;
-  --grad:linear-gradient(135deg,#1f7aec 0%,#38b6ff 55%,#7b8cff 100%);
+  --grad:linear-gradient(135deg,#0f5fc0 0%,#1a6fd8 55%,#4f5bd5 100%);
 }
 :root.soc-mode[data-theme="dark"]{
   --bg:#06111f; --surface:#0b1c33; --sunk:#11284a; --fg:#e8f1ff; --muted:#94abcc; --faint:#5f789b; --line:#183255;
@@ -81,15 +81,15 @@ body,.top,.tabs,.side{transition:background-color .35s ease,color .35s ease}
 .st-ov{position:fixed;inset:0;z-index:120;background:rgba(3,10,22,.92);display:grid;place-items:center;opacity:0;transition:opacity .22s}
 .st-ov.open{opacity:1}
 .st-box{position:relative;width:min(420px,100vw);height:min(760px,100dvh);display:grid;grid-template-rows:auto auto 1fr auto;color:#fff;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none;
-  background:linear-gradient(160deg,#1f7aec,#38b6ff 60%,#7ee0ff);padding:10px 14px calc(14px + env(safe-area-inset-bottom,0px))}
+  background:linear-gradient(160deg,#0f5fc0,#1a6fd8 60%,#2f6fe0);padding:10px 14px calc(14px + env(safe-area-inset-bottom,0px))}
 @media (min-width:500px){.st-box{border-radius:18px}}
-.mood-bien{background:linear-gradient(160deg,#1f7aec,#38b6ff 60%,#7ee0ff)!important}
-.mood-mal{background:linear-gradient(160deg,#ff5f6d,#ff8a5c 55%,#ffc371)!important}
-.mood-compre{background:linear-gradient(160deg,#5b5bf7,#7b8cff 55%,#38b6ff)!important}
-.mood-vendi{background:linear-gradient(160deg,#00a6a6,#2fd3b5 60%,#a7f3d0)!important}
-.mood-aguanto{background:linear-gradient(160deg,#334e9b,#5a78d6 55%,#9db4ff)!important}
-.mood-up{background:linear-gradient(160deg,#1f7aec,#38b6ff)!important}
-.mood-down{background:linear-gradient(160deg,#47548c,#7b8cff)!important}
+.mood-bien{background:linear-gradient(160deg,#0f5fc0,#1a6fd8 60%,#2f6fe0)!important}
+.mood-mal{background:linear-gradient(160deg,#c22a3e,#d6365a 55%,#c2410c)!important}
+.mood-compre{background:linear-gradient(160deg,#4338ca,#4f5bd5 55%,#1a6fd8)!important}
+.mood-vendi{background:linear-gradient(160deg,#00706f,#00807f 60%,#0f766e)!important}
+.mood-aguanto{background:linear-gradient(160deg,#2b3f80,#3c56b0 55%,#4f5bd5)!important}
+.mood-up{background:linear-gradient(160deg,#0f5fc0,#1a6fd8)!important}
+.mood-down{background:linear-gradient(160deg,#47548c,#4f5bd5)!important}
 .st-segs{display:flex;gap:4px;padding-top:4px}
 .st-seg{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.35);overflow:hidden}
 .st-seg i{display:block;height:100%;width:0;background:#fff}
@@ -213,7 +213,7 @@ body,.top,.tabs,.side{transition:background-color .35s ease,color .35s ease}
 .pd b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pd-medal{font-size:1.6rem;line-height:1}
 .pd-base{display:grid;place-items:center;width:100%;border-radius:14px 14px 4px 4px;background:var(--grad);color:#fff;font:800 1.4rem var(--display);margin-top:4px}
-.pd1 .pd-base{height:96px}.pd2 .pd-base{height:68px;opacity:.85}.pd3 .pd-base{height:50px;opacity:.7}
+.pd1 .pd-base{height:96px}.pd2 .pd-base{height:68px}.pd3 .pd-base{height:50px}
 .pd1 .so-ava{width:72px;height:72px;font-size:1.35rem}
 .pd-style{font-size:.68rem;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;order:9}
 .so-toplist{display:grid}
@@ -326,3 +326,25 @@ body,.top,.tabs,.side{transition:background-color .35s ease,color .35s ease}
 .so-bdg{display:inline-flex;align-items:center;gap:6px;flex:none;padding:6px 12px 6px 8px;border-radius:99px;background:var(--surface);box-shadow:0 1px 3px rgba(11,26,51,.1);font:600 .78rem var(--body)}
 .so-bdg i{font-style:normal;font-size:1.05rem}
 .so-cform{flex-wrap:wrap}.so-cform .so-ac{flex-basis:100%;order:-1}
+/* v5: tras revisión de experta en redes */
+.so-acts{overflow:visible!important}
+.st-stat{border:0;color:#fff;font:inherit;cursor:pointer}
+.st-hd{padding-left:4px}.st-who{padding:4px 0 4px 4px}
+.so-ava.ring{isolation:isolate;box-shadow:none!important}
+.so-ava.ring::before{content:"";position:absolute;inset:-5px;border-radius:50%;z-index:-1;background:conic-gradient(#1f7aec,#38b6ff,#7b8cff,#b06cff,#1f7aec);
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 3px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 3px));animation:ringSpin 6s linear infinite}
+.so-ava.ring.seen::before{background:var(--faint);animation:none}
+@keyframes ringSpin{to{transform:rotate(1turn)}}
+@media (prefers-reduced-motion:reduce){.so-ava.ring::before{animation:none}}
+.so-feedtop{position:sticky;top:calc(56px + env(safe-area-inset-top,0px));z-index:4;padding:6px 0;margin:-6px 0 0;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.soc-mode .mode-btn{background:var(--surface)!important;color:var(--fg)!important;box-shadow:0 1px 4px rgba(11,26,51,.14)!important}
+.so-media{cursor:pointer;user-select:none}
+.md-link{position:relative;z-index:1;justify-self:start;margin-top:4px;padding:5px 12px;border-radius:99px;background:rgba(255,255,255,.22);color:#fff;font:600 .78rem var(--body);text-decoration:none}
+.so-ava.emo i{font-size:1.25em}
+.so-avapick{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;margin:6px 0 4px}
+.so-hue{width:30px;height:30px;padding:0;border-radius:50%!important;background:hsl(var(--h) 80% 75%)!important;border:2px solid transparent!important}
+.so-hue[aria-pressed="true"]{border-color:var(--fg)!important;background:hsl(var(--h) 80% 75%)!important}
+.so-steps{display:grid;gap:16px;padding-left:20px;margin:10px 0 0}
+.so-steps li>div{margin-top:8px}
+.soc-mode #views{padding-bottom:110px}
+@media (pointer:coarse){.so-act,.so-vc,.seg button,.btn{min-height:44px}.so-save,.so-bell,.brand.m-only{min-width:44px;min-height:44px}}

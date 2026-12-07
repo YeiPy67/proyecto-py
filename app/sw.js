@@ -1,9 +1,9 @@
 /* Proyecto Py: guarda la app para abrir sin internet; los datos se piden frescos y, si no hay red, se usan los guardados. */
-const V="py-v36",SHELL=["fondo-claro.svg","avisos.js","cartera.js","noticias.js","medicion.js","anuncios.js","analisis.js","legal.html","empresa.js","tour.js","simular.js","fondo-oscuro.svg","lecciones.js","bienvenida.js","./","index.html","app.css","app.js","i18n.js","i18n2.js","i18n3.js","i18n4.js","comunidad.css","social.js","textos-cortos.js","importar.js","cuenta.js","vivo.js","glosario.js","video.js","config.js","manifest.webmanifest","icon.svg","icon-192.png"];
+const V="py-v37",SHELL=["fondo-claro.svg","avisos.js","cartera.js","noticias.js","medicion.js","anuncios.js","analisis.js","legal.html","empresa.js","tour.js","simular.js","fondo-oscuro.svg","lecciones.js","bienvenida.js","./","index.html","app.css","app.js","i18n.js","i18n2.js","i18n3.js","i18n4.js","icon-512.png","comunidad.css","social.js","textos-cortos.js","importar.js","cuenta.js","vivo.js","glosario.js","video.js","config.js","manifest.webmanifest","icon.svg","icon-192.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)));self.skipWaiting()});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))));self.clients.claim()});
 self.addEventListener("fetch",e=>{const u=new URL(e.request.url);if(u.origin!==location.origin)return;
-  e.respondWith(fetch(e.request).then(r=>{const c=r.clone();caches.open(V).then(x=>x.put(e.request,c));return r}).catch(()=>caches.match(e.request,{ignoreSearch:true}).then(r=>r||Response.error())))});
+  e.respondWith(fetch(e.request).then(r=>{if(r.ok){const c=r.clone();caches.open(V).then(x=>x.put(e.request,c))}return r}).catch(()=>caches.match(e.request,{ignoreSearch:true}).then(r=>r||Response.error())))});
 
 /* Notificaciones push: las manda el bot (pipeline/avisos.py) */
 self.addEventListener("push",e=>{let d={};try{d=e.data.json()}catch(x){d={title:"Proyecto Py",body:e.data?e.data.text():""}}
