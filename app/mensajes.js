@@ -10,24 +10,27 @@ window.PyMsg=(()=>{
   let A=null,starting=null,unread=0,openPeer=null,typing={},filt="all";
   /* Computador (mouse): Enter envía. Celular: Enter hace salto de línea y se envía con el botón */
   const fineP=()=>matchMedia("(hover:hover) and (pointer:fine)").matches;
-  const isG=id=>/^g\d+$/.test(String(id||""));
+  const isG=id=>/^g(\d+|-[0-9a-f-]{36})$/.test(String(id||"")); /* g1, g2 = ejemplo · g-<uuid> = grupo real (grupos.js) */
   /* ---------- API real ---------- */
   function real(sb,uid){const T=()=>sb.from("social_mensajes"),ok=r=>{if(r.error)throw r.error;return r.data};const urls={};
-    return{demo:false,uid,groups:[],
-      check:async()=>{const r=await T().select("id").limit(1);if(r.error)throw r.error},
-      list:async()=>ok(await T().select("*").or(`de.eq.${uid},a.eq.${uid}`).order("creado",{ascending:false}).limit(400)),
-      thread:async p=>ok(await T().select("*").or(`and(de.eq.${uid},a.eq.${p}),and(de.eq.${p},a.eq.${uid})`).order("creado",{ascending:true}).limit(300)),
-      send:async(p,texto,adjunto)=>ok(await T().insert({de:uid,a:p,texto:texto||"",adjunto:adjunto||null}).select().single()),
+    /* Grupos de verdad (app/grupos.js + supabase/grupos.sql). Si falta la tabla, G queda en null y todo sigue como antes. */
+    let G=window.PyGrupos?PyGrupos.api(sb,uid):null;const gg=p=>G&&isG(p);
+    return{demo:false,uid,get groups(){return G?G.list():[]},get G(){return G},
+      check:async()=>{const r=await T().select("id").limit(1);if(r.error)throw r.error;if(G)await G.load().catch(e=>{console.warn("grupos: falta grupos.sql",e?.message);G=null})},
+      list:async()=>{const dm=ok(await T().select("*").or(`de.eq.${uid},a.eq.${uid}`).order("creado",{ascending:false}).limit(400));if(!G)return dm;
+        await G.load().catch(()=>{});const gm=await G.msgs().catch(()=>[]);return[...dm,...gm].sort((x,y)=>String(y.creado).localeCompare(String(x.creado)))},
+      thread:async p=>gg(p)?G.thread(p):ok(await T().select("*").or(`and(de.eq.${uid},a.eq.${p}),and(de.eq.${p},a.eq.${uid})`).order("creado",{ascending:true}).limit(300)),
+      send:async(p,texto,adjunto)=>gg(p)?G.send(p,texto,adjunto):ok(await T().insert({de:uid,a:p,texto:texto||"",adjunto:adjunto||null}).select().single()),
       /* La imagen se sube a una carpeta propia: chat-imagenes/<mi id>/<id del amigo>/<hora>.webp (ver supabase/imagenes.sql) */
-      sendImg:async(p,img,texto)=>{const ext=img.blob.type==="image/webp"?"webp":"jpg",path=`${uid}/${p}/${Date.now()}.${ext}`;
+      sendImg:async(p,img,texto)=>{if(gg(p))return G.sendImg(p,img,texto);const ext=img.blob.type==="image/webp"?"webp":"jpg",path=`${uid}/${p}/${Date.now()}.${ext}`;
         const up=await sb.storage.from(BUCKET).upload(path,img.blob,{contentType:img.blob.type,upsert:false});if(up.error){const e=new Error("storage");e.storage=true;e.cause=up.error;throw e}
         return ok(await T().insert({de:uid,a:p,texto:texto||"",adjunto:{t:"img",path,w:img.w,h:img.h}}).select().single())},
       imgUrl:async a=>{if(!a.path)return null;if(urls[a.path])return urls[a.path];const r=await sb.storage.from(BUCKET).createSignedUrl(a.path,3600);if(r.error)throw r.error;return urls[a.path]=r.data.signedUrl},
-      read:async p=>{await T().update({leido:new Date().toISOString()}).eq("de",p).eq("a",uid).is("leido",null)},
-      unread:async()=>{const r=await T().select("id",{count:"exact",head:true}).eq("a",uid).is("leido",null);return r.count||0},
-      del:async id=>{ok(await T().delete().eq("id",id).eq("de",uid))},
-      listen:cb=>{try{sb.channel("py-dm-"+uid).on("postgres_changes",{event:"INSERT",schema:"public",table:"social_mensajes",filter:`a=eq.${uid}`},x=>cb(x.new)).subscribe()}catch(e){console.warn(e)}},
-      onTyping:()=>{},spont:()=>{}}}
+      read:async p=>{if(gg(p))return G.read(p);await T().update({leido:new Date().toISOString()}).eq("de",p).eq("a",uid).is("leido",null)},
+      unread:async()=>{const r=await T().select("id",{count:"exact",head:true}).eq("a",uid).is("leido",null);return(r.count||0)+(G?await G.unread().catch(()=>0):0)},
+      del:async id=>{if(G&&/^gm:/.test(String(id)))return G.del(id);ok(await T().delete().eq("id",id).eq("de",uid))},
+      listen:cb=>{try{sb.channel("py-dm-"+uid).on("postgres_changes",{event:"INSERT",schema:"public",table:"social_mensajes",filter:`a=eq.${uid}`},x=>cb(x.new)).subscribe()}catch(e){console.warn(e)}G?.listen(cb)},
+      onTyping:f=>{G?.onTyping(f)},typing:(p,on)=>{if(gg(p))G.typing(p,on)},spont:()=>{}}}
   /* ---------- Ejemplo (en el teléfono) ---------- */
   function demo(uid){const G=window.PyGente,H=h=>new Date(Date.now()-h*36e5).toISOString();let st=store.get("socMsgs",null);
     if(!st||st.v!==2){st={v:2,n:100,m:(G?.msgs||[]).map(m=>({id:m.id,de:m.de==="yo"?uid:m.de,a:m.a==="yo"?uid:m.a,texto:m.texto,adjunto:m.adjunto,creado:H(m.h),leido:m.leido?H(Math.max(0,m.h-.2)):null}))};store.set("socMsgs",st)}
@@ -157,24 +160,28 @@ window.PyMsg=(()=>{
       q.oninput=draw;draw();if(!quiet)a.spont()}
     catch(e){console.warn(e);box.innerHTML="";box.append(E("p",{class:"so-empty muted"},t("so.err")))}}
   /* ---------- Conversación ---------- */
-  let thread=null,lastDay="",peer=null,profsC={};
+  let thread=null,lastDay="",lastFrom="",peer=null,profsC={};
   const scrollEnd=quiet=>requestAnimationFrame(()=>scrollTo({top:document.body.scrollHeight,behavior:quiet?"auto":"smooth"}));
   function setSub(){const s=document.querySelector(".m-chathd .m-sub");if(!s||!peer)return;const ty=typing[peer.user_id];
     s.classList.toggle("typing",!!ty);s.textContent=ty?(peer.grupo?t("m.typingG",{n:(profsC[ty]?.nombre||"").split(" ")[0]}):t("m.typing")):peer.grupo?peer.miembros.filter(x=>x!==A.uid).map(x=>(profsC[x]?.nombre||"").split(" ")[0]).filter(Boolean).join(", ")+", "+t("m.you").toLowerCase():"@"+peer.usuario}
   function appendMsg(m,quiet){if(!thread)return;const a=A,mine=m.de===a.uid,d=dayLbl(m.creado);thread.querySelector(".m-typing")?.remove();thread.querySelector(".m-hello")?.remove();
-    if(d!==lastDay){lastDay=d;thread.append(E("div",{class:"m-day"},d))}
+    if(d!==lastDay){lastDay=d;lastFrom="";thread.append(E("div",{class:"m-day"},d))}
     const b=E("div",{class:"m-b"+(mine?" mine":"")+(m.adjunto?.t==="img"?" has-img":"")});
-    if(peer?.grupo&&!mine){const pp=profsC[m.de];b.append(E("span",{class:"m-from"},pp?.nombre||"@"+(pp?.usuario||"?")));b.style.setProperty("--fh",String((String(m.de).charCodeAt(1)*47)%360))}
+    if(peer?.grupo&&!mine){const pp=profsC[m.de],first=lastFrom!==m.de;b.classList.add("g-oth");if(first){b.classList.add("g-first");b.append(E("span",{class:"m-from"},pp?.nombre||"@"+(pp?.usuario||"?")),S().ava(pp?{...pp,user_id:null}:{usuario:"?"},"sm g-ava"))}b.style.setProperty("--fh",String((String(m.de).charCodeAt(1)*47)%360))}
+    lastFrom=peer?.grupo?m.de:"";
     const att=attCard(m.adjunto);if(att)b.append(att);if(m.texto)b.append(E("p",{class:"m-tx"},m.texto));
     const tm=E("span",{class:"m-time"},time(m.creado));if(mine)tm.append(" ",ticks(m));b.append(tm);
     if(mine){const del=e=>{e.preventDefault();sheet((s,close)=>{const x=E("button",{type:"button",class:"btn"},"🗑 "+t("m.del"));x.onclick=async()=>{await a.del(m.id).catch(()=>{});b.remove();close()};s.append(E("h2",{},t("m.msg")),x)})};b.oncontextmenu=del}
     thread.append(b);if(!quiet&&!RM.matches)b.animate([{opacity:0,transform:"translateY(10px) scale(.96)"},{opacity:1,transform:"none"}],{duration:220,easing:"ease-out"});scrollEnd(quiet)}
-  async function rChat(){const v=$("v-chat");v.innerHTML="";thread=null;lastDay="";peer=null;openPeer=null;const usuario=safeDec(ROUTE_ARG||"");await S().start();if(VIEW!=="chat")return;if(S().needMe())return;
-    const a=await start();let p=a.groups.find(g=>g.usuario===usuario)||await S()._api().byUser(usuario).catch(()=>null);if(VIEW!=="chat")return;
+  async function rChat(){const v=$("v-chat");v.innerHTML="";thread=null;lastDay="";lastFrom="";peer=null;openPeer=null;const usuario=safeDec(ROUTE_ARG||"");await S().start();if(VIEW!=="chat")return;if(S().needMe())return;
+    const a=await start();if(/^unirse-[0-9a-f]{12}$/.test(usuario)&&window.PyGrupos){PyGrupos.joinView(v,usuario.slice(7),a);return}
+    let p=a.groups.find(g=>g.usuario===usuario)||await S()._api().byUser(usuario).catch(()=>null);if(VIEW!=="chat")return;
     if(!p){v.append(E("p",{class:"so-empty muted"},t("m.noChat")),E("a",{class:"btn",href:"#msgs"},t("m.title")));return}peer=p;openPeer=p.user_id;pend=pend.filter(x=>x.key!==openPeer);
     profsC=Object.fromEntries((await prof(p.grupo?p.miembros.filter(x=>x!==a.uid):[p.user_id])).map(x=>[x.user_id,x]));if(VIEW!=="chat"||openPeer!==p.user_id)return;
     const hd=E("div",{class:"m-chathd"}),bk=E("a",{class:"m-bk",href:"#msgs","aria-label":t("m.back")},"‹"),who=E(p.grupo?"div":"a",{class:"m-who",...(p.grupo?{}:{href:"#u?"+encodeURIComponent(p.usuario)})});
     who.append(S().ava(p,"sm"),E("span",{class:"stack0"},E("b",{},p.nombre||"@"+p.usuario),E("span",{class:"note m-sub"})));hd.append(bk,who);v.append(hd);setSub();
+    if(p.grupo&&window.PyGrupos){who.classList.add("gr-tap");who.setAttribute("role","button");who.tabIndex=0;who.setAttribute("aria-label",t("g.info")+": "+p.nombre);
+      who.onclick=()=>PyGrupos.info(p,a,profsC);who.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();who.click()}}}
     thread=E("div",{class:"m-thread",role:"log","aria-live":"polite"});v.append(thread);
     const can=p.grupo||(a.demo?true:S().friendIds().includes(p.user_id));
     const form=E("form",{class:"m-form"}),inp=E("textarea",{rows:"1",maxlength:String(MLIM),placeholder:t(can?"m.ph":"m.onlyFriends"),"aria-label":t("m.ph"),enterkeyhint:fineP()?"send":"enter"}),go=E("button",{class:"m-send",type:"submit","aria-label":t("m.send"),title:t("m.send"),disabled:""});
@@ -189,11 +196,12 @@ window.PyMsg=(()=>{
       const o=(ic,k,d,fn)=>{const b=E("button",{class:"cr-opt",type:"button"},E("span",{class:"cr-ic","aria-hidden":"true"},ic),E("span",{class:"stack0"},E("b",{},t(k)),E("span",{class:"note"},t(d))));b.onclick=()=>{close();setTimeout(fn,250)};box.append(b)};
       o("🖼️","m.aGal","m.aGalD",()=>file.click());o("🍩","m.aCard","m.aCardD",async()=>{const bl=await repartoCard();if(bl)preview(p,bl,inp)});s.append(box,E("p",{class:"note"},t("m.imgRules")))});
     if(!can){inp.disabled=true;clip.disabled=true;if(emo)emo.disabled=true}
-    inp.oninput=()=>{go.disabled=!inp.value.trim();inp.style.height="auto";inp.style.height=Math.min(inp.scrollHeight,120)+"px"};
+    inp.oninput=()=>{go.disabled=!inp.value.trim();a.typing?.(p.user_id,!!inp.value.trim());inp.style.height="auto";inp.style.height=Math.min(inp.scrollHeight,120)+"px"};
     inp.onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing&&fineP()){e.preventDefault();form.requestSubmit()}};
     form.onsubmit=async e=>{e.preventDefault();const x=inp.value.trim().slice(0,MLIM);if(!x)return;inp.value="";inp.oninput();PyEmoji?.close();try{appendMsg(await a.send(p.user_id,x,null))}catch(er){console.warn(er);inp.value=x;inp.oninput();toast(t(/minuto/.test(er?.message||"")?"m.slow":"so.err"))}};
     form.append(...[emo,clip,inp,go,file].filter(Boolean));v.append(form);
-    try{const ms=await a.thread(p.user_id);if(VIEW!=="chat"||openPeer!==p.user_id)return;if(!ms.length)thread.append(E("p",{class:"m-hello muted small"},t(p.grupo?"m.helloG":"m.hello",{n:p.nombre||"@"+p.usuario})));
+    try{const ms=await a.thread(p.user_id);if(VIEW!=="chat"||openPeer!==p.user_id)return;
+      if(p.grupo){const miss=[...new Set(ms.map(m=>m.de))].filter(x=>x!==a.uid&&!profsC[x]);if(miss.length)(await prof(miss)).forEach(x=>{profsC[x.user_id]=x});if(VIEW!=="chat"||openPeer!==p.user_id)return} /* quien ya salió del grupo */if(!ms.length)thread.append(E("p",{class:"m-hello muted small"},t(p.grupo?"m.helloG":"m.hello",{n:p.nombre||"@"+p.usuario})));
       ms.forEach(m=>appendMsg(m,true));if(typing[p.user_id])onTyping(p.user_id,true,typing[p.user_id]);await a.read(p.user_id).catch(()=>{});refreshUnread()}catch(e){console.warn(e);thread.append(E("p",{class:"so-empty muted"},t("so.err")))}}
   /* Vista previa antes de enviar una imagen (con texto opcional) */
   function preview(p,src,inp){sheet(async(s,close)=>{s.append(E("h2",{},t("m.sendImgTo",{n:p.nombre||"@"+p.usuario})));const box=E("div",{class:"m-prevbox"});s.append(box);box.append(E("p",{class:"muted small"},t("so.loading")));
@@ -210,7 +218,7 @@ window.PyMsg=(()=>{
   /* ---------- Elegir amigo / Enviar a ---------- */
   async function friendsList(){await S().start();const fs=await S()._api().profiles(S().friendIds()).catch(()=>[]);await start().catch(()=>{});return[...(A?.groups||[]),...fs]}
   function pickFriend(cb){sheet(async(s,close)=>{s.append(E("h2",{},t("m.new")));const list=E("div",{class:"m-pick"});s.append(list);
-    const fs=await friendsList().catch(()=>[]);if(!fs.length){list.append(E("p",{class:"muted"},t("m.noFriends")),E("a",{class:"btn",href:"#friends"},t("so.nav.search")));return}
+    const fs=await friendsList().catch(()=>[]);const ng=window.PyGrupos?.newRow(A,close);if(ng)list.append(ng);if(!fs.length){list.append(E("p",{class:"muted"},t("m.noFriends")),E("a",{class:"btn",href:"#friends"},t("so.nav.search")));return}
     fs.forEach(p=>{const r=E("button",{type:"button",class:"m-row"});r.append(S().ava(p),E("span",{class:"stack0"},E("b",{},p.nombre||"@"+p.usuario),E("span",{class:"note"},p.grupo?t("m.group"):"@"+p.usuario)));r.onclick=()=>{close();setTimeout(()=>cb(p),250)};list.append(r)})})}
   async function share(adj,ext,opt){if(S().needMe())return;await start().catch(()=>{});
     sheet(async(s,close)=>{s.append(E("h2",{},t("m.sendTo")));const prev=adj.t==="img"?E("div",{class:"m-prevbox sm"},E("img",{src:adj.src,alt:t("m.photo")})):attCard(adj);if(prev){if(prev.tagName==="BUTTON")prev.disabled=true;prev.classList.add("prev");s.append(prev)}

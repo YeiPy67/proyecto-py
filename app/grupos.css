@@ -1,0 +1,46 @@
+/* Seed — Grupos de chat (app/grupos.js): crear grupo, info del grupo, unirse con enlace y burbujas con avatar. */
+
+/* Burbujas de otras personas en un grupo: avatar a la izquierda en el primer mensaje de cada seguidilla */
+#v-chat .m-b.g-oth{position:relative;margin-left:40px;max-width:min(calc(78% - 40px),420px)}
+#v-chat .m-b.g-oth.g-first{margin-top:6px}
+#v-chat .m-b.g-oth:not(.g-first){border-top-left-radius:8px}
+#v-chat .m-b .so-ava.g-ava{position:absolute;left:-40px;top:0;width:32px;height:32px;font-size:.72rem}
+.m-chathd .gr-tap{cursor:pointer;border-radius:12px}
+.m-chathd .gr-tap:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* Hojas de grupo */
+.gr-sheet .gr-lbl{display:block;font:700 .8rem var(--body,inherit);color:var(--muted);margin:10px 2px 6px}
+.gr-sheet .gr-in{margin-bottom:2px}
+.gr-emos{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;margin-bottom:4px}
+.gr-emo{min-height:44px;min-width:44px;border:1px solid var(--line);background:var(--surface);border-radius:12px;font-size:1.3rem;cursor:pointer;line-height:1}
+.gr-emo[aria-checked="true"]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent);background:var(--accent-soft)}
+.gr-emo:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.gr-cnt{min-height:1.2em;margin:0 2px 4px}
+.gr-friends{display:grid;gap:2px;max-height:min(44vh,380px);overflow-y:auto;overscroll-behavior:contain;margin-bottom:6px}
+.gr-frow{min-height:56px}
+.gr-frow .gr-cb{width:22px;height:22px;accent-color:var(--accent);cursor:pointer}
+.gr-newrow{margin-bottom:6px;border:1px dashed var(--line)!important}
+.gr-newrow .gr-plus i{font-size:1.1rem}
+
+/* Info del grupo */
+.gr-head{display:grid;justify-items:center;text-align:center;gap:4px;margin:4px 0 10px}
+.gr-head h2{margin:6px 0 0}
+.gr-head .note{margin:0}
+.gr-descr{margin:6px 0 0;color:var(--fg);max-width:46ch;overflow-wrap:anywhere}
+.gr-demo{text-align:center;background:var(--sunk);border-radius:12px;padding:10px 12px}
+.gr-acts{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+.gr-acts .btn{flex:1 1 140px;min-height:44px;border-radius:12px}
+.gr-act span[aria-hidden]{font-size:1.05rem}
+.gr-members{margin-bottom:10px}
+.gr-mrow{min-height:56px}
+.gr-tag{font:700 .7rem var(--body,inherit);color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:3px 9px;white-space:nowrap}
+.gr-leave{width:100%;min-height:44px;border-radius:12px;color:var(--down);border-color:var(--down-soft);margin:4px 0 8px}
+.gr-danger{background:var(--down)!important;border-color:var(--down)!important;color:#fff!important}
+.gr-link{display:grid;gap:10px}
+.gr-url{display:block;padding:10px 12px;border-radius:12px;background:var(--sunk);font:500 .8rem var(--mono,monospace);word-break:break-all;user-select:all}
+.gr-link .btn{min-height:44px}
+
+/* Unirse con enlace */
+.gr-join{display:grid;justify-items:center;text-align:center;gap:8px;max-width:420px;margin:28px auto 0;padding:24px 18px;border-radius:20px;background:var(--surface);box-shadow:var(--shadow)}
+.gr-join h2{margin:6px 0 0}
+.gr-join .btn.big{position:static;box-shadow:none}

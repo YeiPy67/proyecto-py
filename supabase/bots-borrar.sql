@@ -6,6 +6,8 @@
 --   • Las 30 cuentas bot01…bot30@bots.seed.invalid marcadas {"bot":true}. Al borrarlas, Postgres borra en cascada
 --     TODO lo suyo: perfiles, carteras, montos, publicaciones, historias, comentarios, reacciones, vistas, amistades,
 --     solicitudes y mensajes (también los comentarios, reacciones y mensajes que personas reales les dejaron a ellos).
+--   • Los 2 grupos de chat de prueba ("Constantes 🌱" y "Aprendiendo juntos 📚") y cualquier grupo creado por un bot;
+--     de los grupos de personas reales solo salen los bots.
 --   • Las funciones private.bots_*, el trigger bots_marca y las tablas private.bots*.
 -- Qué NO toca: ninguna cuenta real ni nada de personas reales entre sí. Deja instalada la extensión pg_cron
 -- (no molesta; si quieres quitarla: Database → Extensions → pg_cron).
@@ -22,6 +24,18 @@ end $$;
 -- 2) Quitar el trigger que marca perfiles de bots
 drop trigger if exists bots_marca on public.social_perfiles;
 
+-- 2b) Grupos de chat de prueba (si se corrió grupos-bots.sql): los 2 grupos de bots y los que crearon bots.
+--     Se borran con sus miembros y mensajes. Los grupos de personas reales NO se tocan (solo salen de ellos los bots).
+do $$ declare n int; begin
+  if to_regclass('public.social_grupos') is not null then
+    delete from public.social_grupos g
+    where g.id in ('b0700000-0000-4000-8000-0000000000c1', 'b0700000-0000-4000-8000-0000000000c2')
+       or g.creador in (select u.id from auth.users u where u.email ~ '^bot[0-9]{2}@bots\.seed\.invalid$' and u.raw_app_meta_data->>'bot' = 'true');
+    get diagnostics n = row_count;
+    raise notice 'Grupos de prueba borrados: %', n;
+  end if;
+end $$;
+
 -- 3) Borrar las cuentas de prueba (cascada a todo lo suyo). Doble condición: correo de prueba Y marca "bot" puesta
 --    por el servidor (raw_app_meta_data no lo puede cambiar ninguna persona desde la app).
 do $$ declare n int; begin
@@ -31,8 +45,22 @@ do $$ declare n int; begin
   raise notice 'Cuentas de prueba borradas: %', n;
 end $$;
 
+-- 3b) Grupos reales donde había bots: si quedaron sin admin, pasa a serlo el miembro más antiguo.
+do $$ begin
+  if to_regclass('public.social_grupo_miembros') is not null then
+    update public.social_grupo_miembros m set rol = 'admin'
+    where (m.grupo_id, m.user_id) in (
+      select distinct on (x.grupo_id) x.grupo_id, x.user_id from public.social_grupo_miembros x
+      where not exists (select 1 from public.social_grupo_miembros y where y.grupo_id = x.grupo_id and y.rol = 'admin')
+      order by x.grupo_id, x.creado, x.user_id);
+  end if;
+end $$;
+
 -- 4) Funciones y tablas privadas de los bots
 drop function if exists private.bots_tick();
+drop function if exists private.bots_grupos_tick();
+drop function if exists private.bots_grupos_sumar();
+drop function if exists private.bots_grupos_texto(text, text);
 drop function if exists private.bots_accion();
 drop function if exists private.bots_publicar();
 drop function if exists private.bots_historia();
@@ -48,6 +76,8 @@ drop function if exists private.bots_puede_ver(uuid, uuid);
 drop function if exists private.bots_es_bot(uuid);
 drop function if exists private.bots_marca();
 drop table if exists private.bots_textos;
+drop table if exists private.bots_grupos_textos;
+drop table if exists private.bots_grupos_saludados;
 drop table if exists private.bots_saludados;
 drop table if exists private.bots;
 
