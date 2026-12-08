@@ -138,7 +138,7 @@ const PyImport=(()=>{
   function save(){const ok=rows.filter(r=>r.q>0&&D.precios[r.s]);PyMedir.ev("importar",String(ok.length));const today=todayISO();
     if(dupMode==="replace")ok.forEach(r=>{const old=holdings.filter(h=>same(h,r));if(!r.px&&old.length){const q=old.reduce((a,h)=>a+h.q,0),c=old.reduce((a,h)=>a+(h.px?h.q*h.px:0),0);if(c&&old.every(h=>h.px))r.px=c/q}if(!r.acct&&old.length===1)r.acct=old[0].acct;holdings=holdings.filter(h=>!same(h,r))});
     ok.forEach(r=>holdings.push({id:Math.random().toString(36).slice(2,9),s:r.s,q:r.q,px:r.px||null,d:today,acct:r.acct||"",fx:fxAt(today),cur:CUR}));
-    ok.forEach(r=>logMove({k:dupMode==="replace"?"imp":"buy",s:r.s,q:r.q,v:r.px?r.q*r.px:r.q*(D.precios[r.s]?.precio||0),acct:r.acct||""}));saveHoldings();toast(t("imp.saved",{n:ok.length}));close();if(VIEW==="portfolio")rPortfolio();else location.hash="#portfolio"}
+    ok.forEach(r=>logMove({k:dupMode==="replace"?"imp":"buy",s:r.s,q:r.q,v:r.px?r.q*r.px:r.q*(D.precios[r.s]?.precio||0),acct:r.acct||""}));saveHoldings();toast(t("imp.saved",{n:ok.length}));close();if(VIEW==="portfolio")rPortfolio();if(dupMode!=="replace")window.PyIdeas?.compra(ok.map(r=>r.s));else location.hash="#portfolio"}
   function init(){
     document.querySelectorAll("[data-imp]").forEach(b=>b.addEventListener("click",()=>{const k=b.dataset.imp;if($("impModal").hidden)open(k);else show(k)}));
     $("impClose").onclick=close;$("impBack").onclick=()=>show("menu");

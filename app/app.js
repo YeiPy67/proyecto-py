@@ -376,6 +376,7 @@ function rHome(){const P=D.precios,tt=totals();
     [["photo","camera","imp.photo"],["voice","mic","imp.voice"],["text","keys","imp.text"]].filter(x=>x[0]!=="voice"||HAS_VOICE).forEach(([k,ic,l2],i)=>{const b=el("button",{class:"btn"+(i?"":" pri"),type:"button"});b.append(icoEl(ic,t(l2)));b.onclick=()=>PyImport.open(k);r.append(b)});c.append(r);c.classList.add("a-money");add(c)}
   // (el reparto va después de las noticias)
   // 3) Tu análisis (lo que da valor) y 4) las noticias en islas. Tus inversiones ya están en "Cómo está repartido" y en Cartera.
+  add(window.PyIdeas?.home());// racha de constancia con un amigo (si eligió uno)
   {const wk=homeWeek();if(wk){wk.classList.add("a-side");add(wk)}}
   add(homeStories());
   /* Anuncio nativo debajo de las noticias (nunca para Premium) */
@@ -516,7 +517,7 @@ function rPortfolio(){{const m=$("bMoneyL");if(m)m.textContent=t("imp.orMoney",{
 $("bAdd").addEventListener("click",()=>{const s=$("bSym").value,px0=String($("bPx").value).trim()?PyParse.num(String($("bPx").value)):null,mon=PyParse.num(String($("bMoney")?.value||""))||0;let q=PyParse.num(String($("bQ").value))||0;
   if(!q&&mon>0&&D.precios[s])q=mon/fxNow()/(px0||D.precios[s].precio);
   if(!(q>0&&q<1e9)||(px0!=null&&!(px0>0&&px0<1e7))){toast(t("hold.badNum"));return}const px=px0||null;
-  const d=todayISO();holdings.push({id:Math.random().toString(36).slice(2,9),s,q,px,d,acct:$("bAcct").value.trim(),fx:fxNow(),cur:CUR});saveHoldings();$("bQ").value="";$("bPx").value="";if($("bMoney"))$("bMoney").value="";rPortfolio();toast(t("port.added"))});
+  const d=todayISO();holdings.push({id:Math.random().toString(36).slice(2,9),s,q,px,d,acct:$("bAcct").value.trim(),fx:fxNow(),cur:CUR});saveHoldings();$("bQ").value="";$("bPx").value="";if($("bMoney"))$("bMoney").value="";rPortfolio();toast(t("port.added"));window.PyIdeas?.compra([s])});
 $("cCur").addEventListener("change",()=>$("cAmtL").textContent=t("cash.amount",{c:$("cCur").value}));
 $("cAdd").addEventListener("click",()=>{const name=$("cNameIn").value.trim()||t("port.cashL"),amt=numVal("cAmt");if(!(amt>0)){toast(t("port.need"));return}
   cash.push({id:Math.random().toString(36).slice(2,9),name,amt,cur:$("cCur").value||CUR,rate:+$("cRate").value||0,acct:$("cAcct").value.trim()});saveHoldings();["cNameIn","cAmt","cRate","cAcct"].forEach(i=>$(i).value="");rPortfolio();toast(t("t.saved"))});

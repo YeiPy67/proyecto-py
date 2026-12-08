@@ -174,6 +174,8 @@ window.PyGente=(()=>{
   /* ---------- Amistades de "yo" y solicitudes ---------- */
   const amigos=[["u1","yo","cercano"],["yo","u1","amigo"],["u2","yo","amigo"],["yo","u2","amigo"],...["u6","u7","u9","u12","u20","u24","u26","u8","u10","u16"].flatMap(u=>[[u,"yo","amigo"],["yo",u,"amigo"]])];
   const sol=[["u4","yo"],["u27","yo"]];
+  /* Constancia: quiénes ya anotaron una compra este mes (los demás la anotaron hasta el mes pasado) e invitaciones a "racha juntos" */
+  const mes=["u1","u7","u12","u26","u23","u13"],parSol=[["u26","yo"]];
 
   /* ---------- Chats (con "yo") y grupos donde hablan entre ellas ----------
      [de, a, texto, hace cuántas horas, leído?, adjunto] — "yo" es la persona que usa la app */
@@ -204,4 +206,4 @@ window.PyGente=(()=>{
   /* Alguien escribe solo cuando abres los chats (una vez por visita) */
   const SPONT={de:"u26",texto:"¿Viste lo que se movió hoy? Yo cerré la app y salí a caminar 😂"};
 
-  return{url,svg,people,C,TOT,RA,posts,comments,likes,stories,amigos,sol,msgs,groups:GROUPS,REPLY,REPLY_IMG,SPONT}})();
+  return{url,svg,people,C,TOT,RA,mes,parSol,posts,comments,likes,stories,amigos,sol,msgs,groups:GROUPS,REPLY,REPLY_IMG,SPONT}})();

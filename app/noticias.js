@@ -80,6 +80,8 @@ function newsSheet(n){PyMedir.ev("noticia",n.k+" "+(n.f||""));const s=nKey(n),p=
       c.append(el("small",{class:"note"},t("st.maybe")));sh.append(c)}
     // 3) Si sigue así (solo si la tienes)
     if(s&&ownQty(s)>0){const yb=youBox(s,{scenOnly:true});yb.classList.add("ns-you");sh.append(yb)}
+    // Lo que opina la comunidad de esta empresa (ideas.js): cuántas personas y 2-3 publicaciones destacadas
+    if(s&&window.PyIdeas)sh.append(PyIdeas.opina(s,n,close))
     // 4) Más (secundario)
     if(s){const r=el("div",{class:"ns-more"});const sim=el("button",{class:"btn sm",type:"button"},t("st.sim"));sim.onclick=()=>simSheet(s,{n});
       const co=el("button",{class:"btn sm",type:"button"},t("st.company"));co.onclick=()=>{close();setTimeout(()=>location.hash="#market?"+encodeURIComponent(s),220)};r.append(sim,co);sh.append(r)}
