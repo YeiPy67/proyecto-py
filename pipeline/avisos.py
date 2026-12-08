@@ -3,6 +3,10 @@
 
 - Alertas de precio: cuando el precio cruza el objetivo que la persona puso (una vez; luego se borra).
 - Resumen diario: de lunes a viernes, después del cierre de Wall Street, una vez por día en su hora local.
+- Resumen semanal ("Tu semana", Premium): por ahora SOLO al dueño (las suscripciones de su cuenta, que se reconocen
+  por la huella SHA-256 de su correo, la misma de app/dev.js). Una vez por semana: el lunes desde las 8:00 de su
+  hora (o en la primera ejecución después, si ese día no corrió). Necesita supabase/cuenta.sql. A nadie más le
+  cambia la frecuencia. Para mandarlo ya mismo: avisos.py --semanal-ahora
 
 Lee precios de app/data/cotizaciones.json y las suscripciones de la tabla "push" de Supabase.
 Habla con Supabase por la API (funciones bot_* de supabase/bot.sql), igual que la app.
@@ -13,7 +17,7 @@ Necesita: pip install pywebpush   ·   Prueba: avisos.py --prueba (manda un avis
 import json
 import os
 import sys
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -44,6 +48,15 @@ TXT = {
                  "pt": "Agora está em {p} (seu alerta: {o}). Toque para ver o que aconteceu.",
                  "fr": "Il est maintenant à {p} (votre alerte : {o}). Touchez pour voir.",
                  "de": "Jetzt bei {p} (dein Alarm: {o}). Tippe, um mehr zu sehen."},
+    "semana_t": {"es": "Tu semana en Seed", "en": "Your week on Seed", "pt": "Sua semana no Seed",
+                 "fr": "Votre semaine sur Seed", "de": "Deine Woche bei Seed"},
+    "semana_b": {"es": "Lo que sigues: {x} en promedio en 7 días (S&P 500: {m}). {top}Toca para ver por qué y lo que viene.",
+                 "en": "What you follow: {x} on average in 7 days (S&P 500: {m}). {top}Tap to see why and what's coming.",
+                 "pt": "O que você segue: {x} em média em 7 dias (S&P 500: {m}). {top}Toque para ver por quê e o que vem.",
+                 "fr": "Vos suivis : {x} en moyenne sur 7 jours (S&P 500 : {m}). {top}Touchez pour voir pourquoi et la suite.",
+                 "de": "Deine Werte: im Schnitt {x} in 7 Tagen (S&P 500: {m}). {top}Tippe für das Warum und das Kommende."},
+    "semana_top": {"es": "Lo que más se movió: {s}. ", "en": "Biggest mover: {s}. ", "pt": "O que mais se moveu: {s}. ",
+                   "fr": "Plus forte variation : {s}. ", "de": "Stärkste Bewegung: {s}. "},
     "resumen_t": {"es": "Tus empresas hoy", "en": "Your companies today", "pt": "Suas empresas hoje",
                   "fr": "Vos entreprises aujourd'hui", "de": "Deine Unternehmen heute"},
 }
@@ -57,6 +70,48 @@ def leer_precios():
         return {s: {"precio": f[0], "cambio": round((f[0] / f[1] - 1) * 100, 2) if f[1] else 0.0} for s, f in q.items()}
     except (OSError, ValueError, KeyError):
         return json.loads((RAIZ / "app/data/mercado.json").read_text(encoding="utf-8")).get("precios", {})
+
+
+# Huella SHA-256 del correo del dueño (la misma constante pública de app/dev.js). El correo no está en ningún archivo.
+HUELLA_DUENO = "ad3804dd6c960904856f30446a1b69213e4ff79e0816ba00b9d6563bcb3ebcfc"
+
+
+def cambio_semana(s):
+    """Cambio en % de los últimos 7 días (por fecha, sirve para acciones y cripto) con app/data/series/<s>.json."""
+    try:
+        sr = json.loads((RAIZ / "app/data/series" / f"{s}.json").read_text(encoding="utf-8"))["s"]
+    except (OSError, ValueError, KeyError):
+        return None
+    if len(sr) < 2:
+        return None
+    fin = datetime.fromisoformat(sr[-1][0])
+    i = len(sr) - 1
+    while i > 0 and (fin - datetime.fromisoformat(sr[i][0])).days < 7:
+        i -= 1
+    if (fin - datetime.fromisoformat(sr[i][0])).days < 7 or not sr[i][1]:
+        return None
+    return (sr[-1][1] / sr[i][1] - 1) * 100
+
+
+def texto_semana(seguidas, lang):
+    """Título y texto del resumen semanal (solo porcentajes; el detalle con montos está en la app)."""
+    movs = [(s, cambio_semana(s)) for s in seguidas[:40]]
+    movs = [(s, c) for s, c in movs if c is not None]
+    m = cambio_semana("VOO")
+    if not movs or m is None:
+        return None
+    prom = sum(c for _, c in movs) / len(movs)
+    s, c = max(movs, key=lambda x: abs(x[1]))
+    top = TXT["semana_top"][lang].format(s=f"{etiqueta(s)} {pct(c, lang)}") if len(movs) > 1 else ""
+    return TXT["semana_t"][lang], TXT["semana_b"][lang].format(x=pct(prom, lang), m=pct(m, lang), top=top)
+
+
+def toca_semanal(ultimo, local):
+    """Una vez por semana: desde el lunes 8:00 (hora local), si esta semana todavía no se mandó."""
+    lunes = (local - timedelta(days=local.weekday())).date()
+    if local.weekday() == 0 and local.hour < 8:
+        return False
+    return ultimo is None or ultimo.astimezone(local.tzinfo).date() < lunes
 
 
 def secreto(env, archivo):
@@ -91,9 +146,10 @@ def main():
 
     precios = leer_precios()
     try:
+        crudas = rpc("bot_push_lista", p=clave) or []
         filas = [(f["endpoint"], f["p256dh"], f["auth"], f.get("idioma") or "en", f.get("zona") or "", f.get("alertas") or {},
                   f.get("resumen"), f.get("seguidas") or [],
-                  datetime.fromisoformat(f["ultimo_envio"]) if f.get("ultimo_envio") else None) for f in rpc("bot_push_lista", p=clave)]
+                  datetime.fromisoformat(f["ultimo_envio"]) if f.get("ultimo_envio") else None) for f in crudas]
     except Exception as e:  # noqa: BLE001
         print("avisos: no se pudo leer la lista:", type(e).__name__, flush=True)
         return
@@ -117,6 +173,15 @@ def main():
         except Exception as e:  # noqa: BLE001
             print("avisos: error", type(e).__name__, flush=True)
         return False
+
+    # Suscripciones del dueño (para el resumen semanal). Si falta supabase/cuenta.sql, se avisa y se sigue.
+    try:
+        duenos = set(rpc("bot_push_dueno", p=clave, p_huella=HUELLA_DUENO) or [])
+    except Exception as e:  # noqa: BLE001
+        duenos = set()
+        print("avisos: sin resumen semanal (¿falta correr supabase/cuenta.sql?):", type(e).__name__, flush=True)
+    ult_sem = {f["endpoint"]: datetime.fromisoformat(f["ultimo_semanal"]) if f.get("ultimo_semanal") else None
+               for f in crudas if f["endpoint"] in duenos}
 
     if "--prueba" in sys.argv:  # manda una notificación de prueba a todas las suscripciones
         for fila in filas:
@@ -160,6 +225,17 @@ def main():
                                          "url": APP_URL, "tag": "resumen"}):
                     enviados += 1
                     mandado_resumen = True
+        # 3) resumen semanal (solo el dueño)
+        if endpoint in duenos:
+            try:
+                local = ahora.astimezone(ZoneInfo(zona)) if zona else ny
+            except Exception:  # noqa: BLE001
+                local = ny
+            if "--semanal-ahora" in sys.argv or toca_semanal(ult_sem.get(endpoint), local):
+                tx = texto_semana(seguidas or ["VOO"], lang)
+                if tx and mandar(fila, {"title": tx[0], "body": tx[1], "url": APP_URL + "#semana", "tag": "semana"}):
+                    enviados += 1
+                    rpc("bot_push_semanal_hecho", p=clave, p_endpoint=endpoint)
         if quitar or mandado_resumen:
             rpc("bot_push_hecho", p=clave, p_endpoint=endpoint, p_quitar=quitar, p_resumen=mandado_resumen)
     print(f"avisos: {len(filas)} suscripciones, {enviados} enviados, {borrados} vencidas borradas", flush=True)

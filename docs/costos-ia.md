@@ -72,18 +72,57 @@ Es decir: con Haiku y Batch, **1 dólar alcanza para unas 1.450 noticias**.
 Hoy la app junta unas 80-100 noticias vivas; las nuevas por día suelen ser menos de 300. **Lo esperable
 hoy: entre 2 y 6 USD al mes.**
 
-## Análisis personal semanal (opcional, Premium) — todavía no está hecho
+## "Tu semana" (Premium): hecho SIN IA; el texto con IA es opcional y está apagado
 
-Idea: una vez por semana, un resumen solo para ti de cómo le fue a tu cartera con las noticias de la
-semana. Este sí se hace **por usuario**, así que crece con la cantidad de usuarios Premium.
-Estimado por usuario y semana: ~5.650 tokens de entrada (tus empresas + los análisis de la semana en tu
-idioma) y ~1.200 de salida, con Batch.
+**Lo que ya funciona (gratis, sin IA):** `app/semanal.js` arma "Tu semana" en el teléfono de cada persona con reglas
+y datos que ya tiene la app: cuánto cambió su dinero en 7 días y qué inversión aportó más, noticias de esas empresas
+(con el tono que ya calcula la app), comparación con el S&P 500, fechas de los próximos 7 días que le tocan,
+constancia (meses seguidos aportando y si va al día con su plan) y "a largo plazo" (percentiles 10/50/90 de periodos
+reales de 10 años del S&P 500 con su plan). Costo: **0 USD**, tenga 10 o 100.000 usuarios.
 
-| Usuarios Premium | Haiku (0,0025 USD por usuario al mes) | Sonnet (0,05 USD por usuario al mes) |
+**El gancho para un texto con IA (opcional, apagado):** un párrafo escrito por Claude, por usuario Premium y semana.
+
+- Interruptor: `pipeline/config.json` → `"ia": {"semanal_activo": true}` (por defecto `false`). Con `false`,
+  `python3 pipeline/ia.py --semanal` no lee nada ni llama a nada.
+- Medir sin gastar: `python3 pipeline/ia.py --semanal --medir` (prompt real con un pedido de ejemplo).
+- Privacidad: la app subiría **solo porcentajes** (cambio de la semana, S&P 500, pesos en %, las 3 que más se
+  movieron, URLs de noticias, fechas, racha y tipo de plan). Nunca montos, nombre ni correo. Pedirlo es opcional
+  y se explica antes (habría que agregarlo a la política de privacidad: proveedor Anthropic).
+- Las noticias **no se vuelven a analizar**: se reutiliza el resumen ya hecho de cada una (`pipeline/.ia.json`).
+- En la app: si `PY_CONFIG.semanaIA` es `true`, la página "Tu semana" lee la fila propia de `semana_ia` y la muestra
+  como "Resumen escrito con IA". En el modo desarrollador, con "IA de noticias con ejemplos", se ve
+  `app/data/semana-ia-ejemplo.json` marcado como "Ejemplo".
+- Antes de activarlo: que Premium se verifique en el servidor (hoy Premium es local). Tablas a crear entonces
+  (NO están en `supabase/`, a propósito):
+
+```sql
+create table public.semana_pedidos (user_id uuid primary key references auth.users(id) on delete cascade,
+  semana date not null, datos jsonb not null check (pg_column_size(datos) < 4000), creado timestamptz default now());
+create table public.semana_ia (user_id uuid references auth.users(id) on delete cascade, semana date,
+  texto jsonb not null, primary key (user_id, semana));
+-- RLS: cada persona escribe su pedido y lee su texto; el bot lee pedidos y guarda textos con funciones bot_* (como bot.sql).
+```
+
+### Cuánto costaría
+
+Medido con `--semanal --medir`: instrucciones ~510 caracteres + pedido ~360 + hasta 6 resúmenes de noticias
+(~400 c/u) ≈ **3.300 caracteres ≈ 1.200 tokens de entrada**; salida ~90 palabras en un idioma ≈ **250 tokens**
+(tope 1.500). Con Haiku 5.5 y Batch (0,05 USD/MTok entrada, 0,25 USD/MTok salida):
+
+| | Por usuario y semana | Por usuario al mes (4,3 semanas) |
 |---|---|---|
-| 100 | 0,25 USD / mes | 5,05 USD / mes |
-| 1.000 | 2,52 USD / mes | 50,48 USD / mes |
-| 10.000 | 25,24 USD / mes | 504,83 USD / mes |
+| Haiku 5.5 + Batch | ≈ 0,00012 USD | ≈ **0,0005 USD** |
+| Sonnet 5.5 + Batch (no recomendado) | ≈ 0,0025 USD | ≈ 0,011 USD |
+
+| Usuarios Premium | Haiku + Batch al mes | Sonnet + Batch al mes |
+|---|---|---|
+| 100 | 0,05 USD | 1,10 USD |
+| 1.000 | 0,52 USD | 11 USD |
+| 10.000 | 5,20 USD | 110 USD |
+
+(El estimado anterior de este documento, 0,0025 USD por usuario al mes, suponía mandar todos los análisis de la
+semana en los 5 idiomas; con el diseño de arriba —un idioma y solo los resúmenes— es ~5 veces menos.)
+Tope de seguridad: `semanal_tope_usuarios` (500 por ejecución) además de `tope_usd_dia`.
 
 ## Cuántos usuarios Premium hacen falta para cubrirlo
 

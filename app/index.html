@@ -34,6 +34,7 @@
 <link rel="stylesheet" href="ventanas.css">
 <link rel="stylesheet" href="lego.css">
 <link rel="stylesheet" href="grupos.css">
+<link rel="stylesheet" href="semanal.css">
 </head>
 <body class="loading">
 <div class="skel" id="skel" aria-hidden="true"><span class="logo big">Seed</span></div>
@@ -241,6 +242,13 @@
         </details>
       </section>
 
+      <!-- TU SEMANA (semanal.js) -->
+      <section class="view" id="v-semana">
+        <div class="sh"><h1 data-t="sem.title"></h1><span class="note" id="semSub"></span></div>
+        <p class="note sem-lead" data-t="sem.sub"></p>
+        <div class="sem-body" id="semBody"></div>
+      </section>
+
       <!-- FECHAS -->
       <section class="view" id="v-dates">
         <div class="sh"><h1 data-t="nav.dates"></h1><span class="small muted" id="nextEv"></span></div>
@@ -436,6 +444,7 @@
 <script src="glosario.js"></script>
 <script src="video.js"></script>
 <script src="textos-cortos.js"></script>
+<script src="semanal.js"></script>
 <script src="dev.js"></script>
 </body>
 </html>
