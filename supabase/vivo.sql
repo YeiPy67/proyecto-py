@@ -55,6 +55,7 @@ create index if not exists noticias_vivo_simbolo on public.noticias_vivo (simbol
 
 alter table public.noticias_vivo enable row level security;
 revoke all on public.noticias_vivo from public, anon, authenticated;
+revoke all on sequence public.noticias_vivo_id_seq from public, anon, authenticated;
 grant select on public.noticias_vivo to anon, authenticated;
 drop policy if exists "noticias_vivo lectura publica" on public.noticias_vivo;
 create policy "noticias_vivo lectura publica" on public.noticias_vivo for select to anon, authenticated using (true);
@@ -225,13 +226,16 @@ begin
   libres := least(a.tope_por_minuto, 3 * a.tope_por_minuto - (select count(*) from private.vivo_pendientes)::integer);
   if libres <= 0 then return 0; end if;
   for f in
-    (select id, url from private.vivo_fuentes
-     where activo and simbolo is null and (pausa_hasta is null or pausa_hasta < now())
-     order by ultima nulls first limit 1)
-    union all
-    (select id, url from private.vivo_fuentes
-     where activo and simbolo is not null and (pausa_hasta is null or pausa_hasta < now())
-     order by ultima nulls first limit greatest(libres - 1, 1))
+    select q.id, q.url from (
+      (select id, url, 0 as orden from private.vivo_fuentes
+       where activo and simbolo is null and (pausa_hasta is null or pausa_hasta < now())
+       order by ultima nulls first limit 1)
+      union all
+      (select id, url, 1 as orden from private.vivo_fuentes
+       where activo and simbolo is not null and (pausa_hasta is null or pausa_hasta < now())
+       order by ultima nulls first limit greatest(libres - 1, 1))
+    ) q
+    order by q.orden
   loop
     exit when n >= libres;
     rid := net.http_get(
