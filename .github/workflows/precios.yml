@@ -1,10 +1,19 @@
 name: Precios y publicación
 
+# Dos ritmos (el repo es público: los minutos de GitHub Actions no tienen tope):
+#   COMPLETO cada 30 min, siempre: precios + series de 5 años + monedas + contenido; guarda en main y publica.
+#   RÁPIDO cada 5 min, de lunes a viernes de ~3:00 a ~21:00 de Nueva York (antes de abrir, sesión y después del cierre):
+#     solo pipeline/cotizaciones.py (1-2 min) y publica la página. NO hace commit (serían 200 al día): la página
+#     publicada lleva el archivo fresco y el siguiente COMPLETO lo guarda en main.
+#   Horas en UTC: 8-23 h lun-vie y 0-1 h mar-sáb = 3:00-20:59 de Nueva York en invierno (4:00-21:59 en verano).
+#   Los minutos 0 y 30 los cubre el COMPLETO. GitHub puede atrasar o saltarse un cron cuando está muy cargado.
 on:
   push:
     branches: [main]
   schedule:
     - cron: "*/30 * * * *"
+    - cron: "5-25/5,35-55/5 8-23 * * 1-5"
+    - cron: "5-25/5,35-55/5 0-1 * * 2-6"
   workflow_dispatch:
 
 permissions:
@@ -12,18 +21,24 @@ permissions:
   pages: write
   id-token: write
 
+# Un RÁPIDO nuevo reemplaza al anterior; un COMPLETO nunca se cancela (rehace series).
 concurrency:
-  group: precios
-  cancel-in-progress: true
+  group: precios-${{ (github.event_name == 'schedule' && github.event.schedule != '*/30 * * * *') && 'rapido' || 'completo' }}
+  cancel-in-progress: ${{ github.event_name == 'schedule' && github.event.schedule != '*/30 * * * *' }}
 
 jobs:
   precios:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      RAPIDO: ${{ github.event_name == 'schedule' && github.event.schedule != '*/30 * * * *' }}
     steps:
       - uses: actions/checkout@v4
+      - name: Precios rápidos (solo cotizaciones, cada 5 min)
+        if: env.RAPIDO == 'true'
+        run: python3 pipeline/cotizaciones.py
       - name: Precios
-        if: github.event_name != 'push'
+        if: github.event_name != 'push' && env.RAPIDO != 'true'
         run: python3 pipeline/datos.py --solo-precios
         env:  # claves de proveedores de pago (vacías mientras se usan los gratis)
           TWELVEDATA_KEY: ${{ secrets.TWELVEDATA_KEY }}
@@ -31,9 +46,14 @@ jobs:
           MARKETSTACK_KEY: ${{ secrets.MARKETSTACK_KEY }}
           COINGECKO_KEY: ${{ secrets.COINGECKO_KEY }}
       - name: Contenido y calendarios
+        if: env.RAPIDO != 'true'
         run: python3 pipeline/armar.py
+      - name: Precios de último minuto (las series pueden tardar varios minutos)
+        if: github.event_name != 'push' && env.RAPIDO != 'true'
+        continue-on-error: true
+        run: python3 pipeline/cotizaciones.py
       - name: Guardar datos
-        if: github.event_name != 'push'
+        if: github.event_name != 'push' && env.RAPIDO != 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

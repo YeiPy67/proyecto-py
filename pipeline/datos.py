@@ -188,13 +188,8 @@ def precios():
     (SALIDA / "universo.json").write_text(json.dumps({"g": generado, "l": idx}, ensure_ascii=False, separators=(",", ":")),
                                           encoding="utf-8")
     # cotizaciones: [precio, cierre anterior, hora (epoch s), fecha de la sesión, max52, min52, tiene serie, ext precio, ext hora, ext tipo]
-    cot = {}
-    for s, d in q.items():
-        e = d.get("ext") or {}
-        fila = [d["precio"], d["prev"], d["t"], d["d"], d["max52"], d["min52"], 1 if s in con_serie else 0]
-        if e:
-            fila += [e["p"], e["t"], e["k"]]
-        cot[s] = fila
+    from cotizaciones import fila
+    cot = {s: fila(d, s in con_serie) for s, d in q.items()}
     (SALIDA / "cotizaciones.json").write_text(json.dumps({"g": generado, "q": cot}, separators=(",", ":")), encoding="utf-8")
     out = {"generado": generado, "fuente": CONFIG["precios"], "populares": SIMBOLOS, "fx": {}, "fuentes": {},
            "menciones": []}

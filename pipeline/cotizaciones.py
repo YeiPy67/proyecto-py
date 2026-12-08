@@ -6,8 +6,13 @@ Por cada símbolo devuelve, como lo muestran los brókers:
   prev     cierre oficial de la sesión anterior (contra él se cuenta el cambio del día)
   cambio   % del día = precio / prev - 1
   t        hora (epoch, s) del precio; d: fecha de esa sesión en la hora de su bolsa
-  ext      {p, t, k}: precio antes de abrir (k="pre") o después del cierre (k="post"); solo EE. UU.
+  ext      {p, t, k}: precio antes de abrir (k="pre", 4:00–9:30 ET), después del cierre (k="post", 16:00–20:00 ET)
+           o de la sesión nocturna (k="night", 20:00–4:00 ET, solo si la fuente trae ese precio); solo EE. UU.
   nombre, tipo, max52, min52, tz
+
+Uso directo (modo rápido, 1-2 minutos, sin series): python3 pipeline/cotizaciones.py
+  Rehace app/data/cotizaciones.json con los mismos símbolos y conserva la marca "tiene serie".
+  Lo corre el workflow de precios cada 5 minutos en horario extendido.
 """
 import json
 import time
@@ -61,7 +66,8 @@ def _ext(m, resp):
     mins = ny.hour * 60 + ny.minute
     if 570 <= mins < 960:  # ese punto es de la sesión normal: no es "fuera de horario"
         return None
-    return {"p": _r(c), "t": t, "k": "pre" if mins < 570 else "post"}
+    k = "pre" if 240 <= mins < 570 else "post" if 960 <= mins < 1200 else "night"
+    return {"p": _r(c), "t": t, "k": k}
 
 
 def cotizar(simbolos, pausa=0.4, log=print):
@@ -105,3 +111,42 @@ def cotizar(simbolos, pausa=0.4, log=print):
                 d["ext"] = e
             out[s] = d
     return out
+
+
+def fila(d, serie):
+    """Fila compacta de cotizaciones.json (la lee app/mercado.js):
+    [precio, cierre anterior, hora (epoch s), fecha de la sesión, max52, min52, tiene serie, ext precio, ext hora, ext tipo]"""
+    f = [d["precio"], d["prev"], d["t"], d["d"], d["max52"], d["min52"], 1 if serie else 0]
+    e = d.get("ext")
+    if e:
+        f += [e["p"], e["t"], e["k"]]
+    return f
+
+
+def main():
+    import sys
+    from pathlib import Path
+    ruta = Path(__file__).resolve().parent.parent / "app/data/cotizaciones.json"
+    try:
+        previo = json.loads(ruta.read_text(encoding="utf-8")).get("q", {})
+    except (OSError, ValueError):
+        previo = {}
+    simbolos = list(previo)
+    if not simbolos:  # primera vez: el índice de búsqueda trae todo el universo
+        uni = json.loads((ruta.parent / "universo.json").read_text(encoding="utf-8"))
+        simbolos = [x[0] for x in uni.get("l", [])]
+    inicio = time.time()
+    generado = datetime.now(timezone.utc).isoformat(timespec="minutes")
+    q = cotizar(simbolos, log=lambda *a: print(*a, flush=True))
+    if len(q) < len(simbolos) * 0.8:  # Yahoo falló a medias: mejor dejar el archivo anterior
+        print("solo", len(q), "de", len(simbolos), "símbolos: no se guarda", flush=True)
+        sys.exit(1)
+    cot = {s: fila(d, (previo.get(s) or [0] * 7)[6]) for s, d in q.items()}
+    for s, f in previo.items():  # lo que falló esta vez se queda con el dato anterior (la app ve su hora)
+        cot.setdefault(s, f)
+    ruta.write_text(json.dumps({"g": generado, "q": cot}, separators=(",", ":")), encoding="utf-8")
+    print(len(q), "de", len(simbolos), "cotizaciones en", round(time.time() - inicio), "s", flush=True)
+
+
+if __name__ == "__main__":
+    main()
