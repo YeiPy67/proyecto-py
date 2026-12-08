@@ -8,6 +8,8 @@ window.PyMsg=(()=>{
   const E=(tag,attrs,...kids)=>{const x=el(tag,attrs||{});kids.forEach(k=>{if(k!=null&&k!=="")x.append(k)});return x};
   const S=()=>PySocial,MLIM=1000,BUCKET="chat-imagenes",IMG_IN=15*1024*1024,IMG_MAX=900*1024,IMG_SIDE=1280;
   let A=null,starting=null,unread=0,openPeer=null,typing={},filt="all";
+  /* Computador (mouse): Enter envía. Celular: Enter hace salto de línea y se envía con el botón */
+  const fineP=()=>matchMedia("(hover:hover) and (pointer:fine)").matches;
   const isG=id=>/^g\d+$/.test(String(id||""));
   /* ---------- API real ---------- */
   function real(sb,uid){const T=()=>sb.from("social_mensajes"),ok=r=>{if(r.error)throw r.error;return r.data};const urls={};
@@ -65,7 +67,12 @@ window.PyMsg=(()=>{
   async function onNew(m){const key=isG(m.a)?m.a:m.de;delete typing[key];
     if(VIEW==="chat"&&openPeer===key){appendMsg(m);A.read(key).catch(()=>{});setSub();if(A.demo)thread?.querySelectorAll(".m-b.mine .m-tick:not(.seen)").forEach(x=>{x.classList.add("seen");x.textContent="✓✓";x.setAttribute("aria-label",t("m.seen"))});return}
     unread++;paintBadges();const p=(await prof([m.de]))[0];navigator.vibrate?.(10);
-    toast("💬 "+(p?.nombre||"@"+(p?.usuario||"?"))+": "+(m.texto||attLine(m.adjunto)).slice(0,60));if(VIEW==="msgs")rList(true)}
+    pend.push({key,txt:"💬 "+(p?.nombre||"@"+(p?.usuario||"?"))+": "+(m.texto||attLine(m.adjunto)).slice(0,60)});flush();if(VIEW==="msgs")rList(true)}
+  /* Avisos de mensajes nuevos: no salen mientras escribes en una caja de texto ni para el chat que tienes abierto; se juntan y salen al terminar */
+  let pend=[];
+  const writing=()=>{const a=document.activeElement;return!!a&&a!==document.body&&!!a.matches?.('textarea,select,[contenteditable]:not([contenteditable="false"]),input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=button]):not([type=submit]):not([type=file])')};
+  function flush(){if(VIEW==="chat"&&openPeer)pend=pend.filter(x=>x.key!==openPeer);if(!pend.length||writing())return;const n=pend.length,last=pend[n-1].txt;pend=[];toast(n===1?last:"💬 "+t("m.newN",{n}))}
+  document.addEventListener("focusout",()=>setTimeout(flush,350));addEventListener("hashchange",()=>setTimeout(flush,700));
   function onTyping(p,on,from){if(on)typing[p]=from;else delete typing[p];
     if(VIEW==="msgs"){const r=document.querySelector(`.m-row[data-peer="${CSS.escape(p)}"] .m-prev`);if(r){if(on){r.dataset.old??=r.textContent;r.textContent=t("m.typing");r.classList.add("typing")}else{r.classList.remove("typing");if(r.dataset.old!=null)r.textContent=r.dataset.old}}}
     if(VIEW==="chat"&&openPeer===p){setSub();const tb=document.querySelector(".m-typing");if(on&&!tb&&thread){thread.append(E("div",{class:"m-b m-typing","aria-label":t("m.typing")},E("i"),E("i"),E("i")));scrollEnd()}else if(!on)tb?.remove()}}
@@ -164,13 +171,16 @@ window.PyMsg=(()=>{
     thread.append(b);if(!quiet&&!RM.matches)b.animate([{opacity:0,transform:"translateY(10px) scale(.96)"},{opacity:1,transform:"none"}],{duration:220,easing:"ease-out"});scrollEnd(quiet)}
   async function rChat(){const v=$("v-chat");v.innerHTML="";thread=null;lastDay="";peer=null;openPeer=null;const usuario=safeDec(ROUTE_ARG||"");await S().start();if(VIEW!=="chat")return;if(S().needMe())return;
     const a=await start();let p=a.groups.find(g=>g.usuario===usuario)||await S()._api().byUser(usuario).catch(()=>null);if(VIEW!=="chat")return;
-    if(!p){v.append(E("p",{class:"so-empty muted"},t("m.noChat")),E("a",{class:"btn",href:"#msgs"},t("m.title")));return}peer=p;openPeer=p.user_id;
+    if(!p){v.append(E("p",{class:"so-empty muted"},t("m.noChat")),E("a",{class:"btn",href:"#msgs"},t("m.title")));return}peer=p;openPeer=p.user_id;pend=pend.filter(x=>x.key!==openPeer);
     profsC=Object.fromEntries((await prof(p.grupo?p.miembros.filter(x=>x!==a.uid):[p.user_id])).map(x=>[x.user_id,x]));if(VIEW!=="chat"||openPeer!==p.user_id)return;
     const hd=E("div",{class:"m-chathd"}),bk=E("a",{class:"m-bk",href:"#msgs","aria-label":t("m.back")},"‹"),who=E(p.grupo?"div":"a",{class:"m-who",...(p.grupo?{}:{href:"#u?"+encodeURIComponent(p.usuario)})});
     who.append(S().ava(p,"sm"),E("span",{class:"stack0"},E("b",{},p.nombre||"@"+p.usuario),E("span",{class:"note m-sub"})));hd.append(bk,who);v.append(hd);setSub();
     thread=E("div",{class:"m-thread",role:"log","aria-live":"polite"});v.append(thread);
     const can=p.grupo||(a.demo?true:S().friendIds().includes(p.user_id));
-    const form=E("form",{class:"m-form"}),inp=E("textarea",{rows:"1",maxlength:String(MLIM),placeholder:t(can?"m.ph":"m.onlyFriends"),"aria-label":t("m.ph"),enterkeyhint:"send"}),go=E("button",{class:"m-send",type:"submit","aria-label":t("m.send"),disabled:""},"➤");
+    const form=E("form",{class:"m-form"}),inp=E("textarea",{rows:"1",maxlength:String(MLIM),placeholder:t(can?"m.ph":"m.onlyFriends"),"aria-label":t("m.ph"),enterkeyhint:fineP()?"send":"enter"}),go=E("button",{class:"m-send",type:"submit","aria-label":t("m.send"),title:t("m.send"),disabled:""});
+    go.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg>';
+    /* Tocar Enviar no cierra el teclado: la caja de texto conserva el foco */
+    go.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse"&&document.activeElement===inp)e.preventDefault()});
     const emo=window.PyEmoji?PyEmoji.button(inp,"m-icon"):null,clip=E("button",{type:"button",class:"m-icon m-clip","aria-label":t("m.attach"),title:t("m.attach")});
     clip.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M20.5 16l-5-5-8 8"/></svg>';
     const file=E("input",{type:"file",accept:"image/*",hidden:"",tabindex:"-1"});
@@ -180,7 +190,7 @@ window.PyMsg=(()=>{
       o("🖼️","m.aGal","m.aGalD",()=>file.click());o("🍩","m.aCard","m.aCardD",async()=>{const bl=await repartoCard();if(bl)preview(p,bl,inp)});s.append(box,E("p",{class:"note"},t("m.imgRules")))});
     if(!can){inp.disabled=true;clip.disabled=true;if(emo)emo.disabled=true}
     inp.oninput=()=>{go.disabled=!inp.value.trim();inp.style.height="auto";inp.style.height=Math.min(inp.scrollHeight,120)+"px"};
-    inp.onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey&&matchMedia("(pointer:fine)").matches){e.preventDefault();form.requestSubmit()}};
+    inp.onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing&&fineP()){e.preventDefault();form.requestSubmit()}};
     form.onsubmit=async e=>{e.preventDefault();const x=inp.value.trim().slice(0,MLIM);if(!x)return;inp.value="";inp.oninput();PyEmoji?.close();try{appendMsg(await a.send(p.user_id,x,null))}catch(er){console.warn(er);inp.value=x;inp.oninput();toast(t(/minuto/.test(er?.message||"")?"m.slow":"so.err"))}};
     form.append(...[emo,clip,inp,go,file].filter(Boolean));v.append(form);
     try{const ms=await a.thread(p.user_id);if(VIEW!=="chat"||openPeer!==p.user_id)return;if(!ms.length)thread.append(E("p",{class:"m-hello muted small"},t(p.grupo?"m.helloG":"m.hello",{n:p.nombre||"@"+p.usuario})));

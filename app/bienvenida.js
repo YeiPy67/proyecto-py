@@ -8,10 +8,13 @@ const lessonsDone=()=>store.get("lecciones",{});
 
 /* ---------- Bienvenida ---------- */
 function welcome(done,startAt=0){
-  document.querySelector(".wel")?.remove();
-  const w=el("div",{class:"wel",role:"dialog","aria-modal":"true"});w.append(el("div",{class:"aurora a1"}),el("div",{class:"aurora a2"}),el("div",{class:"aurora a3"}));
+  {const old=document.querySelector(".wel");if(old){(old._inert||[]).forEach(x=>x.inert=false);old.remove()}}
+  const w=el("div",{class:"wel",role:"dialog","aria-modal":"true","aria-label":"Seed",tabindex:"-1"});w.append(el("div",{class:"aurora a1"}),el("div",{class:"aurora a2"}),el("div",{class:"aurora a3"}));
   const stage=el("div",{class:"wel-stage"}),foot=el("div",{class:"wel-foot"}),back=el("button",{class:"wel-back",type:"button","aria-label":t("onb.back")},"←");
   w.append(back,stage,foot);document.body.append(w);
+  /* Mientras la bienvenida está abierta, el resto de la app no se puede leer ni tocar (lectores de pantalla y teclado) */
+  w._inert=[...document.body.children].filter(x=>x!==w&&!x.inert&&!/^(SCRIPT|STYLE|LINK|TEMPLATE)$/.test(x.tagName));w._inert.forEach(x=>x.inert=true);
+  setTimeout(()=>{if(w.isConnected&&!w.contains(document.activeElement))w.focus({preventScroll:true})},60);
   const prof=store.get("profile",{name:"",avatar:"∑"});if(!SYMBOLS.includes(prof.avatar))prof.avatar="∑";
   let lv=store.get("nivel",null),i=0;if(!store.get("cur"))CUR=guessCur();
   const steps=["lang","pick","next"]; /* sin pregunta de nivel ni video: todos ven lo mismo */
@@ -50,7 +53,7 @@ function welcome(done,startAt=0){
         const sk=btn(t("imp.skip"),"wel-link");sk.onclick=()=>finish("");s.append(box,sk)}}
     if(k==="ready"){const ck=sv("svg",{viewBox:"0 0 80 80",class:"wel-check"});ck.append(sv("circle",{cx:40,cy:40,r:36,fill:"none",stroke:"rgba(255,255,255,.25)","stroke-width":"4"}),sv("path",{d:"M24 41l11 11 22-24",fill:"none",stroke:"#fff","stroke-width":"6","stroke-linecap":"round","stroke-linejoin":"round",class:"ck"}));
       s.append(ck,el("h2",{class:"wel-dot"},prof.name?t("wel.readyName",{n:prof.name}):t("wel.ready")));const b=btn(t("wel.enter"));b.onclick=()=>finish("");s.append(b)}}
-  function finish(action){store.set("onboarded",true);setTimeout(()=>window.PyCuenta?.muro?.(),900);if(!store.get("cur"))store.set("cur",CUR);if(!store.get("nivel"))store.set("nivel","mid");w.classList.add("bye");setTimeout(()=>w.remove(),700);
+  function finish(action){store.set("onboarded",true);setTimeout(()=>window.PyCuenta?.muro?.(),900);if(!store.get("cur"))store.set("cur",CUR);if(!store.get("nivel"))store.set("nivel","mid");w.classList.add("bye");(w._inert||[]).forEach(x=>x.inert=false);w._inert=[];setTimeout(()=>w.remove(),700);
     done(action)}
   go(startAt)}
 

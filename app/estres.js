@@ -44,10 +44,10 @@ const PyEstres=(()=>{
       if(!d2.open)return;
       rs.forEach(r=>{const row=E("div",{class:"es-row"}),pct=Math.round(r.dd*100),w=Math.max(4,Math.round(Math.abs(r.dd)/Math.abs(worst||-.01)*100));
         const bar=E("div",{class:"es-bar"},E("i",{style:`width:${w}%`}));
-        row.append(E("div",{class:"es-top"},E("b",{},t(r.key)),E("span",{class:"es-pct num"},pct===0?"0 %":"−"+Math.abs(pct)+" %")),bar,
+        row.append(...[E("div",{class:"es-top"},E("b",{},t(r.key)),E("span",{class:"es-pct num"},pct===0?"0 %":"−"+Math.abs(pct)+" %")),bar,
           E("p",{class:"es-txt"},t("es.fromTo",{a:money(r.V0*fxNow()),b:money(r.low*fxNow())})+" "+(r.months?t("es.back",{d:dur(r.months)}):t("es.notBack"))),
           r.voo!=null?E("span",{class:"note"},t("es.voo",{x:"−"+Math.abs(Math.round(r.voo*100))+" %"})):null,
-          r.miss.length?E("span",{class:"note"},t("es.miss",{s:r.miss.map(lab).join(", ")})):null);body.append(row)});
+          r.miss.length?E("span",{class:"note"},t("es.miss",{s:r.miss.map(lab).join(", ")})):null].filter(Boolean));body.append(row)});
       const best=rs.filter(r=>r.months!=null).sort((a,b)=>b.months-a.months)[0];
       if(best)sumBox.append(E("p",{class:"es-sum"},"💡 "+t("es.lesson",{d:dur(best.months),c:t(best.key)})))};
     draw();if(typeof HIST!=="undefined"&&!HIST&&typeof loadHist==="function")loadHist().then(h=>{if(h&&c.isConnected){for(const k in SR)delete SR[k];draw()}});

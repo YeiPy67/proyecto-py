@@ -1,0 +1,60 @@
+/* Seed — pulido: fluidez, toques que se sienten y medidas iguales en todas las pantallas.
+   Va al final de todo el CSS. Sin rediseñar: solo une lo que estaba desparejo. */
+
+/* ---------- Medidas compartidas ---------- */
+:root{
+  --r-card:16px; --r-ctl:10px; --r-pill:999px; --gap:16px; --gap-list:10px;
+  --t-fast:150ms; --t-med:220ms; --ease-out:cubic-bezier(.2,.8,.2,1);
+  --press:color-mix(in srgb,var(--fg) 7%,transparent);
+  /* Rojo de los porcentajes pequeños sobre fondo rosado: un poco más oscuro para leerse bien (4,6:1) */
+  --down-ink:#d02217;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--down-ink:var(--down)}}
+:root[data-theme="dark"]{--down-ink:var(--down)}
+
+/* ---------- Contraste de los chips rojos ---------- */
+.chg.dn,.st-chg.dn,.ss-chg.dn,.pill-pr{color:var(--down-ink)}
+
+/* ---------- Radios iguales: islas, tarjetas de Ajustes y desplegables = tarjeta; cajas de texto = control ---------- */
+.ni.isla,.an-isla,.set-card,details.an-wk,details.how{border-radius:var(--r-card)!important}
+input[type=email],input[type=tel],input[type=url],input[type=password],input:not([type]),.wel-input{border-radius:var(--r-ctl)}
+
+/* ---------- Separación entre tarjetas: la misma (16) en Análisis que en el resto ---------- */
+.an-secs{gap:var(--gap)!important}
+
+/* ---------- Sin saltos al cargar: el pie queda fuera de la pantalla mientras llega el contenido ---------- */
+#views{min-height:calc(100dvh - var(--top-h,64px))}
+
+/* ---------- Toques que se ven (al presionar) ---------- */
+.iconbtn,.m-icon,.m-bk,.co-back,.hw-send,.so-act,.more-link,.hp-it,.an-tile,.an-co,.cr-opt,.m-send,.hw-i,.lv-sum,.m-row,.set-row,summary{
+  transition:transform var(--t-fast) var(--ease-out),background-color var(--t-fast),opacity var(--t-fast)}
+.iconbtn:active,.m-icon:active,.m-bk:active,.co-back:active,.hw-send:active,.so-act:active,.m-send:not(:disabled):active{transform:scale(.92)}
+.more-link:active,.hp-it:active,.an-tile:active,.an-co:active,.cr-opt:active{transform:scale(.97)}
+.hw-i:active,.lv-sum:active,.m-row:active,.set-row:active,details>summary:active{background-color:var(--press)}
+.tabs a .ic,.tabs a svg{transition:transform var(--t-fast) var(--ease-out)}
+.tabs a:active .ic,.tabs a:active svg{transform:scale(.86)}
+
+/* ---------- Desplegables (Simular, Análisis, ayuda): el contenido entra suave ---------- */
+details[open]>:not(summary){animation:pul-open var(--t-med) var(--ease-out) both}
+@keyframes pul-open{from{opacity:0;transform:translateY(-4px)}}
+
+/* ---------- Avisos: entran suave en vez de aparecer de golpe ---------- */
+.toast:not([hidden]){animation:pul-toast var(--t-med) var(--ease-out) both}
+@keyframes pul-toast{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
+
+/* ---------- Chat: botón Enviar grande y claro ---------- */
+.m-send{width:48px;height:48px;display:grid;place-items:center;padding:0;font-size:0}
+.m-send svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.m-send:disabled{opacity:1;background:var(--sunk);color:var(--muted);box-shadow:none;border:1px solid var(--line)}
+.m-form textarea{min-height:48px}
+/* En el chat, la barra de arriba y la cabecera son sólidas: los mensajes de atrás ya no se leen a través */
+.m-chathd{background:var(--bg)}
+.soc-mode:has(#v-chat:not([hidden])) .top{background:var(--bg)!important}
+
+/* ---------- Bienvenida: recibe el foco sin marco visible ---------- */
+.wel:focus{outline:none}
+
+@media (prefers-reduced-motion:reduce){
+  details[open]>:not(summary),.toast:not([hidden]){animation:none}
+  .iconbtn:active,.m-icon:active,.m-bk:active,.co-back:active,.hw-send:active,.so-act:active,.m-send:active,.more-link:active,.hp-it:active,.an-tile:active,.an-co:active,.cr-opt:active,.tabs a:active .ic,.tabs a:active svg{transform:none}
+}

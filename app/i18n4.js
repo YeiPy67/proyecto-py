@@ -134,6 +134,7 @@ Object.assign(window.TXT,{
 "s2.moreFeed":["Agrega a más gente para llenar tu feed","Add more people to fill your feed","Adicione mais pessoas para encher seu feed","Ajoutez plus de monde à votre fil","Füge mehr Leute hinzu"],
 "m.title":["Mensajes","Messages","Mensagens","Messages","Nachrichten"],
 "m.new":["Nuevo mensaje","New message","Nova mensagem","Nouveau message","Neue Nachricht"],
+"m.newN":["{n} mensajes nuevos","{n} new messages","{n} mensagens novas","{n} nouveaux messages","{n} neue Nachrichten"],
 "m.msg":["Mensaje","Message","Mensagem","Message","Nachricht"],
 "m.send":["Enviar","Send","Enviar","Envoyer","Senden"],
 "m.sent":["Enviado","Sent","Enviado","Envoyé","Gesendet"],
