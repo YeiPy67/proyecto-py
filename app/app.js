@@ -210,7 +210,9 @@ const SI={people:'<svg viewBox="0 0 24 24" class="ico"><circle cx="9" cy="8" r="
 SI.search='<svg viewBox="0 0 24 24" class="ico"><circle cx="11" cy="11" r="6.5"/><path d="M20.5 20.5 16 16"/></svg>';
 SI.top='<svg viewBox="0 0 24 24" class="ico"><path d="M7.5 4h9v5a4.5 4.5 0 0 1-9 0z"/><path d="M7.5 6H4.5a3 3 0 0 0 3 4M16.5 6h3a3 3 0 0 1-3 4M12 13.5V17M8.5 20.5h7M10 17h4"/></svg>';
 const NAV_MONEY=[["home",NI.home,"nav.home"],["portfolio",MI.portfolio,"nav.portfolio"],["news",NI.news,"nav.news"],["analysis",MI.analysis,"nav.analysis"],["more",NI.more,"nav.more"]];
-const NAV_SOC=[["social",NI.home,"s2.nav.feed"],["friends",SI.search,"s2.nav.search"],["x-post",SI.post,"s2.nav.create"],["top",SI.top,"s2.nav.top"],["me",SI.me,"s2.nav.me"]];
+SI.msgs='<svg viewBox="0 0 24 24" class="ico"><path d="M20.5 11.5a8.5 8 0 0 1-12.3 7.2L3.5 20l1.4-4.1A8 8 0 0 1 3.5 11.5a8.5 8 0 0 1 17 0z"/></svg>';
+/* Mensajes es pestaña propia de Comunidad; Top queda en la cabecera del feed y en el menú lateral */
+const NAV_SOC=[["social",NI.home,"s2.nav.feed"],["friends",SI.search,"s2.nav.search"],["x-post",SI.post,"s2.nav.create"],["msgs",SI.msgs,"m.tab"],["me",SI.me,"s2.nav.me"]];
 let NAV=NAV_MONEY;
 const navItems=()=>NAV;
 /* Más, ordenado en grupos: tu dinero · entender · la app */
@@ -221,7 +223,7 @@ const SIDE_EXTRA=MORE_GROUPS.flatMap(g=>g[1]).filter(x=>!["tour","share","what",
 async function sharePy(){const url=location.origin+location.pathname,txt=t("share.txt");PyMedir.ev("compartir","");
   try{if(navigator.share){await navigator.share({title:"SEED",text:txt,url});return}await navigator.clipboard.writeText(txt+" "+url);toast(t("share.copied"))}catch(e){}}
 const MORE_OF=new Set(["sim","analysis","dates","steps","premium","settings","more","search","what"]);
-const TAB_OF={market:"home",u:"friends",msgs:"social",chat:"social",tema:"social"};
+const TAB_OF={market:"home",u:"friends",chat:"msgs",tema:"social",top:"social"};
 /* Dos modos: Tu dinero (negro/blanco/rojo) y Comunidad (azul). Se cambia con el botón de la esquina o deslizando. */
 const MODE_LAST={money:"#home",soc:"#social"};
 const isSoc=()=>document.documentElement.classList.contains("soc-mode");
@@ -272,7 +274,7 @@ function buildNav(){
   const add=(box,[id,ic,k])=>{const a=el("a",{href:HREF[id]||"#"+id,"data-v":id}),i=el("span",{class:"ic","aria-hidden":"true"});if(ic.startsWith("<"))i.innerHTML=ic;else i.textContent=ic;a.append(i,el("span",{},t(k)));
     if(id==="x-post"){a.classList.add("cta");a.onclick=e=>{e.preventDefault();PySocial.create(()=>{if(VIEW==="social"||VIEW==="me")render()})}}box.append(a)};
   side.append(el("h3",{class:"side-h"},t("so.nav.money")));NAV_MONEY.filter(n=>n[0]!=="more").forEach(n=>add(side,n));add(side,["what",NI.what,"nav.what"]);
-  side.append(el("h3",{class:"side-h"},t("so.nav.comm")));NAV_SOC.map(n=>n[0]==="social"?[n[0],n[1],"s2.side.feed"]:n[0]==="friends"?[n[0],n[1],"s2.side.search"]:n).forEach(n=>add(side,n));
+  side.append(el("h3",{class:"side-h"},t("so.nav.comm")));[...NAV_SOC,["top",SI.top,"s2.nav.top"]].map(n=>n[0]==="social"?[n[0],n[1],"s2.side.feed"]:n[0]==="friends"?[n[0],n[1],"s2.side.search"]:n).forEach(n=>add(side,n));
   side.append(el("hr"));SIDE_EXTRA.forEach(n=>add(side,n));
   const tabs=$("tabs");tabs.innerHTML="";tabs.classList.toggle("soc",NAV===NAV_SOC);tabs.append(el("span",{class:"ind","aria-hidden":"true"}));NAV.forEach(n=>add(tabs,n));window.PySocial?.badge();
   const mg=$("moreGrid");mg.innerHTML="";
