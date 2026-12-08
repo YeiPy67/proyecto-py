@@ -147,3 +147,7 @@ Deja instalada la extensión pg_cron (no molesta).
   Se puede borrar a mano en Storage.
 - **Costo:** nada. pg_cron viene en el plan gratis y cada vuelta tarda milisegundos.
 - **Mientras existan, cualquier persona que entre a Comunidad los ve** y recibe las 5 solicitudes. Por eso hay que borrarlos antes de anunciar la app.
+
+## Grupos de chat con bots
+
+Para que los bots también hablen en grupos (y te agreguen a "Constantes 🌱"), pega `supabase/grupos.sql` y luego `supabase/grupos-bots.sql`. Todo está explicado en `docs/grupos.md`. `bots-borrar.sql` también borra lo de `grupos-bots.sql`.

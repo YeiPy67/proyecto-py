@@ -17,7 +17,7 @@ const PySocial=(()=>{
   const hue=s=>{let h=0;for(const c of String(s||""))h=(h*31+c.charCodeAt(0))%360;return h};
   /* Avatar con iniciales y color propio; con aro azul si tiene historia (gris si ya la viste) */
   const ava=(p,cls="")=>{const id=p?.user_id,st=id&&storyBy[id],a=el("span",{class:"so-ava "+cls+(st?" ring"+(st.every(x=>seen[x.id])?" seen":""):""),"aria-hidden":"true",...(st?{"data-u":id}:{})});
-    a.style.setProperty("--h",hue(p?.usuario||p?.nombre));const ft=p?.mostrar?.foto;a.append(el("i",{},p?.grupo?[...String(p.nombre||"💬")].pop():ini(p?.nombre||p?.usuario)));if(p?.grupo)a.classList.add("emo","grp");
+    a.style.setProperty("--h",hue(p?.usuario||p?.nombre));const ft=p?.mostrar?.foto;a.append(el("i",{},p?.grupo?(p.emoji||[...String(p.nombre||"💬")].pop()):ini(p?.nombre||p?.usuario)));if(p?.grupo)a.classList.add("emo","grp");
     /* "bot:<n>" = perfil de prueba de supabase/bots.sql: usa el mismo dibujo de la persona n de gente.js */
     const bn=typeof ft==="string"&&/^bot:(\d{1,2})$/.exec(ft),bi=bn&&window.PyGente?.people.find(x=>x.user_id==="u"+bn[1])?.mostrar?.ilus;
     if(!p?.grupo&&(bi||(Array.isArray(p?.mostrar?.ilus)&&window.PyGente&&!(typeof ft==="string"&&ft)))){a.append(el("img",{src:PyGente.url(bi||p.mostrar.ilus),alt:"",decoding:"async"}));a.classList.add("photo","ilus")}

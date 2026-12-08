@@ -50,7 +50,7 @@ create policy "chat-imagenes borrar" on storage.objects for delete to authentica
 alter table public.social_mensajes drop constraint if exists social_mensajes_adjunto;
 alter table public.social_mensajes add constraint social_mensajes_adjunto check (adjunto is null or coalesce(
   jsonb_typeof(adjunto) = 'object' and pg_column_size(adjunto) < 1200
-  and adjunto->>'t' in ('post', 'news', 'asset', 'img')
+  and adjunto->>'t' in ('post', 'news', 'asset', 'img', 'sim', 'date', 'ins', 'iap')
   and (adjunto->>'t' <> 'img' or (
         (adjunto->>'path') like (de::text || '/' || a::text || '/%')
         and (adjunto->>'path') ~ '^[0-9a-f-]{36}/[0-9a-f-]{36}/[0-9]{10,16}\.(webp|jpg)$'

@@ -11,6 +11,7 @@
 --   3) Carga publicaciones, comentarios, reacciones e historias de los últimos 10 días, y amistades entre ellos.
 --   4) Programa private.bots_tick() con pg_cron cada 10 minutos: publican, comentan, reaccionan, ven y suben historias,
 --      aceptan solicitudes de amistad de personas reales, responden mensajes y le mandan 5 solicitudes a cada persona nueva.
+--      Si además corriste grupos-bots.sql, en cada vuelta también hablan en los grupos de chat (paso h de bots_tick).
 --   Los perfiles de bots muestran una etiqueta discreta "Perfil de prueba" en la app (mostrar.bot = true, lo pone la base).
 
 begin;
@@ -1041,6 +1042,15 @@ begin
 
   -- g) Limpieza: historias de bots de hace más de 7 días.
   delete from public.social_posts p where p.tipo = 'historia' and p.creado < now() - interval '7 days' and private.bots_es_bot(p.user_id);
+
+  -- h) Grupos: solo si ya se corrió supabase/grupos-bots.sql (si no existe la función, se salta sin error).
+  if to_regprocedure('private.bots_grupos_tick()') is not null then
+    declare r text; begin
+      execute 'select private.bots_grupos_tick()' into r;
+      if coalesce(r, '') <> '' then hechos := array_append(hechos, r); end if;
+    exception when others then hechos := array_append(hechos, 'error en grupos: ' || sqlerrm);
+    end;
+  end if;
 
   return array_to_string(hechos, ' · ');
 end $$;
