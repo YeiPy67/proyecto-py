@@ -23,10 +23,11 @@ const PyAnuncios=(()=>{
     w.append(ins);requestAnimationFrame(()=>{try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch(e){}});return w}
   function cambio(){if(cargado)location.reload()}
   /* Promos de la casa (formato de anuncio de display). Rotan por pantalla y no repiten seguidas. */
-  const CASA=[["premium","#premium","ad.c.premT","ad.c.premS","ad.c.premB"],["learn","#learn","ad.c.lrnT","ad.c.lrnS","ad.c.lrnB"],
-    ["sim","#sim","ad.c.simT","ad.c.simS","ad.c.simB"],["share","","ad.c.shrT","ad.c.shrS","ad.c.shrB"],["dates","#dates","ad.c.dtT","ad.c.dtS","ad.c.dtB"]];
+  const CASA=[["premium","#premium","ad.c.premT","ad.c.premS","ad.c.premB"],    ["sim","#sim","ad.c.simT","ad.c.simS","ad.c.simB"],["share","","ad.c.shrT","ad.c.shrS","ad.c.shrB"],["dates","#dates","ad.c.dtT","ad.c.dtS","ad.c.dtB"]];
   let k=Math.floor(Math.random()*CASA.length);
-  function casa(tipo){const [id,href,tt,ss,bb]=CASA[k++%CASA.length];
+  function casa(tipo){let [id,href,tt,ss,bb]=CASA[k++%CASA.length];
+    /* en el Inicio ya está la franja de fechas: no repetirla como promo */
+    if(tipo==="inicio"&&id==="dates")[id,href,tt,ss,bb]=CASA[k++%CASA.length];
     const w=el("a",{class:"ad-house ad-"+(tipo||"normal")+" adh-"+id,href:href||"#",rel:"nofollow"});
     if(!href)w.addEventListener("click",e=>{e.preventDefault();window.sharePy?.()});
     const art=el("span",{class:"adh-art","aria-hidden":"true"});art.innerHTML=ICONOS[id]||"";

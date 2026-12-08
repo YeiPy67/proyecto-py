@@ -33,11 +33,11 @@ window.GLOS = [
     "L’endroit (aujourd’hui, un réseau d’ordinateurs) où l’on achète et vend des actions. Ouverte du lundi au vendredi aux heures de bureau ; fermée le week-end.",
     "Der Ort (heute ein Computernetz), an dem Aktien gekauft und verkauft werden. Geöffnet Montag bis Freitag zu Bürozeiten, am Wochenende geschlossen."]},
   {id:"cartera",re:"\\bcartera\\b|portfolio|\\bcarteira\\b|portefeuille|\\bdepot\\b",t:["Cartera","Portfolio","Carteira","Portefeuille","Depot"],d:[
-    "Todo lo que tienes invertido, junto. Py la arma con lo que anotas, aunque esté repartido en varias apps.",
-    "Everything you have invested, together. Py builds it from what you log, even if it’s spread across several apps.",
-    "Tudo o que você tem investido, junto. O Py monta com o que você anota, mesmo espalhado em vários apps.",
-    "Tout ce que vous avez investi, réuni. Py le construit avec ce que vous notez, même réparti sur plusieurs applis.",
-    "Alles, was Sie investiert haben, zusammen. Py baut es aus Ihren Einträgen, auch wenn es auf mehrere Apps verteilt ist."]},
+    "Todo lo que tienes invertido, junto. SEED la arma con lo que anotas, aunque esté repartido en varias apps.",
+    "Everything you have invested, together. SEED builds it from what you log, even if it’s spread across several apps.",
+    "Tudo o que você tem investido, junto. O SEED monta com o que você anota, mesmo espalhado em vários apps.",
+    "Tout ce que vous avez investi, réuni. SEED le construit avec ce que vous notez, même réparti sur plusieurs applis.",
+    "Alles, was Sie investiert haben, zusammen. SEED baut es aus Ihren Einträgen, auch wenn es auf mehrere Apps verteilt ist."]},
   {id:"rent",re:"rentabilidad|rendimiento|\\breturns?\\b|rentabilidade|rendement|rendite",t:["Rentabilidad","Return","Rentabilidade","Rendement","Rendite"],d:[
     "Cuánto ganaste o perdiste, en porcentaje. Si pusiste 100 y hoy vale 110, tu rentabilidad es +10 %.",
     "How much you gained or lost, as a percentage. If you put in 100 and it’s worth 110 now, your return is +10%.",
@@ -119,12 +119,12 @@ const PyGlos=(()=>{const SHOTQ=/[?&]shot=/.test(location.search);
   const ALLW=[...GLOS.map(g=>({id:g.id,re:new RegExp(g.re,"i"),t:g.t,d:g.d})),...LEARN.map((x,i)=>({id:"L"+i,re:new RegExp(LEARN_RE[i]||"$^","i"),t:x.t,d:x.d}))];
   let seen=store.get("glos",[]),fresh=new Set(),btn,timer;
   const show=()=>{const onWel=!!document.querySelector(".wel,.story");const lv=store.get("nivel","mid");
-    btn.hidden=!seen.length||(!onWel&&lv==="pro"&&!store.get("glosOn"));btn.classList.toggle("on-dark",onWel);
+    btn.hidden=true;btn.classList.toggle("on-dark",onWel);
     btn.querySelector("b").textContent=seen.length;btn.classList.toggle("has-new",fresh.size>0)};
   function scan(){
     const txt=[...document.querySelectorAll(".wel,.story,.sheet,main")].filter(n=>n.offsetParent!==null||getComputedStyle(n).position==="fixed").map(n=>n.innerText).join("\n");
     let add=false;if(seen.length<ALLW.length)ALLW.forEach(w=>{if(!seen.includes(w.id)&&w.re.test(txt)){seen.push(w.id);fresh.add(w.id);add=true}});
-    document.querySelectorAll(".wel .wel-stage,.story .slide").forEach(mark);
+    document.querySelectorAll(".wel .wel-stage,.story .slide,[data-glos]").forEach(mark);
     if(add){store.set("glos",seen);btn.classList.remove("pop");void btn.offsetWidth;btn.classList.add("pop")}show()}
   function open(){const onWel=!!document.querySelector(".wel,.story");
     sheet((s,close)=>{s.classList.add("glos-sheet");s.closest?.(".sheet-wrap");
@@ -133,11 +133,11 @@ const PyGlos=(()=>{const SHOTQ=/[?&]shot=/.test(location.search);
         const dd=el("details",{class:"glos-i"+(fresh.has(id)?" new":"")}),sm=el("summary");sm.append(el("b",{},L(w.t)));if(fresh.has(id))sm.append(el("span",{class:"glos-new"},t("glos.new")));
         dd.append(sm,el("p",{},L(w.d)));list.append(dd)});
       s.append(list);
-      if(!onWel){const go=el("button",{class:"btn",type:"button",style:"margin-top:14px"},t("glos.all"));go.onclick=()=>{close();location.hash="#learn"};s.append(go)}
+      
       fresh.clear();show()});
     const w=[...document.querySelectorAll(".sheet-wrap")].at(-1);if(w)w.classList.add("over-wel")}
   // En la bienvenida y en las lecciones, las palabras clave quedan subrayadas: al tocarlas se explica al momento.
-  const KEY=["sp500","accion","indice","nasdaq","L0","L1","L2","L4","L6","L7","infl","cripto","vol","bigtech","bono","dca"];
+  const KEY=["sp500","accion","indice","nasdaq","L0","L1","L2","L4","L6","L7","infl","cripto","vol","bigtech","bono","dca","tasa","fondo","rent","riesgo"];
   function one(w){sheet((s,close)=>{s.classList.add("glos-sheet");s.append(el("h2",{},L(w.t)),el("p",{style:"font-size:1.05rem;line-height:1.6"},L(w.d)))});const x=[...document.querySelectorAll(".sheet-wrap")].at(-1);if(x)x.classList.add("over-wel")}
   function mark(root){const done=new Set([...root.querySelectorAll(".gw")].map(b=>b.dataset.g));
     const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest("button,a,input,textarea,select,summary,.gw,h1,.wel-greet")?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}),nodes=[];

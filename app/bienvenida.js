@@ -14,15 +14,15 @@ function welcome(done,startAt=0){
   w.append(back,stage,foot);document.body.append(w);
   const prof=store.get("profile",{name:"",avatar:"∑"});if(!SYMBOLS.includes(prof.avatar))prof.avatar="∑";
   let lv=store.get("nivel",null),i=0;if(!store.get("cur"))CUR=guessCur();
-  const steps=["lang","level","pick","next"];
+  const steps=["lang","pick","next"]; /* sin pregunta de nivel ni video: todos ven lo mismo */
   const dots=()=>{foot.innerHTML="";steps.slice(1,-1).forEach((_,k)=>foot.append(el("i",{class:k+1===i?"on":k+1<i?"past":""})))};
   function go(n){const old=stage.querySelector(".wel-step");if(old){old.classList.add(n>i?"out-l":"out-r");setTimeout(()=>old.remove(),420)}
     const dir=n>=i?"in-r":"in-l";i=n;const s=el("div",{class:"wel-step "+dir});build(steps[i],s);stage.append(s);requestAnimationFrame(()=>requestAnimationFrame(()=>s.classList.remove(dir)));
-    back.hidden=i<=1||i===steps.length-1;foot.hidden=i===0||i===steps.length-1;dots();applyI18n()}
+    back.hidden=i<1||i===steps.length-1;foot.hidden=i===0||i===steps.length-1;dots();applyI18n()}
   const next=()=>go(i+1);back.onclick=()=>go(i-1);
   const btn=(txt,cls="wel-btn")=>{const b=el("button",{class:cls,type:"button"},txt);return b};
   function build(k,s){
-    if(k==="hello"){const hi=el("h1",{class:"wel-hi"},t("wel.hello"));s.append(el("span",{class:"logo xl"},"Py"),hi,el("p",{class:"wel-tap"},t("wel.tap")));
+    if(k==="hello"){const hi=el("h1",{class:"wel-hi"},t("wel.hello"));s.append(el("span",{class:"logo xl"},"SEED"),hi,el("p",{class:"wel-tap"},t("wel.tap")));
       const words=TXT["wel.hello"];let j=0;const iv=setInterval(()=>{if(!s.isConnected)return clearInterval(iv);hi.classList.add("swap");setTimeout(()=>{j=(j+1)%words.length;hi.textContent=words[j];hi.classList.remove("swap")},380)},1900);
       s.onclick=()=>{clearInterval(iv);next()};s.classList.add("tappable")}
     if(k==="lang"){{const g=el("span",{class:"wel-glyph"});g.innerHTML='<svg viewBox="0 0 24 24" class="ico"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>';s.append(g,el("p",{class:"wel-sub"},t("onb.lang")))}const box=el("div",{class:"wel-list"});
@@ -41,7 +41,7 @@ function welcome(done,startAt=0){
     if(k==="cur"){const sel=el("select",{class:"wel-select","aria-label":t("wel.cur")});CURS.forEach(([c,sy])=>sel.append(el("option",{value:c},`${c} · ${sy}`)));sel.value=CUR;
       const prev=el("div",{class:"wel-preview"}),upd=()=>{CUR=sel.value;prev.textContent=money(1000*fxNow())};sel.onchange=upd;upd();
       const ok=btn(t("onb.next"));ok.onclick=()=>{store.set("cur",CUR);next()};s.append(el("h2",{},t("wel.cur")),el("p",{class:"wel-sub"},t("wel.curSub")),sel,prev,ok)}
-    if(k==="next"){if((lv||"mid")==="new"){s.classList.add("wel-video");s.append(el("h2",{},t("wel.vid")),el("p",{class:"wel-sub"},t("wel.vidSub")));
+    if(k==="next"){if(false){s.classList.add("wel-video");s.append(el("h2",{},t("wel.vid")),el("p",{class:"wel-sub"},t("wel.vidSub")));
         const vb=el("div",{class:"wel-vbox"});s.append(vb);const a=btn(t("wel.startLearn")),b=btn(t("wel.later"),"wel-link");
         {const q=new URLSearchParams(location.search),vt=q.has("shot")&&q.get("wvt");setTimeout(()=>{if(s.isConnected)PyVideo.mount(vb,vt?{autoplay:false,at:+vt}:{onEnd:()=>a.classList.add("pulse")})},vt?0:450)}
         a.onclick=()=>finish("");b.onclick=()=>finish("");s.append(a,b)}

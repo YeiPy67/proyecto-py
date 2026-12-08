@@ -27,7 +27,7 @@ Object.assign(TXT,{
 const PyTour=(()=>{
   const M=(m,d)=>matchMedia("(min-width:900px)").matches?d:m;
   const STEPS={
-    home:[["#homeMoney","tour.h1"],["#homeOwn .co-row,#homeWatch .co-row","tour.h2"],[()=>M('#tabs a[data-v="news"]','#sidenav a[data-v="news"]'),"tour.h3"],[".glos-btn:not([hidden])","tour.h4"]],
+    home:[["#homeMoney","tour.h1"],["#homeOwn .co-row,#homeWatch .co-row","tour.h2"],[()=>M('#tabs a[data-v="news"]','#sidenav a[data-v="news"]'),"tour.h3"],["#homeWeek","tour.wk"]],
     news:[["#ntabs","tour.n1"],["#newsPick","tour.n2"],["#newsList .ni","tour.n3"]],
     market:[["#rangeSeg","tour.c1"],["#coFollow","tour.c2"],["#coBody .co-news","tour.c3"]],
     search:[[".srch","tour.s1"],["#srBody .co-fl","tour.s2"]],

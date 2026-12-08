@@ -1,0 +1,50 @@
+"use strict";
+/* SEED — navegación simplificada, Ajustes en grupos y la franja "Esta semana" del Inicio.
+   Textos en 5 idiomas: es, en, pt, fr, de. */
+Object.assign(TXT,{
+"set.gAccount":["Cuenta","Account","Conta","Compte","Konto"],
+"set.gLook":["Apariencia","Appearance","Aparência","Apparence","Darstellung"],
+"set.gMoney":["Moneda e idioma","Currency and language","Moeda e idioma","Devise et langue","Währung und Sprache"],
+"set.gAlerts":["Avisos","Alerts","Avisos","Alertes","Hinweise"],
+"set.gPriv":["Privacidad","Privacy","Privacidade","Confidentialité","Datenschutz"],
+"set.gPremium":["Premium","Premium","Premium","Premium","Premium"],
+"set.gHelp":["Ayuda y legal","Help and legal","Ajuda e termos","Aide et mentions légales","Hilfe und Rechtliches"],
+"set.themeS":["Claro, oscuro o igual que tu aparato","Light, dark or the same as your device","Claro, escuro ou igual ao seu aparelho","Clair, sombre ou comme votre appareil","Hell, dunkel oder wie dein Gerät"],
+"set.hideS":["Para abrir la app en público sin mostrar cifras","To open the app in public without showing figures","Para abrir o app em público sem mostrar valores","Pour ouvrir l’app en public sans montrer les chiffres","Um die App öffentlich ohne Beträge zu öffnen"],
+"set.pie":["Reparto en el Inicio","Split on Home","Divisão no Início","Répartition sur l’accueil","Aufteilung auf Start"],
+"set.pieS":["Muestra cómo está repartido tu dinero","Shows how your money is split","Mostra como seu dinheiro está dividido","Montre comment votre argent est réparti","Zeigt, wie dein Geld verteilt ist"],
+"set.langS":["Cambia todos los textos de la app","Changes every text in the app","Muda todos os textos do app","Change tous les textes de l’app","Ändert alle Texte der App"],
+"set.curS":["Todos los montos se muestran en esta moneda","All amounts are shown in this currency","Todos os valores aparecem nesta moeda","Tous les montants s’affichent dans cette devise","Alle Beträge werden in dieser Währung gezeigt"],
+"set.prem":["SEED Premium","SEED Premium","SEED Premium","SEED Premium","SEED Premium"],
+"set.premOn":["Activo: sin anuncios y con alertas","Active: no ads, with alerts","Ativo: sem anúncios e com alertas","Actif : sans pubs, avec alertes","Aktiv: ohne Werbung, mit Alarmen"],
+"set.demoS":["Solo para probar cómo se ve","Only to try how it looks","Só para testar como fica","Juste pour voir le rendu","Nur zum Ausprobieren"],
+"set.welcomeS":["Vuelve a elegir idioma y empresas","Pick your language and companies again","Escolha de novo idioma e empresas","Rechoisir la langue et les entreprises","Sprache und Firmen neu wählen"],
+"set.installGo":["Instalar","Install","Instalar","Installer","Installieren"],
+"set.brandS":["Logo, colores y letras de SEED","SEED logo, colors and type","Logo, cores e letras do SEED","Logo, couleurs et typo de SEED","Logo, Farben und Schrift von SEED"],
+"wk.title":["Esta semana","This week","Esta semana","Cette semaine","Diese Woche"],
+"wk.next":["Lo próximo","Coming up","Em breve","À venir","Demnächst"],
+"wk.all":["Todas las fechas","All dates","Todas as datas","Toutes les dates","Alle Termine"],
+"wk.today":["Hoy","Today","Hoje","Aujourd’hui","Heute"],
+"wk.tomorrow":["Mañana","Tomorrow","Amanhã","Demain","Morgen"],
+"wk.mine":["Tuya","Yours","Sua","À vous","Deins"],
+"nav.moved":["Aprende ya no es una sección aparte: toca las palabras subrayadas para ver qué significan.","Learn is no longer a separate section: tap underlined words to see what they mean.","Aprenda não é mais uma seção: toque nas palavras sublinhadas para ver o que significam.","Apprendre n’est plus une section : touchez les mots soulignés pour voir leur sens.","Lernen ist kein eigener Bereich mehr: Tippe auf unterstrichene Wörter, um sie erklärt zu bekommen."],
+"tour.wk":["Lo importante de la semana: la Fed, resultados y fechas de tus empresas. Toca una para verla o pasarla a tu calendario.","What matters this week: the Fed, earnings and dates for your companies. Tap one to see it or add it to your calendar.","O importante da semana: o Fed, resultados e datas das suas empresas. Toque para ver ou pôr no calendário.","L’essentiel de la semaine : la Fed, les résultats et les dates de vos entreprises. Touchez pour voir ou ajouter à l’agenda.","Das Wichtige der Woche: die Fed, Zahlen und Termine deiner Firmen. Tippe zum Ansehen oder für den Kalender."]
+});
+
+/* Franja "Esta semana" del Inicio: fechas que importan (Fed, resultados, dividendos, festivos) de los próximos 7 días.
+   Si no hay nada esta semana, muestra lo próximo (máx. 3). Cada fecha abre su ventana con "agregar al calendario". */
+function homeWeek(){if(!Array.isArray(EV)||!EV.length)return null;
+  const today=new Date(new Date().toDateString()),my=new Set(mySyms());
+  const up=EV.map(e=>({e,n:Math.floor((new Date(e.f+"T12:00")-today)/864e5)})).filter(x=>x.n>=0&&(x.e.tipo!=="co"||!x.e.sym||my.has(x.e.sym)));
+  if(!up.length)return null;
+  const week=up.filter(x=>x.n<=7),list=(week.length?week:up).slice(0,3);
+  const c=el("section",{class:"card hw",id:"homeWeek"}),hd=el("div",{class:"hw-h"});
+  hd.append(el("h3",{},t(week.length?"wk.title":"wk.next")),el("a",{class:"more-link",href:"#dates"},t("wk.all")+" ›"));c.append(hd);
+  const ul=el("div",{class:"hw-list"});
+  list.forEach(({e,n})=>{const b=el("button",{type:"button",class:"hw-i"+(e.imp?" imp":"")}),d=el("span",{class:"hw-d"});
+    d.append(el("small",{},n===0?t("wk.today"):n===1?t("wk.tomorrow"):fD(e.f,{weekday:"short"}).replace(".","")),el("b",{},String(+e.f.slice(8))));
+    const tx=el("span",{class:"hw-t"});tx.append(el("span",{class:"hw-tt"},e.t[LANG]||e.t.en));
+    const meta=[e.h?e.h+" NY":"",e.sym&&my.has(e.sym)?lab(e.sym)+" · "+t("wk.mine"):"",e.imp?t("dt.imp"):""].filter(Boolean).join(" · ");if(meta)tx.append(el("span",{class:"hw-m"},meta));
+    b.append(d,tx,el("span",{class:"hw-chev","aria-hidden":"true"},"›"));b.onclick=()=>eventSheet(e,n);ul.append(b)});
+  c.append(ul);return c}
+window.homeWeek=homeWeek;
