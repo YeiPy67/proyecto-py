@@ -214,7 +214,7 @@ const NAV_SOC=[["social",NI.home,"s2.nav.feed"],["friends",SI.search,"s2.nav.sea
 let NAV=NAV_MONEY;
 const navItems=()=>NAV;
 /* Más, ordenado en grupos: tu dinero · entender · la app */
-const MORE_GROUPS=[["more.money",[["what",NI.what,"nav.what","more.what"],["analysis",MI.analysis,"an.title","more.analysis"],["sim",MI.sim,"nav.sim","more.sim"],["steps",MI.steps,"nav.steps","more.steps"],["brokers",MI.brokers,"br.title","br.menu"]]],
+const MORE_GROUPS=[["more.money",[["what",NI.what,"nav.what","more.what"],["analysis",MI.analysis,"an.title","more.analysis"],["steps",MI.steps,"nav.steps","more.steps"],["brokers",MI.brokers,"br.title","br.menu"]]],
   ["more.learn",[["search",MI.search,"nav.search","more.searchS"],["dates",MI.dates,"nav.dates","more.dates"]]],
   ["more.app",[["share",MI.share,"more.share","more.shareS"],["tour",MI.tour,"more.tour","more.tourS"],["premium",MI.premium,"nav.premium","more.premium"],["settings",MI.settings,"nav.settings","more.settings"]]]];
 const SIDE_EXTRA=MORE_GROUPS.flatMap(g=>g[1]).filter(x=>!["tour","share","what","analysis"].includes(x[0]));

@@ -52,6 +52,7 @@ window.PyMsg=(()=>{
       c.onclick=()=>{const n=(typeof NEWS!=="undefined"&&NEWS?.temas?Object.entries(NEWS.temas).flatMap(([k,l])=>l.map(z=>({...z,k}))):[]).find(z=>z.u===a.u);if(n&&typeof newsSheet==="function")newsSheet(n);else if(/^https?:\/\//.test(a.u||""))open(a.u,"_blank","noopener")}}
     else if(a.t==="post"){c.classList.add("post");c.append(E("span",{class:"m-att-k"},"✍️ "+t("m.k.post",{u:"@"+(a.u||"?")})),E("span",{class:"m-att-h"},"«"+String(a.x||"").slice(0,140)+"»"));
       if(a.s&&D.precios[a.s])c.append(E("span",{class:"note"},lab(a.s)+" · "+pctf(D.precios[a.s].cambio)+" "+t("so.today")));c.onclick=()=>{location.hash="#u?"+encodeURIComponent(a.u||"")}}
+    else if(window.PyAtt?.[a.t]){if(!window.PyAtt[a.t](a,c))return null} /* otros módulos agregan tipos (p. ej. "sim" en escenarios.js) */
     else return null;return c}
   /* ---------- Lista de chats ---------- */
   async function rList(){const v=$("v-msgs");v.innerHTML="";const hd=E("div",{class:"m-hd"});const bk=E("a",{class:"co-back",href:"#social"},E("span",{"aria-hidden":"true"},"‹")," "+t("so.nav.comm"));
