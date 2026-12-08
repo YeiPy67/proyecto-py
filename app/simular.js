@@ -118,7 +118,12 @@ function rWhat(soft){if(!soft){const h=$("esWhat");if(h&&typeof PyEstres!=="unde
     const out=el("p",{class:"sm-out"}),r=el("input",{type:"range",min:"-60",max:"100",step:"1",value:String(st.mv||0),"aria-label":t("sm.slide")}),val=el("b",{class:"sm-mv"});
     const draw=()=>{const x=+r.value;st.mv=x;val.textContent=(x>0?"+":"")+x+" %";val.className="sm-mv "+(x>0?"up":x<0?"dn":"");const b=P0*(1+x/100);out.innerHTML="";
       out.append(document.createTextNode(!x?t("sm.move0"):t("sm.ifMove",{s:nm(s),v:t(x>=0?"sm.up":"sm.down"),x:Math.abs(x)+" %",a:money(P0),b:money(b)})));
-      if(tot)out.append(el("span",{class:"note sm-port"},t("sm.port",{a:money(tot),b:money(port(b))})))};
+      if(tot)out.append(el("span",{class:"note sm-port"},t("sm.port",{a:money(tot),b:money(port(b))})));
+      /* Lo que no es obvio: subir y bajar no se compensan, y cuánto tardó en volver cuando cayó así */
+      draw.as?.remove();draw.as=null;if(x){const as=el("ul",{class:"sx-facts sm-asym"});
+        if(x<0){as.append(el("li",{},t("sm.needUp",{a:money(P0),x:"+"+fix((1/(1+x/100)-1)*100,0)+" %"})));const h=ddEpisodes(s,-x/100);
+          if(h)as.append(el("li",{},h.n?t("sm.histDD",{s:nm(s),x:"−"+Math.abs(x)+" %",n:h.n,d:h.med!=null?durM(h.med):"—"})+(h.open?" "+t("sm.histNo"):""):t("sm.histDD0",{s:nm(s),d:h.from})))}
+        else as.append(el("li",{},t("sm.thenDn",{x:x+" %",y:x+" %",b:money(P0*(1+x/100)*(1-x/100))})));out.after(as);draw.as=as}};
     r.oninput=draw;const q=el("div",{class:"sm-quick"});[-30,-10,10,30].forEach(x=>{const b=el("button",{type:"button",class:"btn sm"},(x>0?"+":"−")+Math.abs(x)+" %");b.onclick=()=>{r.value=x;draw()};q.append(b)});
     const top=el("div",{class:"sm-rt"});top.append(r,val);c.append(top,q,out);draw();L.append(c);const stx=R.querySelector(".sm-stats");if(stx)L.append(stx)}
   // 4) Noticias que podrían moverla: cada una es una isla y "Simular" abre su propia ventana
@@ -224,6 +229,12 @@ Object.assign(TXT,{
 "sx.disc":["Es un ejercicio con lo que ya pasó, no una predicción. Comprar o vender lo decides tú.","An exercise with what already happened, not a prediction. Buying or selling is your call.","Um exercício com o que já aconteceu, não uma previsão. Comprar ou vender é com você.","Un exercice sur le passé, pas une prévision. Acheter ou vendre, c'est vous qui décidez.","Eine Übung mit der Vergangenheit, keine Prognose. Kaufen oder verkaufen entscheidest du."]
 });
 
+/* Episodios en que cayó al menos "thr" desde un máximo: cuántos y cuánto tardó en volver al máximo (meses, mediana) */
+function ddEpisodes(s,thr){const L=typeof HIST!=="undefined"&&HIST&&HIST[s]&&HIST[s].length>24&&typeof tmSerie==="function"?tmSerie(s).sr:serie(s);if(!L||L.length<10)return null;
+  let pk=L[0],hit=null;const eps=[];
+  for(const q of L){if(q[1]>=pk[1]){if(hit){eps.push(Math.max(1,Math.round((T(q[0])-T(hit[0]))/(30.44*864e5))));hit=null}pk=q}else if(!hit&&q[1]/pk[1]-1<=-thr)hit=q}
+  const open=!!hit,sd=eps.slice().sort((a,b)=>a-b);return{n:eps.length+(open?1:0),med:sd.length?sd[Math.floor((sd.length-1)/2)]:null,open,from:L[0][0].slice(0,4)}}
+const durM=m=>m<12?t(m===1?"u.m1":"u.mN",{n:m}):(()=>{const y=Math.floor(m/12),r=m%12;return t(y===1?"u.y1":"u.yN",{n:y})+(r?" "+t("u.and")+" "+t(r===1?"u.m1":"u.mN",{n:r}):"")})();
 /* Qué tan probable: cuántas veces terminó ganando, su peor caída y cuánto se mueve al día; con todos los resultados en barras. */
 const normCdf=z=>{const t2=1/(1+.2316419*Math.abs(z)),d=.3989423*Math.exp(-z*z/2),p=d*t2*(.3193815+t2*(-.3565638+t2*(1.781478+t2*(-1.821256+t2*1.330274))));return z>0?1-p:p};
 function smStats(s,h,rg){const c=el("section",{class:"card pad sm-stats"});c.append(el("h3",{},t("sm.prob")));if(!rg)return c;
@@ -257,5 +268,10 @@ Object.assign(TXT,{
 "sm.dd":["Su peor caída: {x} (de {a} a {b}).","Its worst drop: {x} ({a} to {b}).","Sua pior queda: {x} (de {a} a {b}).","Sa pire chute : {x} ({a} à {b}).","Größter Einbruch: {x} ({a} bis {b})."],
 "sm.rec":["Tardó {n} meses en volver a ese precio.","It took {n} months to get back.","Levou {n} meses para voltar.","Il a fallu {n} mois pour revenir.","Nach {n} Monaten wieder erreicht."],
 "sm.noRec":["Todavía no ha vuelto a ese precio.","It hasn't come back yet.","Ainda não voltou a esse preço.","Pas encore revenu à ce prix.","Noch nicht wieder erreicht."],
-"sm.daily":["En un día cualquiera se mueve en promedio {x} %.","On a typical day it moves about {x}%.","Num dia qualquer se move em média {x} %.","Un jour normal, elle bouge d'environ {x} %.","An einem normalen Tag bewegt sie sich um etwa {x} %."]
+"sm.daily":["En un día cualquiera se mueve en promedio {x} %.","On a typical day it moves about {x}%.","Num dia qualquer se move em média {x} %.","Un jour normal, elle bouge d'environ {x} %.","An einem normalen Tag bewegt sie sich um etwa {x} %."],
+"sm.needUp":["Para volver a {a} después tendría que subir {x}: bajar y subir lo mismo no te deja igual.","To get back to {a} it would then need to rise {x}: falling and rising the same doesn’t leave you even.","Para voltar a {a} depois teria que subir {x}: cair e subir o mesmo não te deixa igual.","Pour revenir à {a}, il faudrait ensuite monter de {x} : baisser puis monter d’autant ne vous ramène pas au départ.","Um wieder auf {a} zu kommen, müsste es danach um {x} steigen: gleich viel fallen und steigen gleicht sich nicht aus."],
+"sm.thenDn":["Si sube {x} y después baja {y}, no quedas igual: quedas en {b}.","If it rises {x} and then falls {y}, you don’t end up even: you end at {b}.","Se subir {x} e depois cair {y}, você não fica igual: fica em {b}.","Si elle monte de {x} puis baisse de {y}, vous ne revenez pas au départ : vous êtes à {b}.","Steigt es um {x} und fällt dann um {y}, sind Sie nicht wieder am Start: Sie landen bei {b}."],
+"sm.histDD":["Veces que {s} cayó {x} o más desde un máximo: {n}. La vuelta típica a ese máximo tardó {d}.","Times {s} fell {x} or more from a peak: {n}. The typical way back to that peak took {d}.","Vezes que {s} caiu {x} ou mais desde um máximo: {n}. A volta típica levou {d}.","Nombre de fois où {s} a baissé de {x} ou plus depuis un sommet : {n}. Le retour typique a pris {d}.","So oft fiel {s} um {x} oder mehr vom Hoch: {n}. Der typische Weg zurück dauerte {d}."],
+"sm.histDD0":["Desde {d}, {s} nunca cayó tanto desde un máximo.","Since {d}, {s} never fell that much from a peak.","Desde {d}, {s} nunca caiu tanto desde um máximo.","Depuis {d}, {s} n’a jamais autant baissé depuis un sommet.","Seit {d} fiel {s} nie so stark von einem Hoch."],
+"sm.histNo":["La última vez todavía no ha vuelto.","The latest one hasn’t recovered yet.","A última ainda não voltou.","La dernière n’est pas encore rattrapée.","Die letzte ist noch nicht aufgeholt."],
 });
