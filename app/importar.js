@@ -79,10 +79,15 @@ const PyImport=(()=>{
   let rows=[],source="text",rec=null,listening=false;
   const SPEECH_LANG={es:"es-ES",en:"en-US",pt:"pt-BR",fr:"fr-FR",de:"de-DE"};
   const priceOf=s=>D?.precios?.[s]?.precio||null;
-  function open(mode){const m=$("impModal");m.hidden=false;show(mode||"menu");setTimeout(()=>(m.querySelector("#imp-"+(mode||"menu")+" button, #imp-"+(mode||"menu")+" input, #impClose"))?.focus(),60)}
+  /* Al cerrar, el foco vuelve a donde estaba; Atrás del celular cierra la ventana (no la pantalla de detrás) */
+  let back=null;
+  addEventListener("popstate",e=>{if(!$("impModal").hidden&&!e.state?.imp&&!document.querySelector(".sheet-wrap"))close(true)});
+  function open(mode){const m=$("impModal");if(m.hidden){back=document.activeElement;try{history.pushState(Object.assign({},history.state,{imp:1}),"")}catch(e){}}m.hidden=false;show(mode||"menu");setTimeout(()=>(m.querySelector("#imp-"+(mode||"menu")+" button, #imp-"+(mode||"menu")+" input, #impClose"))?.focus(),60)}
   addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("impModal").hidden&&!document.querySelector(".sheet-wrap"))close()});
   addEventListener("hashchange",()=>{if(!$("impModal").hidden&&$("imp-review").hidden)close()});
-  function close(){stopVoice();$("impModal").hidden=true}
+  function close(byPop){if($("impModal").hidden)return;stopVoice();$("impModal").hidden=true;
+    if(byPop!==true)setTimeout(()=>{if(history.state?.imp)history.back()},0);
+    if(back?.isConnected&&back!==document.body)back.focus?.({preventScroll:true});back=null}
   function show(mode){source=mode;$("impBack").hidden=mode==="menu";["menu","photo","voice","text","connect","review"].forEach(k=>$("imp-"+k).hidden=k!==mode);
     if(mode==="voice"){$("impVoiceTxt").value="";$("impMic").innerHTML=ICON.mic+" "+t("imp.listen");$("impNoVoice").hidden=!!(window.SpeechRecognition||window.webkitSpeechRecognition)}
     if(mode==="text")$("impText").focus()}

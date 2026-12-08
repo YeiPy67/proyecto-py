@@ -1,0 +1,50 @@
+/* Seed — arreglos de la prueba con 5 personas: tamaños para el dedo, letra grande, teclado y detalles. */
+
+/* Saltar al contenido (teclado): invisible hasta que recibe el foco */
+.skip-link{position:fixed;left:12px;top:-60px;z-index:200;padding:10px 16px;border-radius:10px;background:var(--fg);color:var(--bg);font-weight:600;text-decoration:none;transition:top .15s}
+.skip-link:focus{top:12px;outline:2px solid var(--red,#ff3b30);outline-offset:2px}
+#views:focus,#views [tabindex="-1"]:focus{outline:none}
+
+/* Botones y campos de al menos 44 px para el dedo */
+.wel-link{min-height:44px;padding:10px 14px}
+.imp-row input,.imp-row select,#nq,#impText,#impVoiceTxt{min-height:44px}
+.imp-row .ob,.imp-head .ob{min-width:44px;min-height:44px}
+.co-fr-btn,.so-search,.m-q,.m-note{min-height:44px}
+.hm-why{display:inline-flex;flex-wrap:wrap;align-items:center;column-gap:.3em;min-height:44px}
+/* Total grande: nunca más ancho que su tarjeta (celular de 360 px con letra grande) */
+@media (max-width:420px){.hero-money .big-n,#portSummary .big-n{font-size:min(2rem,9.5vw);max-width:100%}}
+.hm-why b{white-space:nowrap}
+
+/* La X de las hojas y de otras ventanas se ve al llegar con Tab */
+.ob:focus-visible,.eye:focus-visible,.wel-link:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.sheet .x:focus-visible{outline:2px solid var(--fg)!important;outline-offset:2px}
+
+/* "unos X en tu moneda" en su propia línea, sin sangría rara */
+.px-local{display:block;margin-top:2px}
+.co-why{display:flex;align-items:center;text-align:left;min-height:44px;margin-top:2px;border:0;background:none;padding:0;color:var(--fg);font:600 .9rem var(--body,inherit);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+
+/* Celular angosto o letra grande del sistema: la barra de arriba cabe sin cortar el engranaje */
+@media (max-width:380px){
+  .top{gap:6px;padding-left:12px;padding-right:12px}
+  .top-actions{gap:4px;min-width:0}
+  .top-actions .iconbtn{flex:none}
+  .mode-sw{min-width:0}
+  .mode-sw .ms-opt{padding:0 6px;font-size:clamp(11px,.7rem,13px)}
+}
+
+/* En un chat, los avisos salen arriba y no tapan lo que escribes */
+html:has(#v-chat:not([hidden])) .toast{bottom:auto!important;top:calc(70px + env(safe-area-inset-top,0px))!important}
+
+/* Tirar hacia abajo para actualizar (app instalada) */
+.ptr{position:fixed;left:50%;top:calc(8px + env(safe-area-inset-top,0px));z-index:90;transform:translate(-50%,-70px);display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:99px;background:var(--surface,#fff);color:var(--fg);box-shadow:var(--shadow);font-size:.85rem;pointer-events:none;transition:transform .2s ease}
+.ptr i{width:16px;height:16px;border-radius:50%;border:2px solid currentColor;border-top-color:transparent}
+.ptr.go i{animation:ptrSpin .8s linear infinite}
+@keyframes ptrSpin{to{transform:rotate(360deg)}}
+
+/* Pestañas de abajo sin marcar: más contraste (letra pequeña, gris muy claro en modo oscuro) */
+.tabs a:not(.on){color:var(--muted)}
+.chev,.hw-chev{color:var(--muted)}
+
+/* Ayuda de atajos */
+.keys-list{display:grid;grid-template-columns:auto 1fr;gap:10px 14px;align-items:center;margin:8px 0 4px}
+.keys-list kbd{display:inline-block;min-width:28px;padding:3px 8px;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;font:600 .85rem var(--mono,monospace);text-align:center;background:var(--sunk,transparent)}

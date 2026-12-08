@@ -169,7 +169,10 @@ function setHide(h){document.documentElement.classList.toggle("hide-money",h);st
 const RM=matchMedia("(prefers-reduced-motion: reduce)");
 function sheet(build){const w=el("div",{class:"sheet-wrap"}),s=el("div",{class:"sheet",role:"dialog","aria-modal":"true"}),back=document.activeElement,sh=document.querySelector(".shell");if(sh)sh.inert=true;
   const x=el("button",{class:"ob x",type:"button","aria-label":t("ad.close")},"✕");s.append(el("div",{class:"grab"}),x);
-  let closed=false;const close=()=>{if(closed)return;closed=true;w.classList.remove("open");removeEventListener("keydown",esc);removeEventListener("hashchange",close);if(sh&&![...document.querySelectorAll(".sheet-wrap.open")].some(z=>z!==w)&&!document.querySelector(".st-ov"))sh.inert=false;if(back?.isConnected)back.focus?.({preventScroll:true});setTimeout(()=>{w.remove();if(!document.querySelector(".sheet-wrap"))document.documentElement.classList.remove("sheet-open")},RM.matches?0:480)};
+  /* Atrás (celular) cierra la hoja: se agrega una entrada al historial con la misma dirección */
+  const sid=sheet.n=(sheet.n||0)+1;let byPop=false;try{history.pushState(Object.assign({},history.state,{sheet:sid}),"")}catch(e){}
+  const pop=e=>{if(!(e.state?.sheet>=sid)){byPop=true;close()}};addEventListener("popstate",pop);
+  let closed=false;const close=()=>{if(closed)return;closed=true;removeEventListener("popstate",pop);if(!byPop)setTimeout(()=>{if(history.state?.sheet===sid&&!goMode.busy)history.back()},0);w.classList.remove("open");removeEventListener("keydown",esc);removeEventListener("hashchange",close);if(sh&&![...document.querySelectorAll(".sheet-wrap.open")].some(z=>z!==w)&&!document.querySelector(".st-ov"))sh.inert=false;if(back?.isConnected)back.focus?.({preventScroll:true});setTimeout(()=>{w.remove();if(!document.querySelector(".sheet-wrap"))document.documentElement.classList.remove("sheet-open")},RM.matches?0:480)};
   const esc=e=>{if(e.key==="Escape"&&[...document.querySelectorAll(".sheet-wrap")].at(-1)===w)close()};addEventListener("keydown",esc);setTimeout(()=>addEventListener("hashchange",close),0);w.onclick=e=>{if(e.target===w)close()};x.onclick=close;
   build(s,close);{const h=s.querySelector("h2");if(h){h.id||="sh"+Date.now();s.setAttribute("aria-labelledby",h.id)}}w.append(s);document.body.append(w);document.documentElement.classList.add("sheet-open");requestAnimationFrame(()=>requestAnimationFrame(()=>w.classList.add("open")));
   let y0=null;s.addEventListener("touchstart",e=>{y0=s.scrollTop<=0?e.touches[0].clientY:null},{passive:true});
@@ -314,6 +317,7 @@ function header(){
     $("mkTxt").textContent=t(sm?key+"S":key,{t:tt2})}
   $("mk").title=$("mkTxt").textContent;if(innerWidth<400)$("mkTxt").textContent=t(open?"mk.openXS":M.k==="pre"?"mk.preXS":M.k==="post"?"mk.postXS":"mk.closedXS");
   $("topPremium").style.opacity=premium?"1":".75";
+  {const lb=(e,k)=>{if(e){e.setAttribute("aria-label",t(k));e.title=t(k)}};lb($("topSearch"),"nav.search");lb(document.querySelector('.top-actions a.iconbtn[href="#settings"]'),"nav.settings")}
 }
 setInterval(()=>D&&header(),60000);
 
@@ -338,7 +342,8 @@ $("interClose").addEventListener("click",()=>$("inter").hidden=true);
 
 /* ---------- Inicio: tu día en una frase · tu dinero · accesos · lo importante · extra según nivel ---------- */
 function portfolioHistory(days=30){const cashU=cash.reduce((a,c)=>a+cashUSD(c),0);if(!holdings.length)return[];
-  const lim=END-days*864e5,dates=serie("VOO").filter(p=>T(p[0])>=lim).map(p=>p[0]);
+  /* La curva empieza el día de la primera compra: antes no había nada y se veía un salto desde cero */
+  const first=Math.min(...holdings.map(h=>h.d?T(h.d):0)),lim=Math.max(END-days*864e5,first),dates=serie("VOO").filter(p=>T(p[0])>=lim).map(p=>p[0]);
   return dates.map(d=>[T(d),cashU+holdings.reduce((a,h)=>D.precios[h.s]&&(!h.d||T(d)>=T(h.d))?a+h.q*valAt(serie(h.s),d):a,0)])}
 function rHome(){const P=D.precios,tt=totals();
   const h=new Date().getHours(),pf=store.get("profile",{});const hl=$("hello");hl.innerHTML="";
@@ -361,12 +366,12 @@ function rHome(){const P=D.precios,tt=totals();
     top.append(l,chip);c.append(top);
     {const lt=store.get("lastTot",null),now=tt.totalUSD*fxNow(),old=lt&&Date.now()-lt.ts>6*36e5;if(old&&lt.cur===CUR&&Date.now()-lt.ts<30*864e5){const d=now-lt.v;if(Math.abs(d)>=0.01)c.append(el("p",{class:"note hm-since"},t("home.since",{d:new Date(lt.ts).toLocaleDateString(loc(),{weekday:"long"}),v:(d>=0?"+":"−")+money(Math.abs(d))})))}
       if(!lt||old||lt.cur!==CUR)store.set("lastTot",{v:now,ts:Date.now(),cur:CUR})}
-    {const by={};holdings.forEach(h=>{const p=D.precios[h.s];if(p)by[h.s]=(by[h.s]||0)+h.q*p.precio*p.cambio/(100+p.cambio)});
+    {const by={},hoy=todayISO();holdings.forEach(h=>{const p=D.precios[h.s];if(p&&h.d!==hoy)by[h.s]=(by[h.s]||0)+h.q*p.precio*p.cambio/(100+p.cambio)});
       const k=Object.keys(by).sort((a,b)=>(dc>=0?by[b]-by[a]:by[a]-by[b]))[0];
       if(k&&Math.abs(pc)>=.1&&Math.sign(by[k])===Math.sign(dc)){const w=el("a",{class:"hm-why",href:"#market?"+encodeURIComponent(k)});w.append(document.createTextNode(t(PyMkt.esHoy(k)?"home.why":"home.whyLast",{s:nm(k)})+" "),el("b",{class:D.precios[k].cambio>=0?"up":"dn"},pctf(D.precios[k].cambio)));c.append(w)}}
     const hist=portfolioHistory();if(hist.length>3){const box=el("div",{class:"chartbox hm-chart",id:"hmBox"}),svgE=sv("svg",{class:"big",id:"hmChart"}),tip=el("div",{class:"tip",id:"hmTip",hidden:""});box.append(svgE,tip);c.append(box);
       requestAnimationFrame(()=>chart("hmChart","hmBox","hmTip",{h:120,anim:!window.LIVE_TICK,lines:[{pts:hist.map(p=>[p[0],p[1]*fxNow()]),c:hist.at(-1)[1]>=hist[0][1]?"var(--up)":"var(--down)",area:true}],yfmt:q=>short(q),xfmt:timeFmt,tipx:timeTip,tipy:(x,q)=>money(q[1])}))}
-    const foot=el("div",{class:"hm-foot"});foot.append(el("span",{class:"note"},t("home.30d")+" · "+t("home.in",{n:tt.places})+(holdings.some(h=>PyMkt.ext(h.s))?" · "+PyMkt.etiqueta(PyMkt.us().k):"")),el("a",{class:"more-link",href:"#portfolio"},t("home.detail")+" ›"));c.id="homeMoney";c.addEventListener("click",e=>{if(!e.target.closest("button,a,.chartbox"))location.hash="#portfolio"});c.append(foot);c.classList.add("a-money");add(c)}
+    const foot=el("div",{class:"hm-foot"});foot.append(el("span",{class:"note"},(hist.length>3?t("home.30d")+" · ":"")+t(tt.places===1?"home.in1":"home.in",{n:tt.places})+(holdings.some(h=>PyMkt.ext(h.s))?" · "+PyMkt.etiqueta(PyMkt.us().k):"")),el("a",{class:"more-link",href:"#portfolio"},t("home.detail")+" ›"));c.id="homeMoney";c.addEventListener("click",e=>{if(!e.target.closest("button,a,.chartbox"))location.hash="#portfolio"});c.append(foot);c.classList.add("a-money");add(c)}
   else{const c=el("section",{class:"card start-card"});c.append(el("span",{class:"hand"},t("home.start")+" ↓"),el("p",{},t("home.startTxt")));const r=el("div",{class:"row"});
     [["photo","camera","imp.photo"],["voice","mic","imp.voice"],["text","keys","imp.text"]].filter(x=>x[0]!=="voice"||HAS_VOICE).forEach(([k,ic,l2],i)=>{const b=el("button",{class:"btn"+(i?"":" pri"),type:"button"});b.append(icoEl(ic,t(l2)));b.onclick=()=>PyImport.open(k);r.append(b)});c.append(r);c.classList.add("a-money");add(c)}
   // (el reparto va después de las noticias)
@@ -395,9 +400,14 @@ const cashUSD=c=>c.amt/fxOf(c.cur||CUR);
 function pct100(vals){const tot=vals.reduce((a,b)=>a+b,0);if(!tot)return vals.map(()=>0);const raw=vals.map(v=>v/tot*100),fl=raw.map(Math.floor);let rest=100-fl.reduce((a,b)=>a+b,0);
   raw.map((v,i)=>[v-fl[i],i]).sort((a,b)=>b[0]-a[0]).forEach(([,i])=>{if(rest>0){fl[i]++;rest--}});return fl}
 function totals(){const P=D.precios;let investUSD=0,dayUSD=0,cUSD=0;const byAcct={},other=t("port.where")+"?";
-  holdings.forEach(h=>{const p=P[h.s];if(!p)return;const v=h.q*p.precio;investUSD+=v;dayUSD+=v*p.cambio/(100+p.cambio);const a=h.acct||other;byAcct[a]=(byAcct[a]||0)+v});
+  const hoy=todayISO();/* lo anotado hoy no "pierde" ni "gana" el cambio de hoy: lo compraste ya con ese precio */
+  holdings.forEach(h=>{const p=P[h.s];if(!p)return;const v=h.q*p.precio;investUSD+=v;if(h.d!==hoy)dayUSD+=v*p.cambio/(100+p.cambio);const a=h.acct||other;byAcct[a]=(byAcct[a]||0)+v});
   cash.forEach(c=>{const v=cashUSD(c);cUSD+=v;const a=c.acct||c.name;byAcct[a]=(byAcct[a]||0)+v});
   return{investUSD,dayUSD,cashUSD:cUSD,totalUSD:investUSD+cUSD,byAcct,places:Object.keys(byAcct).length}}
+
+/* Ganancia en tu moneda, con el dólar del día en que compraste: la misma cifra en Cartera (resumen y columna) y en la ficha */
+const costLocal=h=>h.q*h.px*(h.cur===CUR&&h.fx?h.fx:fxAt(h.d||todayISO()));
+function gainLocal(hs){let c=0,v=0;hs.forEach(h=>{const p=D.precios[h.s];if(!p||!h.px)return;c+=costLocal(h);v+=h.q*p.precio*fxNow()});return{g:v-c,c,v,pc:c?(v-c)/c*100:0}}
 
 /* ---------- Mercado ---------- */
 const DMAX=1826,DMIN=7,lnR=Math.log(DMAX/DMIN),v2d=v=>Math.round(DMIN*Math.exp(lnR*v/1000)),d2v=d=>Math.round(1000*Math.log(d/DMIN)/lnR);
@@ -423,7 +433,9 @@ function drawMarket(){ANIM=!window.LIVE_TICK;coRender(sel);const s=sel,p=D.preci
   {const x=PyMkt.ext(s);if(x)cc.append(el("div",{class:"small muted px-ext","data-ext":x.k},t("px.ext."+x.k,{p:unitOf(s)==="USD"?usd(x.p):fmtPx(s,x.p),x:pctf(x.cambio)})))}
   if(!PyMkt.esHoy(s))cc.querySelector(".small.muted").textContent=t("px.lastSession");
   if(!PyMkt.tieneSerie(s))cc.append(el("div",{class:"small muted px-nohist"},t("px.noHist")));
-  if(CUR!=="USD"&&unitOf(s)==="USD")cc.append(el("span",{class:"small muted",style:"margin-left:8px"},t("px.approx",{x:money(p.precio*fxNow())})));
+  if(CUR!=="USD"&&unitOf(s)==="USD")cc.append(el("span",{class:"small muted px-local"},t("px.approx",{x:money(p.precio*fxNow())})));
+  /* Si se movió fuerte hoy, un atajo a las noticias (la respuesta a "¿por qué bajó?") */
+  if(Math.abs(p.cambio)>=1.5&&typeof newsOf==="function"&&newsOf(s).length){const w=el("button",{class:"co-why",type:"button"},t("co.why"));w.onclick=()=>{const n=document.querySelector("#v-market .co-news");if(n){n.scrollIntoView({behavior:RM.matches?"auto":"smooth",block:"start"});n.querySelector("button,a")?.focus({preventScroll:true})}};cc.append(w)}
   const L=$("cLinks");L.innerHTML="";linksFor(s).forEach(([tx,u])=>L.append(el("a",{class:"pill",href:u,target:"_blank",rel:"noopener"},tx+" ↗")));
   $("targetRow").hidden=mode==="cmp";$("target").value=targets[s]??"";$("targetU").textContent="("+unitOf(s)+")";targetMsg();$("legend").hidden=mode!=="cmp";drawChart()}
 function drawChart(){if(VIEW!=="market")return;if(mode==="cmp")return drawCompare();
@@ -463,14 +475,14 @@ function rPortfolio(){{const m=$("bMoneyL");if(m)m.textContent=t("imp.orMoney",{
     const tr=el("tr"),x=el("button",{class:"ob",type:"button","aria-label":t("mkt.del")},"✕"),lt=el("td",{class:"r"});x.onclick=()=>{const bk=holdings.slice();holdings=holdings.filter(o=>o.id!==h.id);saveHoldings();rPortfolio();toast(t("t.deleted"),()=>{holdings=bk;saveHoldings();rPortfolio()})};lt.append(x);
     const a=el("td",{class:"port-go"});a.append(el("b",{},lab(h.s)),el("div",{class:"note"},nm(h.s)+" ›"));tr.classList.add("port-tr");tr.onclick=e=>{if(!e.target.closest("button"))location.hash="#market?"+encodeURIComponent(h.s)};
     let gEl,lEl;if(h.px){const c=h.q*h.px,g=val-c;cost+=c;costed+=val;gEl=el("td",{class:"r num "+(g>=0?"up":"dn")},`${g>=0?"+":"−"}${usd(Math.abs(g))} (${pctf(g/c*100)})`);
-      const il=c*(h.cur===CUR&&h.fx?h.fx:fxAt(h.d||todayISO())),vl=val*fxNow();lEl=el("td",{class:"r num "+(vl>=il?"up":"dn")},`${money(vl)} (${pctf((vl-il)/il*100)})`)}
+      const il=costLocal(h),vl=val*fxNow();lEl=el("td",{class:"r num "+(vl>=il?"up":"dn")},`${money(vl)} (${pctf((vl-il)/il*100)})`)}
     else{gEl=el("td",{class:"r note"},t("port.noCost"));lEl=el("td",{class:"r num"},money(val*fxNow()))}
     tr.append(a,el("td",{},h.acct||"—"),el("td",{class:"r num"},h.q.toLocaleString(loc(),{maximumFractionDigits:6})),el("td",{class:"r num"},h.px?usd(h.px):"—"),el("td",{class:"r num"},usd(val)),gEl,lEl,lt);tb.append(tr)});
   $("investTot").textContent=holdings.length?(CUR==="USD"?usd(tt.investUSD):usd(tt.investUSD)+" · "+money(tt.investUSD*fxNow())):"";
   // Resumen
   const ps=$("portSummary");ps.innerHTML="";const pbn=el("div",{class:"big-n"});{const lr=el("span",{class:"lbl lbl-eye"});lr.append(document.createTextNode(t("port.total")),eyeBtn());ps.append(lr,pbn)}countUp(pbn,tt.totalUSD*fxNow(),v=>money(v),"port");
   if(hasAny()){ps.append(el("div",{class:"small muted"},`${t("port.invest")} ${money(tt.investUSD*fxNow())} · ${t("port.cashL")} ${money(tt.cashUSD*fxNow())}`));
-    if(cost){const g=costed-cost;ps.append(el("div",{class:g>=0?"up":"dn"},t(g>=0?"port.youGain":"port.youLose",{x:money(Math.abs(g)*fxNow())+" ("+pctf(g/cost*100)+")"})))}
+    if(cost){const G=gainLocal(holdings),g=G.g;ps.append(el("div",{class:g>=0?"up":"dn"},t(g>=0?"port.youGain":"port.youLose",{x:money(Math.abs(g))+" ("+pctf(G.pc)+")"})))}
     const chips=el("div",{class:"acct-chips"}),accs=Object.entries(tt.byAcct).sort((a,b)=>b[1]-a[1]),apc=pct100(accs.map(x=>x[1]));accs.forEach(([k,v],i)=>{const c=el("span",{class:"acct"});c.append(el("b",{},k),document.createTextNode(" "+apc[i]+" %"));chips.append(c)});ps.append(el("span",{class:"lbl"},t("port.byAcct")),chips)}
   else ps.append(el("p",{class:"small muted"},t("home.moneyEmpty")));
   // Torta (inversiones + ahorro)
@@ -728,3 +740,40 @@ document.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey)return
   if(k==="n"){e.preventDefault();PyImport.open("menu")}else if(k==="o"){e.preventDefault();setHide(!document.documentElement.classList.contains("hide-money"))}});
 document.querySelector(".add-cta")?.setAttribute("aria-keyshortcuts","N");
 {const c=$("setHide");if(c){c.checked=document.documentElement.classList.contains("hide-money");c.addEventListener("change",()=>setHide(c.checked))}}
+
+/* ---------- Calidad de vida (prueba con 5 personas) ---------- */
+/* Saltar al contenido: con Tab, el primer enlace lleva directo a la pantalla (sin cambiar la dirección) */
+document.querySelector(".skip-link")?.addEventListener("click",e=>{e.preventDefault();const v=$("v-"+VIEW),h=v?.querySelector("h1,h2")||v;if(!h)return;if(!h.hasAttribute("tabindex"))h.setAttribute("tabindex","-1");h.focus()});
+/* Con teclado: al abrir una pantalla desde el menú, el foco pasa a su título (antes se quedaba en el menú) */
+let kbdNav=0;addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" ")kbdNav=performance.now()},true);
+/* Volver atrás deja la pantalla donde estaba (mismo punto de la lista) */
+const SCR={};let scrT=0;addEventListener("scroll",()=>{clearTimeout(scrT);scrT=setTimeout(()=>{SCR[location.hash||"#home"]=scrollY},120)},{passive:true});
+let navN=history.state?.qaN||0;if(!navN){navN=1;try{history.replaceState(Object.assign({},history.state,{qaN:1}),"")}catch(e){}}
+addEventListener("hashchange",()=>{const st=history.state;let back=false;
+  if(st?.qaN){back=st.qaN<navN;navN=st.qaN}else{navN++;try{history.replaceState(Object.assign({},st,{qaN:navN}),"")}catch(e){}}
+  if(back&&SCR[location.hash]>0){const y=SCR[location.hash];requestAnimationFrame(()=>requestAnimationFrame(()=>scrollTo(0,y)))}
+  const a=document.activeElement;if(performance.now()-kbdNav<1000&&a&&a.closest?.("#sidenav,#tabs,#moreGrid,.top-actions,.brand")){const v=$("v-"+VIEW),h=v?.querySelector("h1,h2");if(h){if(!h.hasAttribute("tabindex"))h.setAttribute("tabindex","-1");h.focus({preventScroll:true})}}
+  if(!IS_SHOT)try{localStorage.setItem("seed.lastRoute",JSON.stringify({h:location.hash,ts:Date.now()}))}catch(e){}});
+/* Si Atrás cae en la entrada de una hoja o de "Anotar" que ya se cerró, se salta (no hay toques de Atrás "muertos") */
+addEventListener("popstate",e=>{const s=e.state;if(!(s?.sheet||s?.imp))return;setTimeout(()=>{const h=history.state;if((h?.sheet&&!document.querySelector(".sheet-wrap.open"))||(h?.imp&&!h?.sheet&&$("impModal").hidden))history.back()},30)});
+/* Al volver a abrir la app (menos de 2 horas después) sigues donde estabas */
+if(!IS_SHOT&&!location.hash&&store.get("onboarded")){try{const lr=JSON.parse(localStorage.getItem("seed.lastRoute")||"null");if(lr&&Date.now()-lr.ts<2*36e5&&/^#[a-z]/.test(lr.h))history.replaceState(history.state,"",lr.h)}catch(e){}}
+/* Más atajos en computador: / buscar · 1–5 pestañas · C cambia de modo · ? ayuda */
+function keysHelp(){if(document.querySelector(".keys-sheet"))return;sheet(s=>{s.classList.add("keys-sheet");s.append(el("h2",{},t("qa.keysT")));const g=el("div",{class:"keys-list"});
+  [["N","qa.kN"],["O","qa.kO"],["/","qa.kS"],["1 – 5","qa.kTabs"],["C","qa.kC"],["Esc","qa.kEsc"],["?","qa.kHelp"]].forEach(([k,l])=>g.append(el("kbd",{},k),el("span",{},t(l))));s.append(g)})}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("phModal").hidden){$("phModal").hidden=true;return}
+  if(e.ctrlKey||e.metaKey||e.altKey)return;const a=document.activeElement;if(a&&/INPUT|SELECT|TEXTAREA/.test(a.tagName)||a?.isContentEditable)return;
+  if(document.querySelector(".sheet-wrap,.wel,.story,#acctWall,.tour")||!$("impModal").hidden)return;const k=e.key;
+  if(k==="?"){e.preventDefault();keysHelp()}
+  else if(k==="/"){e.preventDefault();if(VIEW!=="search")location.hash="#search";setTimeout(()=>$("sq")?.focus(),80)}
+  else if(/^[1-5]$/.test(k)){const n=NAV[+k-1];if(n){e.preventDefault();if(n[0]==="x-post")$("tabs").querySelector('[data-v="x-post"]')?.click();else location.hash="#"+n[0]}}
+  else if(k==="c"||k==="C"){e.preventDefault();goMode(!isSoc(),true)}});
+/* Tirar hacia abajo para actualizar (solo en la app instalada: en el navegador ya existe) */
+(()=>{if(!matchMedia("(display-mode: standalone)").matches||!("ontouchstart" in window))return;let y0=null,x0=0,dy=0,ind=null;
+  const reset=()=>{y0=null;dy=0;if(ind){ind.style.transform="";ind.style.opacity=""}};
+  addEventListener("touchstart",e=>{if(scrollY>0||e.touches.length!==1||VIEW==="chat"||document.querySelector(".sheet-wrap,.wel,.story,.st-ov,#acctWall")||!$("impModal").hidden)return;
+    let n=e.target;for(;n&&n!==document.body;n=n.parentElement)if(n.scrollTop>0)return;y0=e.touches[0].clientY;x0=e.touches[0].clientX},{passive:true});
+  addEventListener("touchmove",e=>{if(y0==null)return;const p=e.touches[0];dy=p.clientY-y0;if(dy<0||Math.abs(p.clientX-x0)>dy){if(dy<-10||Math.abs(p.clientX-x0)>30)reset();return}
+    if(!ind){ind=el("div",{class:"ptr","aria-hidden":"true"});ind.append(el("i"),el("span",{},t("qa.pull")));document.body.append(ind)}
+    ind.lastChild.textContent=t(dy>90?"qa.pull":"qa.pull0");ind.style.transform=`translate(-50%,${Math.min(dy,120)*.6-70}px)`;ind.style.opacity=Math.min(1,dy/90)},{passive:true});
+  addEventListener("touchend",()=>{if(y0==null)return;if(dy>90&&ind){ind.classList.add("go");ind.style.transform="translate(-50%,0)";setTimeout(()=>location.reload(),250)}else reset()},{passive:true})})();
