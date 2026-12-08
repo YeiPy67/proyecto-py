@@ -12,7 +12,10 @@ const PyAvisos=(()=>{
   const soporta=()=>"serviceWorker" in navigator&&"PushManager" in window&&"Notification" in window&&!!KEY&&!!CFG.supabaseUrl;
   const st=()=>store.get("push",{on:false,resumen:true});
   const u8=b=>{const p="=".repeat((4-b.length%4)%4),r=atob((b+p).replace(/-/g,"+").replace(/_/g,"/"));return Uint8Array.from([...r].map(c=>c.charCodeAt(0)))};
-  const rpc=(f,body)=>fetch(CFG.supabaseUrl+"/rest/v1/rpc/"+f,{method:"POST",headers:{apikey:CFG.supabaseKey,Authorization:"Bearer "+CFG.supabaseKey,"Content-Type":"application/json"},body:JSON.stringify(body)}).then(r=>{if(!r.ok)throw new Error("push "+r.status)});
+  /* Con sesión iniciada se manda el token de la persona: así la suscripción queda unida a su cuenta (para borrarla al
+     eliminar la cuenta y para el resumen semanal del dueño). Sin sesión, la clave pública como siempre. */
+  async function token(){try{const c=window.PyCuenta?.cliente?.();if(c?.sb&&c.user){const {data}=await c.sb.auth.getSession();return data?.session?.access_token||null}}catch(e){}return null}
+  const rpc=async(f,body)=>{const tk=await token();return fetch(CFG.supabaseUrl+"/rest/v1/rpc/"+f,{method:"POST",headers:{apikey:CFG.supabaseKey,Authorization:"Bearer "+(tk||CFG.supabaseKey),"Content-Type":"application/json"},body:JSON.stringify(body)}).then(r=>{if(!r.ok)throw new Error("push "+r.status)})};
   async function sub(){if(!soporta())return null;const reg=await navigator.serviceWorker.ready;return reg.pushManager.getSubscription()}
   async function enviar(s){s=s||await sub();if(!s)return;const j=s.toJSON(),al={};
     Object.entries(typeof alerts!=="undefined"?alerts:{}).forEach(([k,v])=>{if(v&&D?.precios?.[k])al[k]={precio:+v,desde:D.precios[k].precio}});
@@ -44,6 +47,9 @@ const PyAvisos=(()=>{
       const tx=el("span",{});tx.append(el("b",{},t("push.daily")),el("small",{class:"muted"},t("push.dailyS")));l.append(i,tx);c.append(l,el("p",{class:"note"},t("push.alertsHint")))}}
   /* Al guardar una alerta de precio: ofrecer activar */
   function trasAlerta(){if(st().on)cambio();else if(soporta())setTimeout(()=>toast(t("push.offer")),900)}
+  /* Una vez al día, con sesión y avisos activos: volver a guardar la suscripción para unirla a la cuenta */
+  setTimeout(async()=>{try{if(!st().on||!soporta()||Notification.permission!=="granted"||!window.PyCuenta?.hay?.())return;const hoy=new Date().toISOString().slice(0,10);
+    if(store.get("pushUnida","")===hoy)return;await enviar();store.set("pushUnida",hoy)}catch(e){}},9000);
   return{soporta,activar,desactivar,cambio,draw,trasAlerta,activo:()=>st().on};
 })();
 Object.assign(TXT,{

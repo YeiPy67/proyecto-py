@@ -1,0 +1,70 @@
+/* Seed — "Tu semana" (semanal.js), avisos de prueba y eliminar cuenta */
+.sem-home{padding:16px;display:grid;gap:10px;transition:opacity .25s,transform .25s}
+.sem-home.bye{opacity:0;transform:translateY(-6px)}
+.sem-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.sem-k{font:700 .78rem var(--body);letter-spacing:.03em;color:var(--muted);text-transform:uppercase}
+.sem-nums{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-end}
+.sem-n{display:grid;gap:2px;min-width:0}
+.sem-big{font:800 1.9rem/1.05 var(--head,inherit);font-variant-numeric:tabular-nums}
+.sem-mid{font:700 1.2rem/1.1 var(--head,inherit);font-variant-numeric:tabular-nums}
+.sem-big.up,.sem-mid.up,.sem-home b.up{color:var(--up)}.sem-big.dn,.sem-mid.dn,.sem-home b.dn{color:var(--down)}
+.sem-line{margin:0;line-height:1.45}
+.sem-mini{margin:0;padding:0;list-style:none;display:grid;gap:4px;font-size:.9rem;color:var(--muted)}
+.sem-foot{display:flex;gap:8px;flex-wrap:wrap}
+.sem-foot .btn{min-height:44px}
+.sem-blur{filter:blur(5px);opacity:.6;user-select:none;pointer-events:none}
+.sem-blur p{margin:4px 0 0}
+.sem-entry{display:flex;align-items:center;gap:12px;padding:14px 16px;margin-bottom:14px;text-decoration:none;color:inherit;min-height:44px}
+.sem-entry .stack0{flex:1;min-width:0}
+.sem-eic{display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:var(--accent-soft);color:var(--accent);font-size:1.1rem;flex:none}
+.sem-lead{margin:-6px 0 12px}
+.sem-body{display:grid;gap:14px}
+.sem-sec h3{margin:0 0 8px}
+.sem-sec p{line-height:1.5}
+.sem-hero .sem-h{font:700 1.15rem/1.4 var(--head,inherit);margin:0 0 10px}
+.sem-bars{display:grid;gap:8px;margin:8px 0}
+.sem-br{display:grid;grid-template-columns:minmax(90px,140px) 1fr auto;gap:10px;align-items:center;font-size:.9rem}
+.sem-bl{color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sem-tr{position:relative;height:10px;border-radius:99px;background:var(--sunk)}
+.sem-tr::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--line)}
+.sem-tr i{position:absolute;top:0;bottom:0;border-radius:99px}
+.sem-tr i.up,.sem-cb i.up{background:var(--up)}.sem-tr i.dn,.sem-cb i.dn{background:var(--down)}
+.sem-br b.up,.sem-cv b.up{color:var(--up)}.sem-br b.dn,.sem-cv b.dn{color:var(--down)}
+.sem-cos{display:grid;gap:6px}
+.sem-co{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;width:100%;text-align:left;padding:8px;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:inherit;font:inherit;cursor:pointer}
+.sem-co .stack0{min-width:0;gap:4px}
+.sem-co .stack0 b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sem-cb{display:block;height:6px;border-radius:99px;background:var(--sunk);overflow:hidden}
+.sem-cb i{display:block;height:100%;border-radius:99px}
+.sem-cv{display:grid;justify-items:end;gap:2px;white-space:nowrap}
+.sem-news{margin:8px 0}
+.sem-ev{width:100%;text-align:left;font:inherit;color:inherit;background:none;border:0;border-top:1px solid var(--line);padding:10px 0;min-height:44px;cursor:pointer;display:flex;gap:10px;align-items:center}
+.sem-ev>span:nth-child(2){flex:1;min-width:0}
+.sem-list{margin:0;padding-left:18px;display:grid;gap:6px;line-height:1.45}
+.sem-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0}
+.sem-tile{display:grid;gap:4px;padding:10px;border-radius:12px;background:var(--sunk);min-width:0}
+.sem-tile b{font-size:1rem;overflow-wrap:anywhere}
+.sem-tile.up b{color:var(--up)}.sem-tile.dn b{color:var(--down)}
+.sem-ia{border-left:3px solid var(--accent)}
+.sem-act{display:flex;gap:8px;flex-wrap:wrap}
+.sem-act .btn{min-height:44px}
+.sem-gate{display:grid;gap:6px;text-decoration:none;color:inherit}
+/* Adjunto del chat */
+.sem-att .note{display:block}
+/* Avisos de prueba (modo desarrollador) */
+.sem-avisos{position:fixed;z-index:120;top:calc(env(safe-area-inset-top,0px) + 8px);left:50%;transform:translateX(-50%);width:min(420px,calc(100vw - 16px));display:grid;gap:8px;pointer-events:none}
+.sem-aviso{pointer-events:auto;display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;padding:12px 14px;border-radius:16px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font:inherit;box-shadow:0 10px 30px rgba(0,0,0,.18);cursor:pointer;animation:semIn .35s both;animation-delay:var(--d,0s);transition:opacity .25s,transform .25s}
+.sem-aviso.bye{opacity:0;transform:translateY(-8px)}
+.sem-aviso .stack0{min-width:0;gap:2px}
+.sem-aviso .stack0>span{font-size:.88rem;color:var(--muted);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.sem-aic{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:var(--accent-soft);flex:none}
+@keyframes semIn{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.sem-aviso{animation:none}}
+/* Eliminar cuenta */
+.acc-del{margin-top:6px;min-height:44px}
+.acc-del-list{margin:0 0 8px;padding-left:18px;display:grid;gap:6px;line-height:1.45}
+.acc-del-lbl{display:block;font-weight:600;margin:10px 0 6px}
+.acc-del-in{width:100%;min-height:44px;font:600 1rem var(--mono,monospace);letter-spacing:.08em;text-transform:uppercase}
+.acc-del-row{margin-top:10px;gap:8px}
+.acc-del-row .btn{min-height:44px;flex:1}
+@media (max-width:420px){.sem-br{grid-template-columns:80px 1fr auto;gap:8px}.sem-big{font-size:1.6rem}.sem-tile b{font-size:.9rem}}

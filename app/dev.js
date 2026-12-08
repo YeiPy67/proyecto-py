@@ -14,8 +14,13 @@ const PyDev=(()=>{
   const K="seeddev.";
   const g=k=>{try{return localStorage.getItem(K+k)==="1"}catch(e){return false}};
   const s1=(k,v)=>{try{v?localStorage.setItem(K+k,"1"):localStorage.removeItem(K+k)}catch(e){}};
+  /* Para el dueño todo viene encendido: si lo apaga se guarda "0" (y así no se vuelve a encender solo) */
+  const s01=(k,v)=>{try{localStorage.setItem(K+k,v?"1":"0")}catch(e){}};
+  function porDefecto(){try{["iaej","sem"].forEach(k=>{if(localStorage.getItem(K+k)==null)localStorage.setItem(K+k,"1")})}catch(e){}
+    if(store.get("premium",null)==null)store.set("premium",true)}
   let owner=g("owner"),lastEmail,taps=0,tapT=0,ver=null;
   const on=()=>owner||g("tap");
+  if(owner){porDefecto();if(!IS_SHOT)premium=!!store.get("premium",false)}
   const sync=()=>s1("on",on());
   sync();
   /* Premium solo con modo desarrollador (en ?shot=1 manda la URL) */
@@ -26,7 +31,7 @@ const PyDev=(()=>{
 
   /* ---------- ¿Es la sesión del dueño? ---------- */
   async function sha(x){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(x));return[...new Uint8Array(b)].map(v=>v.toString(16).padStart(2,"0")).join("")}
-  function ponerDueno(v){const was=on();owner=v;s1("owner",v);sync();if(was!==on())aplicar();else if(VIEW==="settings")draw()}
+  function ponerDueno(v){const was=on();owner=v;if(v){porDefecto();window.PyIA?.recargar?.()}s1("owner",v);sync();if(was!==on()||(v&&!IS_SHOT&&premium!==!!store.get("premium",false)))aplicar();else if(VIEW==="settings")draw()}
   async function revisar(){const c=window.PyCuenta?.cliente?.()||{},em=c.user?.email?String(c.user.email).trim().toLowerCase():"";
     if(em===lastEmail)return;
     if(!em){if(c.sb||!window.PyCuenta?.ready?.()){lastEmail=em;if(owner)ponerDueno(false)}return}
@@ -62,8 +67,12 @@ const PyDev=(()=>{
     const st=el("div",{class:"set-row dev-who"});st.append(ico("dev"),txt(t(owner?"dv.whoOwner":"dv.whoTap"),t("dv.whoS")));C.append(st);
     if(owner)C.append(sw("devPrem","star",t("dv.prem"),t(premium?"dv.premOn":"dv.premOff"),premium,v=>{store.set("premium",v);aplicar();toast(v?"★ "+t("pr.active"):t("dv.premGone"))}));
     const iaS=el("span",{});iaS.textContent=t("dv.iaS");
-    C.append(sw("devIA","ia",t("dv.ia"),iaS,g("iaej"),v=>{s1("iaej",v);window.PyIA?.recargar?.();leerIA().then(()=>draw());toast(t(v?"dv.iaOn":"dv.iaOff"))}));
+    C.append(sw("devIA","ia",t("dv.ia"),iaS,g("iaej"),v=>{s01("iaej",v);window.PyIA?.recargar?.();leerIA().then(()=>draw());toast(t(v?"dv.iaOn":"dv.iaOff"))}));
     if(g("iaej")){const r=btn("ia",t("dv.iaOpen"),iaInfo?t("dv.iaN",{n:iaInfo.n,f:iaInfo.f}):"…",t("dv.iaOpenB"),()=>abrirEjemplo());r.classList.add("dev-sub");C.append(r);if(!iaInfo)leerIA().then(()=>VIEW==="settings"&&draw())}
+    /* Tu semana: siempre visible + abrir ya, y avisos de prueba */
+    C.append(sw("devSem","star",t("dv.sem"),t("dv.semS"),g("sem"),v=>{s01("sem",v);toast(t("t.saved"))}));
+    {const r=btn("info",t("dv.semGo"),t("dv.semGoS"),t("dv.semGoB"),()=>{location.hash="#semana"});r.classList.add("dev-sub");C.append(r)}
+    C.append(btn("ia",t("dv.push"),t("dv.pushS"),t("dv.pushB"),()=>window.PySemana?.probar()));
     C.append(sw("devAds","ad",t("dv.ads"),t("dv.adsS"),g("ads"),v=>{s1("ads",v);if(!v)s1("anchor",false);fillAds();draw();toast(t(v?"dv.adsOn":"t.saved"))}));
     if(g("ads")){const r=sw("devAnchor","anc",t("dv.anchor"),t("dv.anchorS"),g("anchor"),v=>{s1("anchor",v);fillAds()});r.classList.add("dev-sub");C.append(r)}
     const demo=/[?&]social=demo/.test(location.search);
@@ -75,7 +84,7 @@ const PyDev=(()=>{
       fila(t("dv.dAn"),fh(typeof AN!=="undefined"?AN?.fecha_iso:null));fila(t("dv.dIA"),iaInfo?(iaInfo.n+" · "+fh(iaInfo.g)+" ("+iaInfo.f+")"):"…");
       fila(t("dv.dTotal"),listo()?String(PyMkt.total()):"—");
       const sx=el("span",{class:"set-tx"});sx.append(el("b",{},t("dv.info")),ul);i.append(ico("info"),sx);C.append(i);if(!iaInfo)leerIA().then(()=>VIEW==="settings"&&draw())}
-    if(!owner&&g("tap"))C.append(btn("out",t("dv.close"),t("dv.closeS"),t("dv.closeB"),()=>{s1("tap",false);s1("iaej",false);s1("ads",false);s1("anchor",false);sync();window.PyIA?.recargar?.();aplicar();toast(t("t.saved"))}))}
+    if(!owner&&g("tap"))C.append(btn("out",t("dv.close"),t("dv.closeS"),t("dv.closeB"),()=>{s1("tap",false);s1("iaej",false);s1("sem",false);s1("ads",false);s1("anchor",false);sync();window.PyIA?.recargar?.();aplicar();toast(t("t.saved"))}))}
   async function borrarCache(){try{if(window.caches)for(const k of await caches.keys())await caches.delete(k)}catch(e){}
     try{for(const r of await navigator.serviceWorker?.getRegistrations?.()||[])await r.unregister()}catch(e){}
     toast(t("dv.cacheDone"));setTimeout(()=>location.reload(),700)}
@@ -121,12 +130,12 @@ const PyDev=(()=>{
     c.append(E("span",{class:"m-att-k"},"📅 "+t("dv.kDate")),E("b",{class:"m-att-h"},nm0),E("span",{class:"note"},cuando(a)),E("span",{class:"m-att-go"},t("dv.dateGo")+" ›"));
     c.onclick=()=>abrirFecha(a);return c}
   attDate.line=a=>{const e=evDe(a);return"📅 "+(e?(e.t[LANG]||e.t.en):(a.n||t("dv.kDate")))};
-  function attIns(a,c){c.classList.add("ins");const kick="✦ "+t("dv.kIns")+(a.s?" · "+lab(a.s):"");
+  function attIns(a,c){if(a.sem&&window.PySemana){if(!premium)return candado(c,"✦ "+t("sem.title"));return PySemana.att(a,c)}c.classList.add("ins");const kick="✦ "+t("dv.kIns")+(a.s?" · "+lab(a.s):"");
     if(!premium)return candado(c,kick);
     const ch=E("span",{class:"m-chips"});[["d","in.d"],["w","an.f.w"],["m","an.f.m"],["y","an.f.y"]].forEach(([k,key])=>{const v=a.p?.[k];if(v==null)return;ch.append(E("span",{class:"an-chip "+(v>=0?"up":"dn")},t(key,{x:pctf(v)})))});
     c.append(E("span",{class:"m-att-k"},kick),E("b",{class:"m-att-h"},t(a.k,a.v||{})),ch,E("span",{class:"m-att-go"},t("dv.insGo")+" ›"));
     c.onclick=()=>{if(a.s&&D.precios[a.s]&&typeof insightSheet==="function")insightSheet({s:a.s,k:a.k,v:a.v||{},mv:a.mv,wk:a.wk,ic:a.ic,cls:a.cls});else if(a.s)location.hash="#market?"+encodeURIComponent(a.s)};return c}
-  attIns.line=()=>"✦ "+t("dv.kIns");
+  attIns.line=a=>"✦ "+t(a?.sem?"sem.title":"dv.kIns");
   function attIap(a,c){c.classList.add("iap");const kick="✦ "+t("dv.kIap");
     if(!premium)return candado(c,kick);
     c.append(E("span",{class:"m-att-k"},kick),E("b",{class:"m-att-h"},a.h||""),E("span",{class:"m-att-v"},t("dv.iapTouch",{x:(a.tw<1&&a.tw>0?"<1":fix(a.tw||0,0))+" %"})));
@@ -138,7 +147,7 @@ const PyDev=(()=>{
   attIap.line=()=>"✦ "+t("dv.kIap");
   window.PyAtt=Object.assign(window.PyAtt||{},{date:attDate,ins:attIns,iap:attIap});
 
-  return{on,owner:()=>owner,draw,toque,horaLocal,sendDate,sendInsight,sendPort,revisar,aplicar};
+  return{on,owner:()=>owner,semSiempre:()=>g("sem"),draw,toque,horaLocal,sendDate,sendInsight,sendPort,revisar,aplicar};
 })();
 window.PyDev=PyDev;
 
@@ -209,5 +218,13 @@ Object.assign(TXT,{
 "dv.insGo":["Ver el análisis","See the analysis","Ver a análise","Voir l’analyse","Analyse ansehen"],
 "dv.kIap":["Cómo afecta a su cartera","How it affects their portfolio","Como afeta a carteira","Effet sur son portefeuille","Wirkung auf das Depot"],
 "dv.iapTouch":["Esta noticia toca el {x} de su dinero","This story touches {x} of their money","Esta notícia mexe com {x} do dinheiro","Cette nouvelle concerne {x} de son argent","Diese Nachricht betrifft {x} des Geldes"],
+"dv.sem":["“Tu semana” siempre visible","“Your week” always visible","“Sua semana” sempre visível","« Votre semaine » toujours visible","„Deine Woche“ immer sichtbar"],
+"dv.semS":["La tarjeta sale en el Inicio todos los días, no solo los lunes","The card shows on Home every day, not only on Mondays","O cartão aparece no Início todos os dias, não só às segundas","La carte s’affiche chaque jour sur l’Accueil, pas seulement le lundi","Die Karte erscheint jeden Tag auf der Startseite, nicht nur montags"],
+"dv.semGo":["Ver mi semana ahora","See my week now","Ver minha semana agora","Voir ma semaine maintenant","Meine Woche jetzt ansehen"],
+"dv.semGoS":["Abre la página completa de “Tu semana”","Opens the full “Your week” page","Abre a página completa de “Sua semana”","Ouvre la page complète « Votre semaine »","Öffnet die ganze Seite „Deine Woche“"],
+"dv.semGoB":["Ver","View","Ver","Voir","Ansehen"],
+"dv.push":["Probar avisos","Test notifications","Testar avisos","Tester les notifications","Benachrichtigungen testen"],
+"dv.pushS":["Muestra cada tipo: noticia de lo tuyo, movimiento fuerte, fecha mañana, resumen semanal y mensaje nuevo (también como notificación si diste permiso)","Shows each kind: news on yours, big move, date tomorrow, weekly summary and new message (also as a notification if allowed)","Mostra cada tipo: notícia do seu, movimento forte, data amanhã, resumo semanal e mensagem nova (também como notificação se permitiu)","Montre chaque type : actu, gros mouvement, date demain, résumé hebdo et nouveau message (aussi en notification si autorisé)","Zeigt jede Art: News, starke Bewegung, Termin morgen, Wochenrückblick und neue Nachricht (auch als Benachrichtigung, falls erlaubt)"],
+"dv.pushB":["Probar","Test","Testar","Tester","Testen"],
 "dv.lockT":["Análisis Premium","Premium analysis","Análise Premium","Analyse Premium","Premium-Analyse"]
 });

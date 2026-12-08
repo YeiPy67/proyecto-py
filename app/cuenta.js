@@ -42,7 +42,27 @@ const PyCuenta=(()=>{
     const who=el("div",{class:"row"});who.append(el("span",{class:"small"},t("acc.signedAs",{e:user.email||""})));
     const st=el("p",{class:"note"},lastSync?t("acc.synced",{t:new Date(lastSync).toLocaleString(loc(),{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"})}):"");
     const r2=el("div",{class:"row"}),sy=el("button",{class:"btn",type:"button"},"⟳ "+t("acc.sync")),out=el("button",{class:"btn danger",type:"button"},t("acc.out"));
-    sy.onclick=push;out.onclick=async()=>{await sb.auth.signOut();user=null;draw()};r2.append(sy,out);c.append(who,st,r2)}
+    sy.onclick=push;out.onclick=async()=>{await sb.auth.signOut();user=null;draw()};r2.append(sy,out);c.append(who,st,r2);
+    const del=el("button",{class:"btn danger acc-del",type:"button"},t("acc.delBtn"));del.onclick=borrarCuenta;c.append(el("p",{class:"note"},t("acc.delS")),del)}
+  /* Eliminar la cuenta: hay que escribir ELIMINAR. Primero se borran las imágenes del chat (API de Storage), luego la cuenta
+     en el servidor (public.borrar_mi_cuenta, supabase/cuenta.sql) y, solo si eso salió bien, todo lo de este aparato. */
+  function borrarCuenta(){const W=t("acc.delWord");sheet((s,close)=>{s.classList.add("acc-del-sheet");
+    s.append(el("h2",{},t("acc.delT")),el("p",{},t("acc.delP1")));const ul=el("ul",{class:"acc-del-list"});["acc.delL1","acc.delL2","acc.delL3"].forEach(k=>ul.append(el("li",{},t(k))));
+    s.append(ul,el("p",{class:"note"},t("acc.delP2")));const lb=el("label",{class:"acc-del-lbl",for:"accDelIn"},t("acc.delType",{w:W}));
+    const inp=el("input",{type:"text",id:"accDelIn",autocomplete:"off",autocapitalize:"characters",spellcheck:"false",class:"acc-del-in"}),go=el("button",{class:"btn danger",type:"button",disabled:""},t("acc.delGo")),msg=el("p",{class:"small",role:"status"});
+    inp.oninput=()=>{go.disabled=inp.value.trim().toUpperCase()!==W};const no=el("button",{class:"btn",type:"button"},t("acc.delNo"));no.onclick=close;
+    const r=el("div",{class:"row acc-del-row"});r.append(no,go);s.append(lb,inp,r,msg);
+    go.onclick=async()=>{if(inp.value.trim().toUpperCase()!==W)return;go.disabled=true;no.disabled=true;msg.textContent=t("acc.delWork");
+      try{try{const {data}=await sb.rpc("mis_imagenes_chat");const ps=(data||[]).map(x=>typeof x==="string"?x:x?.mis_imagenes_chat).filter(Boolean);
+          for(let i=0;i<ps.length;i+=100)await sb.storage.from("chat-imagenes").remove(ps.slice(i,i+100))}catch(e){}
+        const {error}=await sb.rpc("borrar_mi_cuenta");if(error)throw error;
+        try{await window.PyAvisos?.desactivar?.()}catch(e){}try{await window.PyMedir?.borrar?.()}catch(e){}
+        try{await sb.auth.signOut({scope:"local"})}catch(e){}user=null;applying=true;
+        const lang=localStorage.getItem("py.lang"),limpiar=()=>{Object.keys(localStorage).filter(k=>k.startsWith("py.")||k.startsWith("seeddev.")||k.startsWith("sb-")).forEach(k=>localStorage.removeItem(k));
+          if(lang)localStorage.setItem("py.lang",lang)};limpiar();try{sessionStorage.clear()}catch(e){}
+        msg.textContent=t("acc.delDone");setTimeout(()=>{limpiar();location.replace(location.pathname+"#home");location.reload()},1400)}
+      catch(e){console.warn("eliminar cuenta",e);msg.textContent=t(/PGRST202|404|Could not find/.test((e?.code||"")+" "+(e?.message||""))?"acc.delMissing":"acc.delErr");go.disabled=false;no.disabled=false}};
+    setTimeout(()=>inp.focus(),300)})}
   /* Cuenta obligatoria: si PY_CONFIG.cuentaObligatoria es true, después de la bienvenida se pide crear cuenta. */
   function muro(){const w=$("acctWall"),fz=/[?&]wall=/.test(location.search);if(!CFG.cuentaObligatoria||!ready||(!fz&&/^#(learn|glos)/.test(location.hash))||(typeof IS_SHOT!=="undefined"&&IS_SHOT&&!fz)){w?.remove();return}
     if(user||(!store.get("onboarded")&&!fz)){w?.remove();return}if(w)return;
@@ -60,4 +80,22 @@ const PyCuenta=(()=>{
   addEventListener("hashchange",()=>{if(ready)muro()});
   return{init,draw,changed,muro,push,hay:()=>!!(sb&&user),cliente:()=>({sb,user}),ready:()=>ready,user:()=>user};
 })();
-window.PyCuenta=PyCuenta; /* visible como window.PyCuenta para los demás módulos */
+window.PyCuenta=PyCuenta;
+Object.assign(TXT,{
+"acc.delBtn":["Eliminar mi cuenta","Delete my account","Excluir minha conta","Supprimer mon compte","Mein Konto löschen"],
+"acc.delS":["Borra tu cuenta y todo lo tuyo, en el servidor y en este aparato. No se puede deshacer.","Deletes your account and everything in it, on the server and on this device. It can't be undone.","Apaga sua conta e tudo o que é seu, no servidor e neste aparelho. Não dá para desfazer.","Supprime votre compte et tout son contenu, sur le serveur et sur cet appareil. C’est définitif.","Löscht dein Konto und alles darin, auf dem Server und auf diesem Gerät. Nicht rückgängig zu machen."],
+"acc.delT":["¿Eliminar tu cuenta para siempre?","Delete your account for good?","Excluir sua conta para sempre?","Supprimer votre compte définitivement ?","Konto endgültig löschen?"],
+"acc.delP1":["Se borra todo esto y no se puede recuperar:","All of this is deleted and can't be recovered:","Tudo isto é apagado e não dá para recuperar:","Tout ceci sera supprimé sans retour possible :","All das wird gelöscht und lässt sich nicht wiederherstellen:"],
+"acc.delL1":["Tu cartera, tu plan y todo lo que guardaste en la cuenta y en este aparato.","Your portfolio, your plan and everything saved in your account and on this device.","Sua carteira, seu plano e tudo o que salvou na conta e neste aparelho.","Votre portefeuille, votre plan et tout ce qui est enregistré dans le compte et sur cet appareil.","Dein Depot, dein Plan und alles, was im Konto und auf diesem Gerät gespeichert ist."],
+"acc.delL2":["Tu perfil de Comunidad, publicaciones, comentarios, amistades, chats, grupos e imágenes enviadas.","Your Community profile, posts, comments, friends, chats, groups and images you sent.","Seu perfil da Comunidade, posts, comentários, amizades, chats, grupos e imagens enviadas.","Votre profil Communauté, publications, commentaires, amis, discussions, groupes et images envoyées.","Dein Community-Profil, Beiträge, Kommentare, Freunde, Chats, Gruppen und gesendete Bilder."],
+"acc.delL3":["Tus notificaciones y tu Premium en este aparato.","Your notifications and your Premium on this device.","Suas notificações e seu Premium neste aparelho.","Vos notifications et votre Premium sur cet appareil.","Deine Benachrichtigungen und dein Premium auf diesem Gerät."],
+"acc.delP2":["Si quieres guardar una copia, antes usa Ajustes › Privacidad › Exportar.","If you want a copy, first use Settings › Privacy › Export.","Se quiser uma cópia, antes use Ajustes › Privacidade › Exportar.","Pour garder une copie, utilisez d’abord Réglages › Confidentialité › Exporter.","Wenn du eine Kopie willst, nutze vorher Einstellungen › Datenschutz › Exportieren."],
+"acc.delWord":["ELIMINAR","DELETE","EXCLUIR","SUPPRIMER","LÖSCHEN"],
+"acc.delType":["Para confirmar, escribe {w}","To confirm, type {w}","Para confirmar, escreva {w}","Pour confirmer, tapez {w}","Zum Bestätigen {w} eingeben"],
+"acc.delGo":["Eliminar para siempre","Delete forever","Excluir para sempre","Supprimer définitivement","Endgültig löschen"],
+"acc.delNo":["Cancelar","Cancel","Cancelar","Annuler","Abbrechen"],
+"acc.delWork":["Eliminando…","Deleting…","Excluindo…","Suppression…","Wird gelöscht…"],
+"acc.delDone":["Listo: tu cuenta fue eliminada. Gracias por haber usado Seed.","Done: your account was deleted. Thanks for using Seed.","Pronto: sua conta foi excluída. Obrigado por usar o Seed.","C’est fait : votre compte est supprimé. Merci d’avoir utilisé Seed.","Erledigt: Dein Konto wurde gelöscht. Danke, dass du Seed genutzt hast."],
+"acc.delErr":["No se pudo eliminar ahora. Revisa tu internet e inténtalo de nuevo; no se borró nada.","Couldn't delete right now. Check your connection and try again; nothing was deleted.","Não foi possível excluir agora. Verifique a internet e tente de novo; nada foi apagado.","Suppression impossible pour l’instant. Vérifiez la connexion et réessayez ; rien n’a été supprimé.","Löschen gerade nicht möglich. Prüfe die Verbindung und versuche es erneut; nichts wurde gelöscht."],
+"acc.delMissing":["Esta opción todavía no está activa en el servidor. Pídelo en Ajustes › Escríbenos (tipo “Mis datos”).","This option isn't active on the server yet. Ask for it in Settings › Contact us (type “My data”).","Esta opção ainda não está ativa no servidor. Peça em Ajustes › Fale conosco (tipo “Meus dados”).","Cette option n’est pas encore active sur le serveur. Demandez-le dans Réglages › Nous écrire (« Mes données »).","Diese Option ist auf dem Server noch nicht aktiv. Bitte über Einstellungen › Schreib uns („Meine Daten“) anfragen."]
+}); /* visible como window.PyCuenta para los demás módulos */

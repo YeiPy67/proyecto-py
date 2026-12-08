@@ -128,6 +128,8 @@ function anPlanBlock(redo){const c=el("section",{class:"card pad an-block",id:"a
 /* Página "Tu análisis": islas de lo más importante, noticias por empresa, fechas, plan y empresa por empresa. */
 function anPage(){const box=$("anLive");if(!box)return;box.innerHTML="";const redo=()=>{const y=scrollY;anPage();scrollTo(0,y)};
   if(!mySyms().length){const c=el("section",{class:"card pad"});c.append(el("p",{},t("an.empty")));const b=el("a",{class:"btn pri",href:"#search"},t("home.addMore"));c.append(b);box.append(c);return}
+  // 0) Tu semana (semanal.js)
+  {const ws=window.PySemana?.entry();if(ws)box.append(ws)}
   // 1) Lo más importante: islas
   {let ins=anInsights().slice(0,6);const cols=Math.max(1,Math.floor(((box.clientWidth||360)+10)/250));if(cols>1)for(let n=ins.length;n>=3;n--){if((n+1)%cols===0){ins=ins.slice(0,n);break}}const sec=el("section",{class:"an-sec"});sec.append(el("h2",{class:"an-h2"},t("an.top")));
     if(!ins.length)sec.append(el("p",{class:"card pad"},t("an.calm")));

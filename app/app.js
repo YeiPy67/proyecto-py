@@ -226,7 +226,7 @@ const SIDE_EXTRA=MORE_GROUPS.flatMap(g=>g[1]).filter(x=>!["tour","share","what",
 async function sharePy(){const url=location.origin+location.pathname,txt=t("share.txt");PyMedir.ev("compartir","");
   try{if(navigator.share){await navigator.share({title:"Seed",text:txt,url});return}await navigator.clipboard.writeText(txt+" "+url);toast(t("share.copied"))}catch(e){}}
 const MORE_OF=new Set(["sim","analysis","dates","steps","premium","settings","more","search","what"]);
-const TAB_OF={market:"home",u:"friends",chat:"msgs",tema:"social",top:"social"};
+const TAB_OF={semana:"analysis",market:"home",u:"friends",chat:"msgs",tema:"social",top:"social"};
 /* Dos modos: Tu dinero (negro/blanco/rojo) y Comunidad (azul). Se cambia con el botón de la esquina o deslizando. */
 const MODE_LAST={money:"#home",soc:"#social"};
 const isSoc=()=>document.documentElement.classList.contains("soc-mode");
@@ -304,7 +304,7 @@ function moveInd(){const tb=$("tabs"),a=tb.querySelector("a.on"),ind=tb.querySel
 addEventListener("resize",()=>moveInd());
 addEventListener("hashchange",route);
 addEventListener("hashchange",()=>setTimeout(()=>{const sh=document.querySelector(".shell");if(sh?.inert&&!document.querySelector(".sheet-wrap.open,.st-ov,.wel:not(.bye)"))sh.inert=false},500));{const tb=document.querySelector(".tabs");if(tb&&window.ResizeObserver)new ResizeObserver(()=>document.documentElement.style.setProperty("--tabs-h",(getComputedStyle(tb).display==="none"?0:tb.getBoundingClientRect().height)+"px")).observe(tb)}{const tp=document.querySelector(".top");if(tp&&window.ResizeObserver)new ResizeObserver(()=>document.documentElement.style.setProperty("--top-h",tp.offsetHeight+"px")).observe(tp)}
-function render(){({home:rHome,market:rMarket,search:rSearch,what:rWhat,portfolio:rPortfolio,news:rNews,sim:rSim,analysis:rAnalysis,learn:rLearn,dates:rDates,steps:rSteps,premium:rPremium,settings:rSettings,social:PySocial.rFeed,friends:PySocial.rFriends,me:()=>PySocial.rProfile(),top:PySocial.rTop,msgs:PyMsg.rList,tema:PySocial.rTema,chat:PyMsg.rChat,u:()=>PySocial.rProfile(safeDec(ROUTE_ARG)),more:()=>{}})[VIEW]?.();fillAds()}
+function render(){({home:rHome,market:rMarket,search:rSearch,what:rWhat,portfolio:rPortfolio,news:rNews,sim:rSim,analysis:rAnalysis,semana:()=>window.PySemana?.page(),learn:rLearn,dates:rDates,steps:rSteps,premium:rPremium,settings:rSettings,social:PySocial.rFeed,friends:PySocial.rFriends,me:()=>PySocial.rProfile(),top:PySocial.rTop,msgs:PyMsg.rList,tema:PySocial.rTema,chat:PyMsg.rChat,u:()=>PySocial.rProfile(safeDec(ROUTE_ARG)),more:()=>{}})[VIEW]?.();fillAds()}
 
 
 /* ---------- Encabezado ---------- */
@@ -378,6 +378,8 @@ function rHome(){const P=D.precios,tt=totals();
   // (el reparto va después de las noticias)
   // 3) Tu análisis (lo que da valor) y 4) las noticias en islas. Tus inversiones ya están en "Cómo está repartido" y en Cartera.
   add(window.PyIdeas?.home());// racha de constancia con un amigo (si eligió uno)
+  /* "Tu semana" (Premium, semanal.js): los lunes o al volver tras 7 días */
+  add(window.PySemana?.home());
   {const wk=homeWeek();if(wk){wk.classList.add("a-side");add(wk)}}
   add(window.PyNotiVivo?.isla("home"));/* titulares recién llegados (supabase/vivo.sql), arriba de las noticias */
   add(homeStories());

@@ -18,6 +18,9 @@ Cómo se usa
   python3 pipeline/ia.py --simular    -> sin clave y sin gastar: escribe app/data/ia-ejemplo.json con 5
                                          análisis de ejemplo (pipeline/ia_ejemplos.json). Se ven en la app
                                          abriendo la página con ?iaejemplo
+  python3 pipeline/ia.py --semanal    -> GANCHO (apagado) del texto IA de "Tu semana" por usuario Premium. No hace nada
+                                         mientras "semanal_activo" sea false (ver docs/costos-ia.md).
+  python3 pipeline/ia.py --semanal --medir -> mide el prompt semanal con un pedido de ejemplo, sin llamar a nada.
   python3 pipeline/ia.py --medir      -> arma los prompts reales sin llamar a nada y cuenta caracteres y
                                          tokens aproximados (para docs/costos-ia.md).
 
@@ -66,6 +69,12 @@ DEFECTO = {
     "max_chars_articulo": 6000,              # tope de texto del artículo que se le pasa (no se guarda)
     "dias_cache": 60,
     "reintentos": 2,
+    # "Tu semana" con IA (un texto por usuario Premium y semana). APAGADO: no gasta nada hasta ponerlo en true,
+    # crear las tablas de docs/costos-ia.md y tener la clave. Siempre con Haiku + Batch.
+    "semanal_activo": False,
+    "semanal_modelo": "claude-haiku-5-5",
+    "semanal_max_tokens": 1500,
+    "semanal_tope_usuarios": 500,
 }
 
 # Precios oficiales (USD por millón de tokens, prompts <= 100k), de platform.claude.com/docs/en/about-claude/pricing
@@ -351,6 +360,8 @@ def main():
     c = cfg()
     syms = simbolos()
     tickers = list(syms)
+    if "--semanal" in args:  # gancho de "Tu semana" con IA (apagado; ver docs/costos-ia.md)
+        return semanal(c, medir_solo="--medir" in args)
     if "--simular" in args:
         return simular(tickers)
     if "--medir" in args:
@@ -475,6 +486,59 @@ def main():
     u = cache["uso"].get(hoy(), {})
     print(f"IA: {total} de {len(vivos)} noticias con análisis · hoy {u.get('llamadas', 0)} llamadas, "
           f"{u.get('usd', 0):.4f} USD reales (+{u.get('usd_estimado', 0):.4f} en curso)", flush=True)
+
+
+# ---------------------------------------------------------------- "Tu semana" con IA (gancho, apagado)
+# Pedido que sube la app de cada Premium que lo acepte (SOLO porcentajes, nunca montos ni nombres):
+#   {"lang": "es", "sem": "2026-12-07", "w": -1.2, "sp": -0.8, "plan": "more", "racha": 4,
+#    "top": [{"s": "NVDA", "w": -4.1, "q": 63}], "pesos": [{"s": "NVDA", "p": 40}],
+#    "noticias": ["https://…"], "fechas": [{"f": "2026-12-10", "t": "Fed"}]}
+# Las noticias se cruzan con el análisis ya hecho de cada una (pipeline/.ia.json), así no se paga dos veces.
+PEDIDO_EJEMPLO = {"lang": "es", "sem": "2026-12-07", "w": -1.2, "sp": -0.8, "plan": "more", "racha": 4,
+                  "top": [{"s": "NVDA", "w": -4.1, "q": 63}, {"s": "VOO", "w": -0.8, "q": 22}, {"s": "MELI", "w": 2.0, "q": -9}],
+                  "pesos": [{"s": "NVDA", "p": 40}, {"s": "VOO", "p": 45}, {"s": "MELI", "p": 15}],
+                  "noticias": [], "fechas": [{"f": "2026-12-10", "t": "Decisión de tasas de la Fed"}]}
+
+
+def sistema_semana():
+    return ("Eres el redactor de Seed, una app que explica en lenguaje simple qué pasó con el dinero invertido de una "
+            "persona principiante. Escribe 3 párrafos cortos (máximo 90 palabras en total) en el idioma pedido: qué "
+            "pasó esta semana y por qué (con las empresas y noticias dadas), cómo le fue frente al S&P 500, qué fechas "
+            "vienen y una frase sobre su constancia y el largo plazo. Usa solo los datos dados; no inventes cifras. "
+            "Nunca des consejos de compra o venta ni predicciones. Di \"dinero\", nunca \"plata\". Sin montos.")
+
+
+def usuario_semana(pedido, cache):
+    noticias = []
+    for u in pedido.get("noticias", [])[:6]:
+        h = (cache.get("hechos") or {}).get(u) or {}
+        r = (h.get("r") or {}).get(pedido.get("lang", "es")) if isinstance(h.get("r"), dict) else None
+        if r:
+            noticias.append(r[:400])
+    datos = {k: pedido.get(k) for k in ("lang", "w", "sp", "plan", "racha", "top", "pesos", "fechas")}
+    return json.dumps({"semana": datos, "resumen_noticias": noticias}, ensure_ascii=False)
+
+
+def semanal(c, medir_solo=False):
+    """Gancho del texto IA semanal. Apagado por defecto: no lee pedidos ni llama a nada."""
+    cache = leer_json(CACHE, {"hechos": {}})
+    if medir_solo:
+        sis, us = sistema_semana(), usuario_semana(PEDIDO_EJEMPLO, cache)
+        print(json.dumps({"chars_sistema": len(sis), "chars_usuario": len(us),
+                          "tokens_entrada_aprox": round((len(sis) + len(us)) / 3.7 * 1.3),
+                          "tokens_salida_max": c["semanal_max_tokens"]}, ensure_ascii=False, indent=1))
+        return
+    if not c.get("semanal_activo"):
+        print("IA semanal: apagada (semanal_activo = false). Nada que hacer.")
+        return
+    if not os.environ.get("ANTHROPIC_API_KEY"):
+        print("IA semanal: falta ANTHROPIC_API_KEY; se salta.")
+        return
+    # Al activarlo (ver docs/costos-ia.md): leer pedidos con la RPC bot_semana_pedidos (máx. semanal_tope_usuarios),
+    # mandar un lote (Message Batches) con sistema_semana() en caché y usuario_semana(pedido) por persona, y guardar
+    # cada texto con bot_semana_guardar(p, user_id, semana, texto). Hasta entonces no se implementa el envío para que
+    # sea imposible gastar por error.
+    print("IA semanal: activada en la configuración, pero el envío todavía no está conectado (ver docs/costos-ia.md).")
 
 
 # ---------------------------------------------------------------- simular y medir (sin clave, sin gasto)
