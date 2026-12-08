@@ -4,7 +4,7 @@
 - Alertas de precio: cuando el precio cruza el objetivo que la persona puso (una vez; luego se borra).
 - Resumen diario: de lunes a viernes, después del cierre de Wall Street, una vez por día en su hora local.
 
-Lee precios de app/data/mercado.json y las suscripciones de la tabla "push" de Supabase.
+Lee precios de app/data/cotizaciones.json y las suscripciones de la tabla "push" de Supabase.
 Habla con Supabase por la API (funciones bot_* de supabase/bot.sql), igual que la app.
 Secretos (variables de entorno en GitHub Actions; en este PC se leen de ~/.config/proyecto-py/):
   PY_BOT_CLAVE  llave del bot      VAPID_PRIVADA  llave privada de notificaciones
@@ -49,6 +49,16 @@ TXT = {
 }
 
 
+def leer_precios():
+    """Precio y cambio del día de todo el universo (app/data/cotizaciones.json), igual que en la app:
+    precio de la sesión normal y cambio contra el cierre oficial anterior."""
+    try:
+        q = json.loads((RAIZ / "app/data/cotizaciones.json").read_text(encoding="utf-8"))["q"]
+        return {s: {"precio": f[0], "cambio": round((f[0] / f[1] - 1) * 100, 2) if f[1] else 0.0} for s, f in q.items()}
+    except (OSError, ValueError, KeyError):
+        return json.loads((RAIZ / "app/data/mercado.json").read_text(encoding="utf-8")).get("precios", {})
+
+
 def secreto(env, archivo):
     v = os.environ.get(env, "").strip()
     if v:
@@ -79,7 +89,7 @@ def main():
         return
     from pywebpush import WebPushException, webpush
 
-    precios = json.loads((RAIZ / "app/data/mercado.json").read_text(encoding="utf-8"))["precios"]
+    precios = leer_precios()
     try:
         filas = [(f["endpoint"], f["p256dh"], f["auth"], f.get("idioma") or "en", f.get("zona") or "", f.get("alertas") or {},
                   f.get("resumen"), f.get("seguidas") or [],

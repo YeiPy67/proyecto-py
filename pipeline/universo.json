@@ -1,0 +1,6928 @@
+{
+"_ayuda": "Lo genera pipeline/universo.py. t: accion|etf|cripto|indice; i: índices (sp, ndx, latam).",
+"simbolos": [
+{
+"s": "A",
+"n": "Agilent Technologies",
+"t": "accion",
+"sec": "Health Care",
+"sub": "Life Sciences Tools & Services",
+"i": [
+"sp"
+]
+},
+{
+"s": "AAPL",
+"n": "Apple Inc.",
+"t": "accion",
+"sec": "Information Technology",
+"sub": "Technology Hardware, Storage & Peripherals",
+"i": [
+"ndx",
+"sp"
+]
+},
+{
+"s": "ABBV",
+"n": "AbbVie",
+"t": "accion",
+"sec": "Health Care",
+"sub": "Biotechnology",
+"i": [
+"sp"
+]
+},
+{
+"s": "ABEV",
+"t": "accion",
+"i": [
+"latam"
+],
+"n": "Ambev S.A."
+},
+{
+"s": "ABNB",
+"n": "Airbnb",
+"t": "accion",
+"sec": "Consumer Discretionary",
+"sub": "Hotels, Resorts & Cruise Lines",
+"i": [
+"ndx",
+"sp"
+]
+},
+{
+"s": "ABT",
+"n": "Abbott Laboratories",
+"t": "accion",
+"sec": "Health Care",
+"sub": "Health Care Equipment",
+"i": [
+"sp"
+]
+},
+{
+"s": "ACGL",
+"n": "Arch Capital Group",
+"t": "accion",
+"sec": "Financials",
+"sub": "Property & Casualty Insurance",
+"i": [
+"sp"
+]
+},
+{
+"s": "ACN",
+"n": "Accenture",
+"t": "accion",
+"sec": "Information Technology",
+"sub": "IT Consulting & Other Services",
+"i": [
+"sp"
+]
+},
+{
+"s": "ACWI",
+"t": "etf",
+"n": "iShares MSCI ACWI ETF"
+},
+{
+"s": "ADA-USD",
+"t": "cripto",
+"n": "Cardano USD"
+},
+{
+"s": "ADBE",
+"n": "Adobe Inc.",
+"t": "accion",
+"sec": "Information Technology",
+"sub": "Application Software",
+"i": [
+"ndx",
+"sp"
+]
+},
+{
+"s": "ADI",
+"n": "Analog Devices",
+"t": "accion",
+"sec": "Information Technology",
+"sub": "Semiconductors",
+"i": [
+"ndx",
+"sp"
+]
+},
+{
+"s": "ADM",
+"n": "Archer Daniels Midland",
+"t": "accion",
+"sec": "Consumer Staples",
+"sub": "Agricultural Products & Services",
+"i": [
+"sp"
+]
+},
+{
+"s": "ADP",
+"n": "Automatic Data Processing",
+"t": "accion",
+"sec": "Industrials",
+"sub": "Human Resource & Employment Services",
+"i": [
+"ndx",
+"sp"
+]
+},
+{
+"s": "ADSK",
+"n": "Autodesk",
+"t": "accion",
+"sec": "Information Technology",
+"sub": "Application Software",
+"i": [
+"ndx",
+"sp"
+]
+},
+{
+"s": "AEE",
+"n": "Ameren",
+"t": "accion",
+"sec": "Utilities",
+"sub": "Multi-Utilities",
+"i": [
+"sp"
+]
+},
+{
+"s": "AEP",
+"n": "American Electric Power",
+"t": "accion",
+"sec": "Utilities",
+"sub": "Electric Utilities",
+"i": [
+"ndx",
+"sp"
+]
+},
+{
+"s": "AFL",
+"n": "Aflac",
+"t": "accion",
+"sec": "Financials",
+"sub": "Life & Health Insurance",
+"i": [
+"sp"
+]
+},
+{
+"s": "AFYA",
+"t": "accion",
+"i": [
+"latam"
+],
+"n": "Afya Limited"
+},
+{
+"s": "AGG",
+"t": "etf",
+"n": "iShares Core U.S. Aggregate Bond ETF"
+},
+{
+"s": "AIG",
+"n": "American International Group",
+"t": "accion",
+"sec": "Financials",
+"sub": "Multi-line Insurance",
+"i": [
+"sp"
+]
+},
+{
+"s": "AIZ",
+"n": "Assurant",
+"t": "accion",
+"sec": "Financials",
+"sub": "Multi-line Insurance",
+"i": [
+"sp"
+]
+},
+{
+"s": "AJG",
+"n": "Arthur J. Gallagher & Co.",
+"t": "accion",
+"sec": "Financials",
+"sub": "Insurance Brokers",
+"i": [
+"sp"
+]
+},
+{
+"s": "AKAM",
+"n": "Akamai Technologies",
+"t": "accion",
+"sec": "Information Technology",
+"sub": "Internet Services & Infrastructure",
+"i": [
+"sp"
+]
+},
+{
+"s": "AKO-B",
+"t": "accion",
+"i": [
+"latam"
+],
+"n": "Embotelladora Andina S.A."
+},
+{
+"s": "ALAB",
+"n": "Astera Labs, Inc.",
+"t": "accion",
+"i": [
+"ndx"
+]
+},
+{
+"s": "ALB",
+"n": "Albemarle Corporation",
+"t": "accion",
+"sec": "Materials",
+"sub": "Specialty Chemicals",
+"i": [
+"sp"
+]
+},
+{
+"s": "ALGN",
+"n": "Align Technology",
+"t": "accion",
+"sec": "Health Care",
+"sub": "Health Care Supplies",
+"i": [
+"sp"
+]
+},
+{
+"s": "ALGO-USD",
+"t": "cripto",
+"n": "Algorand USD"
+},
+{
+"s": "ALL",
+"n": "Allstate",
+"t": "accion",
+"sec": "Financials",
+"sub": "Property & Casualty Insurance",
+"i": [
+"sp"
+]
+},
+{
+"s": "ALLE",
+"n": "Allegion",
+"t": "accion",
+"sec": "Industrials",
+"sub": "Building Products",
+"i": [
+"sp"
+]
+},
+{
+"s": "ALNY",
+"n": "Alnylam Pharmaceuticals, Inc.",
+"t": "accion",
+"i": [
+"ndx"
+]
+},
+{
+"s": "AMAT",
+"n": "Applied Materials",
+"t": "accion",
+"sec": "Information Technology",
+"sub": "Semiconductor Materials & Equipment",
+"i": [
+"ndx",
+"sp"
+]
+},
+{
+"s": "AMCR",
+"n": "Amcor",
+"t": "accion",
+"sec": "Materials",
+"sub": "Paper & Plastic Packaging Products & Materials",
+"i": [
+"sp"
+]
+},
+{
+"s": "AMD",
+"n": "Advanced Micro Devices",
+"t": "accion",
+"sec": "Information Technology",
+"sub": "Semiconductors",
+"i": [
+"ndx",
+"sp"
+]
+},
+{
+"s": "AME",
+"n": "Ametek",
+"t": "accion",
+"sec": "Industrials",
+"sub": "Electrical Components & Equipment",
+"i": [
+"sp"
+]
+},
+{
+"s": "AMGN",
+"n": "Amgen",
+"t": "accion",
+"sec": "Health Care",
+"sub": "Biotechnology",
+"i": [
+"ndx",
+"sp"
+]
+},
+{
+"s": "AMP",
+"n": "Ameriprise Financial",
+"t": "accion",
+"sec": "Financials",
+"sub": "Asset Management & Custody Banks",
+"i": [
+"sp"
+]
+},
+{
+"s": "AMT",
+"n": "American Tower",
+"t": "accion",
+"sec": "Real Estate",
+"sub": "Telecom Tower REITs",
+"i": [
+"sp"
+]
+},
+{
+"s": "AMX",
+"t": "accion",
+"i": [
+"latam"
+],
+"n": "América Móvil, S.A.B. de C.V."
+},
+{
+"s": "AMZN",
+"n": "Amazon",
+"t": "accion",
+"sec": "Consumer Discretionary",
+"sub": "Broadline Retail",
+"i": [
+"ndx",
+"sp"
+]
+},
+{
+"s": "ANET",
+"n": "Arista Networks",
+"t": "accion",
+"sec": "Information Technology",
+"sub": "Communications Equipment",
+"i": [
+"sp"
+]
+},
+{
+"s": "ANT",
+"t": "accion",
+"n": "Anthropic, PBC"
+},
+{
+"s": "AON",
+"n": "Aon plc",
+"t": "accion",
+"sec": "Financials",
+"sub": "Insurance Brokers",
+"i": [
+"sp"
+]
+},
+{
+"s": "AOS",
+"n": "A. O. Smith",
+"t": "accion",
+"sec": "Industrials",
+"sub": "Building Products",
+"i": [
+"sp"
+]
+},
+{
+"s": "APA",
+"n": "APA Corporation",
+"t": "accion",
+"sec": "Energy",
+"sub": "Oil & Gas Exploration & Production",
+"i": [
+"sp"
+]
+},
+{
+"s": "APD",
+"n": "Air Products",
+"t": "accion",
+"sec": "Materials",
+"sub": "Industrial Gases",
+"i": [
+"sp"
+]
+},
+{
+"s": "APH",
+"n": "Amphenol",
+"t": "accion",
+"sec": "Information Technology",
+"sub": "Electronic Components",
+"i": [
+"sp"
+]
+},
+{
+"s": "APO",
+"n": "Apollo Global Management",
+"t": "accion",
+"sec": "Financials",
+"sub": "Asset Management & Custody Banks",
+"i": [
+"sp"
+]
+},
+{
+"s": "APP",
+"n": "AppLovin",
+"t": "accion",
+"sec": "Communication Services",
+"sub": "Advertising",
+"i": [
+"ndx",
+"sp"
+]
+},
+{
+"s": "APT21794-USD",
+"t": "cripto",
+"n": "Aptos USD"
+},
+{
+"s": "APTV",
+"n": "Aptiv",
+"t": "accion",
+"sec": "Consumer Discretionary",
+"sub": "Automotive Parts & Equipment",
+"i": [
+"sp"
+]
+},
+{
+"s": "ARB11841-USD",
+"t": "cripto",
+"n": "Arbitrum USD"
+},
+{
+"s": "ARCO",
+"t": "accion",
+"i": [
+"latam"
+],
+"n": "Arcos Dorados Holdings Inc."
+},
+{
+"s": "ARE",
+"n": "Alexandria Real Estate Equities",
+"t": "accion",
+"sec": "Real Estate",
+"sub": "Office REITs",
+"i": [
+"sp"
+]
+},
+{
+"s": "ARES",
+"n": "Ares Management",
+"t": "accion",
+"sec": "Financials",
+"sub": "Asset Management & Custody Banks",
+"i": [
+"sp"
+]
+},
+{
+"s": "ARGT",
+"t": "etf",
+"n": "Global X MSCI Argentina ETF"
+},
+{
+"s": "ARKB",
+"t": "etf",
+"n": "ARK 21Shares Bitcoin ETF"
+},
+{
+"s": "ARKF",
+"t": "etf",
+"n": "ARK Blockchain & Fintech Innovation ETF"
+},
+{
+"s": "ARKG",
+"t": "etf",
+"n": "ARK Genomic Revolution ETF"
+},
+{
+"s": "ARKK",
+"t": "etf",
+"n": "ARK Innovation ETF"
+},
+{
+"s": "ARKQ",
+"t": "etf",
+"n": "ARK Autonomous Technology & Robotics ETF"
+},
+{
+"s": "ARKW",
+"t": "etf",
+"n": "ARK Next Generation Technology ETF"
+},
+{
+"s": "ARM",
+"n": "Arm Holdings plc",
+"t": "accion",
+"i": [
+"ndx"
+]
+},
+{
+"s": "ASML",
+"n": "ASML Holding N.V.",
+"t": "accion",
+"i": [
+"ndx"
+]
+},
+{
+"s": "ASR",
+"t": "accion",
+"i": [
+"latam"
+],
+"n": "Grupo Aeroportuario del Sureste, S. A. B. de C. V."
+},
+{
+"s": "ATO",
+"n": "Atmos Energy",
+"t": "accion",
+"sec": "Utilities",
+"sub": "Gas Utilities",
+"i": [
+"sp"
+]
+},
+{
+"s": "ATOM-USD",
+"t": "cripto",
+"n": "Cosmos USD"
+},
+{
+"s": "AVAL",
+"t": "accion",
+"i": [
+"latam"
+],
+"n": "Grupo Aval Acciones y Valores S.A."
+},
+{
+"s": "AVAX-USD",
+"t": "cripto",
+"n": "Avalanche USD"
+},
+{
+"s": "AVGO",
+"n": "Broadcom",
+"t": "accion",
+"sec": "Information Technology",
+"sub": "Semiconductors",
+"i": [
+"ndx",
+"sp"
+]
+},
+{
+"s": "AVUV",
+"t": "etf",
+"n": "Avantis US Small Cap Value ETF"
+},
+{
+"s": "AVY",
+"n": "Avery Dennison",
+"t": "accion",
+"sec": "Materials",
+"sub": "Paper & Plastic Packaging Products & Materials",
+"i": [
+"sp"
+]
+},
+{
+"s": "AWK",
+"n": "American Water Works",
+"t": "accion",
+"sec": "Utilities",
+"sub": "Water Utilities",
+"i": [
+"sp"
+]
+},
+{
+"s": "AXON",
+"n": "Axon Enterprise",
+"t": "accion",
+"sec": "Industrials",
+"sub": "Aerospace & Defense",
+"i": [
+"ndx",
+"sp"
+]
+},
+{
+"s": "AXP",
+"n": "American Express",
+"t": "accion",
+"sec": "Financials",
+"sub": "Consumer Finance",
+"i": [
+"sp"
+]
+},
+{
+"s": "AZO",
+"n": "AutoZone",
+"t": "accion",
+"sec": "Consumer Discretionary",
+"sub": "Automotive Retail",
+"i": [
+"sp"
+]
+},
+{
+"s": "BA",
+"n": "Boeing",
+"t": "accion",
+"sec": "Industrials",
+"sub": "Aerospace & Defense",
+"i": [
+"sp"
+]
+},
+{
+"s": "BABA",
+"t": "accion",
+"n": "Alibaba Group Holding Limited"
+},
+{
+"s": "BAC",
+"n": "Bank of America",
+"t": "accion",
+"sec": "Financials",
+"sub": "Diversified Banks",
+"i": [
+"sp"
+]
+},
+{
+"s": "BAK",
+"t": "accion",
+"i": [
+"latam"
+],
+"n": "Braskem S.A."
+},
+{
+"s": "BALL",
+"n": "Ball Corporation",
+"t": "accion",
+"sec": "Materials",
+"sub": "Metal, Glass & Plastic Containers",
+"i": [
+"sp"
+]
+},
+{
+"s": "BAP",
+"t": "accion",
+"i": [
+"latam"
+],
+"n": "Credicorp Ltd."
+},
+{
+"s": "BAX",
+"n": "Baxter International",
+"t": "accion",
+"sec": "Health Care",
+"sub": "Health Care Equipment",
+"i": [
+"sp"
+]
+},
+{
+"s": "BBAR",
+"t": "accion",
+"i": [
+"latam"
+],
+"n": "Banco BBVA Argentina S.A."
+},
+{
+"s": "BBD",
+"t": "accion",
+"i": [
+"latam"
+],
+"n": "Banco Bradesco S.A."
+},
+{
+"s": "BBDO",
+"t": "accion",
+"i": [
+"latam"
+],
+"n": "Banco Bradesco S.A."
+},
+{
+"s": "BBY",
+"n": "Best Buy",
+"t": "accion",
+"sec": "Consumer Discretionary",
+"sub": "Computer & Electronics Retail",
+"i": [
+"sp"
+]
+},
+{
+"s": "BCH",
+"t": "accion",
+"i": [
+"latam"
+],
+"n": "Banco de Chile"
+},
+{
+"s": "BCH-USD",
+"t": "cripto",
+"n": "Bitcoin Cash USD"
+},
+{
+"s": "BDX",
+"n": "Becton Dickinson",
+"t": "accion",
+"sec": "Health Care",
+"sub": "Health Care Equipment",
+"i": [
+"sp"
+]
+},
+{
+"s": "BE",
+"n": "Bloom Energy",
+"t": "accion",
+"sec": "Industrials",
+"sub": "Electrical Components & Equipment",
+"i": [
+"sp"
+]
+},
+{
+"s": "BEN",
+"n": "Franklin Resources",
+"t": "accion",
+"sec": "Financials",
+"sub": "Asset Management & Custody Banks",
+"i": [
+"sp"
+]
+},
+{
+"s": "BF-B",
+"n": "Brown–Forman",
+"t": "accion",
+"sec": "Consumer Staples",
+"sub": "Distillers & Vintners",
+"i": [
+"sp"
+]
+},
+{
+"s": "BG",
+"n": "Bunge Global",
+"t": "accion",
+"sec": "Consumer Staples",
+"sub": "Agricultural Products & Services",
+"i": [
+"sp"
+]
+},
+{
+"s": "BIIB",
+"n": "Biogen",
+"t": "accion",
+"sec": "Health Care",
+"sub": "Biotechnology",
+"i": [
+"sp"
+]
+},
+{
+"s": "BIL",
+"t": "etf",
+"n": "State Street SPDR Bloomberg 1-3 Month T-Bill ETF"
+},
+{
+"s": "BITB",
+"t": "etf",
+"n": "Bitwise Bitcoin ETF"
+},
+{
+"s": "BITO",
+"t": "etf",
+"n": "ProShares Bitcoin ETF"
+},
+{
+"s": "BKNG",
+"n": "Booking Holdings",
+"t": "accion",
+"sec": "Consumer Discretionary",
+"sub": "Hotels, Resorts & Cruise Lines",
+"i": [
+"ndx",
+"sp"
+]
+},
+{
+"s": "BKR",
+"n": "Baker Hughes",
+"t": "accion",
+"sec": "Energy",
+"sub": "Oil & Gas Equipment & Services",
+"i": [
+"ndx",
+"sp"
+]
+},
+{
+"s": "BLK",
+"n": "BlackRock",
+"t": "accion",
+"sec": "Financials",
+"sub": "Asset Management & Custody Banks",
+"i": [
+"sp"
+]
+},
+{
+"s": "BLX",
+"t": "accion",
+"i": [
+"latam"
+],
+"n": "Bladex Inc."
+},
+{
+"s": "BMA",
+"t": "accion",
+"i": [
+"latam"
+],
+"n": "Banco Macro S.A."
+},
+{
+"s": "BMY",
+"n": "Bristol Myers Squibb",
+"t": "accion",
+"sec": "Health Care",
+"sub": "Pharmaceuticals",
+"i": [
+"sp"
+]
+},
+{
+"s": "BNB-USD",
+"t": "cripto",
+"n": "BNB USD"
+},
+{
+"s": "BND",
+"t": "etf",
+"n": "Vanguard Total Bond Market Index Fund ETF Shares"
+},
+{
+"s": "BNDX",
+"t": "etf",
+"n": "Vanguard Total International Bond Index Fund ETF Shares"
+},
+{
+"s": "BNY",
+"n": "BNY Mellon",
+"t": "accion",
+"sec": "Financials",
+"sub": "Asset Management & Custody Banks",
+"i": [
+"sp"
+]
+},
+{
+"s": "BOTZ",
+"t": "etf",
+"n": "Global X Robotics & Artificial Intelligence ETF"
+},
+{
+"s": "BR",
+"n": "Broadridge Financial Solutions",
+"t": "accion",
+"sec": "Industrials",
+"sub": "Data Processing & Outsourced Services",
+"i": [
+"sp"
+]
+},
+{
+"s": "BRK-B",
+"n": "Berkshire Hathaway",
+"t": "accion",
+"sec": "Financials",
+"sub": "Multi-Sector Holdings",
+"i": [
+"sp"
+]
+},
+{
+"s": "BRO",
+"n": "Brown & Brown",
+"t": "accion",
+"sec": "Financials",
+"sub": "Insurance Brokers",
+"i": [
+"sp"
+]
+},
+{
+"s": "BSAC",
+"t": "accion",
+"i": [
+"latam"
+],
+"n": "Banco Santander-Chile"
+},
+{
+"s": "BSBR",
+"t": "accion",
+"i": [
+"latam"
+],
+"n": "Banco Santander (Brasil) S.A."
+},
+{
+"s": "BSV",
+"t": "etf",
+"n": "Vanguard Short-Term Bond Index Fund ETF Shares"
+},
+{
+"s": "BSX",
+"n": "Boston Scientific",
+"t": "accion",
+"sec": "Health Care",
+"sub": "Health Care Equipment",
+"i": [
+"sp"
+]
+},
+{
+"s": "BTC-USD",
+"t": "cripto",
+"n": "Bitcoin USD"
+},
+{
+"s": "BVN",
+"t": "accion",
+"i": [
+"latam"
+],
+"n": "Compañía de Minas Buenaventura S.A.A."
+},
+{
+"s": "BX",
+"n": "Blackstone Inc.",
+"t": "accion",
+"sec": "Financials",
+"sub": "Asset Management & Custody Banks",
+"i": [
+"sp"
+]
+},
+{
+"s": "BXP",
+"n": "BXP, Inc.",
+"t": "accion",
+"sec": "Real Estate",
+"sub": "Office REITs",
+"i": [
+"sp"
+]
+},
+{
+"s": "BZ=F",
+"t": "indice",
+"n": "Petróleo Brent"
+},
+{
+"s": "C",
+"n": "Citigroup",
+"t": "accion",
+"sec": "Financials",
+"sub": "Diversified Banks",
+"i": [
+"sp"
+]
+},
+{
+"s": "CAAP",
+"t": "accion",
+"i": [
+"latam"
+],
+"n": "Corporación América Airports S.A."
+},
+{
+"s": "CAH",
+"n": "Cardinal Health",
+"t": "accion",
+"sec": "Health Care",
+"sub": "Health Care Distributors",
+"i": [
+"sp"
+]
+},
+{
+"s": "CARR",
+"n": "Carrier Global",
+"t": "accion",
+"sec": "Industrials",
+"sub": "Building Products",
+"i": [
+"sp"
+]
+},
+{
+"s": "CASY",
+"n": "Casey's",
+"t": "accion",
+"sec": "Consumer Staples",
+"sub": "Food Retail",
+"i": [
+"sp"
+]
+},
+{
+"s": "CAT",
+"n": "Caterpillar Inc.",
+"t": "accion",
+"sec": "Industrials",
+"sub": "Construction Machinery & Heavy Transportation Equipment",
+"i": [
+"sp"
+]
+},
+{
+"s": "CB",
+"n": "Chubb Limited",
+"t": "accion",
+"sec": "Financials",
+"sub": "Property & Casualty Insurance",
+"i": [
+"sp"
+]
+},
+{
+"s": "CBOE",
+"n": "Cboe Global Markets",
+"t": "accion",
+"sec": "Financials",
+"sub": "Financial Exchanges & Data",
+"i": [
+"sp"
+]
+},
+{
+"s": "CBRE",
+"n": "CBRE Group",
+"t": "accion",
+"sec": "Real Estate",
+"sub": "Real Estate Services",
+"i": [
+"sp"
+]
+},
+{
+"s": "CCEP",
+"n": "Coca-Cola Europacific Partners plc",
+"t": "accion",
+"i": [
+"ndx"
+]
+},
+{
+"s": "CCI",
+"n": "Crown Castle",
+"t": "accion",
+"sec": "Real Estate",
+"sub": "Telecom Tower REITs",
+"i": [
+"sp"
+]
+},
+{
+"s": "CCL",
+"n": "Carnival Corporation",
+"t": "accion",
+"sec": "Consumer Discretionary",
+"sub": "Hotels, Resorts & Cruise Lines",
+"i": [
+"sp"
+]
+},
+{
+"s": "CCU",
+"t": "accion",
+"i": [
+"latam"
+],
+"n": "Compañía Cervecerías Unidas S.A."
+},
+{
+"s": "CDNS",
+"n": "Cadence Design Systems",
+"t": "accion",
+"sec": "Information Technology",
+"sub": "Application Software",
+"i": [
+"ndx",
+"sp"
+]
+},
+{
+"s": "CDW",
+"n": "CDW Corporation",
+"t": "accion",
+"sec": "Information Technology",
+"sub": "Technology Distributors",
+"i": [
+"sp"
+]
+},
+{
+"s": "CEG",
+"n": "Constellation Energy",
+"t": "accion",
+"sec": "Utilities",
+"sub": "Electric Utilities",
+"i": [
+"ndx",
+"sp"
+]
+},
+{
+"s": "CEPU",
+"t": "accion",
+"i": [
+"latam"
+],
+"n": "Central Puerto S.A."
+},
+{
+"s": "CF",
+"n": "CF Industries",
+"t": "accion",
+"sec": "Materials",
+"sub": "Fertilizers & Agricultural Chemicals",
+"i": [
+"sp"
+]
+},
+{
+"s": "CFG",
+"n": "Citizens Financial Group",
+"t": "accion",
+"sec": "Financials",
+"sub": "Regional Banks",
+"i": [
+"sp"
+]
+},
+{
+"s": "CHD",
+"n": "Church & Dwight",
+"t": "accion",
+"sec": "Consumer Staples",
+"sub": "Household Products",
+"i": [
+"sp"
+]
+},
+{
+"s": "CHRW",
+"n": "C.H. Robinson",
+"t": "accion",
+"sec": "Industrials",
+"sub": "Air Freight & Logistics",
+"i": [
+"sp"
+]
+},
+{
+"s": "CHTR",
+"n": "Charter Communications",
+"t": "accion",
+"sec": "Communication Services",
+"sub": "Cable & Satellite",
+"i": [
+"sp"
+]
+},
+{
+"s": "CI",
+"n": "Cigna",
+"t": "accion",
+"sec": "Health Care",
+"sub": "Health Care Services",
+"i": [
+"sp"
+]
+},
+{
+"s": "CIB",
+"t": "accion",
+"i": [
+"latam"
+],
+"n": "Grupo Cibest S.A."
+},
+{
+"s": "CIBR",
+"t": "etf",
+"n": "First Trust NASDAQ Cybersecurity ETF"
+},
+{
+"s": "CIEN",
+"n": "Ciena",
+"t": "accion",
+"sec": "Information Technology",
+"sub": "Communications Equipment",
+"i": [
+"sp"
+]
+},
+{
+"s": "CIG",
+"t": "accion",
+"i": [
+"latam"
+],
+"n": "Companhia Energética de Minas Gerais - CEMIG"
+},
+{
+"s": "CINF",
+"n": "Cincinnati Financial",
+"t": "accion",
+"sec": "Financials",
+"sub": "Property & Casualty Insurance",
+"i": [
+"sp"
+]
+},
+{
+"s": "CL",
+"n": "Colgate-Palmolive",
+"t": "accion",
+"sec": "Consumer Staples",
+"sub": "Household Products",
+"i": [
+"sp"
+]
+},
+{
+"s": "CLOU",
+"t": "etf",
+"n": "Global X Cloud Computing ETF"
+},
+{
+"s": "CLX",
+"n": "Clorox",
+"t": "accion",
+"sec": "Consumer Staples",
+"sub": "Household Products",
+"i": [
+"sp"
+]
+},
+{
+"s": "CMCSA",
+"n": "Comcast",
+"t": "accion",
+"sec": "Communication Services",
+"sub": "Cable & Satellite",
+"i": [
+"ndx",
+"sp"
+]
+},
+{
+"s": "CME",
+"n": "CME Group",
+"t": "accion",
+"sec": "Financials",
+"sub": "Financial Exchanges & Data",
+"i": [
+"sp"
+]
+},
+{
+"s": "CMG",
+"n": "Chipotle Mexican Grill",
+"t": "accion",
+"sec": "Consumer Discretionary",
+"sub": "Restaurants",
+"i": [
+"sp"
+]
+},
+{
+"s": "CMI",
+"n": "Cummins",
+"t": "accion",
+"sec": "Industrials",
+"sub": "Construction Machinery & Heavy Transportation Equipment",
+"i": [
+"sp"
+]
+},
+{
+"s": "CMS",
+"n": "CMS Energy",
+"t": "accion",
+"sec": "Utilities",
+"sub": "Multi-Utilities",
+"i": [
+"sp"
+]
+},
+{
+"s": "CNC",
+"n": "Centene Corporation",
+"t": "accion",
+"sec": "Health Care",
+"sub": "Managed Health Care",
+"i": [
+"sp"
+]
+},
+{
+"s": "CNP",
+"n": "CenterPoint Energy",
+"t": "accion",
+"sec": "Utilities",
+"sub": "Multi-Utilities",
+"i": [
+"sp"
+]
+},
+{
+"s": "COF",
+"n": "Capital One",
+"t": "accion",
+"sec": "Financials",
+"sub": "Consumer Finance",
+"i": [
+"sp"
+]
+},
+{
+"s": "COHR",
+"n": "Coherent Corp.",
+"t": "accion",
+"sec": "Information Technology",
+"sub": "Electronic Components",
+"i": [
+"sp"
+]
+},
+{
+"s": "COIN",
+"n": "Coinbase",
+"t": "accion",
+"sec": "Financials",
+"sub": "Financial Exchanges & Data",
+"i": [
+"sp"
+]
+},
+{
+"s": "COO",
+"n": "Cooper Companies (The)",
+"t": "accion",
+"sec": "Health Care",
+"sub": "Health Care Supplies",
+"i": [
+"sp"
+]
+},
+{
+"s": "COP",
+"n": "ConocoPhillips",
+"t": "accion",
+"sec": "Energy",
+"sub": "Oil & Gas Exploration & Production",
+"i": [
+"sp"
+]
+},
+{
+"s": "COPX",
+"t": "etf",
+"n": "Global X Copper Miners ETF"
+},
+{
+"s": "COR",
+"n": "Cencora",
+"t": "accion",
+"sec": "Health Care",
+"sub": "Health Care Distributors",
+"i": [
+"sp"
+]
+},
+{
+"s": "COST",
+"n": "Costco",
+"t": "accion",
+"sec": "Consumer Staples",
+"sub": "Consumer Staples Merchandise Retail",
+"i": [
+"ndx",
+"sp"
+]
+},
+{
+"s": "COWZ",
+"t": "etf",
+"n": "Pacer US Cash Cows 100 ETF"
+},
+{
+"s": "CPA",
+"t": "accion",
+"i": [
+"latam"
+],
+"n": "Copa Holdings, S.A."
+},
+{
+"s": "CPAY",
+"n": "Corpay",
+"t": "accion",
+"sec": "Financials",
+"sub": "Transaction & Payment Processing Services",
+"i": [
+"sp"
+]
+},
+{
+"s": "CPER",
+"t": "etf",
+"n": "United States Copper Index Fund, LP"
+},
+{
+"s": "CPRT",
+"n": "Copart",
+"t": "accion",
+"sec": "Industrials",
+"sub": "Diversified Support Services",
+"i": [
+"ndx",
+"sp"
+]
+},
+{
+"s": "CPT",
+"n": "Camden Property Trust",
+"t": "accion",
+"sec": "Real Estate",
+"sub": "Multi-Family Residential REITs",
+"i": [
+"sp"
+]
+},
+{
+"s": "CRESY",
+"t": "accion",
+"i": [
+"latam"
+],
+"n": "Cresud Sociedad Anónima, Comercial, Inmobiliaria, Financiera y Agropecuaria"
+},
+{
+"s": "CRH",
+"n": "CRH plc",
+"t": "accion",
+"sec": "Materials",
+"sub": "Construction Materials",
+"i": [
+"sp"
+]
+},
+{
+"s": "CRL",
+"n": "Charles River Laboratories",
+"t": "accion",
+"sec": "Health Care",
+"sub": "Life Sciences Tools & Services",
+"i": [
+"sp"
+]
+},
+{
+"s": "CRM",
+"n": "Salesforce",
+"t": "accion",
+"sec": "Information Technology",
+"sub": "Application Software",
+"i": [
+"sp"
+]
+},
+{
+"s": "CRWD",
+"n": "CrowdStrike",
+"t": "accion",
+"sec": "Information Technology",
+"sub": "Systems Software",
+"i": [
+"ndx",
+"sp"
+]
+},
+{
+"s": "CRWV",
+"n": "CoreWeave, Inc.",
+"t": "accion",
+"i": [
+"ndx"
+]
+},
+{
+"s": "CSAN",
+"t": "accion",
+"i": [
+"latam"
+],
+"n": "Cosan S.A."
+},
+{
+"s": "CSCO",
+"n": "Cisco",
+"t": "accion",
+"sec": "Information Technology",
+"sub": "Communications Equipment",
+"i": [
+"ndx",
+"sp"
+]
+},
+{
+"s": "CSGP",
+"n": "CoStar Group",
+"t": "accion",
+"sec": "Real Estate",
+"sub": "Real Estate Services",
+"i": [
+"sp"
+]
+},
+{
+"s": "CSX",
+"n": "CSX Corporation",
+"t": "accion",
+"sec": "Industrials",
+"sub": "Rail Transportation",
+"i": [
+"ndx",
+"sp"
+]
+},
+{
+"s": "CTAS",
+"n": "Cintas",
+"t": "accion",
+"sec": "Industrials",
+"sub": "Diversified Support Services",
+"i": [
+"ndx",
+"sp"
+]
+},
+{
+"s": "CTSH",
+"n": "Cognizant",
+"t": "accion",
+"sec": "Information Technology",
+"sub": "IT Consulting & Other Services",
+"i": [
+"sp"
+]
+},
+{
+"s": "CVNA",
+"n": "Carvana",
+"t": "accion",
+"sec": "Consumer Discretionary",
+"sub": "Automotive Retail",
+"i": [
+"sp"
+]
+},
+{
+"s": "CVS",
+"n": "CVS Health",
+"t": "accion",
+"sec": "Health Care",
+"sub": "Health Care Services",
+"i": [
+"sp"
+]
+},
+{
+"s": "CVX",
+"n": "Chevron Corporation",
+"t": "accion",
+"sec": "Energy",
+"sub": "Integrated Oil & Gas",
+"i": [
+"sp"
+]
+},
+{
+"s": "CX",
+"t": "accion",
+"i": [
+"latam"
+],
+"n": "CEMEX, S.A.B. de C.V."
+},
+{
+"s": "D",
+"n": "Dominion Energy",
+"t": "accion",
+"sec": "Utilities",
+"sub": "Multi-Utilities",
+"i": [
+"sp"
+]
+},
+{
+"s": "DAL",
+"n": "Delta Air Lines",
+"t": "accion",
+"sec": "Industrials",
+"sub": "Passenger Airlines",
+"i": [
+"sp"
+]
+},
+{
+"s": "DASH",
+"n": "DoorDash",
+"t": "accion",
+"sec": "Consumer Discretionary",
+"sub": "Specialized Consumer Services",
+"i": [
+"ndx",
+"sp"
+]
+},
+{
+"s": "DBC",
+"t": "etf",
+"n": "Invesco DB Commodity Index Tracking Fund"
+},
+{
+"s": "DD",
+"n": "DuPont",
+"t": "accion",
+"sec": "Industrials",
+"sub": "Industrial Conglomerates",
+"i": [
+"sp"
+]
+},
+{
+"s": "DDOG",
+"n": "Datadog",
+"t": "accion",
+"sec": "Information Technology",
+"sub": "Application Software",
+"i": [
+"ndx",
+"sp"
+]
+},
+{
+"s": "DE",
+"n": "Deere & Company",
+"t": "accion",
+"sec": "Industrials",
+"sub": "Agricultural & Farm Machinery",
+"i": [
+"sp"
+]
+},
+{
+"s": "DECK",
+"n": "Deckers Brands",
+"t": "accion",
+"sec": "Consumer Discretionary",
+"sub": "Footwear",
+"i": [
+"sp"
+]
+},
+{
+"s": "DELL",
+"n": "Dell Technologies",
+"t": "accion",
+"sec": "Information Technology",
+"sub": "Technology Hardware, Storage & Peripherals",
+"i": [
+"sp"
+]
+},
+{
+"s": "DG",
+"n": "Dollar General",
+"t": "accion",
+"sec": "Consumer Staples",
+"sub": "Consumer Staples Merchandise Retail",
+"i": [
+"sp"
+]
+},
+{
+"s": "DGRO",
+"t": "etf",
+"n": "iShares Core Dividend Growth ETF"
+},
+{
+"s": "DGX",
+"n": "Quest Diagnostics",
+"t": "accion",
+"sec": "Health Care",
+"sub": "Health Care Services",
+"i": [
+"sp"
+]
+},
+{
+"s": "DHI",
+"n": "D. R. Horton",
+"t": "accion",
+"sec": "Consumer Discretionary",
+"sub": "Homebuilding",
+"i": [
+"sp"
+]
+},
+{
+"s": "DHR",
+"n": "Danaher Corporation",
+"t": "accion",
+"sec": "Health Care",
+"sub": "Life Sciences Tools & Services",
+"i": [
+"sp"
+]
+},
+{
+"s": "DIA",
+"t": "etf",
+"n": "State Street SPDR Dow Jones Industrial Average ETF Trust"
+},
+{
+"s": "DIS",
+"n": "Walt Disney Company (The)",
+"t": "accion",
+"sec": "Communication Services",
+"sub": "Movies & Entertainment",
+"i": [
+"sp"
+]
+},
+{
+"s": "DIVO",
+"t": "etf",
+"n": "Amplify CWP Enhanced Dividend Income ETF"
+},
+{
+"s": "DLO",
+"t": "accion",
+"i": [
+"latam"
+],
+"n": "DLocal Limited"
+},
+{
+"s": "DLR",
+"n": "Digital Realty",
+"t": "accion",
+"sec": "Real Estate",
+"sub": "Data Center REITs",
+"i": [
+"sp"
+]
+},
+{
+"s": "DLTR",
+"n": "Dollar Tree",
+"t": "accion",
+"sec": "Consumer Staples",
+"sub": "Consumer Staples Merchandise Retail",
+"i": [
+"sp"
+]
+},
+{
+"s": "DOC",
+"n": "Healthpeak Properties",
+"t": "accion",
+"sec": "Real Estate",
+"sub": "Health Care REITs",
+"i": [
+"sp"
+]
+},
+{
+"s": "DOGE-USD",
+"t": "cripto",
+"n": "Dogecoin USD"
+},
+{
+"s": "DOT-USD",
+"t": "cripto",
+"n": "Polkadot USD"
+},
+{
+"s": "DOV",
+"n": "Dover Corporation",
+"t": "accion",
+"sec": "Industrials",
+"sub": "Industrial Machinery & Supplies & Components",
+"i": [
+"sp"
+]
+},
+{
+"s": "DOW",
+"n": "Dow Inc.",
+"t": "accion",
+"sec": "Materials",
+"sub": "Commodity Chemicals",
+"i": [
+"sp"
+]
+},
+{
+"s": "DPZ",
+"n": "Domino's",
+"t": "accion",
+"sec": "Consumer Discretionary",
+"sub": "Restaurants",
+"i": [
+"sp"
+]
+},
+{
+"s": "DRI",
+"n": "Darden Restaurants",
+"t": "accion",
+"sec": "Consumer Discretionary",
+"sub": "Restaurants",
+"i": [
+"sp"
+]
+},
+{
+"s": "DTE",
+"n": "DTE Energy",
+"t": "accion",
+"sec": "Utilities",
+"sub": "Multi-Utilities",
+"i": [
+"sp"
+]
+},
+{
+"s": "DUK",
+"n": "Duke Energy",
+"t": "accion",
+"sec": "Utilities",
+"sub": "Electric Utilities",
+"i": [
+"sp"
+]
+},
+{
+"s": "DVA",
+"n": "DaVita",
+"t": "accion",
+"sec": "Health Care",
+"sub": "Health Care Services",
+"i": [
+"sp"
+]
+},
+{
+"s": "DVN",
+"n": "Devon Energy",
+"t": "accion",
+"sec": "Energy",
+"sub": "Oil & Gas Exploration & Production",
+"i": [
+"sp"
+]
+},
+{
+"s": "DXCM",
+"n": "Dexcom",
+"t": "accion",
+"sec": "Health Care",
+"sub": "Health Care Equipment",
+"i": [
+"ndx",
+"sp"
+]
+},
+{
+"s": "EBAY",
+"n": "eBay Inc.",
+"t": "accion",
+"sec": "Consumer Discretionary",
+"sub": "Broadline Retail",
+"i": [
+"sp"
+]
+},
+{
+"s": "EC",
+"t": "accion",
+"i": [
+"latam"
+],
+"n": "Ecopetrol S.A."
+},
+{
+"s": "ECH",
+"t": "etf",
+"n": "iShares MSCI Chile ETF"
+},
+{
+"s": "ECHO",
+"n": "EchoStar",
+"t": "accion",
+"sec": "Communication Services",
+"sub": "Wireless Telecommunication Services",
+"i": [
+"sp"
+]
+},
+{
+"s": "ECL",
+"n": "Ecolab",
+"t": "accion",
+"sec": "Materials",
+"sub": "Specialty Chemicals",
+"i": [
+"sp"
+]
+},
+{
+"s": "ED",
+"n": "Consolidated Edison",
+"t": "accion",
+"sec": "Utilities",
+"sub": "Multi-Utilities",
+"i": [
+"sp"
+]
+},
+{
+"s": "EDN",
+"t": "accion",
+"i": [
+"latam"
+],
+"n": "Empresa Distribuidora y Comercializadora Norte Sociedad Anónima"
+},
+{
+"s": "EEM",
+"t": "etf",
+"n": "iShares MSCI Emerging Markets ETF"
+},
+{
+"s": "EFA",
+"t": "etf",
+"n": "iShares MSCI EAFE ETF"
+},
+{
+"s": "EFX",
+"n": "Equifax",
+"t": "accion",
+"sec": "Industrials",
+"sub": "Research & Consulting Services",
+"i": [
+"sp"
+]
+},
+{
+"s": "EG",
+"n": "Everest Group",
+"t": "accion",
+"sec": "Financials",
+"sub": "Reinsurance",
+"i": [
+"sp"
+]
+},
+{
+"s": "EIX",
+"n": "Edison International",
+"t": "accion",
+"sec": "Utilities",
+"sub": "Electric Utilities",
+"i": [
+"sp"
+]
+},
+{
+"s": "EL",
+"n": "Estée Lauder Companies (The)",
+"t": "accion",
+"sec": "Consumer Staples",
+"sub": "Personal Care Products",
+"i": [
+"sp"
+]
+},
+{
+"s": "ELV",
+"n": "Elevance Health",
+"t": "accion",
+"sec": "Health Care",
+"sub": "Managed Health Care",
+"i": [
+"sp"
+]
+},
+{
+"s": "EMB",
+"t": "etf",
+"n": "iShares J.P. Morgan USD Emerging Markets Bond ETF"
+},
+{
+"s": "EMBJ",
+"t": "accion",
+"i": [
+"latam"
+],
+"n": "Embraer S.A."
+},
+{
+"s": "EME",
+"n": "Emcor",
+"t": "accion",
+"sec": "Industrials",
+"sub": "Construction & Engineering",
+"i": [
+"sp"
+]
+},
+{
+"s": "EMR",
+"n": "Emerson Electric",
+"t": "accion",
+"sec": "Industrials",
+"sub": "Electrical Components & Equipment",
+"i": [
+"sp"
+]
+},
+{
+"s": "ENIC",
+"t": "accion",
+"i": [
+"latam"
+],
+"n": "Enel Chile S.A."
+},
+{
+"s": "EOG",
+"n": "EOG Resources",
+"t": "accion",
+"sec": "Energy",
+"sub": "Oil & Gas Exploration & Production",
+"i": [
+"sp"
+]
+},
+{
+"s": "EPU",
+"t": "etf",
+"n": "iShares MSCI Peru ETF"
+},
+{
+"s": "EQIX",
+"n": "Equinix",
+"t": "accion",
+"sec": "Real Estate",
+"sub": "Data Center REITs",
+"i": [
+"sp"
+]
+},
+{
+"s": "EQT",
+"n": "EQT Corporation",
+"t": "accion",
+"sec": "Energy",
+"sub": "Oil & Gas Exploration & Production",
+"i": [
+"sp"
+]
+},
+{
+"s": "ERIE",
+"n": "Erie Indemnity",
+"t": "accion",
+"sec": "Financials",
+"sub": "Insurance Brokers",
+"i": [
+"sp"
+]
+},
+{
+"s": "ES",
+"n": "Eversource Energy",
+"t": "accion",
+"sec": "Utilities",
+"sub": "Electric Utilities",
+"i": [
+"sp"
+]
+},
+{
+"s": "ESPO",
+"t": "etf",
+"n": "VanEck Video Gaming and eSports ETF"
+},
+{
+"s": "ESS",
+"n": "Essex Property Trust",
+"t": "accion",
+"sec": "Real Estate",
+"sub": "Multi-Family Residential REITs",
+"i": [
+"sp"
+]
+},
+{
+"s": "ETC-USD",
+"t": "cripto",
+"n": "Ethereum Classic USD"
+},
+{
+"s": "ETH-USD",
+"t": "cripto",
+"n": "Ethereum USD"
+},
+{
+"s": "ETHA",
+"t": "etf",
+"n": "iShares Ethereum Trust ETF"
+},
+{
+"s": "ETHE",
+"t": "etf",
+"n": "Grayscale Ethereum Staking ETF"
+},
+{
+"s": "ETN",
+"n": "Eaton Corporation",
+"t": "accion",
+"sec": "Industrials",
+"sub": "Electrical Components & Equipment",
+"i": [
+"sp"
+]
+},
+{
+"s": "ETR",
+"n": "Entergy",
+"t": "accion",
+"sec": "Utilities",
+"sub": "Electric Utilities",
+"i": [
+"sp"
+]
+},
+{
+"s": "EVRG",
+"n": "Evergy",
+"t": "accion",
+"sec": "Utilities",
+"sub": "Electric Utilities",
+"i": [
+"sp"
+]
+},
+{
+"s": "EW",
+"n": "Edwards Lifesciences",
+"t": "accion",
+"sec": "Health Care",
+"sub": "Health Care Equipment",
+"i": [
+"sp"
+]
+},
+{
+"s": "EWC",
+"t": "etf",
+"n": "iShares MSCI Canada ETF"
+},
+{
+"s": "EWG",
+"t": "etf",
+"n": "iShares MSCI Germany ETF"
+},
+{
+"s": "EWJ",
+"t": "etf",
+"n": "iShares MSCI Japan ETF"
+},
+{
+"s": "EWT",
+"t": "etf",
+"n": "iShares MSCI Taiwan ETF"
+},
+{
+"s": "EWU",
+"t": "etf",
+"n": "iShares MSCI United Kingdom ETF"
+},
+{
+"s": "EWW",
+"t": "etf",
+"n": "iShares MSCI Mexico ETF"
+},
+{
+"s": "EWY",
+"t": "etf",
+"n": "iShares MSCI South Korea ETF"
+},
+{
+"s": "EWZ",
+"t": "etf",
+"n": "iShares MSCI Brazil ETF"
+},
+{
+"s": "EXC",
+"n": "Exelon",
+"t": "accion",
+"sec": "Utilities",
+"sub": "Electric Utilities",
+"i": [
+"ndx",
+"sp"
+]
+},
+{
+"s": "EXE",
+"n": "Expand Energy",
+"t": "accion",
+"sec": "Energy",
+"sub": "Oil & Gas Exploration & Production",
+"i": [
+"sp"
+]
+},
+{
+"s": "EXPD",
+"n": "Expeditors International",
+"t": "accion",
+"sec": "Industrials",
+"sub": "Air Freight & Logistics",
+"i": [
+"sp"
+]
+},
+{
+"s": "EXPE",
+"n": "Expedia Group",
+"t": "accion",
+"sec": "Consumer Discretionary",
+"sub": "Hotels, Resorts & Cruise Lines",
+"i": [
+"sp"
+]
+},
+{
+"s": "EXR",
+"n": "Extra Space Storage",
+"t": "accion",
+"sec": "Real Estate",
+"sub": "Self-Storage REITs",
+"i": [
+"sp"
+]
+},
+{
+"s": "EZU",
+"t": "etf",
+"n": "iShares MSCI Eurozone ETF"
+},
+{
+"s": "F",
+"n": "Ford Motor Company",
+"t": "accion",
+"sec": "Consumer Discretionary",
+"sub": "Automobile Manufacturers",
+"i": [
+"sp"
+]
+},
+{
+"s": "FANG",
+"n": "Diamondback Energy",
+"t": "accion",
+"sec": "Energy",
+"sub": "Oil & Gas Exploration & Production",
+"i": [
+"ndx",
+"sp"
+]
+},
+{
+"s": "FAST",
+"n": "Fastenal",
+"t": "accion",
+"sec": "Industrials",
+"sub": "Trading Companies & Distributors",
+"i": [
+"ndx",
+"sp"
+]
+},
+{
+"s": "FBTC",
+"t": "etf",
+"n": "Fidelity Wise Origin Bitcoin Fund"
+},
+{
+"s": "FCX",
+"n": "Freeport-McMoRan",
+"t": "accion",
+"sec": "Materials",
+"sub": "Copper",
+"i": [
+"sp"
+]
+},
+{
+"s": "FDS",
+"n": "FactSet",
+"t": "accion",
+"sec": "Financials",
+"sub": "Financial Exchanges & Data",
+"i": [
+"sp"
+]
+},
+{
+"s": "FDX",
+"n": "FedEx",
+"t": "accion",
+"sec": "Industrials",
+"sub": "Air Freight & Logistics",
+"i": [
+"sp"
+]
+},
+{
+"s": "FDXF",
+"n": "FedEx Freight",
+"t": "accion",
+"sec": "Industrials",
+"sub": "Cargo Ground Transportation",
+"i": [
+"sp"
+]
+},
+{
+"s": "FE",
+"n": "FirstEnergy",
+"t": "accion",
+"sec": "Utilities",
+"sub": "Electric Utilities",
+"i": [
+"sp"
+]
+},
+{
+"s": "FER",
+"n": "Ferrovial N.V.",
+"t": "accion",
+"i": [
+"ndx"
+]
+},
+{
+"s": "FERG",
+"n": "Ferguson Enterprises",
+"t": "accion",
+"sec": "Industrials",
+"sub": "Trading Companies & Distributors",
+"i": [
+"sp"
+]
+},
+{
+"s": "FFIV",
+"n": "F5, Inc.",
+"t": "accion",
+"sec": "Information Technology",
+"sub": "Communications Equipment",
+"i": [
+"sp"
+]
+},
+{
+"s": "FICO",
+"n": "Fair Isaac",
+"t": "accion",
+"sec": "Information Technology",
+"sub": "Application Software",
+"i": [
+"sp"
+]
+},
+{
+"s": "FIL-USD",
+"t": "cripto",
+"n": "Filecoin USD"
+},
+{
+"s": "FINX",
+"t": "etf",
+"n": "Global X FinTech ETF"
+},
+{
+"s": "FIS",
+"n": "Fidelity National Information Services",
+"t": "accion",
+"sec": "Financials",
+"sub": "Transaction & Payment Processing Services",
+"i": [
+"sp"
+]
+},
+{
+"s": "FISV",
+"n": "Fiserv",
+"t": "accion",
+"sec": "Financials",
+"sub": "Transaction & Payment Processing Services",
+"i": [
+"sp"
+]
+},
+{
+"s": "FITB",
+"n": "Fifth Third Bancorp",
+"t": "accion",
+"sec": "Financials",
+"sub": "Regional Banks",
+"i": [
+"sp"
+]
+},
+{
+"s": "FIX",
+"n": "Comfort Systems USA",
+"t": "accion",
+"sec": "Industrials",
+"sub": "Construction & Engineering",
+"i": [
+"sp"
+]
+},
+{
+"s": "FLEX",
+"n": "Flex Ltd.",
+"t": "accion",
+"sec": "Information Technology",
+"sub": "Electronic Manufacturing Services",
+"i": [
+"sp"
+]
+},
+{
+"s": "FMX",
+"t": "accion",
+"i": [
+"latam"
+],
+"n": "Fomento Económico Mexicano, S.A.B. de C.V."
+},
+{
+"s": "FOX",
+"n": "Fox Corporation (Class B)",
+"t": "accion",
+"sec": "Communication Services",
+"sub": "Broadcasting",
+"i": [
+"sp"
+]
+},
+{
+"s": "FOXA",
+"n": "Fox Corporation (Class A)",
+"t": "accion",
+"sec": "Communication Services",
+"sub": "Broadcasting",
+"i": [
+"sp"
+]
+},
+{
+"s": "FRT",
+"n": "Federal Realty Investment Trust",
+"t": "accion",
+"sec": "Real Estate",
+"sub": "Retail REITs",
+"i": [
+"sp"
+]
+},
+{
+"s": "FSLR",
+"n": "First Solar",
+"t": "accion",
+"sec": "Information Technology",
+"sub": "Semiconductors",
+"i": [
+"sp"
+]
+},
+{
+"s": "FTNT",
+"n": "Fortinet",
+"t": "accion",
+"sec": "Information Technology",
+"sub": "Systems Software",
+"i": [
+"ndx",
+"sp"
+]
+},
+{
+"s": "FTV",
+"n": "Fortive",
+"t": "accion",
+"sec": "Industrials",
+"sub": "Industrial Machinery & Supplies & Components",
+"i": [
+"sp"
+]
+},
+{
+"s": "FXI",
+"t": "etf",
+"n": "iShares China Large-Cap ETF"
+},
+{
+"s": "GBTC",
+"t": "etf",
+"n": "Grayscale Bitcoin Trust ETF"
+},
+{
+"s": "GD",
+"n": "General Dynamics",
+"t": "accion",
+"sec": "Industrials",
+"sub": "Aerospace & Defense",
+"i": [
+"sp"
+]
+},
+{
+"s": "GDDY",
+"n": "GoDaddy",
+"t": "accion",
+"sec": "Information Technology",
+"sub": "Internet Services & Infrastructure",
+"i": [
+"sp"
+]
+},
+{
+"s": "GDX",
+"t": "etf",
+"n": "VanEck Gold Miners ETF"
+},
+{
+"s": "GDXJ",
+"t": "etf",
+"n": "VanEck Junior Gold Miners ETF"
+},
+{
+"s": "GE",
+"n": "GE Aerospace",
+"t": "accion",
+"sec": "Industrials",
+"sub": "Aerospace & Defense",
+"i": [
+"sp"
+]
+},
+{
+"s": "GEHC",
+"n": "GE HealthCare",
+"t": "accion",
+"sec": "Health Care",
+"sub": "Health Care Equipment",
+"i": [
+"ndx",
+"sp"
+]
+},
+{
+"s": "GEN",
+"n": "Gen Digital",
+"t": "accion",
+"sec": "Information Technology",
+"sub": "Systems Software",
+"i": [
+"sp"
+]
+},
+{
+"s": "GEV",
+"n": "GE Vernova",
+"t": "accion",
+"sec": "Industrials",
+"sub": "Heavy Electrical Equipment",
+"i": [
+"sp"
+]
+},
+{
+"s": "GGAL",
+"t": "accion",
+"i": [
+"latam"
+],
+"n": "Grupo Financiero Galicia S.A."
+},
+{
+"s": "GGB",
+"t": "accion",
+"i": [
+"latam"
+],
+"n": "Gerdau S.A."
+},
+{
+"s": "GILD",
+"n": "Gilead Sciences",
+"t": "accion",
+"sec": "Health Care",
+"sub": "Biotechnology",
+"i": [
+"ndx",
+"sp"
+]
+},
+{
+"s": "GIS",
+"n": "General Mills",
+"t": "accion",
+"sec": "Consumer Staples",
+"sub": "Packaged Foods & Meats",
+"i": [
+"sp"
+]
+},
+{
+"s": "GL",
+"n": "Globe Life",
+"t": "accion",
+"sec": "Financials",
+"sub": "Life & Health Insurance",
+"i": [
+"sp"
+]
+},
+{
+"s": "GLD",
+"t": "etf",
+"n": "SPDR Gold Shares"
+},
+{
+"s": "GLDM",
+"t": "etf",
+"n": "SPDR Gold MiniShares"
+},
+{
+"s": "GLOB",
+"t": "accion",
+"i": [
+"latam"
+],
+"n": "Globant S.A."
+},
+{
+"s": "GLW",
+"n": "Corning Inc.",
+"t": "accion",
+"sec": "Information Technology",
+"sub": "Electronic Components",
+"i": [
+"sp"
+]
+},
+{
+"s": "GM",
+"n": "General Motors",
+"t": "accion",
+"sec": "Consumer Discretionary",
+"sub": "Automobile Manufacturers",
+"i": [
+"sp"
+]
+},
+{
+"s": "GNRC",
+"n": "Generac",
+"t": "accion",
+"sec": "Industrials",
+"sub": "Heavy Electrical Equipment",
+"i": [
+"sp"
+]
+},
+{
+"s": "GOOG",
+"n": "Alphabet (Google) clase C",
+"t": "accion",
+"sec": "Communication Services",
+"sub": "Interactive Media & Services",
+"i": [
+"ndx",
+"sp"
+]
+},
+{
+"s": "GOOGL",
+"n": "Alphabet (Google) clase A",
+"t": "accion",
+"sec": "Communication Services",
+"sub": "Interactive Media & Services",
+"i": [
+"ndx",
+"sp"
+]
+},
+{
+"s": "GOVT",
+"t": "etf",
+"n": "iShares U.S. Treasury Bond ETF"
+},
+{
+"s": "GPC",
+"n": "Genuine Parts Company",
+"t": "accion",
+"sec": "Consumer Discretionary",
+"sub": "Distributors",
+"i": [
+"sp"
+]
+},
+{
+"s": "GPN",
+"n": "Global Payments",
+"t": "accion",
+"sec": "Financials",
+"sub": "Transaction & Payment Processing Services",
+"i": [
+"sp"
+]
+},
+{
+"s": "GPRK",
+"t": "accion",
+"i": [
+"latam"
+],
+"n": "GeoPark Limited"
+},
+{
+"s": "GRMN",
+"n": "Garmin",
+"t": "accion",
+"sec": "Consumer Discretionary",
+"sub": "Consumer Electronics",
+"i": [
+"sp"
+]
+},
+{
+"s": "GS",
+"n": "Goldman Sachs",
+"t": "accion",
+"sec": "Financials",
+"sub": "Investment Banking & Brokerage",
+"i": [
+"sp"
+]
+},
+{
+"s": "GWW",
+"n": "W. W. Grainger",
+"t": "accion",
+"sec": "Industrials",
+"sub": "Industrial Machinery & Supplies & Components",
+"i": [
+"sp"
+]
+},
+{
+"s": "HACK",
+"t": "etf",
+"n": "Amplify Cybersecurity ETF"
+},
+{
+"s": "HAL",
+"n": "Halliburton",
+"t": "accion",
+"sec": "Energy",
+"sub": "Oil & Gas Equipment & Services",
+"i": [
+"sp"
+]
+},
+{
+"s": "HAS",
+"n": "Hasbro",
+"t": "accion",
+"sec": "Consumer Discretionary",
+"sub": "Leisure Products",
+"i": [
+"sp"
+]
+},
+{
+"s": "HBAN",
+"n": "Huntington Bancshares",
+"t": "accion",
+"sec": "Financials",
+"sub": "Regional Banks",
+"i": [
+"sp"
+]
+},
+{
+"s": "HBAR-USD",
+"t": "cripto",
+"n": "Hedera USD"
+},
+{
+"s": "HCA",
+"n": "HCA Healthcare",
+"t": "accion",
+"sec": "Health Care",
+"sub": "Health Care Facilities",
+"i": [
+"sp"
+]
+},
+{
+"s": "HD",
+"n": "Home Depot (The)",
+"t": "accion",
+"sec": "Consumer Discretionary",
+"sub": "Home Improvement Retail",
+"i": [
+"sp"
+]
+},
+{
+"s": "HDV",
+"t": "etf",
+"n": "iShares Core High Dividend ETF"
+},
+{
+"s": "HIG",
+"n": "Hartford (The)",
+"t": "accion",
+"sec": "Financials",
+"sub": "Property & Casualty Insurance",
+"i": [
+"sp"
+]
+},
+{
+"s": "HII",
+"n": "Huntington Ingalls Industries",
+"t": "accion",
+"sec": "Industrials",
+"sub": "Aerospace & Defense",
+"i": [
+"sp"
+]
+},
+{
+"s": "HLT",
+"n": "Hilton Worldwide",
+"t": "accion",
+"sec": "Consumer Discretionary",
+"sub": "Hotels, Resorts & Cruise Lines",
+"i": [
+"sp"
+]
+},
+{
+"s": "HON",
+"n": "Honeywell Technologies",
+"t": "accion",
+"sec": "Industrials",
+"sub": "Industrial Conglomerates",
+"i": [
+"ndx",
+"sp"
+]
+},
+{
+"s": "HONA",
+"n": "Honeywell Aerospace",
+"t": "accion",
+"sec": "Industrials",
+"sub": "Aerospace & Defense",
+"i": [
+"ndx",
+"sp"
+]
+},
+{
+"s": "HOOD",
+"n": "Robinhood Markets",
+"t": "accion",
+"sec": "Financials",
+"sub": "Investment Banking & Brokerage",
+"i": [
+"sp"
+]
+},
+{
+"s": "HPE",
+"n": "Hewlett Packard Enterprise",
+"t": "accion",
+"sec": "Information Technology",
+"sub": "Technology Hardware, Storage & Peripherals",
+"i": [
+"sp"
+]
+},
+{
+"s": "HPQ",
+"n": "HP Inc.",
+"t": "accion",
+"sec": "Information Technology",
+"sub": "Technology Hardware, Storage & Peripherals",
+"i": [
+"sp"
+]
+},
+{
+"s": "HRL",
+"n": "Hormel Foods",
+"t": "accion",
+"sec": "Consumer Staples",
+"sub": "Packaged Foods & Meats",
+"i": [
+"sp"
+]
+},
+{
+"s": "HSIC",
+"n": "Henry Schein",
+"t": "accion",
+"sec": "Health Care",
+"sub": "Health Care Distributors",
+"i": [
+"sp"
+]
+},
+{
+"s": "HST",
+"n": "Host Hotels & Resorts",
+"t": "accion",
+"sec": "Real Estate",
+"sub": "Hotel & Resort REITs",
+"i": [
+"sp"
+]
+},
+{
+"s": "HSY",
+"n": "Hershey Company (The)",
+"t": "accion",
+"sec": "Consumer Staples",
+"sub": "Packaged Foods & Meats",
+"i": [
+"sp"
+]
+},
+{
+"s": "HUBB",
+"n": "Hubbell Incorporated",
+"t": "accion",
+"sec": "Industrials",
+"sub": "Industrial Machinery & Supplies & Components",
+"i": [
+"sp"
+]
+},
+{
+"s": "HUM",
+"n": "Humana",
+"t": "accion",
+"sec": "Health Care",
+"sub": "Managed Health Care",
+"i": [
+"sp"
+]
+},
+{
+"s": "HWM",
+"n": "Howmet Aerospace",
+"t": "accion",
+"sec": "Industrials",
+"sub": "Aerospace & Defense",
+"i": [
+"sp"
+]
+},
+{
+"s": "HYG",
+"t": "etf",
+"n": "iShares iBoxx $ High Yield Corporate Bond ETF"
+},
+{
+"s": "IAU",
+"t": "etf",
+"n": "iShares Gold Trust"
+},
+{
+"s": "IBB",
+"t": "etf",
+"n": "iShares Biotechnology ETF"
+},
+{
+"s": "IBIT",
+"t": "etf",
+"n": "iShares Bitcoin Trust ETF"
+},
+{
+"s": "IBKR",
+"n": "Interactive Brokers",
+"t": "accion",
+"sec": "Financials",
+"sub": "Investment Banking & Brokerage",
+"i": [
+"sp"
+]
+},
+{
+"s": "IBM",
+"n": "IBM",
+"t": "accion",
+"sec": "Information Technology",
+"sub": "IT Consulting & Other Services",
+"i": [
+"sp"
+]
+},
+{
+"s": "ICE",
+"n": "Intercontinental Exchange",
+"t": "accion",
+"sec": "Financials",
+"sub": "Financial Exchanges & Data",
+"i": [
+"sp"
+]
+},
+{
+"s": "ICLN",
+"t": "etf",
+"n": "iShares Global Clean Energy ETF"
+},
+{
+"s": "ICP-USD",
+"t": "cripto",
+"n": "Internet Computer USD"
+},
+{
+"s": "IDXX",
+"n": "Idexx Laboratories",
+"t": "accion",
+"sec": "Health Care",
+"sub": "Health Care Equipment",
+"i": [
+"ndx",
+"sp"
+]
+},
+{
+"s": "IEF",
+"t": "etf",
+"n": "iShares 7-10 Year Treasury Bond ETF"
+},
+{
+"s": "IEFA",
+"t": "etf",
+"n": "iShares Core MSCI EAFE ETF"
+},
+{
+"s": "IEMG",
+"t": "etf",
+"n": "iShares Core MSCI Emerging Markets ETF"
+},
+{
+"s": "IEX",
+"n": "IDEX Corporation",
+"t": "accion",
+"sec": "Industrials",
+"sub": "Industrial Machinery & Supplies & Components",
+"i": [
+"sp"
+]
+},
+{
+"s": "IFF",
+"n": "International Flavors & Fragrances",
+"t": "accion",
+"sec": "Materials",
+"sub": "Specialty Chemicals",
+"i": [
+"sp"
+]
+},
+{
+"s": "IFS",
+"t": "accion",
+"i": [
+"latam"
+],
+"n": "Intercorp Financial Services Inc."
+},
+{
+"s": "IGV",
+"t": "etf",
+"n": "iShares Expanded Tech-Software Sector ETF"
+},
+{
+"s": "IJH",
+"t": "etf",
+"n": "iShares Core S&P Mid-Cap ETF"
+},
+{
+"s": "IJR",
+"t": "etf",
+"n": "iShares Core S&P Small-Cap ETF"
+},
+{
+"s": "ILF",
+"t": "etf",
+"n": "iShares Latin America 40 ETF"
+},
+{
+"s": "ILMN",
+"n": "Illumina, Inc.",
+"t": "accion",
+"sec": "Health Care",
+"sub": "Life Sciences Tools & Services",
+"i": [
+"sp"
+]
+},
+{
+"s": "INCY",
+"n": "Incyte",
+"t": "accion",
+"sec": "Health Care",
+"sub": "Biotechnology",
+"i": [
+"sp"
+]
+},
+{
+"s": "INDA",
+"t": "etf",
+"n": "iShares MSCI India ETF"
+},
+{
+"s": "INTC",
+"n": "Intel",
+"t": "accion",
+"sec": "Information Technology",
+"sub": "Semiconductors",
+"i": [
+"ndx",
+"sp"
+]
+},
+{
+"s": "INTU",
+"n": "Intuit",
+"t": "accion",
+"sec": "Information Technology",
+"sub": "Application Software",
+"i": [
+"ndx",
+"sp"
+]
+},
+{
+"s": "INVH",
+"n": "Invitation Homes",
+"t": "accion",
+"sec": "Real Estate",
+"sub": "Single-Family Residential REITs",
+"i": [
+"sp"
+]
+},
+{
+"s": "IP",
+"n": "International Paper",
+"t": "accion",
+"sec": "Materials",
+"sub": "Paper & Plastic Packaging Products & Materials",
+"i": [
+"sp"
+]
+},
+{
+"s": "IQV",
+"n": "IQVIA",
+"t": "accion",
+"sec": "Health Care",
+"sub": "Life Sciences Tools & Services",
+"i": [
+"sp"
+]
+},
+{
+"s": "IR",
+"n": "Ingersoll Rand",
+"t": "accion",
+"sec": "Industrials",
+"sub": "Industrial Machinery & Supplies & Components",
+"i": [
+"sp"
+]
+},
+{
+"s": "IRM",
+"n": "Iron Mountain",
+"t": "accion",
+"sec": "Real Estate",
+"sub": "Other Specialized REITs",
+"i": [
+"sp"
+]
+},
+{
+"s": "IRS",
+"t": "accion",
+"i": [
+"latam"
+],
+"n": "IRSA Inversiones y Representaciones Sociedad Anónima"
+},
+{
+"s": "ISRG",
+"n": "Intuitive Surgical",
+"t": "accion",
+"sec": "Health Care",
+"sub": "Health Care Equipment",
+"i": [
+"ndx",
+"sp"
+]
+},
+{
+"s": "IT",
+"n": "Gartner",
+"t": "accion",
+"sec": "Information Technology",
+"sub": "IT Consulting & Other Services",
+"i": [
+"sp"
+]
+},
+{
+"s": "ITA",
+"t": "etf",
+"n": "iShares U.S. Aerospace & Defense ETF"
+},
+{
+"s": "ITB",
+"t": "etf",
+"n": "iShares U.S. Home Construction ETF"
+},
+{
+"s": "ITOT",
+"t": "etf",
+"n": "iShares Core S&P Total U.S. Stock Market ETF"
+},
+{
+"s": "ITUB",
+"t": "accion",
+"i": [
+"latam"
+],
+"n": "Itaú Unibanco Holding S.A."
+},
+{
+"s": "ITW",
+"n": "Illinois Tool Works",
+"t": "accion",
+"sec": "Industrials",
+"sub": "Industrial Machinery & Supplies & Components",
+"i": [
+"sp"
+]
+},
+{
+"s": "IVE",
+"t": "etf",
+"n": "iShares S&P 500 Value ETF"
+},
+{
+"s": "IVV",
+"t": "etf",
+"n": "iShares Core S&P 500 ETF"
+},
+{
+"s": "IVW",
+"t": "etf",
+"n": "iShares S&P 500 Growth ETF"
+},
+{
+"s": "IVZ",
+"n": "Invesco",
+"t": "accion",
+"sec": "Financials",
+"sub": "Asset Management & Custody Banks",
+"i": [
+"sp"
+]
+},
+{
+"s": "IWB",
+"t": "etf",
+"n": "iShares Russell 1000 ETF"
+},
+{
+"s": "IWD",
+"t": "etf",
+"n": "iShares Russell 1000 Value ETF"
+},
+{
+"s": "IWF",
+"t": "etf",
+"n": "iShares Russell 1000 Growth ETF"
+},
+{
+"s": "IWM",
+"t": "etf",
+"n": "iShares Russell 2000 ETF"
+},
+{
+"s": "IWN",
+"t": "etf",
+"n": "iShares Russell 2000 Value ETF"
+},
+{
+"s": "IWO",
+"t": "etf",
+"n": "iShares Russell 2000 Growth ETF"
+},
+{
+"s": "IXUS",
+"t": "etf",
+"n": "iShares Core MSCI Total International Stock ETF"
+},
+{
+"s": "J",
+"n": "Jacobs Solutions",
+"t": "accion",
+"sec": "Industrials",
+"sub": "Construction & Engineering",
+"i": [
+"sp"
+]
+},
+{
+"s": "JBHT",
+"n": "J.B. Hunt",
+"t": "accion",
+"sec": "Industrials",
+"sub": "Cargo Ground Transportation",
+"i": [
+"sp"
+]
+},
+{
+"s": "JBL",
+"n": "Jabil",
+"t": "accion",
+"sec": "Information Technology",
+"sub": "Electronic Manufacturing Services",
+"i": [
+"sp"
+]
+},
+{
+"s": "JCI",
+"n": "Johnson Controls",
+"t": "accion",
+"sec": "Industrials",
+"sub": "Building Products",
+"i": [
+"sp"
+]
+},
+{
+"s": "JEPI",
+"t": "etf",
+"n": "JPMorgan Equity Premium Income ETF"
+},
+{
+"s": "JEPQ",
+"t": "etf",
+"n": "JPMorgan Nasdaq Equity Premium Income ETF"
+},
+{
+"s": "JETS",
+"t": "etf",
+"n": "U.S. Global Jets ETF"
+},
+{
+"s": "JKHY",
+"n": "Jack Henry & Associates",
+"t": "accion",
+"sec": "Financials",
+"sub": "Transaction & Payment Processing Services",
+"i": [
+"sp"
+]
+},
+{
+"s": "JNJ",
+"n": "Johnson & Johnson",
+"t": "accion",
+"sec": "Health Care",
+"sub": "Pharmaceuticals",
+"i": [
+"sp"
+]
+},
+{
+"s": "JNK",
+"t": "etf",
+"n": "State Street SPDR Bloomberg High Yield Bond ETF"
+},
+{
+"s": "JPM",
+"n": "JPMorgan Chase",
+"t": "accion",
+"sec": "Financials",
+"sub": "Diversified Banks",
+"i": [
+"sp"
+]
+},
+{
+"s": "KBE",
+"t": "etf",
+"n": "State Street SPDR S&P Bank ETF"
+},
+{
+"s": "KDP",
+"n": "Keurig Dr Pepper",
+"t": "accion",
+"sec": "Consumer Staples",
+"sub": "Soft Drinks & Non-alcoholic Beverages",
+"i": [
+"ndx",
+"sp"
+]
+},
+{
+"s": "KEY",
+"n": "KeyCorp",
+"t": "accion",
+"sec": "Financials",
+"sub": "Regional Banks",
+"i": [
+"sp"
+]
+},
+{
+"s": "KEYS",
+"n": "Keysight Technologies",
+"t": "accion",
+"sec": "Information Technology",
+"sub": "Electronic Equipment & Instruments",
+"i": [
+"sp"
+]
+},
+{
+"s": "KHC",
+"n": "Kraft Heinz",
+"t": "accion",
+"sec": "Consumer Staples",
+"sub": "Packaged Foods & Meats",
+"i": [
+"sp"
+]
+},
+{
+"s": "KIM",
+"n": "Kimco Realty",
+"t": "accion",
+"sec": "Real Estate",
+"sub": "Retail REITs",
+"i": [
+"sp"
+]
+},
+{
+"s": "KKR",
+"n": "KKR & Co.",
+"t": "accion",
+"sec": "Financials",
+"sub": "Asset Management & Custody Banks",
+"i": [
+"sp"
+]
+},
+{
+"s": "KLAC",
+"n": "KLA Corporation",
+"t": "accion",
+"sec": "Information Technology",
+"sub": "Semiconductor Materials & Equipment",
+"i": [
+"ndx",
+"sp"
+]
+},
+{
+"s": "KMB",
+"n": "Kimberly-Clark",
+"t": "accion",
+"sec": "Consumer Staples",
+"sub": "Household Products",
+"i": [
+"sp"
+]
+},
+{
+"s": "KMI",
+"n": "Kinder Morgan",
+"t": "accion",
+"sec": "Energy",
+"sub": "Oil & Gas Storage & Transportation",
+"i": [
+"sp"
+]
+},
+{
+"s": "KO",
+"n": "Coca-Cola Company (The)",
+"t": "accion",
+"sec": "Consumer Staples",
+"sub": "Soft Drinks & Non-alcoholic Beverages",
+"i": [
+"sp"
+]
+},
+{
+"s": "KOF",
+"t": "accion",
+"i": [
+"latam"
+],
+"n": "Coca-Cola FEMSA, S.A.B. de C.V."
+},
+{
+"s": "KR",
+"n": "Kroger",
+"t": "accion",
+"sec": "Consumer Staples",
+"sub": "Food Retail",
+"i": [
+"sp"
+]
+},
+{
+"s": "KRE",
+"t": "etf",
+"n": "State Street SPDR S&P Regional Banking ETF"
+},
+{
+"s": "KWEB",
+"t": "etf",
+"n": "KraneShares CSI China Internet ETF"
+},
+{
+"s": "L",
+"n": "Loews Corporation",
+"t": "accion",
+"sec": "Financials",
+"sub": "Multi-line Insurance",
+"i": [
+"sp"
+]
+},
+{
+"s": "LDOS",
+"n": "Leidos",
+"t": "accion",
+"sec": "Industrials",
+"sub": "Diversified Support Services",
+"i": [
+"sp"
+]
+},
+{
+"s": "LEN",
+"n": "Lennar",
+"t": "accion",
+"sec": "Consumer Discretionary",
+"sub": "Homebuilding",
+"i": [
+"sp"
+]
+},
+{
+"s": "LH",
+"n": "Labcorp",
+"t": "accion",
+"sec": "Health Care",
+"sub": "Health Care Services",
+"i": [
+"sp"
+]
+},
+{
+"s": "LHX",
+"n": "L3Harris",
+"t": "accion",
+"sec": "Industrials",
+"sub": "Aerospace & Defense",
+"i": [
+"sp"
+]
+},
+{
+"s": "LII",
+"n": "Lennox International",
+"t": "accion",
+"sec": "Industrials",
+"sub": "Building Products",
+"i": [
+"sp"
+]
+},
+{
+"s": "LIN",
+"n": "Linde plc",
+"t": "accion",
+"sec": "Materials",
+"sub": "Industrial Gases",
+"i": [
+"ndx",
+"sp"
+]
+},
+{
+"s": "LINK-USD",
+"t": "cripto",
+"n": "Chainlink USD"
+},
+{
+"s": "LIT",
+"t": "etf",
+"n": "Global X Lithium & Battery Tech ETF"
+},
+{
+"s": "LITE",
+"n": "Lumentum",
+"t": "accion",
+"sec": "Information Technology",
+"sub": "Communications Equipment",
+"i": [
+"ndx",
+"sp"
+]
+},
+{
+"s": "LLY",
+"n": "Lilly (Eli)",
+"t": "accion",
+"sec": "Health Care",
+"sub": "Pharmaceuticals",
+"i": [
+"sp"
+]
+},
+{
+"s": "LMT",
+"n": "Lockheed Martin",
+"t": "accion",
+"sec": "Industrials",
+"sub": "Aerospace & Defense",
+"i": [
+"sp"
+]
+},
+{
+"s": "LNT",
+"n": "Alliant Energy",
+"t": "accion",
+"sec": "Utilities",
+"sub": "Electric Utilities",
+"i": [
+"sp"
+]
+},
+{
+"s": "LOMA",
+"t": "accion",
+"i": [
+"latam"
+],
+"n": "Loma Negra Compañía Industrial Argentina Sociedad Anónima"
+},
+{
+"s": "LOW",
+"n": "Lowe's",
+"t": "accion",
+"sec": "Consumer Discretionary",
+"sub": "Home Improvement Retail",
+"i": [
+"sp"
+]
+},
+{
+"s": "LQD",
+"t": "etf",
+"n": "iShares iBoxx $ Investment Grade Corporate Bond ETF"
+},
+{
+"s": "LRCX",
+"n": "Lam Research",
+"t": "accion",
+"sec": "Information Technology",
+"sub": "Semiconductor Materials & Equipment",
+"i": [
+"ndx",
+"sp"
+]
+},
+{
+"s": "LTC-USD",
+"t": "cripto",
+"n": "Litecoin USD"
+},
+{
+"s": "LTM",
+"t": "accion",
+"i": [
+"latam"
+],
+"n": "LATAM Airlines Group S.A."
+},
+{
+"s": "LULU",
+"n": "Lululemon Athletica",
+"t": "accion",
+"sec": "Consumer Discretionary",
+"sub": "Apparel, Accessories & Luxury Goods",
+"i": [
+"sp"
+]
+},
+{
+"s": "LUV",
+"n": "Southwest Airlines",
+"t": "accion",
+"sec": "Industrials",
+"sub": "Passenger Airlines",
+"i": [
+"sp"
+]
+},
+{
+"s": "LVS",
+"n": "Las Vegas Sands",
+"t": "accion",
+"sec": "Consumer Discretionary",
+"sub": "Casinos & Gaming",
+"i": [
+"sp"
+]
+},
+{
+"s": "LYB",
+"n": "LyondellBasell",
+"t": "accion",
+"sec": "Materials",
+"sub": "Specialty Chemicals",
+"i": [
+"sp"
+]
+},
+{
+"s": "LYV",
+"n": "Live Nation Entertainment",
+"t": "accion",
+"sec": "Communication Services",
+"sub": "Movies & Entertainment",
+"i": [
+"sp"
+]
+},
+{
+"s": "MA",
+"n": "Mastercard",
+"t": "accion",
+"sec": "Financials",
+"sub": "Transaction & Payment Processing Services",
+"i": [
+"sp"
+]
+},
+{
+"s": "MAA",
+"n": "Mid-America Apartment Communities",
+"t": "accion",
+"sec": "Real Estate",
+"sub": "Multi-Family Residential REITs",
+"i": [
+"sp"
+]
+},
+{
+"s": "MAR",
+"n": "Marriott International",
+"t": "accion",
+"sec": "Consumer Discretionary",
+"sub": "Hotels, Resorts & Cruise Lines",
+"i": [
+"ndx",
+"sp"
+]
+},
+{
+"s": "MAS",
+"n": "Masco",
+"t": "accion",
+"sec": "Industrials",
+"sub": "Building Products",
+"i": [
+"sp"
+]
+},
+{
+"s": "MCD",
+"n": "McDonald's",
+"t": "accion",
+"sec": "Consumer Discretionary",
+"sub": "Restaurants",
+"i": [
+"sp"
+]
+},
+{
+"s": "MCHI",
+"t": "etf",
+"n": "iShares MSCI China ETF"
+},
+{
+"s": "MCHP",
+"n": "Microchip Technology",
+"t": "accion",
+"sec": "Information Technology",
+"sub": "Semiconductors",
+"i": [
+"ndx",
+"sp"
+]
+},
+{
+"s": "MCK",
+"n": "McKesson",
+"t": "accion",
+"sec": "Health Care",
+"sub": "Health Care Distributors",
+"i": [
+"sp"
+]
+},
+{
+"s": "MCO",
+"n": "Moody's Corporation",
+"t": "accion",
+"sec": "Financials",
+"sub": "Financial Exchanges & Data",
+"i": [
+"sp"
+]
+},
+{
+"s": "MDLZ",
+"n": "Mondelez International",
+"t": "accion",
+"sec": "Consumer Staples",
+"sub": "Packaged Foods & Meats",
+"i": [
+"ndx",
+"sp"
+]
+},
+{
+"s": "MDT",
+"n": "Medtronic",
+"t": "accion",
+"sec": "Health Care",
+"sub": "Health Care Equipment",
+"i": [
+"sp"
+]
+},
+{
+"s": "MDY",
+"t": "etf",
+"n": "State Street SPDR S&P MIDCAP 400 ETF Trust"
+},
+{
+"s": "MELI",
+"n": "MercadoLibre, Inc.",
+"t": "accion",
+"i": [
+"latam",
+"ndx"
+]
+},
+{
+"s": "MET",
+"n": "MetLife",
+"t": "accion",
+"sec": "Financials",
+"sub": "Life & Health Insurance",
+"i": [
+"sp"
+]
+},
+{
+"s": "META",
+"n": "Meta (Facebook)",
+"t": "accion",
+"sec": "Communication Services",
+"sub": "Interactive Media & Services",
+"i": [
+"ndx",
+"sp"
+]
+},
+{
+"s": "MGK",
+"t": "etf",
+"n": "Vanguard Morningstar Mega Cap Growth ETF"
+},
+{
+"s": "MGM",
+"n": "MGM Resorts",
+"t": "accion",
+"sec": "Consumer Discretionary",
+"sub": "Casinos & Gaming",
+"i": [
+"sp"
+]
+},
+{
+"s": "MKC",
+"n": "McCormick & Company",
+"t": "accion",
+"sec": "Consumer Staples",
+"sub": "Packaged Foods & Meats",
+"i": [
+"sp"
+]
+},
+{
+"s": "MLM",
+"n": "Martin Marietta Materials",
+"t": "accion",
+"sec": "Materials",
+"sub": "Construction Materials",
+"i": [
+"sp"
+]
+},
+{
+"s": "MMM",
+"n": "3M",
+"t": "accion",
+"sec": "Industrials",
+"sub": "Industrial Conglomerates",
+"i": [
+"sp"
+]
+},
+{
+"s": "MNST",
+"n": "Monster Beverage",
+"t": "accion",
+"sec": "Consumer Staples",
+"sub": "Soft Drinks & Non-alcoholic Beverages",
+"i": [
+"ndx",
+"sp"
+]
+},
+{
+"s": "MO",
+"n": "Altria",
+"t": "accion",
+"sec": "Consumer Staples",
+"sub": "Tobacco",
+"i": [
+"sp"
+]
+},
+{
+"s": "MOS",
+"n": "Mosaic Company (The)",
+"t": "accion",
+"sec": "Materials",
+"sub": "Fertilizers & Agricultural Chemicals",
+"i": [
+"sp"
+]
+},
+{
+"s": "MPC",
+"n": "Marathon Petroleum",
+"t": "accion",
+"sec": "Energy",
+"sub": "Oil & Gas Refining & Marketing",
+"i": [
+"sp"
+]
+},
+{
+"s": "MPWR",
+"n": "Monolithic Power Systems",
+"t": "accion",
+"sec": "Information Technology",
+"sub": "Semiconductors",
+"i": [
+"ndx",
+"sp"
+]
+},
+{
+"s": "MRK",
+"n": "Merck & Co.",
+"t": "accion",
+"sec": "Health Care",
+"sub": "Pharmaceuticals",
+"i": [
+"sp"
+]
+},
+{
+"s": "MRNA",
+"n": "Moderna",
+"t": "accion",
+"sec": "Health Care",
+"sub": "Biotechnology",
+"i": [
+"ndx",
+"sp"
+]
+},
+{
+"s": "MRSH",
+"n": "Marsh McLennan",
+"t": "accion",
+"sec": "Financials",
+"sub": "Insurance Brokers",
+"i": [
+"sp"
+]
+},
+{
+"s": "MRVL",
+"n": "Marvell Technology",
+"t": "accion",
+"sec": "Information Technology",
+"sub": "Semiconductors",
+"i": [
+"ndx",
+"sp"
+]
+},
+{
+"s": "MS",
+"n": "Morgan Stanley",
+"t": "accion",
+"sec": "Financials",
+"sub": "Investment Banking & Brokerage",
+"i": [
+"sp"
+]
+},
+{
+"s": "MSCI",
+"n": "MSCI",
+"t": "accion",
+"sec": "Financials",
+"sub": "Financial Exchanges & Data",
+"i": [
+"sp"
+]
+},
+{
+"s": "MSFT",
+"n": "Microsoft",
+"t": "accion",
+"sec": "Information Technology",
+"sub": "Systems Software",
+"i": [
+"ndx",
+"sp"
+]
+},
+{
+"s": "MSI",
+"n": "Motorola Solutions",
+"t": "accion",
+"sec": "Information Technology",
+"sub": "Communications Equipment",
+"i": [
+"sp"
+]
+},
+{
+"s": "MSTR",
+"n": "Strategy Inc",
+"t": "accion",
+"i": [
+"ndx"
+]
+},
+{
+"s": "MTB",
+"n": "M&T Bank",
+"t": "accion",
+"sec": "Financials",
+"sub": "Regional Banks",
+"i": [
+"sp"
+]
+},
+{
+"s": "MTD",
+"n": "Mettler Toledo",
+"t": "accion",
+"sec": "Health Care",
+"sub": "Life Sciences Tools & Services",
+"i": [
+"sp"
+]
+},
+{
+"s": "MTUM",
+"t": "etf",
+"n": "iShares MSCI USA Momentum Factor ETF"
+},
+{
+"s": "MU",
+"n": "Micron Technology",
+"t": "accion",
+"sec": "Information Technology",
+"sub": "Semiconductors",
+"i": [
+"ndx",
+"sp"
+]
+},
+{
+"s": "MUB",
+"t": "etf",
+"n": "iShares National Muni Bond ETF"
+},
+{
+"s": "NBIS",
+"n": "Nebius Group N.V.",
+"t": "accion",
+"i": [
+"ndx"
+]
+},
+{
+"s": "NCLH",
+"n": "Norwegian Cruise Line Holdings",
+"t": "accion",
+"sec": "Consumer Discretionary",
+"sub": "Hotels, Resorts & Cruise Lines",
+"i": [
+"sp"
+]
+},
+{
+"s": "NDAQ",
+"n": "Nasdaq, Inc.",
+"t": "accion",
+"sec": "Financials",
+"sub": "Financial Exchanges & Data",
+"i": [
+"sp"
+]
+},
+{
+"s": "NDSN",
+"n": "Nordson Corporation",
+"t": "accion",
+"sec": "Industrials",
+"sub": "Industrial Machinery & Supplies & Components",
+"i": [
+"sp"
+]
+},
+{
+"s": "NEAR-USD",
+"t": "cripto",
+"n": "NEAR Protocol USD"
+},
+{
+"s": "NEE",
+"n": "NextEra Energy",
+"t": "accion",
+"sec": "Utilities",
+"sub": "Multi-Utilities",
+"i": [
+"sp"
+]
+},
+{
+"s": "NEM",
+"n": "Newmont",
+"t": "accion",
+"sec": "Materials",
+"sub": "Gold",
+"i": [
+"sp"
+]
+},
+{
+"s": "NFLX",
+"n": "Netflix",
+"t": "accion",
+"sec": "Communication Services",
+"sub": "Movies & Entertainment",
+"i": [
+"ndx",
+"sp"
+]
+},
+{
+"s": "NI",
+"n": "NiSource",
+"t": "accion",
+"sec": "Utilities",
+"sub": "Multi-Utilities",
+"i": [
+"sp"
+]
+},
+{
+"s": "NKE",
+"n": "Nike, Inc.",
+"t": "accion",
+"sec": "Consumer Discretionary",
+"sub": "Apparel, Accessories & Luxury Goods",
+"i": [
+"sp"
+]
+},
+{
+"s": "NOBL",
+"t": "etf",
+"n": "ProShares S&P 500 Dividend Aristocrats ETF"
+},
+{
+"s": "NOC",
+"n": "Northrop Grumman",
+"t": "accion",
+"sec": "Industrials",
+"sub": "Aerospace & Defense",
+"i": [
+"sp"
+]
+},
+{
+"s": "NOW",
+"n": "ServiceNow",
+"t": "accion",
+"sec": "Information Technology",
+"sub": "Systems Software",
+"i": [
+"sp"
+]
+},
+{
+"s": "NRG",
+"n": "NRG Energy",
+"t": "accion",
+"sec": "Utilities",
+"sub": "Independent Power Producers & Energy Traders",
+"i": [
+"sp"
+]
+},
+{
+"s": "NSC",
+"n": "Norfolk Southern",
+"t": "accion",
+"sec": "Industrials",
+"sub": "Rail Transportation",
+"i": [
+"sp"
+]
+},
+{
+"s": "NTAP",
+"n": "NetApp",
+"t": "accion",
+"sec": "Information Technology",
+"sub": "Technology Hardware, Storage & Peripherals",
+"i": [
+"sp"
+]
+},
+{
+"s": "NTRS",
+"n": "Northern Trust",
+"t": "accion",
+"sec": "Financials",
+"sub": "Asset Management & Custody Banks",
+"i": [
+"sp"
+]
+},
+{
+"s": "NU",
+"t": "accion",
+"i": [
+"latam"
+],
+"n": "Nu Holdings Ltd."
+},
+{
+"s": "NUE",
+"n": "Nucor",
+"t": "accion",
+"sec": "Materials",
+"sub": "Steel",
+"i": [
+"sp"
+]
+},
+{
+"s": "NVDA",
+"n": "Nvidia",
+"t": "accion",
+"sec": "Information Technology",
+"sub": "Semiconductors",
+"i": [
+"ndx",
+"sp"
+]
+},
+{
+"s": "NVR",
+"n": "NVR, Inc.",
+"t": "accion",
+"sec": "Consumer Discretionary",
+"sub": "Homebuilding",
+"i": [
+"sp"
+]
+},
+{
+"s": "NWS",
+"n": "News Corp (Class B)",
+"t": "accion",
+"sec": "Communication Services",
+"sub": "Publishing",
+"i": [
+"sp"
+]
+},
+{
+"s": "NWSA",
+"n": "News Corp (Class A)",
+"t": "accion",
+"sec": "Communication Services",
+"sub": "Publishing",
+"i": [
+"sp"
+]
+},
+{
+"s": "NXPI",
+"n": "NXP Semiconductors",
+"t": "accion",
+"sec": "Information Technology",
+"sub": "Semiconductors",
+"i": [
+"ndx",
+"sp"
+]
+},
+{
+"s": "O",
+"n": "Realty Income",
+"t": "accion",
+"sec": "Real Estate",
+"sub": "Retail REITs",
+"i": [
+"sp"
+]
+},
+{
+"s": "ODFL",
+"n": "Old Dominion",
+"t": "accion",
+"sec": "Industrials",
+"sub": "Cargo Ground Transportation",
+"i": [
+"ndx",
+"sp"
+]
+},
+{
+"s": "OKE",
+"n": "Oneok",
+"t": "accion",
+"sec": "Energy",
+"sub": "Oil & Gas Storage & Transportation",
+"i": [
+"sp"
+]
+},
+{
+"s": "OKTA",
+"n": "Okta, Inc.",
+"t": "accion",
+"sec": "Information Technology",
+"sub": "Application Software",
+"i": [
+"sp"
+]
+},
+{
+"s": "OMAB",
+"t": "accion",
+"i": [
+"latam"
+],
+"n": "Grupo Aeroportuario del Centro Norte, S.A.B. de C.V."
+},
+{
+"s": "OMC",
+"n": "Omnicom Group",
+"t": "accion",
+"sec": "Communication Services",
+"sub": "Advertising",
+"i": [
+"sp"
+]
+},
+{
+"s": "ON",
+"n": "ON Semiconductor",
+"t": "accion",
+"sec": "Information Technology",
+"sub": "Semiconductors",
+"i": [
+"sp"
+]
+},
+{
+"s": "OP-USD",
+"t": "cripto",
+"n": "Optimism USD"
+},
+{
+"s": "ORCL",
+"n": "Oracle Corporation",
+"t": "accion",
+"sec": "Information Technology",
+"sub": "Application Software",
+"i": [
+"sp"
+]
+},
+{
+"s": "ORLY",
+"n": "O'Reilly Automotive",
+"t": "accion",
+"sec": "Consumer Discretionary",
+"sub": "Automotive Retail",
+"i": [
+"ndx",
+"sp"
+]
+},
+{
+"s": "OTIS",
+"n": "Otis Worldwide",
+"t": "accion",
+"sec": "Industrials",
+"sub": "Industrial Machinery & Supplies & Components",
+"i": [
+"sp"
+]
+},
+{
+"s": "OXY",
+"n": "Occidental Petroleum",
+"t": "accion",
+"sec": "Energy",
+"sub": "Oil & Gas Exploration & Production",
+"i": [
+"sp"
+]
+},
+{
+"s": "P",
+"n": "Everpure",
+"t": "accion",
+"sec": "Information Technology",
+"sub": "Technology Hardware, Storage & Peripherals",
+"i": [
+"sp"
+]
+},
+{
+"s": "PAC",
+"t": "accion",
+"i": [
+"latam"
+],
+"n": "Grupo Aeroportuario del Pacífico, S.A.B. de C.V."
+},
+{
+"s": "PAGS",
+"t": "accion",
+"i": [
+"latam"
+],
+"n": "PagSeguro Digital Ltd."
+},
+{
+"s": "PAM",
+"t": "accion",
+"i": [
+"latam"
+],
+"n": "Pampa Energía S.A."
+},
+{
+"s": "PANW",
+"n": "Palo Alto Networks",
+"t": "accion",
+"sec": "Information Technology",
+"sub": "Systems Software",
+"i": [
+"ndx",
+"sp"
+]
+},
+{
+"s": "PAVE",
+"t": "etf",
+"n": "Global X U.S. Infrastructure Development ETF"
+},
+{
+"s": "PAYX",
+"n": "Paychex",
+"t": "accion",
+"sec": "Industrials",
+"sub": "Human Resource & Employment Services",
+"i": [
+"ndx",
+"sp"
+]
+},
+{
+"s": "PBR",
+"t": "accion",
+"i": [
+"latam"
+],
+"n": "Petróleo Brasileiro S.A. - Petrobras"
+},
+{
+"s": "PBR-A",
+"t": "accion",
+"i": [
+"latam"
+],
+"n": "Petróleo Brasileiro S.A. - Petrobras"
+},
+{
+"s": "PCAR",
+"n": "Paccar",
+"t": "accion",
+"sec": "Industrials",
+"sub": "Construction Machinery & Heavy Transportation Equipment",
+"i": [
+"ndx",
+"sp"
+]
+},
+{
+"s": "PCG",
+"n": "PG&E Corporation",
+"t": "accion",
+"sec": "Utilities",
+"sub": "Multi-Utilities",
+"i": [
+"sp"
+]
+},
+{
+"s": "PDBC",
+"t": "etf",
+"n": "Invesco Optimum Yield Diversified Commodity Strategy No K-1 ETF"
+},
+{
+"s": "PDD",
+"n": "PDD Holdings Inc.",
+"t": "accion",
+"i": [
+"ndx"
+]
+},
+{
+"s": "PEG",
+"n": "Public Service Enterprise Group",
+"t": "accion",
+"sec": "Utilities",
+"sub": "Electric Utilities",
+"i": [
+"sp"
+]
+},
+{
+"s": "PEP",
+"n": "PepsiCo",
+"t": "accion",
+"sec": "Consumer Staples",
+"sub": "Soft Drinks & Non-alcoholic Beverages",
+"i": [
+"ndx",
+"sp"
+]
+},
+{
+"s": "PEPE24478-USD",
+"t": "cripto",
+"n": "Pepe USD"
+},
+{
+"s": "PFE",
+"n": "Pfizer",
+"t": "accion",
+"sec": "Health Care",
+"sub": "Pharmaceuticals",
+"i": [
+"sp"
+]
+},
+{
+"s": "PFG",
+"n": "Principal Financial Group",
+"t": "accion",
+"sec": "Financials",
+"sub": "Life & Health Insurance",
+"i": [
+"sp"
+]
+},
+{
+"s": "PG",
+"n": "Procter & Gamble",
+"t": "accion",
+"sec": "Consumer Staples",
+"sub": "Personal Care Products",
+"i": [
+"sp"
+]
+},
+{
+"s": "PGR",
+"n": "Progressive Corporation",
+"t": "accion",
+"sec": "Financials",
+"sub": "Property & Casualty Insurance",
+"i": [
+"sp"
+]
+},
+{
+"s": "PH",
+"n": "Parker Hannifin",
+"t": "accion",
+"sec": "Industrials",
+"sub": "Industrial Machinery & Supplies & Components",
+"i": [
+"sp"
+]
+},
+{
+"s": "PHM",
+"n": "PulteGroup",
+"t": "accion",
+"sec": "Consumer Discretionary",
+"sub": "Homebuilding",
+"i": [
+"sp"
+]
+},
+{
+"s": "PKG",
+"n": "Packaging Corporation of America",
+"t": "accion",
+"sec": "Materials",
+"sub": "Paper & Plastic Packaging Products & Materials",
+"i": [
+"sp"
+]
+},
+{
+"s": "PLD",
+"n": "Prologis",
+"t": "accion",
+"sec": "Real Estate",
+"sub": "Industrial REITs",
+"i": [
+"sp"
+]
+},
+{
+"s": "PLTR",
+"n": "Palantir Technologies",
+"t": "accion",
+"sec": "Information Technology",
+"sub": "Application Software",
+"i": [
+"ndx",
+"sp"
+]
+},
+{
+"s": "PM",
+"n": "Philip Morris International",
+"t": "accion",
+"sec": "Consumer Staples",
+"sub": "Tobacco",
+"i": [
+"sp"
+]
+},
+{
+"s": "PNC",
+"n": "PNC Financial Services",
+"t": "accion",
+"sec": "Financials",
+"sub": "Diversified Banks",
+"i": [
+"sp"
+]
+},
+{
+"s": "PNR",
+"n": "Pentair",
+"t": "accion",
+"sec": "Industrials",
+"sub": "Industrial Machinery & Supplies & Components",
+"i": [
+"sp"
+]
+},
+{
+"s": "PNW",
+"n": "Pinnacle West Capital",
+"t": "accion",
+"sec": "Utilities",
+"sub": "Multi-Utilities",
+"i": [
+"sp"
+]
+},
+{
+"s": "PODD",
+"n": "Insulet Corporation",
+"t": "accion",
+"sec": "Health Care",
+"sub": "Health Care Equipment",
+"i": [
+"sp"
+]
+},
+{
+"s": "POL28321-USD",
+"t": "cripto",
+"n": "Polygon (prev. MATIC) USD"
+},
+{
+"s": "PPG",
+"n": "PPG Industries",
+"t": "accion",
+"sec": "Materials",
+"sub": "Specialty Chemicals",
+"i": [
+"sp"
+]
+},
+{
+"s": "PPL",
+"n": "PPL Corporation",
+"t": "accion",
+"sec": "Utilities",
+"sub": "Electric Utilities",
+"i": [
+"sp"
+]
+},
+{
+"s": "PRU",
+"n": "Prudential Financial",
+"t": "accion",
+"sec": "Financials",
+"sub": "Life & Health Insurance",
+"i": [
+"sp"
+]
+},
+{
+"s": "PSA",
+"n": "Public Storage",
+"t": "accion",
+"sec": "Real Estate",
+"sub": "Self-Storage REITs",
+"i": [
+"sp"
+]
+},
+{
+"s": "PSX",
+"n": "Phillips 66",
+"t": "accion",
+"sec": "Energy",
+"sub": "Oil & Gas Refining & Marketing",
+"i": [
+"sp"
+]
+},
+{
+"s": "PTC",
+"n": "PTC Inc.",
+"t": "accion",
+"sec": "Information Technology",
+"sub": "Application Software",
+"i": [
+"sp"
+]
+},
+{
+"s": "PWR",
+"n": "Quanta Services",
+"t": "accion",
+"sec": "Industrials",
+"sub": "Construction & Engineering",
+"i": [
+"sp"
+]
+},
+{
+"s": "PYPL",
+"n": "PayPal",
+"t": "accion",
+"sec": "Financials",
+"sub": "Transaction & Payment Processing Services",
+"i": [
+"ndx",
+"sp"
+]
+},
+{
+"s": "Q",
+"n": "Qnity Electronics",
+"t": "accion",
+"sec": "Information Technology",
+"sub": "Semiconductor Materials & Equipment",
+"i": [
+"sp"
+]
+},
+{
+"s": "QCOM",
+"n": "Qualcomm",
+"t": "accion",
+"sec": "Information Technology",
+"sub": "Semiconductors",
+"i": [
+"ndx",
+"sp"
+]
+},
+{
+"s": "QQQ",
+"t": "etf",
+"n": "Invesco QQQ Trust"
+},
+{
+"s": "QQQM",
+"t": "etf",
+"n": "Invesco NASDAQ 100 ETF"
+},
+{
+"s": "QUAL",
+"t": "etf",
+"n": "iShares MSCI USA Quality Factor ETF"
+},
+{
+"s": "QYLD",
+"t": "etf",
+"n": "Global X NASDAQ 100 Covered Call ETF"
+},
+{
+"s": "RCL",
+"n": "Royal Caribbean Group",
+"t": "accion",
+"sec": "Consumer Discretionary",
+"sub": "Hotels, Resorts & Cruise Lines",
+"i": [
+"sp"
+]
+},
+{
+"s": "RDDT",
+"n": "Reddit",
+"t": "accion",
+"sec": "Communication Services",
+"sub": "Interactive Media & Services",
+"i": [
+"sp"
+]
+},
+{
+"s": "REG",
+"n": "Regency Centers",
+"t": "accion",
+"sec": "Real Estate",
+"sub": "Retail REITs",
+"i": [
+"sp"
+]
+},
+{
+"s": "REGN",
+"n": "Regeneron Pharmaceuticals",
+"t": "accion",
+"sec": "Health Care",
+"sub": "Biotechnology",
+"i": [
+"ndx",
+"sp"
+]
+},
+{
+"s": "RF",
+"n": "Regions Financial Corporation",
+"t": "accion",
+"sec": "Financials",
+"sub": "Regional Banks",
+"i": [
+"sp"
+]
+},
+{
+"s": "RJF",
+"n": "Raymond James Financial",
+"t": "accion",
+"sec": "Financials",
+"sub": "Investment Banking & Brokerage",
+"i": [
+"sp"
+]
+},
+{
+"s": "RKLB",
+"n": "Rocket Lab Corporation",
+"t": "accion",
+"i": [
+"ndx"
+]
+},
+{
+"s": "RKT",
+"n": "Rocket Companies",
+"t": "accion",
+"sec": "Financials",
+"sub": "Commercial & Residential Mortgage Finance",
+"i": [
+"sp"
+]
+},
+{
+"s": "RL",
+"n": "Ralph Lauren Corporation",
+"t": "accion",
+"sec": "Consumer Discretionary",
+"sub": "Apparel, Accessories & Luxury Goods",
+"i": [
+"sp"
+]
+},
+{
+"s": "RMD",
+"n": "ResMed",
+"t": "accion",
+"sec": "Health Care",
+"sub": "Health Care Equipment",
+"i": [
+"sp"
+]
+},
+{
+"s": "ROBO",
+"t": "etf",
+"n": "Robo Global Robotics and Automation Index ETF"
+},
+{
+"s": "ROK",
+"n": "Rockwell Automation",
+"t": "accion",
+"sec": "Industrials",
+"sub": "Electrical Components & Equipment",
+"i": [
+"sp"
+]
+},
+{
+"s": "ROL",
+"n": "Rollins, Inc.",
+"t": "accion",
+"sec": "Industrials",
+"sub": "Environmental & Facilities Services",
+"i": [
+"sp"
+]
+},
+{
+"s": "ROP",
+"n": "Roper Technologies",
+"t": "accion",
+"sec": "Information Technology",
+"sub": "Electronic Equipment & Instruments",
+"i": [
+"ndx",
+"sp"
+]
+},
+{
+"s": "ROST",
+"n": "Ross Stores",
+"t": "accion",
+"sec": "Consumer Discretionary",
+"sub": "Apparel Retail",
+"i": [
+"ndx",
+"sp"
+]
+},
+{
+"s": "RSG",
+"n": "Republic Services",
+"t": "accion",
+"sec": "Industrials",
+"sub": "Environmental & Facilities Services",
+"i": [
+"sp"
+]
+},
+{
+"s": "RSP",
+"t": "etf",
+"n": "Invesco S&P 500 Equal Weight ETF"
+},
+{
+"s": "RTX",
+"n": "RTX Corporation",
+"t": "accion",
+"sec": "Industrials",
+"sub": "Aerospace & Defense",
+"i": [
+"sp"
+]
+},
+{
+"s": "RVTY",
+"n": "Revvity",
+"t": "accion",
+"sec": "Health Care",
+"sub": "Health Care Equipment",
+"i": [
+"sp"
+]
+},
+{
+"s": "SBAC",
+"n": "SBA Communications",
+"t": "accion",
+"sec": "Real Estate",
+"sub": "Telecom Tower REITs",
+"i": [
+"sp"
+]
+},
+{
+"s": "SBS",
+"t": "accion",
+"i": [
+"latam"
+],
+"n": "Companhia de Saneamento Básico do Estado de São Paulo - SABESP"
+},
+{
+"s": "SBUX",
+"n": "Starbucks",
+"t": "accion",
+"sec": "Consumer Discretionary",
+"sub": "Restaurants",
+"i": [
+"ndx",
+"sp"
+]
+},
+{
+"s": "SCCO",
+"t": "accion",
+"i": [
+"latam"
+],
+"n": "Southern Copper Corporation"
+},
+{
+"s": "SCHA",
+"t": "etf",
+"n": "Schwab U.S. Small-Cap ETF"
+},
+{
+"s": "SCHB",
+"t": "etf",
+"n": "Schwab U.S. Broad Market ETF"
+},
+{
+"s": "SCHD",
+"t": "etf",
+"n": "Schwab U.S. Dividend Equity ETF"
+},
+{
+"s": "SCHF",
+"t": "etf",
+"n": "Schwab International Equity ETF"
+},
+{
+"s": "SCHG",
+"t": "etf",
+"n": "Schwab U.S. Large-Cap Growth ETF"
+},
+{
+"s": "SCHP",
+"t": "etf",
+"n": "Schwab U.S. TIPS ETF"
+},
+{
+"s": "SCHV",
+"t": "etf",
+"n": "Schwab U.S. Large-Cap Value ETF"
+},
+{
+"s": "SCHW",
+"n": "Charles Schwab Corporation",
+"t": "accion",
+"sec": "Financials",
+"sub": "Investment Banking & Brokerage",
+"i": [
+"sp"
+]
+},
+{
+"s": "SCHX",
+"t": "etf",
+"n": "Schwab U.S. Large-Cap ETF"
+},
+{
+"s": "SGOV",
+"t": "etf",
+"n": "iShares 0-3 Month Treasury Bond ETF"
+},
+{
+"s": "SHIB-USD",
+"t": "cripto",
+"n": "Shiba Inu USD"
+},
+{
+"s": "SHOP",
+"n": "Shopify Inc. Class A Subordinate Voting Shares",
+"t": "accion",
+"i": [
+"ndx"
+]
+},
+{
+"s": "SHV",
+"t": "etf",
+"n": "iShares 0–1 Year Treasury Bond ETF"
+},
+{
+"s": "SHW",
+"n": "Sherwin-Williams",
+"t": "accion",
+"sec": "Materials",
+"sub": "Specialty Chemicals",
+"i": [
+"sp"
+]
+},
+{
+"s": "SHY",
+"t": "etf",
+"n": "iShares 1-3 Year Treasury Bond ETF"
+},
+{
+"s": "SID",
+"t": "accion",
+"i": [
+"latam"
+],
+"n": "Companhia Siderúrgica Nacional"
+},
+{
+"s": "SIM",
+"t": "accion",
+"i": [
+"latam"
+],
+"n": "Grupo Simec, S.A.B. de C.V."
+},
+{
+"s": "SJM",
+"n": "J.M. Smucker Company (The)",
+"t": "accion",
+"sec": "Consumer Staples",
+"sub": "Packaged Foods & Meats",
+"i": [
+"sp"
+]
+},
+{
+"s": "SKYD",
+"n": "Skydance",
+"t": "accion",
+"sec": "Communication Services",
+"sub": "Movies & Entertainment",
+"i": [
+"sp"
+]
+},
+{
+"s": "SLB",
+"n": "Schlumberger",
+"t": "accion",
+"sec": "Energy",
+"sub": "Oil & Gas Equipment & Services",
+"i": [
+"sp"
+]
+},
+{
+"s": "SLV",
+"t": "etf",
+"n": "iShares Silver Trust"
+},
+{
+"s": "SMCI",
+"n": "Supermicro",
+"t": "accion",
+"sec": "Information Technology",
+"sub": "Technology Hardware, Storage & Peripherals",
+"i": [
+"sp"
+]
+},
+{
+"s": "SMH",
+"t": "etf",
+"n": "VanEck Semiconductor ETF"
+},
+{
+"s": "SN",
+"n": "SharkNinja",
+"t": "accion",
+"sec": "Consumer Discretionary",
+"sub": "Household Appliances",
+"i": [
+"sp"
+]
+},
+{
+"s": "SNA",
+"n": "Snap-on",
+"t": "accion",
+"sec": "Industrials",
+"sub": "Industrial Machinery & Supplies & Components",
+"i": [
+"sp"
+]
+},
+{
+"s": "SNDK",
+"n": "Sandisk",
+"t": "accion",
+"sec": "Information Technology",
+"sub": "Technology Hardware, Storage & Peripherals",
+"i": [
+"ndx",
+"sp"
+]
+},
+{
+"s": "SNPS",
+"n": "Synopsys",
+"t": "accion",
+"sec": "Information Technology",
+"sub": "Application Software",
+"i": [
+"ndx",
+"sp"
+]
+},
+{
+"s": "SO",
+"n": "Southern Company",
+"t": "accion",
+"sec": "Utilities",
+"sub": "Electric Utilities",
+"i": [
+"sp"
+]
+},
+{
+"s": "SOL-USD",
+"t": "cripto",
+"n": "Solana USD"
+},
+{
+"s": "SOLV",
+"n": "Solventum",
+"t": "accion",
+"sec": "Health Care",
+"sub": "Health Care Technology",
+"i": [
+"sp"
+]
+},
+{
+"s": "SOXL",
+"t": "etf",
+"n": "Direxion Daily Semiconductor Bull 3X Shares"
+},
+{
+"s": "SOXS",
+"t": "etf",
+"n": "Direxion Daily Semiconductor Bear 3X Shares"
+},
+{
+"s": "SOXX",
+"t": "etf",
+"n": "iShares Semiconductor ETF"
+},
+{
+"s": "SPCX",
+"n": "Space Exploration Technologies Corp.",
+"t": "accion",
+"i": [
+"ndx"
+]
+},
+{
+"s": "SPDW",
+"t": "etf",
+"n": "State Street SPDR Portfolio Developed World ex-US ETF"
+},
+{
+"s": "SPG",
+"n": "Simon Property Group",
+"t": "accion",
+"sec": "Real Estate",
+"sub": "Retail REITs",
+"i": [
+"sp"
+]
+},
+{
+"s": "SPGI",
+"n": "S&P Global",
+"t": "accion",
+"sec": "Financials",
+"sub": "Financial Exchanges & Data",
+"i": [
+"sp"
+]
+},
+{
+"s": "SPHD",
+"t": "etf",
+"n": "Invesco S&P 500 High Dividend Low Volatility ETF"
+},
+{
+"s": "SPLV",
+"t": "etf",
+"n": "Invesco S&P 500 Low Volatility ETF"
+},
+{
+"s": "SPMO",
+"t": "etf",
+"n": "Invesco S&P 500 Momentum ETF"
+},
+{
+"s": "SPOT",
+"t": "accion",
+"n": "Spotify Technology S.A."
+},
+{
+"s": "SPXL",
+"t": "etf",
+"n": "Direxion Daily S&P500 Bull 3X Shares"
+},
+{
+"s": "SPY",
+"t": "etf",
+"n": "State Street SPDR S&P 500 ETF Trust"
+},
+{
+"s": "SPYD",
+"t": "etf",
+"n": "State Street SPDR Portfolio S&P 500 High Dividend ETF"
+},
+{
+"s": "SPYG",
+"t": "etf",
+"n": "State Street SPDR Portfolio S&P 500 Growth ETF"
+},
+{
+"s": "SPYM",
+"t": "etf",
+"n": "State Street SPDR Portfolio S&P 500 ETF"
+},
+{
+"s": "SPYV",
+"t": "etf",
+"n": "State Street SPDR Portfolio S&P 500 Value ETF"
+},
+{
+"s": "SQM",
+"t": "accion",
+"i": [
+"latam"
+],
+"n": "Sociedad Química y Minera de Chile S.A."
+},
+{
+"s": "SQQQ",
+"t": "etf",
+"n": "ProShares UltraPro Short QQQ"
+},
+{
+"s": "SRE",
+"n": "Sempra",
+"t": "accion",
+"sec": "Utilities",
+"sub": "Multi-Utilities",
+"i": [
+"sp"
+]
+},
+{
+"s": "STE",
+"n": "Steris",
+"t": "accion",
+"sec": "Health Care",
+"sub": "Health Care Equipment",
+"i": [
+"sp"
+]
+},
+{
+"s": "STLD",
+"n": "Steel Dynamics",
+"t": "accion",
+"sec": "Materials",
+"sub": "Steel",
+"i": [
+"sp"
+]
+},
+{
+"s": "STNE",
+"t": "accion",
+"i": [
+"latam"
+],
+"n": "StoneCo Ltd."
+},
+{
+"s": "STT",
+"n": "State Street Corporation",
+"t": "accion",
+"sec": "Financials",
+"sub": "Asset Management & Custody Banks",
+"i": [
+"sp"
+]
+},
+{
+"s": "STX",
+"n": "Seagate Technology",
+"t": "accion",
+"sec": "Information Technology",
+"sub": "Technology Hardware, Storage & Peripherals",
+"i": [
+"ndx",
+"sp"
+]
+},
+{
+"s": "STZ",
+"n": "Constellation Brands",
+"t": "accion",
+"sec": "Consumer Staples",
+"sub": "Distillers & Vintners",
+"i": [
+"sp"
+]
+},
+{
+"s": "SUI20947-USD",
+"t": "cripto",
+"n": "Sui USD"
+},
+{
+"s": "SUPV",
+"t": "accion",
+"i": [
+"latam"
+],
+"n": "Grupo Supervielle S.A."
+},
+{
+"s": "SUZ",
+"t": "accion",
+"i": [
+"latam"
+],
+"n": "Suzano S.A."
+},
+{
+"s": "SW",
+"n": "Smurfit Westrock",
+"t": "accion",
+"sec": "Materials",
+"sub": "Paper & Plastic Packaging Products & Materials",
+"i": [
+"sp"
+]
+},
+{
+"s": "SWK",
+"n": "Stanley Black & Decker",
+"t": "accion",
+"sec": "Industrials",
+"sub": "Industrial Machinery & Supplies & Components",
+"i": [
+"sp"
+]
+},
+{
+"s": "SWKS",
+"n": "Skyworks Solutions",
+"t": "accion",
+"sec": "Information Technology",
+"sub": "Semiconductors",
+"i": [
+"sp"
+]
+},
+{
+"s": "SYF",
+"n": "Synchrony Financial",
+"t": "accion",
+"sec": "Financials",
+"sub": "Consumer Finance",
+"i": [
+"sp"
+]
+},
+{
+"s": "SYK",
+"n": "Stryker Corporation",
+"t": "accion",
+"sec": "Health Care",
+"sub": "Health Care Equipment",
+"i": [
+"sp"
+]
+},
+{
+"s": "SYY",
+"n": "Sysco",
+"t": "accion",
+"sec": "Consumer Staples",
+"sub": "Food Distributors",
+"i": [
+"sp"
+]
+},
+{
+"s": "T",
+"n": "AT&T",
+"t": "accion",
+"sec": "Communication Services",
+"sub": "Integrated Telecommunication Services",
+"i": [
+"sp"
+]
+},
+{
+"s": "TAN",
+"t": "etf",
+"n": "Invesco Solar ETF"
+},
+{
+"s": "TDG",
+"n": "TransDigm Group",
+"t": "accion",
+"sec": "Industrials",
+"sub": "Aerospace & Defense",
+"i": [
+"sp"
+]
+},
+{
+"s": "TDY",
+"n": "Teledyne Technologies",
+"t": "accion",
+"sec": "Information Technology",
+"sub": "Electronic Equipment & Instruments",
+"i": [
+"sp"
+]
+},
+{
+"s": "TEL",
+"n": "TE Connectivity",
+"t": "accion",
+"sec": "Information Technology",
+"sub": "Electronic Manufacturing Services",
+"i": [
+"sp"
+]
+},
+{
+"s": "TEO",
+"t": "accion",
+"i": [
+"latam"
+],
+"n": "Telecom Argentina S.A."
+},
+{
+"s": "TER",
+"n": "Teradyne",
+"t": "accion",
+"sec": "Information Technology",
+"sub": "Semiconductor Materials & Equipment",
+"i": [
+"ndx",
+"sp"
+]
+},
+{
+"s": "TFC",
+"n": "Truist Financial",
+"t": "accion",
+"sec": "Financials",
+"sub": "Diversified Banks",
+"i": [
+"sp"
+]
+},
+{
+"s": "TGLS",
+"t": "accion",
+"i": [
+"latam"
+],
+"n": "Tecnoglass Holdings Inc."
+},
+{
+"s": "TGS",
+"t": "accion",
+"i": [
+"latam"
+],
+"n": "Transportadora de Gas del Sur S.A."
+},
+{
+"s": "TGT",
+"n": "Target Corporation",
+"t": "accion",
+"sec": "Consumer Staples",
+"sub": "Consumer Staples Merchandise Retail",
+"i": [
+"sp"
+]
+},
+{
+"s": "TIMB",
+"t": "accion",
+"i": [
+"latam"
+],
+"n": "TIM S.A."
+},
+{
+"s": "TIP",
+"t": "etf",
+"n": "iShares TIPS Bond ETF"
+},
+{
+"s": "TJX",
+"n": "TJX Companies",
+"t": "accion",
+"sec": "Consumer Discretionary",
+"sub": "Apparel Retail",
+"i": [
+"sp"
+]
+},
+{
+"s": "TKO",
+"n": "TKO Group Holdings",
+"t": "accion",
+"sec": "Communication Services",
+"sub": "Movies & Entertainment",
+"i": [
+"sp"
+]
+},
+{
+"s": "TLT",
+"t": "etf",
+"n": "iShares 20+ Year Treasury Bond ETF"
+},
+{
+"s": "TMO",
+"n": "Thermo Fisher Scientific",
+"t": "accion",
+"sec": "Health Care",
+"sub": "Life Sciences Tools & Services",
+"i": [
+"sp"
+]
+},
+{
+"s": "TMUS",
+"n": "T-Mobile US",
+"t": "accion",
+"sec": "Communication Services",
+"sub": "Wireless Telecommunication Services",
+"i": [
+"ndx",
+"sp"
+]
+},
+{
+"s": "TNA",
+"t": "etf",
+"n": "Direxion Daily Small Cap Bull 3X Shares"
+},
+{
+"s": "TON11419-USD",
+"t": "cripto",
+"n": "Toncoin USD"
+},
+{
+"s": "TPL",
+"n": "Texas Pacific Land Corporation",
+"t": "accion",
+"sec": "Energy",
+"sub": "Oil & Gas Exploration & Production",
+"i": [
+"sp"
+]
+},
+{
+"s": "TPR",
+"n": "Tapestry, Inc.",
+"t": "accion",
+"sec": "Consumer Discretionary",
+"sub": "Apparel, Accessories & Luxury Goods",
+"i": [
+"sp"
+]
+},
+{
+"s": "TQQQ",
+"t": "etf",
+"n": "ProShares UltraPro QQQ"
+},
+{
+"s": "TRGP",
+"n": "Targa Resources",
+"t": "accion",
+"sec": "Energy",
+"sub": "Oil & Gas Storage & Transportation",
+"i": [
+"sp"
+]
+},
+{
+"s": "TRI",
+"n": "Thomson Reuters Corporation",
+"t": "accion",
+"i": [
+"ndx"
+]
+},
+{
+"s": "TRMB",
+"n": "Trimble Inc.",
+"t": "accion",
+"sec": "Information Technology",
+"sub": "Application Software",
+"i": [
+"sp"
+]
+},
+{
+"s": "TROW",
+"n": "T. Rowe Price",
+"t": "accion",
+"sec": "Financials",
+"sub": "Asset Management & Custody Banks",
+"i": [
+"sp"
+]
+},
+{
+"s": "TRV",
+"n": "Travelers Companies (The)",
+"t": "accion",
+"sec": "Financials",
+"sub": "Property & Casualty Insurance",
+"i": [
+"sp"
+]
+},
+{
+"s": "TRX-USD",
+"t": "cripto",
+"n": "TRON USD"
+},
+{
+"s": "TSCO",
+"n": "Tractor Supply",
+"t": "accion",
+"sec": "Consumer Discretionary",
+"sub": "Other Specialty Retail",
+"i": [
+"sp"
+]
+},
+{
+"s": "TSLA",
+"n": "Tesla, Inc.",
+"t": "accion",
+"sec": "Consumer Discretionary",
+"sub": "Automobile Manufacturers",
+"i": [
+"ndx",
+"sp"
+]
+},
+{
+"s": "TSM",
+"t": "accion",
+"n": "Taiwan Semiconductor Manufacturing Company Limited"
+},
+{
+"s": "TSN",
+"n": "Tyson Foods",
+"t": "accion",
+"sec": "Consumer Staples",
+"sub": "Packaged Foods & Meats",
+"i": [
+"sp"
+]
+},
+{
+"s": "TT",
+"n": "Trane Technologies",
+"t": "accion",
+"sec": "Industrials",
+"sub": "Building Products",
+"i": [
+"sp"
+]
+},
+{
+"s": "TTWO",
+"n": "Take-Two Interactive",
+"t": "accion",
+"sec": "Communication Services",
+"sub": "Interactive Home Entertainment",
+"i": [
+"ndx",
+"sp"
+]
+},
+{
+"s": "TV",
+"t": "accion",
+"i": [
+"latam"
+],
+"n": "Grupo Televisa, S.A.B."
+},
+{
+"s": "TWLO",
+"n": "Twilio",
+"t": "accion",
+"sec": "Information Technology",
+"sub": "Systems Software",
+"i": [
+"sp"
+]
+},
+{
+"s": "TX",
+"t": "accion",
+"i": [
+"latam"
+],
+"n": "Ternium S.A."
+},
+{
+"s": "TXN",
+"n": "Texas Instruments",
+"t": "accion",
+"sec": "Information Technology",
+"sub": "Semiconductors",
+"i": [
+"ndx",
+"sp"
+]
+},
+{
+"s": "TXT",
+"n": "Textron",
+"t": "accion",
+"sec": "Industrials",
+"sub": "Aerospace & Defense",
+"i": [
+"sp"
+]
+},
+{
+"s": "TYL",
+"n": "Tyler Technologies",
+"t": "accion",
+"sec": "Information Technology",
+"sub": "Application Software",
+"i": [
+"sp"
+]
+},
+{
+"s": "UAL",
+"n": "United Airlines Holdings",
+"t": "accion",
+"sec": "Industrials",
+"sub": "Passenger Airlines",
+"i": [
+"sp"
+]
+},
+{
+"s": "UBER",
+"n": "Uber",
+"t": "accion",
+"sec": "Industrials",
+"sub": "Passenger Ground Transportation",
+"i": [
+"sp"
+]
+},
+{
+"s": "UDR",
+"n": "UDR, Inc.",
+"t": "accion",
+"sec": "Real Estate",
+"sub": "Multi-Family Residential REITs",
+"i": [
+"sp"
+]
+},
+{
+"s": "UGP",
+"t": "accion",
+"i": [
+"latam"
+],
+"n": "Ultrapar Participações S.A."
+},
+{
+"s": "UHS",
+"n": "Universal Health Services",
+"t": "accion",
+"sec": "Health Care",
+"sub": "Health Care Facilities",
+"i": [
+"sp"
+]
+},
+{
+"s": "ULTA",
+"n": "Ulta Beauty",
+"t": "accion",
+"sec": "Consumer Discretionary",
+"sub": "Other Specialty Retail",
+"i": [
+"sp"
+]
+},
+{
+"s": "UNG",
+"t": "etf",
+"n": "United States Natural Gas Fund, LP"
+},
+{
+"s": "UNH",
+"n": "UnitedHealth Group",
+"t": "accion",
+"sec": "Health Care",
+"sub": "Managed Health Care",
+"i": [
+"sp"
+]
+},
+{
+"s": "UNI7083-USD",
+"t": "cripto",
+"n": "Uniswap USD"
+},
+{
+"s": "UNP",
+"n": "Union Pacific Corporation",
+"t": "accion",
+"sec": "Industrials",
+"sub": "Rail Transportation",
+"i": [
+"sp"
+]
+},
+{
+"s": "UPRO",
+"t": "etf",
+"n": "ProShares UltraPro S&P500"
+},
+{
+"s": "UPS",
+"n": "United Parcel Service",
+"t": "accion",
+"sec": "Industrials",
+"sub": "Air Freight & Logistics",
+"i": [
+"sp"
+]
+},
+{
+"s": "URA",
+"t": "etf",
+"n": "Global X Uranium ETF"
+},
+{
+"s": "URI",
+"n": "United Rentals",
+"t": "accion",
+"sec": "Industrials",
+"sub": "Trading Companies & Distributors",
+"i": [
+"sp"
+]
+},
+{
+"s": "USB",
+"n": "U.S. Bancorp",
+"t": "accion",
+"sec": "Financials",
+"sub": "Diversified Banks",
+"i": [
+"sp"
+]
+},
+{
+"s": "USDC-USD",
+"t": "cripto",
+"n": "USDC USD"
+},
+{
+"s": "USDT-USD",
+"t": "cripto",
+"n": "Tether USDt USD"
+},
+{
+"s": "USMV",
+"t": "etf",
+"n": "iShares MSCI USA Min Vol Factor ETF"
+},
+{
+"s": "USO",
+"t": "etf",
+"n": "United States Oil Fund, LP"
+},
+{
+"s": "UVXY",
+"t": "etf",
+"n": "ProShares Ultra VIX Short-Term Futures ETF"
+},
+{
+"s": "V",
+"n": "Visa Inc.",
+"t": "accion",
+"sec": "Financials",
+"sub": "Transaction & Payment Processing Services",
+"i": [
+"sp"
+]
+},
+{
+"s": "VALE",
+"t": "accion",
+"i": [
+"latam"
+],
+"n": "Vale S.A."
+},
+{
+"s": "VB",
+"t": "etf",
+"n": "Vanguard Morningstar Small-Cap ETF"
+},
+{
+"s": "VCIT",
+"t": "etf",
+"n": "Vanguard Intermediate-Term Corporate Bond Index Fund ETF Shares"
+},
+{
+"s": "VCR",
+"t": "etf",
+"n": "Vanguard Consumer Discretionary Index Fund ETF Shares"
+},
+{
+"s": "VCSH",
+"t": "etf",
+"n": "Vanguard Short-Term Corporate Bond Index Fund ETF Shares"
+},
+{
+"s": "VDE",
+"t": "etf",
+"n": "Vanguard Energy Index Fund ETF Shares"
+},
+{
+"s": "VEA",
+"t": "etf",
+"n": "Vanguard FTSE Developed Markets Index Fund ETF Shares"
+},
+{
+"s": "VEEV",
+"n": "Veeva Systems",
+"t": "accion",
+"sec": "Health Care",
+"sub": "Health Care Technology",
+"i": [
+"sp"
+]
+},
+{
+"s": "VET-USD",
+"t": "cripto",
+"n": "VeChain USD"
+},
+{
+"s": "VFH",
+"t": "etf",
+"n": "Vanguard Financials Index Fund ETF Shares"
+},
+{
+"s": "VGK",
+"t": "etf",
+"n": "Vanguard FTSE Europe ETF"
+},
+{
+"s": "VGT",
+"t": "etf",
+"n": "Vanguard Information Technology Index Fund ETF Shares"
+},
+{
+"s": "VHT",
+"t": "etf",
+"n": "Vanguard Health Care Index Fund ETF Shares"
+},
+{
+"s": "VICI",
+"n": "Vici Properties",
+"t": "accion",
+"sec": "Real Estate",
+"sub": "Hotel & Resort REITs",
+"i": [
+"sp"
+]
+},
+{
+"s": "VIG",
+"t": "etf",
+"n": "Vanguard Dividend Appreciation Index Fund ETF Shares"
+},
+{
+"s": "VIST",
+"t": "accion",
+"i": [
+"latam"
+],
+"n": "Vista Energy, S.A.B. de C.V."
+},
+{
+"s": "VIV",
+"t": "accion",
+"i": [
+"latam"
+],
+"n": "Telefônica Brasil S.A."
+},
+{
+"s": "VLO",
+"n": "Valero Energy",
+"t": "accion",
+"sec": "Energy",
+"sub": "Oil & Gas Refining & Marketing",
+"i": [
+"sp"
+]
+},
+{
+"s": "VLRS",
+"t": "accion",
+"i": [
+"latam"
+],
+"n": "Controladora Vuela Compañía de Aviación, S.A.B. de C.V."
+},
+{
+"s": "VLTO",
+"n": "Veralto",
+"t": "accion",
+"sec": "Industrials",
+"sub": "Environmental & Facilities Services",
+"i": [
+"sp"
+]
+},
+{
+"s": "VLUE",
+"t": "etf",
+"n": "iShares MSCI USA Value Factor ETF"
+},
+{
+"s": "VMC",
+"n": "Vulcan Materials Company",
+"t": "accion",
+"sec": "Materials",
+"sub": "Construction Materials",
+"i": [
+"sp"
+]
+},
+{
+"s": "VMRK",
+"n": "Vivmark Residential",
+"t": "accion",
+"sec": "Real Estate",
+"sub": "Multi-Family Residential REITs",
+"i": [
+"sp"
+]
+},
+{
+"s": "VNQ",
+"t": "etf",
+"n": "Vanguard Real Estate Index Fund ETF Shares"
+},
+{
+"s": "VO",
+"t": "etf",
+"n": "Vanguard Morningstar Mid-Cap ETF"
+},
+{
+"s": "VOO",
+"t": "etf",
+"n": "Vanguard S&P 500 ETF"
+},
+{
+"s": "VOOG",
+"t": "etf",
+"n": "Vanguard S&P 500 Growth Index Fund ETF Shares"
+},
+{
+"s": "VOOV",
+"t": "etf",
+"n": "Vanguard S&P 500 Value Index Fund ETF Shares"
+},
+{
+"s": "VRSK",
+"n": "Verisk Analytics",
+"t": "accion",
+"sec": "Industrials",
+"sub": "Research & Consulting Services",
+"i": [
+"sp"
+]
+},
+{
+"s": "VRSN",
+"n": "Verisign",
+"t": "accion",
+"sec": "Information Technology",
+"sub": "Internet Services & Infrastructure",
+"i": [
+"sp"
+]
+},
+{
+"s": "VRT",
+"n": "Vertiv",
+"t": "accion",
+"sec": "Industrials",
+"sub": "Electrical Components & Equipment",
+"i": [
+"sp"
+]
+},
+{
+"s": "VRTX",
+"n": "Vertex Pharmaceuticals",
+"t": "accion",
+"sec": "Health Care",
+"sub": "Biotechnology",
+"i": [
+"ndx",
+"sp"
+]
+},
+{
+"s": "VST",
+"n": "Vistra Corp.",
+"t": "accion",
+"sec": "Utilities",
+"sub": "Electric Utilities",
+"i": [
+"sp"
+]
+},
+{
+"s": "VT",
+"t": "etf",
+"n": "Vanguard Total World Stock Index Fund ETF Shares"
+},
+{
+"s": "VTEB",
+"t": "etf",
+"n": "Vanguard Tax-Exempt Bond Index Fund ETF Shares"
+},
+{
+"s": "VTEX",
+"t": "accion",
+"i": [
+"latam"
+],
+"n": "VTEX"
+},
+{
+"s": "VTI",
+"t": "etf",
+"n": "Vanguard Morningstar Total Stock Market ETF"
+},
+{
+"s": "VTR",
+"n": "Ventas",
+"t": "accion",
+"sec": "Real Estate",
+"sub": "Health Care REITs",
+"i": [
+"sp"
+]
+},
+{
+"s": "VTRS",
+"n": "Viatris",
+"t": "accion",
+"sec": "Health Care",
+"sub": "Pharmaceuticals",
+"i": [
+"sp"
+]
+},
+{
+"s": "VTV",
+"t": "etf",
+"n": "Vanguard Morningstar Value ETF"
+},
+{
+"s": "VUG",
+"t": "etf",
+"n": "Vanguard Morningstar Growth ETF"
+},
+{
+"s": "VV",
+"t": "etf",
+"n": "Vanguard Morningstar Large-Cap ETF"
+},
+{
+"s": "VWO",
+"t": "etf",
+"n": "Vanguard FTSE Emerging Markets Index Fund ETF Shares"
+},
+{
+"s": "VXUS",
+"t": "etf",
+"n": "Vanguard Total International Stock Index Fund ETF Shares"
+},
+{
+"s": "VYLR",
+"n": "Vylor",
+"t": "accion",
+"sec": "Consumer Staples",
+"sub": "Agricultural Products & Services",
+"i": [
+"sp"
+]
+},
+{
+"s": "VYM",
+"t": "etf",
+"n": "Vanguard High Dividend Yield Index Fund ETF Shares"
+},
+{
+"s": "VZ",
+"n": "Verizon",
+"t": "accion",
+"sec": "Communication Services",
+"sub": "Integrated Telecommunication Services",
+"i": [
+"sp"
+]
+},
+{
+"s": "WAB",
+"n": "Wabtec",
+"t": "accion",
+"sec": "Industrials",
+"sub": "Construction Machinery & Heavy Transportation Equipment",
+"i": [
+"sp"
+]
+},
+{
+"s": "WAT",
+"n": "Waters Corporation",
+"t": "accion",
+"sec": "Health Care",
+"sub": "Life Sciences Tools & Services",
+"i": [
+"sp"
+]
+},
+{
+"s": "WDAY",
+"n": "Workday, Inc.",
+"t": "accion",
+"sec": "Information Technology",
+"sub": "Application Software",
+"i": [
+"ndx",
+"sp"
+]
+},
+{
+"s": "WDC",
+"n": "Western Digital",
+"t": "accion",
+"sec": "Information Technology",
+"sub": "Technology Hardware, Storage & Peripherals",
+"i": [
+"ndx",
+"sp"
+]
+},
+{
+"s": "WEC",
+"n": "WEC Energy Group",
+"t": "accion",
+"sec": "Utilities",
+"sub": "Electric Utilities",
+"i": [
+"sp"
+]
+},
+{
+"s": "WELL",
+"n": "Welltower",
+"t": "accion",
+"sec": "Real Estate",
+"sub": "Health Care REITs",
+"i": [
+"sp"
+]
+},
+{
+"s": "WFC",
+"n": "Wells Fargo",
+"t": "accion",
+"sec": "Financials",
+"sub": "Diversified Banks",
+"i": [
+"sp"
+]
+},
+{
+"s": "WM",
+"n": "Waste Management",
+"t": "accion",
+"sec": "Industrials",
+"sub": "Environmental & Facilities Services",
+"i": [
+"sp"
+]
+},
+{
+"s": "WMB",
+"n": "Williams Companies",
+"t": "accion",
+"sec": "Energy",
+"sub": "Oil & Gas Storage & Transportation",
+"i": [
+"sp"
+]
+},
+{
+"s": "WMT",
+"n": "Walmart",
+"t": "accion",
+"sec": "Consumer Staples",
+"sub": "Consumer Staples Merchandise Retail",
+"i": [
+"ndx",
+"sp"
+]
+},
+{
+"s": "WRB",
+"n": "W. R. Berkley Corporation",
+"t": "accion",
+"sec": "Financials",
+"sub": "Property & Casualty Insurance",
+"i": [
+"sp"
+]
+},
+{
+"s": "WSM",
+"n": "Williams-Sonoma, Inc.",
+"t": "accion",
+"sec": "Consumer Discretionary",
+"sub": "Homefurnishing Retail",
+"i": [
+"sp"
+]
+},
+{
+"s": "WST",
+"n": "West Pharmaceutical Services",
+"t": "accion",
+"sec": "Health Care",
+"sub": "Health Care Supplies",
+"i": [
+"sp"
+]
+},
+{
+"s": "WTW",
+"n": "Willis Towers Watson",
+"t": "accion",
+"sec": "Financials",
+"sub": "Insurance Brokers",
+"i": [
+"sp"
+]
+},
+{
+"s": "WY",
+"n": "Weyerhaeuser",
+"t": "accion",
+"sec": "Real Estate",
+"sub": "Timber REITs",
+"i": [
+"sp"
+]
+},
+{
+"s": "WYNN",
+"n": "Wynn Resorts",
+"t": "accion",
+"sec": "Consumer Discretionary",
+"sub": "Casinos & Gaming",
+"i": [
+"sp"
+]
+},
+{
+"s": "XAR",
+"t": "etf",
+"n": "State Street SPDR S&P Aerospace & Defense ETF"
+},
+{
+"s": "XBI",
+"t": "etf",
+"n": "State Street SPDR S&P Biotech ETF"
+},
+{
+"s": "XEL",
+"n": "Xcel Energy",
+"t": "accion",
+"sec": "Utilities",
+"sub": "Multi-Utilities",
+"i": [
+"ndx",
+"sp"
+]
+},
+{
+"s": "XHB",
+"t": "etf",
+"n": "State Street SPDR S&P Homebuilders ETF"
+},
+{
+"s": "XLB",
+"t": "etf",
+"n": "State Street Materials Select Sector SPDR ETF"
+},
+{
+"s": "XLC",
+"t": "etf",
+"n": "State Street Communication Services Select Sector SPDR ETF"
+},
+{
+"s": "XLE",
+"t": "etf",
+"n": "State Street Energy Select Sector SPDR ETF"
+},
+{
+"s": "XLF",
+"t": "etf",
+"n": "State Street Financial Select Sector SPDR ETF"
+},
+{
+"s": "XLI",
+"t": "etf",
+"n": "State Street Industrial Select Sector SPDR ETF"
+},
+{
+"s": "XLK",
+"t": "etf",
+"n": "State Street Technology Select Sector SPDR ETF"
+},
+{
+"s": "XLM-USD",
+"t": "cripto",
+"n": "Stellar USD"
+},
+{
+"s": "XLP",
+"t": "etf",
+"n": "State Street Consumer Staples Select Sector SPDR ETF"
+},
+{
+"s": "XLRE",
+"t": "etf",
+"n": "State Street Real Estate Select Sector SPDR ETF"
+},
+{
+"s": "XLU",
+"t": "etf",
+"n": "State Street Utilities Select Sector SPDR ETF"
+},
+{
+"s": "XLV",
+"t": "etf",
+"n": "State Street Health Care Select Sector SPDR ETF"
+},
+{
+"s": "XLY",
+"t": "etf",
+"n": "State Street Consumer Discretionary Select Sector SPDR ETF"
+},
+{
+"s": "XOM",
+"n": "ExxonMobil",
+"t": "accion",
+"sec": "Energy",
+"sub": "Integrated Oil & Gas",
+"i": [
+"sp"
+]
+},
+{
+"s": "XP",
+"t": "accion",
+"i": [
+"latam"
+],
+"n": "XP Inc."
+},
+{
+"s": "XRP-USD",
+"t": "cripto",
+"n": "XRP USD"
+},
+{
+"s": "XRT",
+"t": "etf",
+"n": "State Street SPDR S&P Retail ETF"
+},
+{
+"s": "XYL",
+"n": "Xylem Inc.",
+"t": "accion",
+"sec": "Industrials",
+"sub": "Industrial Machinery & Supplies & Components",
+"i": [
+"sp"
+]
+},
+{
+"s": "XYLD",
+"t": "etf",
+"n": "Global X S&P 500 Covered Call ETF"
+},
+{
+"s": "XYZ",
+"n": "Block, Inc.",
+"t": "accion",
+"sec": "Financials",
+"sub": "Transaction & Payment Processing Services",
+"i": [
+"sp"
+]
+},
+{
+"s": "YPF",
+"t": "accion",
+"i": [
+"latam"
+],
+"n": "YPF Sociedad Anónima"
+},
+{
+"s": "YUM",
+"n": "Yum! Brands",
+"t": "accion",
+"sec": "Consumer Discretionary",
+"sub": "Restaurants",
+"i": [
+"sp"
+]
+},
+{
+"s": "ZBH",
+"n": "Zimmer Biomet",
+"t": "accion",
+"sec": "Health Care",
+"sub": "Health Care Equipment",
+"i": [
+"sp"
+]
+},
+{
+"s": "ZBRA",
+"n": "Zebra Technologies",
+"t": "accion",
+"sec": "Information Technology",
+"sub": "Electronic Equipment & Instruments",
+"i": [
+"sp"
+]
+},
+{
+"s": "ZTS",
+"n": "Zoetis",
+"t": "accion",
+"sec": "Health Care",
+"sub": "Pharmaceuticals",
+"i": [
+"sp"
+]
+},
+{
+"s": "^VIX",
+"t": "indice",
+"n": "Índice del miedo (VIX)"
+}
+]
+}

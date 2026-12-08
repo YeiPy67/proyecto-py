@@ -2,7 +2,7 @@
 """Proyecto Py: baja precios (5 años, con dividendos) y noticias, y los deja en app/data/.
 
 De dónde sale cada cosa se elige en pipeline/config.json; los proveedores están en
-pipeline/proveedores.py. Uso: datos.py [--solo-precios | --solo-noticias]
+pipeline/proveedores.py. Uso: datos.py [--solo-precios | --solo-noticias] [--series=N (cuántas series rehacer en esta ronda)]
 """
 import json
 import re
@@ -89,26 +89,116 @@ def filtrar(clave, lista):
     return [n for n in lista if not es_basura(n["t"]) and (not patron or re.search(patron, n["t"], re.I))][:15]
 
 
-def precios():
-    """Cada activo sale del proveedor elegido en config.json para su tipo; si falla, del respaldo."""
+# Categorías de la app (cat.* en app/i18n.js y app/mercado.js) según el sector GICS de Wikipedia.
+CATEGORIA = {"Information Technology": "tech", "Communication Services": "tech", "Financials": "fin",
+             "Consumer Discretionary": "fin", "Consumer Staples": "fin", "Health Care": "salud", "Energy": "energia",
+             "Industrials": "industria", "Materials": "materiales", "Real Estate": "inmob", "Utilities": "servicios"}
+SUFIJO = re.compile(r",?\s+(Inc\.?|Incorporated|Corporation|Corp\.?|Company|Co\.|plc|PLC|Ltd\.?|Limited|N\.V\.|S\.A\.(B\. de C\.V\.)?|S\.A\.A\.|AG|SE|PBC|L\.P\.)$")
+
+
+def archivo_serie(s):
+    """Mismo nombre que usa app/mercado.js: lo que no es letra, número, punto o guion pasa a "_"."""
+    return re.sub(r"[^A-Za-z0-9.-]", "_", s) + ".json"
+
+
+def universo():
     try:
-        previo = json.loads((SALIDA / "mercado.json").read_text(encoding="utf-8")).get("precios", {})
+        lista = json.loads((Path(__file__).resolve().parent / "universo.json").read_text(encoding="utf-8"))["simbolos"]
     except (OSError, ValueError):
-        previo = {}
-    pausas = CONFIG.get("pausas", {})
-    out = {"generado": datetime.now(timezone.utc).isoformat(timespec="minutes"), "fuente": CONFIG["precios"],
-           "precios": {}, "fx": {}, "fuentes": {}}
+        lista = []
+    vistos = {x["s"] for x in lista}
+    return lista + [{"s": s, "t": "accion"} for s in SIMBOLOS if s not in vistos]
+
+
+def categoria(x):
+    if x.get("t") == "etf":
+        return "funds"
+    if x.get("t") == "cripto":
+        return "crypto"
+    if x.get("t") == "indice":
+        return "funds"
+    if "latam" in x.get("i", []):
+        return "latam"
+    if "Semiconductor" in x.get("sub", ""):
+        return "ai"
+    return CATEGORIA.get(x.get("sec", ""), "tech" if "ndx" in x.get("i", []) else "fin")
+
+
+def series_ronda(simbolos, pausas, generado, tope):
+    """Series largas (5 años) en app/data/series/, una por archivo, para que la app baje solo las que usa.
+    Cada ronda rehace las que faltan y las de más de 20 horas (primero las populares), hasta `tope`.
+    La app completa el último punto con cotizaciones.json, así que basta con una vez al día."""
+    carpeta = SALIDA / "series"
+    carpeta.mkdir(exist_ok=True)
+    edad, hechas, nombres = {}, 0, {}
+    for s in simbolos:
+        try:
+            edad[s] = json.loads((carpeta / archivo_serie(s)).read_text(encoding="utf-8")).get("g", "")
+        except (OSError, ValueError):
+            edad[s] = ""
+    limite = datetime.fromtimestamp(time.time() - 20 * 3600, timezone.utc).isoformat(timespec="minutes")
+    pop = set(SIMBOLOS)
+    pendientes = sorted((s for s in simbolos if edad[s] < limite), key=lambda s: (edad[s] != "", s not in pop, edad[s]))
+    fin = time.time() + CONFIG.get("series_max_minutos", 6) * 60
     usados = set()
-    for s in SIMBOLOS:
+    for s in pendientes[:tope]:
+        if time.time() > fin:
+            break
         try:
             d, quien = precio(s, CONFIG, pausas)
-            if d["nombre"] in (s, None) or quien != "yahoo":
-                d["nombre"] = (previo.get(s) or {}).get("nombre") or d["nombre"]
-            out["precios"][s] = d
-            out["fuentes"][s] = quien
+            (carpeta / archivo_serie(s)).write_text(json.dumps(
+                {"g": generado, "n": d["nombre"], "s": d["serie"], "d12": d.get("div12") or 0},
+                separators=(",", ":")), encoding="utf-8")
+            edad[s] = generado
+            nombres[s] = d["nombre"]
             usados.add(quien)
+            hechas += 1
         except Exception as e:
-            print("precio", s, e, flush=True)
+            print("serie", s, e, flush=True)
+    print(hechas, "series rehechas;", sum(1 for v in edad.values() if v), "de", len(simbolos), "con serie", flush=True)
+    return {s for s, v in edad.items() if v}, usados
+
+
+def precios():
+    """Tres archivos para que la app cargue liviano:
+    - cotizaciones.json: precio, cierre anterior y fuera de horario de TODO el universo (cada 30 min);
+    - universo.json: índice de búsqueda (símbolo, nombre, tipo/categoría);
+    - series/<símbolo>.json: historia de 5 años de cada uno (se rehace por turnos, una vez al día);
+    - mercado.json: monedas, fuentes y la lista de populares (lo que la app baja al abrir)."""
+    import proveedores
+    proveedores.EXT = False
+    from cotizaciones import cotizar
+    pausas = CONFIG.get("pausas", {})
+    generado = datetime.now(timezone.utc).isoformat(timespec="minutes")
+    uni = universo()
+    simbolos = [x["s"] for x in uni]
+    q = cotizar(simbolos, log=lambda *a: print(*a, flush=True))
+    tope = next((int(a.split("=")[1]) for a in sys.argv if a.startswith("--series=")), CONFIG.get("series_por_ronda", 120))
+    if tope > 200:  # primera carga en local: sin tope de tiempo
+        CONFIG["series_max_minutos"] = 60
+    con_serie, usados = series_ronda([s for s in simbolos if s in q or s in SIMBOLOS], pausas, generado, tope)
+    # índice de búsqueda: [símbolo, nombre, categoría, tipo]
+    idx = []
+    for x in uni:
+        s = x["s"]
+        if s not in q and s not in con_serie:
+            continue
+        nombre = SUFIJO.sub("", x.get("n") or (q.get(s) or {}).get("nombre") or s).strip()
+        idx.append([s, nombre, categoria(x), {"accion": "a", "etf": "e", "cripto": "c", "indice": "i"}.get(x.get("t"), "a")])
+    (SALIDA / "universo.json").write_text(json.dumps({"g": generado, "l": idx}, ensure_ascii=False, separators=(",", ":")),
+                                          encoding="utf-8")
+    # cotizaciones: [precio, cierre anterior, hora (epoch s), fecha de la sesión, max52, min52, tiene serie, ext precio, ext hora, ext tipo]
+    cot = {}
+    for s, d in q.items():
+        e = d.get("ext") or {}
+        fila = [d["precio"], d["prev"], d["t"], d["d"], d["max52"], d["min52"], 1 if s in con_serie else 0]
+        if e:
+            fila += [e["p"], e["t"], e["k"]]
+        cot[s] = fila
+    (SALIDA / "cotizaciones.json").write_text(json.dumps({"g": generado, "q": cot}, separators=(",", ":")), encoding="utf-8")
+    out = {"generado": generado, "fuente": CONFIG["precios"], "populares": SIMBOLOS, "fx": {}, "fuentes": {},
+           "menciones": []}
+    usados.add("yahoo")
     for cod, s in MONEDAS.items():
         try:
             d, quien = precio(s, CONFIG, pausas)
@@ -118,8 +208,9 @@ def precios():
             print("fx", cod, e, flush=True)
     out["menciones"] = sorted(MENCION[x] for x in usados)
     (SALIDA / "mercado.json").write_text(json.dumps(out, separators=(",", ":")), encoding="utf-8")
-    print(len(out["precios"]), "símbolos,", len(out["fx"]), "monedas; fuentes:", ", ".join(out["menciones"]), flush=True)
-    return out["generado"]
+    print(len(cot), "cotizaciones,", len(idx), "en el buscador,", len(out["fx"]), "monedas; fuentes:",
+          ", ".join(out["menciones"]), flush=True)
+    return generado
 
 
 def noticias(generado):

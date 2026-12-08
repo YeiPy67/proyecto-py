@@ -19,6 +19,7 @@ from datetime import datetime, timezone
 
 UA = "Mozilla/5.0 (X11; Linux x86_64) proyecto-py"
 DIARIOS = 260  # último año: un punto por día; antes: uno por semana
+EXT = True  # pedir también el precio fuera de horario (datos.py lo apaga: ese dato ya viene de cotizaciones.py)
 
 
 def pedir(url, intentos=3, espera=6):
@@ -58,7 +59,7 @@ def precios_yahoo(s):
     out = {"nombre": m.get("longName") or m.get("shortName") or s, "precio": m["regularMarketPrice"],
            "cambio": round(m.get("regularMarketChangePercent") or 0, 2), "max52": m.get("fiftyTwoWeekHigh"),
            "min52": m.get("fiftyTwoWeekLow"), "serie": sr, "div12": div12}
-    ext = fuera_de_horario(s, m)
+    ext = fuera_de_horario(s, m) if EXT else None
     if ext:
         out["ext"] = ext
     return out

@@ -37,7 +37,7 @@ const PyParse=(()=>{
     const v=parseFloat(s);return isFinite(v)?v:null}
   function mentions(low,up){const out=[];
     for(const [s,al] of Object.entries(ALIAS))for(const a of al){let i=low.indexOf(a);while(i>=0){if(!isW(low[i-1])&&!isW(low[i+a.length]))out.push({i,end:i+a.length,s,len:a.length});i=low.indexOf(a,i+1)}}
-    const re=/\b([A-Z]{1,5})\b/g;let m;while((m=re.exec(up))){const s=UPPER[m[1]];if(s)out.push({i:m.index,end:m.index+m[1].length,s,len:m[1].length})}
+    const re=/\b([A-Z]{1,5}(?:\.[A-B])?)\b/g;let m;while((m=re.exec(up))){const s=UPPER[m[1]]||window.PyMkt?.ticker(m[1]);if(s)out.push({i:m.index,end:m.index+m[1].length,s,len:m[1].length})}
     out.sort((a,b)=>a.i-b.i||b.len-a.len);const res=[];for(const x of out){if(x.len<=5&&/\d[ \t]*$/.test(low.slice(Math.max(0,x.i-3),x.i))&&res.length&&res.at(-1).s===x.s)continue;const last=res.at(-1);if(last&&x.i<last.end)continue;if(last&&last.s===x.s&&x.i-last.end<40&&!/\d/.test(low.slice(last.end,x.i))){last.end=x.end;continue}res.push(x)}
     return res}
   function account(ctx){for(const a of APPS){const i=ctx.indexOf(a);if(i>=0&&!isW(ctx[i-1])&&!isW(ctx[i+a.length]))return NICE[a]||a.replace(/\b\w/g,c=>c.toUpperCase())}return""}
@@ -111,7 +111,7 @@ const PyImport=(()=>{
   function drawRows(){const box=$("impRows");box.innerHTML="";
     $("impNone").hidden=!!rows.length;
     rows.forEach((r,i)=>{const row=el("div",{class:"imp-row"});
-      const sel=el("select",{"aria-label":t("port.what")});ALL.filter(s=>!["^VIX","BZ=F"].includes(s)).forEach(s=>sel.append(el("option",{value:s},`${lab(s)} · ${nm(s)}`)));sel.value=r.s;sel.onchange=()=>{r.s=sel.value;total()};
+      const sel=el("select",{"aria-label":t("port.what")});[...new Set([r.s,...ALL])].filter(s=>s&&D.precios[s]&&!["^VIX","BZ=F"].includes(s)).forEach(s=>sel.append(el("option",{value:s},`${lab(s)} · ${nm(s)}`)));sel.value=r.s;sel.onchange=()=>{r.s=sel.value;total()};
       const q=el("input",{type:"text",inputmode:"decimal",placeholder:"0",autocomplete:"off","aria-label":t("imp.units")});q.value=r.q!=null?String(r.q).replace(".",loc().startsWith("en")?".":","):"";q.oninput=()=>{const v=PyParse.num?PyParse.num(q.value):+q.value.replace(",",".");r.q=q.value===""||!isFinite(v)?null:v;$("impSave").textContent=t("imp.save",{n:rows.filter(r=>r.q>0).length});$("impSave").disabled=!rows.some(r=>r.q>0);total()};
       const px=el("input",{type:"text",inputmode:"decimal",placeholder:"—",autocomplete:"off","aria-label":t("imp.cost")});px.value=r.px!=null?String(r.px).replace(".",loc().startsWith("en")?".":","):"";px.oninput=()=>{const v=PyParse.num?PyParse.num(px.value):+px.value.replace(",",".");r.px=px.value===""||!isFinite(v)?null:v};
       const ac=el("input",{type:"text",placeholder:t("imp.where"),"aria-label":t("imp.where"),list:"impApps"});ac.value=r.acct||"";ac.oninput=()=>r.acct=ac.value;
