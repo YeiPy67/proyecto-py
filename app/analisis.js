@@ -94,7 +94,7 @@ function openAnalysis(focus){PyMedir.ev("analisis",focus||"");const go=()=>{if(f
 /* Explicación de un punto: qué pasó, por qué pudo pasar (mercado + noticias + fechas), cómo te afecta y simular. */
 function insightSheet(i){if(!i.s||!D.precios[i.s]){if(i.go)location.hash=i.go;return}
   const s=i.s,p=D.precios[s],a=anSym(s);PyMedir.ev("insight",i.k);
-  sheet((sh,close)=>{sh.classList.add("story-sheet","ins-sheet");
+  sheet((sh,close)=>{sh.classList.add("story-sheet","ins-sheet");sh.dataset.sym=s;
     const hd=el("div",{class:"ss-hd"});hd.append(el("span",{class:"st-tile "+(p.cambio>=0?"up":"dn")},lab(s).slice(0,5)));
     const who=el("div",{class:"stack0"});who.append(el("b",{},nm(s)),el("span",{class:"note"},t("an.title")));hd.append(who,el("span",{class:"ss-chg "+(p.cambio>=0?"up":"dn")},(p.cambio>=0?"▲ ":"▼ ")+fix(Math.abs(p.cambio),1)+" %"));
     sh.append(hd,el("h2",{class:"ss-h"},t(i.k,i.v)));
