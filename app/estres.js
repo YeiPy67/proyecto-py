@@ -28,12 +28,20 @@ const PyEstres=(()=>{
     const rows=Object.entries(by).map(([s,v])=>({s,w:v/tot,vol:vol(s)})).filter(r=>r.vol!=null);const sum=rows.reduce((a,r)=>a+r.w*r.vol,0)||1;
     rows.forEach(r=>r.risk=r.w*r.vol/sum);return rows.sort((a,b)=>b.risk-a.risk)}
   const dur=m=>m==null?null:m<12?t(m===1?"u.m1":"u.mN",{n:m}):(()=>{const y=Math.floor(m/12),r=m%12;return t(y===1?"u.y1":"u.yN",{n:y})+(r>=3?" "+t("es.and")+" "+t(r===1?"u.m1":"u.mN",{n:r}):"")})();
-  function card(){const by=values(),cashU=cash.reduce((a,c)=>a+cashUSD(c),0),c=E("section",{class:"card pad es-card",id:"esCard"});
-    c.append(E("div",{class:"es-hd"},E("span",{class:"lbl"},t("es.k")),E("h2",{},t("es.title"))),E("p",{class:"small muted"},t("es.sub")));
+  /* Nivel 1: la peor crisis en grande. Nivel 2: cada crisis con su detalle. Nivel 3: qué mueve tu dinero. */
+  function card(){const by=values(),cashU=cash.reduce((a,c)=>a+cashUSD(c),0),c=E("section",{class:"card pad es-card lv1",id:"esCard"});
+    c.append(E("div",{class:"es-hd"},E("h2",{},t("es.title"))));
     if(!Object.keys(by).length){c.append(E("p",{class:"muted"},t("es.empty")));return c}
-    const body=E("div",{class:"es-list"});c.append(body);
-    const draw=()=>{body.innerHTML="";const rs=CR.map(x=>crisis(by,cashU,x)).filter(Boolean);if(!rs.length){body.append(E("p",{class:"muted small"},t("es.noData")));return}
-      const worst=Math.min(...rs.map(r=>r.dd));
+    const again=()=>{if(c.isConnected)c.replaceWith(card())};
+    const top=E("div",{class:"lv-ans es-top1","aria-live":"polite"});c.append(top);
+    const d2=PyLv.box("cr2","📉",t("es.lv2"),again),d3=PyLv.box("cr3","⚙️",t("es.drvT"),again);
+    const body=E("div",{class:"es-list"}),sumBox=E("div");
+    if(d2.open)d2.body.append(E("p",{class:"small muted"},t("es.sub")),body,sumBox,E("p",{class:"note"},t("es.disc")));
+    const draw=()=>{top.innerHTML="";body.innerHTML="";sumBox.innerHTML="";const rs=CR.map(x=>crisis(by,cashU,x)).filter(Boolean);if(!rs.length){top.append(E("p",{class:"muted small"},t("es.noData")));return}
+      const worst=Math.min(...rs.map(r=>r.dd)),W=rs.find(r=>r.dd===worst),wp=Math.round(W.dd*100);
+      top.append(E("span",{class:"lbl"},t("es.worst",{c:t(W.key)})),E("b",{class:"lv-num dn"},wp===0?"0 %":"−"+Math.abs(wp)+" %"),
+        E("p",{class:"es-txt"},t("es.fromTo",{a:money(W.V0*fxNow()),b:money(W.low*fxNow())})+" "+(W.months?t("es.back",{d:dur(W.months)}):t("es.notBack"))));
+      if(!d2.open)return;
       rs.forEach(r=>{const row=E("div",{class:"es-row"}),pct=Math.round(r.dd*100),w=Math.max(4,Math.round(Math.abs(r.dd)/Math.abs(worst||-.01)*100));
         const bar=E("div",{class:"es-bar"},E("i",{style:`width:${w}%`}));
         row.append(E("div",{class:"es-top"},E("b",{},t(r.key)),E("span",{class:"es-pct num"},pct===0?"0 %":"−"+Math.abs(pct)+" %")),bar,
@@ -41,15 +49,16 @@ const PyEstres=(()=>{
           r.voo!=null?E("span",{class:"note"},t("es.voo",{x:"−"+Math.abs(Math.round(r.voo*100))+" %"})):null,
           r.miss.length?E("span",{class:"note"},t("es.miss",{s:r.miss.map(lab).join(", ")})):null);body.append(row)});
       const best=rs.filter(r=>r.months!=null).sort((a,b)=>b.months-a.months)[0];
-      c.querySelector(".es-sum")?.remove();if(best)body.after(E("p",{class:"es-sum"},"💡 "+t("es.lesson",{d:dur(best.months),c:t(best.key)})))};
+      if(best)sumBox.append(E("p",{class:"es-sum"},"💡 "+t("es.lesson",{d:dur(best.months),c:t(best.key)})))};
     draw();if(typeof HIST!=="undefined"&&!HIST&&typeof loadHist==="function")loadHist().then(h=>{if(h&&c.isConnected){for(const k in SR)delete SR[k];draw()}});
+    c.append(d2);
     // Qué mueve tu dinero
-    const dv=drivers(by);if(dv.length>1){const d=E("div",{class:"es-drv"});d.append(E("h3",{},t("es.drvT")),E("p",{class:"small muted"},t("es.drvS")));
+    const dv=drivers(by);if(dv.length>1){c.append(d3);if(d3.open){const d=E("div",{class:"es-drv"});d.append(E("p",{class:"small muted"},t("es.drvS")));
       const lg=E("div",{class:"es-lg"},E("span",{},E("i",{class:"w"}),t("es.weight")),E("span",{},E("i",{class:"r"}),t("es.moves")));d.append(lg);
       dv.slice(0,6).forEach(r=>{const x=E("div",{class:"es-dr"});x.append(E("b",{},lab(r.s)),E("div",{class:"es-bars"},E("div",{class:"es-b w"},E("i",{style:`width:${Math.round(r.w*100)}%`}),E("span",{},Math.round(r.w*100)+" %")),E("div",{class:"es-b r"},E("i",{style:`width:${Math.round(r.risk*100)}%`}),E("span",{},Math.round(r.risk*100)+" %"))));d.append(x)});
-      const top=dv[0];if(top.risk>top.w*1.3)d.append(E("p",{class:"es-sum"},"💡 "+t("es.drvLesson",{s:nm(top.s),w:Math.round(top.w*100)+" %",r:Math.round(top.risk*100)+" %"})));
-      c.append(d)}
-    c.append(E("p",{class:"note"},t("es.disc")));return c}
+      const tp=dv[0];if(tp.risk>tp.w*1.3)d.append(E("p",{class:"es-sum"},"💡 "+t("es.drvLesson",{s:nm(tp.s),w:Math.round(tp.w*100)+" %",r:Math.round(tp.risk*100)+" %"})));
+      d3.body.append(d)}}
+    return c}
   return{card}})();
 Object.assign(TXT,{
 "es.k":["Simular con crisis reales","Real-crisis test","Crises reais","Crises réelles","Echte Krisen"],
@@ -68,6 +77,8 @@ Object.assign(TXT,{
 "es.miss":["{s} aún no existía: no se cuenta.","{s} didn’t exist yet: not counted.","{s} ainda não existia: não conta.","{s} n’existait pas : non compté.","{s} gab es noch nicht: nicht gezählt."],
 "es.lesson":["Lo que enseña: en la {c} hubo que esperar {d}. Si vas a necesitar el dinero antes, ese dinero no debería estar aquí.","The lesson: in the {c} it took {d} to recover. Money you need sooner shouldn’t be here.","A lição: na {c} levou {d}. Dinheiro que você vai precisar antes não deveria estar aqui.","La leçon : lors de la {c} il a fallu {d}. L’argent nécessaire avant ne devrait pas être ici.","Die Lehre: bei der {c} dauerte es {d}. Geld, das du früher brauchst, gehört nicht hierher."],
 "es.and":["y","and","e","et","und"],
+"es.worst":["En la peor: {c}","In the worst one: {c}","Na pior: {c}","Dans la pire : {c}","In der schlimmsten: {c}"],
+"es.lv2":["Ver cada crisis","See each crisis","Ver cada crise","Voir chaque crise","Jede Krise ansehen"],
 "es.drvT":["¿Qué mueve tu dinero?","What moves your money?","O que move seu dinheiro?","Qu’est-ce qui fait bouger votre argent ?","Was bewegt dein Geld?"],
 "es.drvS":["Cuánto pesa cada inversión y qué parte de las subidas y bajadas viene de ella (último año).","How much each holding weighs vs. how much of the ups and downs it causes (last year).","Quanto cada investimento pesa e quanto das altas e baixas vem dele (último ano).","Poids de chaque placement et part des hausses et baisses qu’il cause (dernière année).","Gewicht jeder Position und ihr Anteil an den Schwankungen (letztes Jahr)."],
 "es.weight":["De tu dinero","Of your money","Do seu dinheiro","De votre argent","Deines Geldes"],
