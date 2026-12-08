@@ -11,13 +11,28 @@
    - precio  = último precio de la sesión normal (en horario: el de ahora; fuera de horario: el cierre oficial)
    - cambio  = % contra el cierre oficial anterior
    - antes de abrir / después del cierre: precio aparte, con su etiqueta, y su % contra el último cierre oficial
-   - estado del mercado: uno solo (Abierto · Antes de abrir · Después del cierre · Cerrado), del reloj de Nueva York */
+   - estado del mercado: uno solo (Abierto · Antes de abrir · Después del cierre · Cerrado), del reloj de Nueva York
+   - cada símbolo tiene su horario: cripto 24 h, monedas lun–vie, futuros (=F) casi 23 h, acciones y fondos el de Nueva York;
+     "Sesión nocturna" (20:00–4:00) solo aparece si la fuente trae ese precio (ext.k = "night")
+   - nunca un precio viejo como si fuera de ahora: cada precio lleva su hora (cuando/hora) y si el mercado está
+     abierto pero el dato es viejo se dice ("Sin datos nuevos desde…")
+   - cotizaciones.json se vuelve a pedir cada 5 minutos con la app abierta (el bot lo rehace cada 5 min en horario extendido) */
 Object.assign(TXT,{
 "mk.st.open":["Abierto","Open","Aberto","Ouvert","Offen"],
 "mk.st.pre":["Antes de abrir","Pre-market","Pré-mercado","Pré-ouverture","Vorbörslich"],
 "mk.st.post":["Después del cierre","After hours","Após o fechamento","Après la clôture","Nachbörslich"],
 "mk.st.closed":["Cerrado","Closed","Fechado","Fermé","Geschlossen"],
 "mk.st.24h":["Abierto 24 h","Open 24 h","Aberto 24 h","Ouvert 24 h","24 h offen"],
+"mk.st.night":["Sesión nocturna","Overnight","Sessão noturna","Séance de nuit","Nachthandel"],
+"px.ext.night":["Sesión nocturna: {p} ({x}). El precio y el % de arriba son del último cierre oficial.","Overnight: {p} ({x}). The price and % above are from the last official close.","Sessão noturna: {p} ({x}). O preço e o % acima são do último fechamento oficial.","Séance de nuit : {p} ({x}). Le prix et le % ci-dessus sont ceux de la dernière clôture officielle.","Nachthandel: {p} ({x}). Kurs und % oben sind vom letzten offiziellen Schluss."],
+"px.when":["Precio de {t}","Price as of {t}","Preço de {t}","Prix de {t}","Kurs von {t}"],
+"px.close":["Cierre oficial de {t}","Official close, {t}","Fechamento oficial de {t}","Clôture officielle, {t}","Offizieller Schluss, {t}"],
+"px.stale":["Sin datos nuevos desde {t}","No new data since {t}","Sem dados novos desde {t}","Pas de nouvelles données depuis {t}","Keine neuen Daten seit {t}"],
+"px.live2":["en vivo","live","ao vivo","en direct","live"],
+"px.prices":["Precios","Prices","Preços","Prix","Kurse"],
+"upd.ago":["Precios de {t}","Prices from {t}","Preços de {t}","Prix de {t}","Kurse von {t}"],
+"t.today":["hoy {h}","today {h}","hoje {h}","aujourd'hui {h}","heute {h}"],
+"t.yday":["ayer {h}","yesterday {h}","ontem {h}","hier {h}","gestern {h}"],
 "mk.pre":["Antes de abrir · abre en {t}","Pre-market · opens in {t}","Pré-mercado · abre em {t}","Pré-ouverture · ouvre dans {t}","Vorbörslich · öffnet in {t}"],
 "mk.post":["Después del cierre · abre en {t}","After hours · opens in {t}","Após o fechamento · abre em {t}","Après la clôture · ouvre dans {t}","Nachbörslich · öffnet in {t}"],
 "mk.preS":["Antes de abrir · {t}","Pre-market · {t}","Pré-mercado · {t}","Pré-ouv. · {t}","Vorbörse · {t}"],
@@ -55,9 +70,13 @@ const PyMkt=(()=>{
     if(td&&n.mins>=570&&n.mins<closeAt)k="open";else if(td&&n.mins>=240&&n.mins<570)k="pre";else if(td&&n.mins>=closeAt&&n.mins<1200)k="post";
     let toOpen=0;if(k!=="open"){if(td&&n.mins<570)toOpen=570-n.mins;else{toOpen=1440-n.mins+570;let d=nextYmd(n.ymd);while(!tradeDay(d)){toOpen+=1440;d=nextYmd(d)}}}
     return{k,ymd:n.ymd,toOpen,toClose:k==="open"?closeAt-n.mins:0}}
-  const kind=s=>/-USD$/.test(s)?"24h":/=X$/.test(s)?"fx":"us";
-  /* Estado de UN símbolo: cripto 24 h; monedas de lunes a viernes; el resto, el horario de Nueva York. */
-  function estado(s,now){const k=kind(s);if(k==="24h")return"24h";if(k==="fx"){const d=ny(now||Date.now()).dow;return d===0||d===6?"closed":"open"}return us(now).k}
+  const kind=s=>/-USD$/.test(s)?"24h":/=X$/.test(s)?"fx":/=F$/.test(s)?"fut":"us";
+  /* Futuros (petróleo, índices…): de domingo 18:00 a viernes 17:00 de Nueva York, con pausa diaria de 17:00 a 18:00. */
+  function fut(now){const n=ny(now);if(n.dow===6)return"closed";if(n.dow===0)return n.mins>=1080?"open":"closed";if(n.dow===5&&n.mins>=1020)return"closed";return n.mins>=1020&&n.mins<1080?"closed":"open"}
+  /* Estado de UN símbolo: cripto 24 h; monedas de lunes a viernes; futuros casi 23 h; el resto, el horario de Nueva York
+     (y "Sesión nocturna" solo si hay un precio nocturno reciente de la fuente). */
+  function estado(s,now){now=now||Date.now();const k=kind(s);if(k==="24h")return"24h";if(k==="fx"){const d=ny(now).dow;return d===0||d===6?"closed":"open"}
+    if(k==="fut")return fut(now);const m=us(now).k;if(m==="closed"&&ext(s,now)?.k==="night")return"night";return m}
   const etiqueta=k=>t("mk.st."+k);
 
   /* ---------- Precio y cambio del día (único) ---------- */
@@ -68,10 +87,41 @@ const PyMkt=(()=>{
   function ext(s,now){const p=D.precios[s],e=p?.ext;if(!e||kind(s)!=="us"||p.live||!(e.p>0)||!(e.t>(p.t||0)))return null;
     const m=us(now);if(m.k==="open")return null;const eDay=ny(e.t*1000).ymd;
     if(m.k==="pre"&&(e.k!=="pre"||eDay!==m.ymd))return null;
-    if(m.k!=="pre"&&e.k!=="post")return null;
+    if(e.k==="night"){if(m.k!=="closed"||(now||Date.now())/1e3-e.t>2*3600)return null}/* nocturno: solo si es reciente */
+    else if(m.k!=="pre"&&e.k!=="post")return null;
     return{p:e.p,k:e.k,t:e.t,cambio:pct(e.p,p.precio)}}
+  /* ---------- Hora del dato (nunca un precio viejo como si fuera de ahora) ---------- */
+  /* "hace 3 min" · "hoy 4:00 p. m." · "ayer 4:00 p. m." · "5 dic." */
+  function hora(ms,now){now=now||Date.now();const d=now-ms;if(!(ms>0))return"";
+    if(d<36e5){const rt=new Intl.RelativeTimeFormat(loc(),{numeric:"auto",style:"short"});return d<6e4?rt.format(0,"minute"):rt.format(-Math.round(d/6e4),"minute")}
+    const h=new Date(ms).toLocaleTimeString(loc(),{hour:"numeric",minute:"2-digit"}),day=x=>new Date(x).toDateString();
+    if(day(ms)===day(now))return t("t.today",{h});if(day(ms)===day(now-DAY))return t("t.yday",{h});
+    return new Date(ms).toLocaleDateString(loc(),{weekday:"short",day:"numeric",month:"short"})+" "+h}
+  /* ¿Cuánto puede tener un dato antes de ser "viejo" con el mercado abierto? (el bot pasa cada 5 min; Yahoo va ~15 min atrás en algunas bolsas) */
+  const VIEJO={us:25,fut:40,"24h":30,fx:90};
+  /* Línea corta para debajo del precio: estado del símbolo + de cuándo es el precio. {txt, viejo, k} */
+  function cuando(s,now){now=now||Date.now();const p=D.precios[s];if(!p)return null;const k=estado(s,now),ms=(p.t||0)*1e3;
+    if(p.live)return{k,txt:etiqueta(k)+" · "+t("px.live2"),viejo:false};
+    const abierto=k==="open"||k==="24h",min=(now-ms)/6e4,viejo=abierto&&min>(VIEJO[kind(s)]||25);
+    const txt=etiqueta(k)+" · "+(viejo?t("px.stale",{t:hora(ms,now)}):!abierto&&kind(s)==="us"?t("px.close",{t:hora(ms,now)}):t("px.when",{t:hora(ms,now)}));
+    return{k,txt,viejo}}
+
+  /* ---------- Precios frescos con la app abierta ---------- */
+  /* Vuelve a pedir cotizaciones.json (el bot lo rehace cada 5 min en horario extendido) y solo cambia precio, cierre anterior,
+     hora y fuera de horario; las series se conservan (el último punto es siempre el precio de ahora). */
+  let ultimaG=null,pidiendo=false;
+  async function refrescar(force){if(pidiendo||!D||(!force&&document.hidden))return false;pidiendo=true;
+    try{const r=await fetch("data/cotizaciones.json",{cache:"no-cache"});if(!r.ok)return false;const C=await r.json();if(!C?.q||C.g===(ultimaG||D.generado))return false;
+      let n=0;Object.entries(C.q).forEach(([s,f])=>{const p=D.precios[s];if(!p||!Array.isArray(f)||!(f[0]>0))return;if(p.live&&kind(s)==="24h")return;/* el canal en vivo manda */
+        if(f[2]<(p.t||0))return;p.precio=f[0];p.prev=f[1]||f[0];p.t=f[2];p.d=f[3];p.cambio=pct(p.precio,p.prev);p.ext=f[7]>0?{p:f[7],t:f[8],k:f[9]}:null;
+        if(p.serie?.length){if(p.sinSerie)p.serie=synth(p);else p.serie=patch(p,p.serie)}n++});
+      ultimaG=C.g;D.generado=C.g;Q0=C;if(n){window.LIVE_TICK=true;rerender();setTimeout(()=>window.LIVE_TICK=false,400)}if(typeof header==="function")header();return true}
+    catch(e){return false}finally{pidiendo=false}}
+  setInterval(()=>refrescar(),5*6e4);
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden&&D&&Date.now()-Date.parse(ultimaG||D.generado)>4*6e4)refrescar()});
+
   /* En vivo (vivo.js): el cambio se cuenta igual, contra el cierre oficial anterior. */
-  function vivo(s,px){const p=D.precios[s];if(!p||!(px>0))return false;if(kind(s)==="us"&&us().k!=="open")return false;/* fuera de horario no toca el precio oficial */p.precio=px;p.cambio=pct(px,p.prev||px);p.live=true;
+  function vivo(s,px){const p=D.precios[s];if(!p||!(px>0))return false;if(kind(s)==="us"&&us().k!=="open")return false;/* fuera de horario no toca el precio oficial */p.precio=px;p.cambio=pct(px,p.prev||px);p.live=true;p.t=Date.now()/1e3;
     const sr=p.serie;if(sr?.length)sr[sr.length-1][1]=px;return true}
 
   /* ---------- Series (historia) a pedido ---------- */
@@ -126,6 +176,6 @@ const PyMkt=(()=>{
     return[...new Set([...POP,...own,...w])].filter(s=>D.precios[s])}
   /* Última fecha con datos (para los gráficos): la sesión más reciente entre populares. */
   function end(){let m=0;(POP.length?POP:Object.keys(D.precios)).forEach(s=>{const p=D.precios[s];const v=p?.d?Date.parse(p.d+"T00:00:00Z"):p?.serie?.length?Date.parse(p.serie.at(-1)[0]+"T00:00:00Z"):0;if(v>m)m=v});return m||Date.parse(iso(Date.now())+"T00:00:00Z")}
-  return{cargar,us,estado,etiqueta,esHoy,ext,vivo,serie,ensure,load,buscar,ticker,base,end,kind,total:()=>UNI.length||Object.keys(D?.precios||{}).length,tieneSerie:s=>!D.precios[s]?.sinSerie};
+  return{cargar,us,estado,etiqueta,esHoy,ext,vivo,serie,hora,cuando,refrescar,ensure,load,buscar,ticker,base,end,kind,total:()=>UNI.length||Object.keys(D?.precios||{}).length,tieneSerie:s=>!D.precios[s]?.sinSerie};
 })();
 window.PyMkt=PyMkt;

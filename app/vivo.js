@@ -1,7 +1,7 @@
 "use strict";
 /* Proyecto Py — precios en vivo, gratis.
    Cripto: canal público de Coinbase (sin clave). Acciones: Finnhub si config.js trae finnhubKey (clave gratis).
-   Sin eso, los precios vienen de la última actualización (cada 30 minutos). */
+   Sin eso, los precios vienen de la última actualización (cada 5 minutos en horario extendido; PyMkt.refrescar los vuelve a pedir). */
 const PyVivo=(()=>{
   const CRYPTO={"BTC-USD":"BTC-USD","ETH-USD":"ETH-USD","SOL-USD":"SOL-USD"};
   let dirty=false,timer=null;

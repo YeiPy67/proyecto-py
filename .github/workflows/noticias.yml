@@ -64,6 +64,9 @@ jobs:
           git diff --cached --quiet && exit 0
           git commit -m "Noticias actualizadas"
           for i in 1 2 3; do git pull --rebase -X theirs && git push && break; sleep 5; done
+      - name: Precios frescos (para no publicar unos de hace 30 min encima de los de cada 5 min)
+        continue-on-error: true
+        run: python3 pipeline/cotizaciones.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
