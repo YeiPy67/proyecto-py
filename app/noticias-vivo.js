@@ -46,7 +46,7 @@ const PyNotiVivo=(()=>{
       a.addEventListener("click",()=>{try{PyMedir.ev("noticia_vivo",(n.s||"MERCADO")+" "+n.f)}catch(e){}});c.append(a)});
     return c}
   async function cliente(){for(let i=0;i<40;i++){const c=window.PyCuenta?.cliente?.()?.sb;if(c)return c;if(!window.PyCuenta?.ready?.())return null;await new Promise(r=>setTimeout(r,1500))}return null}
-  async function init(){if(activo)return;activo=true;sb=await cliente();if(!sb)return;
+  async function init(){if(activo||!window.PY_CONFIG?.vivo)return;activo=true;sb=await cliente();if(!sb)return;
     try{const desde=new Date(Date.now()-HORAS*36e5).toISOString();
       const {data,error}=await sb.from("noticias_vivo").select("id,simbolo,fuente,titulo,url,fecha,creado").gte("creado",desde).order("creado",{ascending:false}).limit(MAX);
       if(error)return;/* falta pegar supabase/vivo.sql: no pasa nada, quedan las noticias del bot */
