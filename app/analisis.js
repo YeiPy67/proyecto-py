@@ -113,7 +113,9 @@ function insightSheet(i){if(!i.s||!D.precios[i.s]){if(i.go)location.hash=i.go;re
       c.append(el("small",{class:"note"},t("st.maybe")));sh.append(c)}
     sh.append(youBox(s));
     {const r=el("div",{class:"ss-act"}),sim=el("button",{class:"btn pri",type:"button"},t("in.sim"));sim.onclick=()=>simSheet(s,{move:i.mv!=null?i.mv:null});
-      const co=el("button",{class:"btn",type:"button"},t("st.company"));co.onclick=()=>{close();setTimeout(()=>location.hash="#market?"+encodeURIComponent(s),220)};r.append(sim,co);sh.append(r)}
+      const co=el("button",{class:"btn",type:"button"},t("st.company"));co.onclick=()=>{close();setTimeout(()=>location.hash="#market?"+encodeURIComponent(s),220)};r.append(sim,co);
+      /* Solo Premium puede enviarlo; va sin montos, solo porcentajes (adjunto "ins", ver dev.js) */
+      if(premium&&window.PyMsg&&window.PyDev){const sf=el("button",{class:"btn",type:"button"},"➤ "+t("m.sendFriend"));sf.onclick=()=>PyDev.sendInsight(i,a);r.append(sf)}sh.append(r)}
     sh.append(el("p",{class:"sm-disc"},t("st.disc")))})}
 
 /* Bloque del plan (se vuelve a dibujar en su sitio) */

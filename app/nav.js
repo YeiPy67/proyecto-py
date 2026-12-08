@@ -45,6 +45,10 @@ function homeWeek(){if(!Array.isArray(EV)||!EV.length)return null;
     d.append(el("small",{},n===0?t("wk.today"):n===1?t("wk.tomorrow"):fD(e.f,{weekday:"short"}).replace(".","")),el("b",{},String(+e.f.slice(8))));
     const tx=el("span",{class:"hw-t"});tx.append(el("span",{class:"hw-tt"},e.t[LANG]||e.t.en));
     const meta=[e.h?e.h+" NY":"",e.sym&&my.has(e.sym)?lab(e.sym)+" · "+t("wk.mine"):"",e.imp?t("dt.imp"):""].filter(Boolean).join(" · ");if(meta)tx.append(el("span",{class:"hw-m"},meta));
-    b.append(d,tx,el("span",{class:"hw-chev","aria-hidden":"true"},"›"));b.onclick=()=>eventSheet(e,n);ul.append(b)});
+    b.append(d,tx,el("span",{class:"hw-chev","aria-hidden":"true"},"›"));b.onclick=()=>eventSheet(e,n);
+    /* "Enviar a un amigo" al lado de cada fecha (adjunto "date" del chat, ver dev.js) */
+    if(window.PyMsg&&window.PyDev){const row=el("div",{class:"hw-row"}),sf=el("button",{type:"button",class:"hw-send","aria-label":t("m.sendFriend")+": "+(e.t[LANG]||e.t.en),title:t("m.sendFriend")});
+      sf.innerHTML='<svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M21 3 10 14"/><path d="M21 3 14.5 21l-4.5-7-7-4.5z"/></svg>';sf.onclick=ev=>{ev.stopPropagation();PyDev.sendDate(e)};row.append(b,sf);ul.append(row)}
+    else ul.append(b)});
   c.append(ul);return c}
 window.homeWeek=homeWeek;

@@ -324,7 +324,7 @@ function fillPrices(){if(!$("prM"))return;const [m,y]=PRICES[CUR]||PRICES.USD,c=
   set("pr0",f(0));set("prM",f(m),"pr.perM");set("prY",f(y),"pr.perY",t("pr.save",{x:sv}))}
 /* ---------- Anuncios (AdSense o promos de la casa) ---------- */
 function fillAds(){fillPrices();document.querySelectorAll("[data-ad]").forEach(s=>{s.innerHTML="";s.hidden=premium;if(!premium)s.append(PyAnuncios.espacio("normal"))});
-  const sa=$("sideAd");sa.innerHTML="";if(!premium)sa.append(PyAnuncios.espacio("lateral"))}
+  const sa=$("sideAd");sa.innerHTML="";if(!premium)sa.append(PyAnuncios.espacio("lateral"));PyAnuncios.ancla?.()}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-ph]");if(!b)return;$("phMsg").textContent=t(b.dataset.ph==="pay"?"ph.pay":"ph.aff");$("phModal").hidden=false});
 $("phClose").addEventListener("click",()=>$("phModal").hidden=true);
 /* Anuncio de pantalla completa: nunca al abrir; como mucho 1 vez al día, desde la 3.ª visita,
@@ -622,9 +622,11 @@ function rDates(){
     mid.append(tg,el("span",{class:"tt"},e.t[LANG]));r.append(d,mid,el("span",{class:"cd num small muted"},n<0?t("dt.past"):t("dt.d",{n})));r.onclick=()=>eventSheet(e,n);if(n<0){np++;pastL.append(r)}else tl.append(r)});
   if(np){const sm=el("summary",{},t("dt.pastN",{n:np}));pastBox.append(sm,pastL);tl.append(pastBox)}}
 function eventSheet(e,n){sheet(s=>{const tg=el("div",{class:"tags"});tg.append(el("span",{class:"tag"},t(e.tipo==="co"?"dt.co":"dt.mk")));if(e.sym)tg.append(el("span",{class:"tag"},lab(e.sym)));if(e.imp)tg.append(el("span",{class:"tag w"},t("dt.imp")));if(e.aprox)tg.append(el("span",{class:"tag soft"},t("dt.approx")));
-  s.append(tg,el("h2",{"data-glos":""},e.t[LANG]),el("div",{class:"meta"},fD(e.f,{weekday:"long",day:"numeric",month:"long",year:"numeric"})+(e.h?" · "+e.h+" (NY)":"")+" · "+(n<0?t("dt.past"):t("dt.d",{n}))),el("p",{"data-glos":""},e.d[LANG]));
+  s.append(tg,el("h2",{"data-glos":""},e.t[LANG]),el("div",{class:"meta"},fD(e.f,{weekday:"long",day:"numeric",month:"long",year:"numeric"})+(e.h?" · "+e.h+" (NY)"+(window.PyDev?.horaLocal?.(e)||""):"")+" · "+(n<0?t("dt.past"):t("dt.d",{n}))),el("p",{"data-glos":""},e.d[LANG]));
   if(n>=0){const r=el("div",{class:"row"}),ics=el("button",{class:"btn",type:"button"},"⬇ .ics");r.append(el("a",{class:"btn pri",href:gLink(e),target:"_blank",rel:"noopener"},"＋ Google Calendar"),ics);
-    ics.onclick=()=>{const u=URL.createObjectURL(new Blob([icsOne(e)],{type:"text/calendar"})),a2=el("a",{href:u,download:e.f+".ics"});document.body.append(a2);a2.click();a2.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)};s.append(r)}})}
+    ics.onclick=()=>{const u=URL.createObjectURL(new Blob([icsOne(e)],{type:"text/calendar"})),a2=el("a",{href:u,download:e.f+".ics"});document.body.append(a2);a2.click();a2.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)};s.append(r)}
+  /* Enviar la fecha por el chat de la app (adjunto "date", ver dev.js) */
+  if(window.PyMsg){const sf=el("button",{class:"btn ev-send",type:"button"},"➤ "+t("m.sendFriend"));sf.onclick=()=>window.PyDev?.sendDate(e);s.append(sf)}})}
 $("copyIcs").addEventListener("click",()=>navigator.clipboard.writeText($("icsUrl").textContent).then(()=>toast(t("dt.copied")),()=>{const r=document.createRange();r.selectNodeContents($("icsUrl"));getSelection().removeAllRanges();getSelection().addRange(r)}));
 
 /* ---------- Pasos ---------- */
@@ -650,7 +652,7 @@ function rSettings(){
   const sl=$("setLang");sl.innerHTML="";LANGS.forEach(([c,n])=>sl.append(el("option",{value:c},n)));sl.value=LANG;sl.onchange=()=>setLang(sl.value);{const ps=$("setPremS");if(ps)ps.textContent=premium?t("set.premOn"):t("pr.sub")}
   const sc=$("setCur");sc.innerHTML="";CURS.forEach(([c,s])=>sc.append(el("option",{value:c},`${c} · ${s}`)));sc.value=CUR;
   const st=$("setTheme");st.innerHTML="";[["system","set.system"],["light","set.light"],["dark","set.dark"]].forEach(([k,l])=>{const b=el("button",{type:"button","aria-pressed":String(store.get("theme","system")===k)},t(l));b.addEventListener("click",()=>{store.set("theme",k);applyTheme();rSettings()});st.append(b)});
-  $("setDemo").checked=premium;$("setDemo").closest("label").hidden=!(premium||/[?&]demo/.test(location.search));$("setPie").checked=store.get("homePie",true);PyCuenta.draw();PyMedir.draw();PyAvisos.draw();if(ROUTE_ARG==="contacto")setTimeout(openContact,300);srcText();
+  $("setPie").checked=store.get("homePie",true);PyCuenta.draw();PyMedir.draw();PyAvisos.draw();if(ROUTE_ARG==="contacto")setTimeout(openContact,300);srcText();window.PyDev?.draw();
 }
 function setLang(c){LANG=c;store.set("lang",c);applyI18n();buildNav();header();route()}
 $("setCur").addEventListener("change",e=>{const f0=fxNow();CUR=e.target.value;const r=fxNow()/f0;
@@ -662,7 +664,7 @@ $("ctBtn").addEventListener("click",()=>openContact());
 $("setTour")?.addEventListener("click",()=>{PyTour.reset();location.hash="#home"});
 $("setShare")?.addEventListener("click",()=>sharePy());
 $("setPie").addEventListener("change",e=>{store.set("homePie",e.target.checked);toast(t("t.saved"))});
-$("setDemo").addEventListener("change",e=>{premium=e.target.checked;store.set("premium",premium);header();fillAds();rSettings();toast(premium?"★ "+t("pr.active"):t("t.saved"))});
+/* El viejo interruptor "Modo demo: activar Premium" se quitó: ahora Premium sí/no está solo en el modo desarrollador (dev.js). */
 $("expBtn").addEventListener("click",()=>{const dump={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith("py."))dump[k]=localStorage.getItem(k)}
   const u=URL.createObjectURL(new Blob([JSON.stringify(dump,null,1)],{type:"application/json"})),a=el("a",{href:u,download:"seed-respaldo.json"});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)});
 /* Importar un respaldo: solo claves py.* con texto válido; las listas deben ser listas. Si hay cuenta, se sube enseguida. */

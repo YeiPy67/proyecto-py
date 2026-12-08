@@ -42,6 +42,8 @@ from urllib.parse import urlparse
 RAIZ = Path(__file__).resolve().parent.parent
 NOTICIAS = RAIZ / "app/data/noticias.json"
 MERCADO = RAIZ / "app/data/mercado.json"
+COTIZACIONES = RAIZ / "app/data/cotizaciones.json"
+UNIVERSO = RAIZ / "app/data/universo.json"
 SALIDA = RAIZ / "app/data/ia.json"
 SALIDA_EJEMPLO = RAIZ / "app/data/ia-ejemplo.json"
 CACHE = RAIZ / "pipeline/.ia.json"
@@ -105,8 +107,18 @@ def cid(url):
 
 # ---------------------------------------------------------------- prompt
 def simbolos():
+    """Empresas que la app conoce. mercado.json ya no trae "precios" (ahora están en cotizaciones.json y universo.json):
+    se juntan todas las fuentes para que el análisis por empresa no quede vacío."""
     d = leer_json(MERCADO, {})
-    return {s: (p.get("nombre") or s) for s, p in (d.get("precios") or {}).items()}
+    out = {s: (p.get("nombre") or s) for s, p in (d.get("precios") or {}).items()}
+    for f in leer_json(UNIVERSO, {}).get("l") or []:
+        if isinstance(f, list) and f and f[0] not in out:
+            out[f[0]] = f[1] if len(f) > 1 and f[1] else f[0]
+    for s in (leer_json(COTIZACIONES, {}).get("q") or {}):
+        out.setdefault(s, s)
+    for s in d.get("populares") or []:
+        out.setdefault(s, s)
+    return out
 
 
 def esquema(tickers):
