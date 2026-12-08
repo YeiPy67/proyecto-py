@@ -119,7 +119,7 @@ function coRender(s){const p=D.precios[s],own=ownQty(s);
   {let fr=$("coFriends");if(!fr){fr=el("div",{class:"co-friends",id:"coFriends"});document.querySelector("#v-market .co-head")?.after(fr)}fr.innerHTML="";const tok=coRender.tok=(coRender.tok||0)+1;
     if(own){const b=el("button",{class:"co-fr-btn",type:"button"},"⚡ "+t("m.tellComm"));b.onclick=()=>PySocial.create(()=>{});fr.append(b)}
     if(typeof PySocial!=="undefined")PySocial.holders(s).then(ps=>{if(tok!==coRender.tok||!ps.length)return;const a=el("a",{class:"co-fr",href:"#u?"+encodeURIComponent(ps[0].usuario)}),st=el("span",{class:"co-fr-av"});
-      ps.slice(0,3).forEach(p=>st.append(PySocial.ava(p,"sm")));a.append(st,el("span",{},ps.length===1?t("m.fr1",{n:ps[0].nombre||"@"+ps[0].usuario,s:lab(s)}):t("m.frN",{n:ps[0].nombre||"@"+ps[0].usuario,k:ps.length-1,s:lab(s)})),el("span",{"aria-hidden":"true"},"›"));fr.prepend(a)}).catch(()=>{})}
+      ps.slice(0,3).forEach(p=>st.append(PySocial.ava(p,"sm")));a.append(st,el("span",{},ps.length===1?t("m.fr1",{n:ps[0].nombre||"@"+ps[0].usuario,s:lab(s)}):t(ps.length===2?"m.fr2":"m.frN",{n:ps[0].nombre||"@"+ps[0].usuario,k:ps.length-1,s:lab(s)})),el("span",{"aria-hidden":"true"},"›"));fr.prepend(a)}).catch(()=>{})}
   $("coBack").onclick=()=>{if(history.length>1&&coRender.from)history.back();else location.hash="#search"};
   $("coLeft")?.querySelectorAll("[data-moved]").forEach(x=>x.remove());const body=$("coBody");body.innerHTML="";
   // Lo que tienes

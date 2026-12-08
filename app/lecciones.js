@@ -151,7 +151,7 @@ window.TXT3={
 "home.startTxt":["Anota lo que tienes y Seed te lo explica todos los días.","Log what you own and Seed explains it every day.","Anote o que você tem e o Seed explica todo dia.","Notez ce que vous avez et Seed vous l’explique chaque jour.","Erfassen Sie Ihre Werte, Seed erklärt sie täglich."],
 "cr.oil":["Crisis del petróleo","Oil crisis","Crise do petróleo","Choc pétrolier","Ölkrise"],
 "cr.87":["Lunes negro","Black Monday","Segunda-feira negra","Lundi noir","Schwarzer Montag"],
-"cr.com":["Burbuja .com","Dot-com bubble","Bolha .com","Bulle internet","Dotcom-Blase"],
+"cr.com":["Burbuja puntocom","Dot-com bubble","Bolha pontocom","Bulle internet","Dotcom-Blase"],
 "cr.08":["Crisis 2008","2008 crisis","Crise de 2008","Crise de 2008","Finanzkrise"],
 "cr.cov":["Covid","Covid","Covid","Covid","Covid"],
 "cr.inf":["Inflación","Inflation","Inflação","Inflation","Inflation"],

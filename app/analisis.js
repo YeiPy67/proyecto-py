@@ -228,7 +228,7 @@ Object.assign(TXT,{
 "an.f.tUp":["por encima de su promedio de 50 días","above its 50-day average","acima da média de 50 dias","au-dessus de sa moyenne 50 jours","über dem 50-Tage-Schnitt"],
 "an.f.tDn":["por debajo de su promedio de 50 días","below its 50-day average","abaixo da média de 50 dias","sous sa moyenne 50 jours","unter dem 50-Tage-Schnitt"],
 "an.f.tFlat":["cerca de su promedio de 50 días","near its 50-day average","perto da média de 50 dias","proche de sa moyenne 50 jours","nahe am 50-Tage-Schnitt"],
-"an.f.news":["{n} noticias en 3 días (buenas: {p}, malas: {q})","{n} news in 3 days (good: {p}, bad: {q})","{n} notícias em 3 dias (boas: {p}, ruins: {q})","{n} actualités en 3 jours (bonnes : {p}, mauvaises : {q})","{n} News in 3 Tagen (gut: {p}, schlecht: {q})"],
+"an.f.news":["noticias en 3 días: {n} (buenas: {p}, malas: {q})","news in 3 days: {n} (good: {p}, bad: {q})","notícias em 3 dias: {n} (boas: {p}, ruins: {q})","actualités en 3 jours : {n} (bonnes : {p}, mauvaises : {q})","News in 3 Tagen: {n} (gut: {p}, schlecht: {q})"],
 "an.f.ev":["{e} {d}","{e} {d}","{e} {d}","{e} {d}","{e} {d}"],
 "an.f.div":["dividendo ~{x} % al año", "dividend ~{x}% a year", "dividendo ~{x} % ao ano", "dividende ~{x} %/an", "Dividende ~{x} % p. a."]
 });

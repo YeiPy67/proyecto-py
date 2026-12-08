@@ -71,7 +71,7 @@ Object.assign(TXT,{
 "es.c.cov":["Covid (2020)","Covid (2020)","Covid (2020)","Covid (2020)","Covid (2020)"],
 "es.c.22":["Inflación y tasas altas (2022)","Inflation and high rates (2022)","Inflação e juros altos (2022)","Inflation et taux élevés (2022)","Inflation und hohe Zinsen (2022)"],
 "es.fromTo":["Tus {a} habrían bajado hasta {b}.","Your {a} would have fallen to {b}.","Seus {a} teriam caído até {b}.","Vos {a} seraient tombés à {b}.","Deine {a} wären auf {b} gefallen."],
-"es.back":["Volvió a como estaba en {d}.","It got back in {d}.","Voltou em {d}.","Retour au niveau en {d}.","Erholt in {d}."],
+"es.back":["Se recuperó en {d}.","It recovered in {d}.","Recuperou-se em {d}.","Retour au niveau en {d}.","Erholt in {d}."],
 "es.notBack":["En esos años no alcanzó a volver.","It didn’t recover within those years.","Não voltou nesses anos.","Pas de retour sur la période.","In diesen Jahren keine Erholung."],
 "es.voo":["Solo el S&P 500 cayó {x}.","The S&P 500 alone fell {x}.","Só o S&P 500 caiu {x}.","Le S&P 500 seul a chuté de {x}.","Der S&P 500 allein fiel {x}."],
 "es.miss":["{s} aún no existía: no se cuenta.","{s} didn’t exist yet: not counted.","{s} ainda não existia: não conta.","{s} n’existait pas : non compté.","{s} gab es noch nicht: nicht gezählt."],
