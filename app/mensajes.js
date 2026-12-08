@@ -169,13 +169,18 @@ window.PyMsg=(()=>{
     const tm=E("span",{class:"m-time"},time(m.creado));if(mine)tm.append(" ",ticks(m));b.append(tm);
     if(mine){const del=e=>{e.preventDefault();sheet((s,close)=>{const x=E("button",{type:"button",class:"btn"},"🗑 "+t("m.del"));x.onclick=async()=>{await a.del(m.id).catch(()=>{});b.remove();close()};s.append(E("h2",{},t("m.msg")),x)})};b.oncontextmenu=del}
     thread.append(b);if(!quiet&&!RM.matches)b.animate([{opacity:0,transform:"translateY(10px) scale(.96)"},{opacity:1,transform:"none"}],{duration:220,easing:"ease-out"});scrollEnd(quiet)}
-  async function rChat(){const v=$("v-chat");v.innerHTML="";thread=null;lastDay="";peer=null;openPeer=null;const usuario=safeDec(ROUTE_ARG||"");await S().start();if(VIEW!=="chat")return;if(S().needMe())return;
+  /* Esqueleto instantáneo: cabecera y burbujas grises mientras carga, para que nunca se vea la pantalla en blanco */
+  function chatSkel(v){const hd=E("div",{class:"m-chathd m-skhd","aria-hidden":"true"}),th=E("div",{class:"m-skel","aria-hidden":"true"});
+    hd.append(E("span",{class:"m-bk"},"‹"),E("i",{class:"sk-av"}),E("span",{class:"sk-tx"},E("i"),E("i")));bubSkel(th).append(E("i",{class:"m-skform"}));
+    v.append(hd,th);return()=>{hd.remove();th.remove()}}
+  function bubSkel(box){["","me","l","","me"].forEach(c=>box.append(E("i",c?{class:c}:{})));return box}
+  async function rChat(){const v=$("v-chat");v.innerHTML="";thread=null;lastDay="";peer=null;openPeer=null;const unSk=chatSkel(v);const usuario=safeDec(ROUTE_ARG||"");await S().start();if(VIEW!=="chat")return;if(S().needMe()){unSk();return}
     const a=await start();let p=a.groups.find(g=>g.usuario===usuario)||await S()._api().byUser(usuario).catch(()=>null);if(VIEW!=="chat")return;
-    if(!p){v.append(E("p",{class:"so-empty muted"},t("m.noChat")),E("a",{class:"btn",href:"#msgs"},t("m.title")));return}peer=p;openPeer=p.user_id;pend=pend.filter(x=>x.key!==openPeer);
+    if(!p){unSk();v.append(E("p",{class:"so-empty muted"},t("m.noChat")),E("a",{class:"btn",href:"#msgs"},t("m.title")));return}peer=p;openPeer=p.user_id;pend=pend.filter(x=>x.key!==openPeer);
     profsC=Object.fromEntries((await prof(p.grupo?p.miembros.filter(x=>x!==a.uid):[p.user_id])).map(x=>[x.user_id,x]));if(VIEW!=="chat"||openPeer!==p.user_id)return;
-    const hd=E("div",{class:"m-chathd"}),bk=E("a",{class:"m-bk",href:"#msgs","aria-label":t("m.back")},"‹"),who=E(p.grupo?"div":"a",{class:"m-who",...(p.grupo?{}:{href:"#u?"+encodeURIComponent(p.usuario)})});
+    unSk();const hd=E("div",{class:"m-chathd"}),bk=E("a",{class:"m-bk",href:"#msgs","aria-label":t("m.back")},"‹"),who=E(p.grupo?"div":"a",{class:"m-who",...(p.grupo?{}:{href:"#u?"+encodeURIComponent(p.usuario)})});
     who.append(S().ava(p,"sm"),E("span",{class:"stack0"},E("b",{},p.nombre||"@"+p.usuario),E("span",{class:"note m-sub"})));hd.append(bk,who);v.append(hd);setSub();
-    thread=E("div",{class:"m-thread",role:"log","aria-live":"polite"});v.append(thread);
+    thread=E("div",{class:"m-thread",role:"log","aria-live":"polite"});v.append(thread);const thSk=bubSkel(E("div",{class:"m-skel in","aria-hidden":"true"}));thread.append(thSk);
     const can=p.grupo||(a.demo?true:S().friendIds().includes(p.user_id));
     const form=E("form",{class:"m-form"}),inp=E("textarea",{rows:"1",maxlength:String(MLIM),placeholder:t(can?"m.ph":"m.onlyFriends"),"aria-label":t("m.ph"),enterkeyhint:fineP()?"send":"enter"}),go=E("button",{class:"m-send",type:"submit","aria-label":t("m.send"),title:t("m.send"),disabled:""});
     go.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg>';
@@ -193,8 +198,8 @@ window.PyMsg=(()=>{
     inp.onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing&&fineP()){e.preventDefault();form.requestSubmit()}};
     form.onsubmit=async e=>{e.preventDefault();const x=inp.value.trim().slice(0,MLIM);if(!x)return;inp.value="";inp.oninput();PyEmoji?.close();try{appendMsg(await a.send(p.user_id,x,null))}catch(er){console.warn(er);inp.value=x;inp.oninput();toast(t(/minuto/.test(er?.message||"")?"m.slow":"so.err"))}};
     form.append(...[emo,clip,inp,go,file].filter(Boolean));v.append(form);
-    try{const ms=await a.thread(p.user_id);if(VIEW!=="chat"||openPeer!==p.user_id)return;if(!ms.length)thread.append(E("p",{class:"m-hello muted small"},t(p.grupo?"m.helloG":"m.hello",{n:p.nombre||"@"+p.usuario})));
-      ms.forEach(m=>appendMsg(m,true));if(typing[p.user_id])onTyping(p.user_id,true,typing[p.user_id]);await a.read(p.user_id).catch(()=>{});refreshUnread()}catch(e){console.warn(e);thread.append(E("p",{class:"so-empty muted"},t("so.err")))}}
+    try{const ms=await a.thread(p.user_id);thSk.remove();if(VIEW!=="chat"||openPeer!==p.user_id)return;if(!ms.length)thread.append(E("p",{class:"m-hello muted small"},t(p.grupo?"m.helloG":"m.hello",{n:p.nombre||"@"+p.usuario})));
+      ms.forEach(m=>appendMsg(m,true));if(typing[p.user_id])onTyping(p.user_id,true,typing[p.user_id]);await a.read(p.user_id).catch(()=>{});refreshUnread()}catch(e){console.warn(e);thSk.remove();thread.append(E("p",{class:"so-empty muted"},t("so.err")))}}
   /* Vista previa antes de enviar una imagen (con texto opcional) */
   function preview(p,src,inp){sheet(async(s,close)=>{s.append(E("h2",{},t("m.sendImgTo",{n:p.nombre||"@"+p.usuario})));const box=E("div",{class:"m-prevbox"});s.append(box);box.append(E("p",{class:"muted small"},t("so.loading")));
     let img;try{img=await prepImg(src)}catch(e){close();imgErr(e);return}box.innerHTML="";box.append(E("img",{src:img.url,alt:t("m.photo")}));
