@@ -53,7 +53,7 @@
 .soc-mode .so-media{border-radius:var(--lg-r-in);margin:12px 0 4px}
 .soc-mode .so-text{margin:12px 0 4px!important}
 .soc-mode .so-acts{margin:8px -6px -4px;gap:0}
-.soc-mode .so-act{padding:0 10px;min-height:40px}
+.soc-mode .so-act{padding:0 10px;min-height:44px}
 .soc-mode .so-vc{padding:4px 4px 0;min-height:0}
 .soc-mode .so-end{border-top:0;border-radius:var(--lg-r);background:var(--surface);box-shadow:var(--lg-sh);padding:24px 16px 16px;margin-top:0}
 .soc-mode .so-legal{margin:12px 0 0}
@@ -175,4 +175,3 @@
 .soc-mode .so-sec .so-soon{background:none;box-shadow:none;padding:12px 0;margin:0;border-radius:0}.soc-mode .so-sec .so-soon+.so-soon{border-top:1px solid var(--line)}
 /* Visor de historias en celular: ocupa toda la pantalla, sin franjas de la app asomando arriba y abajo */
 @media (max-width:499px){.st-box{width:100vw;height:100dvh;padding-top:calc(10px + env(safe-area-inset-top,0px))}}
-.so-act{min-height:44px}
