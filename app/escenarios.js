@@ -44,7 +44,7 @@ Object.assign(TXT,{
 "lb.loading":["Cargando 150 años de historia…","Loading 150 years of history…","Carregando 150 anos de história…","Chargement de 150 ans d’histoire…","150 Jahre Geschichte werden geladen …"],
 "lb.resT":["Así le habría ido a tu plan","How your plan would have done","Como teria ido seu plano","Ce qu’aurait donné votre plan","So wäre Ihr Plan gelaufen"],
 "lb.resS":["Lo probamos en {k} periodos reales de {y} años: uno empezando cada mes desde {d}.","We tested it in {k} real {y}-year periods: one starting every month since {d}.","Testamos em {k} períodos reais de {y} anos: um começando a cada mês desde {d}.","Testé sur {k} périodes réelles de {y} ans : une commençant chaque mois depuis {d}.","Getestet in {k} echten Zeiträumen von {y} Jahren: einer pro Monat seit {d}."],
-"lb.band":["8 de cada 10 periodos","8 in 10 periods","8 em cada 10 períodos","8 périodes sur 10","8 von 10 Zeiträumen"],
+"lb.band":["8 de cada 10 casos","8 in 10 cases","8 em cada 10 casos","8 cas sur 10","8 von 10 Fällen"],
 "lb.typ":["Lo típico","Typical","O típico","Le cas typique","Typisch"],
 "lb.put":["Lo que pones","What you put in","O que você põe","Ce que vous versez","Was Sie einzahlen"],
 "lb.crL":["Con la crisis","With the crisis","Com a crise","Avec la crise","Mit der Krise"],
@@ -53,7 +53,24 @@ Object.assign(TXT,{
 "lb.from":["si empezabas en {d}","if you started in {d}","se começasse em {d}","en commençant en {d}","bei Start {d}"],
 "lb.midS":["la mitad de las veces fue mejor","half the time it was better","metade das vezes foi melhor","la moitié du temps c’était mieux","in der Hälfte der Fälle besser"],
 "lb.putTot":["Pondrías {v} en total.","You would put in {v} in total.","Você colocaria {v} no total.","Vous verseriez {v} au total.","Sie würden insgesamt {v} einzahlen."],
-"lb.win":["En {k} de cada 10 periodos terminaste con más de lo que pusiste.","In {k} of 10 periods you ended with more than you put in.","Em {k} de cada 10 períodos você terminou com mais do que pôs.","Dans {k} périodes sur 10, vous finissiez avec plus que versé.","In {k} von 10 Zeiträumen hatten Sie am Ende mehr als eingezahlt."],
+"lb.win":["En {k} de cada 10 casos terminaste con más de lo que pusiste.","In {k} of 10 cases you ended with more than you put in.","Em {k} de cada 10 casos você terminou com mais do que pôs.","Dans {k} cas sur 10, vous finissiez avec plus que versé.","In {k} von 10 Fällen hatten Sie am Ende mehr als eingezahlt."],
+"lb.win2":["En {k} de cada 10 casos terminaste con más de los {v} que pusiste.","In {k} of 10 cases you ended with more than the {v} you put in.","Em {k} de cada 10 casos você terminou com mais do que os {v} que pôs.","Dans {k} cas sur 10, vous finissiez avec plus que les {v} versés.","In {k} von 10 Fällen hatten Sie am Ende mehr als die eingezahlten {v}."],
+"lb.ask1":["Si pones {p} una sola vez y lo dejas {yy} {m}…","If you put in {p} once and leave it {yy} {m}…","Se você colocar {p} uma vez só e deixar {yy} {m}…","Si vous placez {p} une seule fois pendant {yy} {m}…","Wenn Sie einmalig {p} für {yy} {m} anlegen …"],
+"lb.askM":["Si pones {c} al mes durante {yy} {m}…","If you put in {c} a month for {yy} {m}…","Se você colocar {c} por mês durante {yy} {m}…","Si vous placez {c} par mois pendant {yy} {m}…","Wenn Sie {yy} lang monatlich {c} {m} anlegen …"],
+"lb.askPM":["Si empiezas con {p} y pones {c} al mes durante {yy} {m}…","If you start with {p} and add {c} a month for {yy} {m}…","Se você começar com {p} e colocar {c} por mês durante {yy} {m}…","Si vous commencez avec {p} et ajoutez {c} par mois pendant {yy} {m}…","Wenn Sie mit {p} starten und {yy} lang monatlich {c} {m} anlegen …"],
+"lb.inSP":["en el S&P 500","in the S&P 500","no S&P 500","dans le S&P 500","im S&P 500"],
+"lb.inMine":["en tu cartera","in your portfolio","na sua carteira","dans votre portefeuille","in Ihrem Portfolio"],
+"lb.inX":["en {s}","in {s}","em {s}","dans {s}","in {s}"],
+"lb.yrN":["{n} años","{n} years","{n} anos","{n} ans","{n} Jahre"],
+"lb.amt":["Cuánto","How much","Quanto","Combien","Wie viel"],
+"lb.freq":["Cada cuánto","How often","Com que frequência","À quelle fréquence","Wie oft"],
+"lb.f1":["Una vez","Once","Uma vez","Une fois","Einmal"],
+"lb.fm":["Cada mes","Every month","Todo mês","Chaque mois","Jeden Monat"],
+"lb.share1":["Compartir","Share","Compartilhar","Partager","Teilen"],
+"lb.wbT":["Lo peor y lo mejor que pasó","The worst and the best that happened","O pior e o melhor que aconteceu","Le pire et le meilleur","Das Schlechteste und das Beste"],
+"lb.worstS":["Lo peor: si empezabas en {d}, terminabas con {v}.","The worst: starting in {d}, you ended with {v}.","O pior: começando em {d}, você terminava com {v}.","Le pire : en commençant en {d}, vous finissiez avec {v}.","Am schlechtesten: Start {d}, am Ende {v}."],
+"lb.midS2":["Lo típico: la mitad de las veces terminaste con más de {v} y la otra mitad con menos.","Typical: half the time you ended with more than {v}, half the time with less.","O típico: metade das vezes você terminou com mais de {v} e a outra metade com menos.","Typique : la moitié du temps vous finissiez avec plus de {v}, l’autre moitié avec moins.","Typisch: in der Hälfte der Fälle mehr als {v}, in der anderen Hälfte weniger."],
+"lb.bestS":["Lo mejor: si empezabas en {d}, terminabas con {v}.","The best: starting in {d}, you ended with {v}.","O melhor: começando em {d}, você terminava com {v}.","Le meilleur : en commençant en {d}, vous finissiez avec {v}.","Am besten: Start {d}, am Ende {v}."],
 "lb.x":["×{x} lo que pusiste","×{x} what you put in","×{x} o que você pôs","×{x} ce que vous avez versé","×{x} des Eingezahlten"],
 "lb.stretch":["{s} tiene poca historia para {y} años: para los años de antes usamos el S&P 500, así que el rango es menos fiable.","{s} has too little history for {y} years: for earlier years we use the S&P 500, so the range is less reliable.","{s} tem pouca história para {y} anos: para os anos anteriores usamos o S&P 500, então a faixa é menos confiável.","{s} a trop peu d’historique pour {y} ans : avant, on utilise le S&P 500, la fourchette est donc moins fiable.","{s} hat zu wenig Historie für {y} Jahre: davor nehmen wir den S&P 500, die Spanne ist daher weniger verlässlich."],
 "lb.proxy":["Antes de que existieran {s} usamos el S&P 500 en su lugar.","Before {s} existed we use the S&P 500 instead.","Antes de existirem {s} usamos o S&P 500 no lugar.","Avant l’existence de {s}, on utilise le S&P 500.","Bevor es {s} gab, nehmen wir den S&P 500."],
@@ -132,7 +149,9 @@ const PyLab=(()=>{
   const xf=v=>"×"+fix(v,v<10?1:0);
   const pq=(s,q)=>{const i=(s.length-1)*q,lo=Math.floor(i),hi=Math.ceil(i);return s[lo]+(s[hi]-s[lo])*(i-lo)};
   const hid=()=>document.documentElement.classList.contains("hide-money");
-  const M=v=>E("span",{class:"lab-money"},money(v));
+  const M=(v,f)=>E("span",{class:"lab-money"},(f||money)(v));
+  /* Montos que escribe la persona: sin ",00" si son enteros */
+  const m0=v=>Number.isInteger(v)?new Intl.NumberFormat(loc(),{style:"currency",currency:CUR,maximumFractionDigits:0,minimumFractionDigits:0,useGrouping:"always"}).format(v):money(v);
   /* ---------- Datos: series mensuales y rendimientos ---------- */
   let MS={},RS={},AX=null,SQ={};
   const reset=()=>{MS={};RS={};AX=null;SQ={}};
@@ -205,89 +224,119 @@ const PyLab=(()=>{
       const disc=v.querySelector(".sm-disc.first");disc.before(bar,sub);const lb=E("div",{id:"labBody",class:"lab-body"});$("whatBody").after(lb)}
     bar.innerHTML="";[["plan","lb.tabPlan"],["inv","lb.tabInv"],["cr","lb.tabCr"]].forEach(([k,l])=>{const b=E("button",{type:"button",role:"tab","aria-selected":String(TAB===k),"aria-pressed":String(TAB===k)},t(l));
       b.onclick=()=>{if(TAB===k)return;TAB=k;store.set("lab.tab",k);const arg=k==="plan"?"plan":k==="cr"?"crisis":(SM&&SM.s?encodeURIComponent(SM.s):"");ROUTE_ARG=arg;tabs.arg=arg;history.replaceState(null,"","#what"+(arg?"?"+arg:""));rWhat()};bar.append(b)});
-    $("smTabSub").textContent=t(TAB==="plan"?"lb.sPlan":TAB==="cr"?"lb.sCr":"lb.sInv")}
+    $("smTabSub").textContent=t(TAB==="plan"?"lb.sPlan":TAB==="cr"?"lb.sCr":"lb.sInv");$("smTabSub").hidden=true}
   const _rWhat=rWhat;
   function wrap(soft){const a=(ROUTE_ARG||"").split("&")[0];if(a!==tabs.arg){tabs.arg=a;if(a==="plan")TAB="plan";else if(a==="crisis")TAB="cr";else if(a&&D.precios[safeDec(a)])TAB="inv"}
     if(!TAB)TAB=store.get("lab.tab","plan");tabs();
     $("esWhat").hidden=TAB!=="cr";$("whatBody").hidden=TAB!=="inv";$("labBody").hidden=TAB!=="plan";
     /* app.js vuelve a pintar todo al cambiar el tamaño (en el celular, también al abrir el teclado): ahí solo se redibuja el gráfico */
-    if(TAB==="plan"&&!soft&&LAST&&$("labBody").querySelector(".lab-ctl")&&typeof ROUTE_T==="number"&&performance.now()-ROUTE_T>400){const fb=$("labBody").querySelector(".lab-fan");if(fb&&fb.clientWidth!==fb.dataset.w*1)fan(fb,LAST);return}
+    if(TAB==="plan"&&!soft&&LAST&&$("labBody").querySelector(".lab-q")&&typeof ROUTE_T==="number"&&performance.now()-ROUTE_T>400){const fb=$("labBody").querySelector(".lab-fan");if(fb&&fb.clientWidth!==fb.dataset.w*1)fan(fb,LAST);return}
     if(TAB==="inv")_rWhat(soft);else if(TAB==="cr")$("esWhat").replaceChildren(PyEstres.card());else render(soft)}
-  /* ---------- Pantalla "Tu plan" ---------- */
+  /* ---------- Pantalla "Tu plan" ----------
+     Nivel 1 (siempre a la vista): una pregunta, tres controles (cuánto, cada cuánto, cuántos años) y la respuesta en grande con su gráfico.
+     Nivel 2 "Ver qué podría salir mal": peor y mejor caso con fecha, una crisis en el año que elijas y sacar dinero.
+     Nivel 3 "Más opciones": en qué, con cuánto empiezas, comparar, de una vez o en partes, inflación y dólar, escenarios guardados.
+     La crisis y el retiro solo cuentan si el nivel 2 está abierto: nada escondido cambia el resultado que se ve. */
+  const once=c=>!(c.c>0);
+  const eff=c=>PyLv.is("plan2")?c:Object.assign({},c,{cr:null,wd:null});
+  const yrs=n=>n===1?t("u.y1"):t("lb.yrN",{n});
+  const mixIn=c=>c.mix==="mine"?t("lb.inMine"):c.mix==="VOO"?t("lb.inSP"):t("lb.inX",{s:nm(c.mix)});
   function render(soft){const box=$("labBody"),c=st();
     if(typeof HIST!=="undefined"&&!HIST&&!render.tried){render.tried=true;box.replaceChildren(E("p",{class:"card pad muted lab-load"},t("lb.loading")));loadHist().then(()=>{reset();if(VIEW==="what"&&TAB==="plan")render()});return}
     const y0=soft?scrollY:null;box.style.minHeight=box.offsetHeight+"px";box.innerHTML="";
-    const ctl=E("section",{class:"card pad lab-ctl"}),res=E("div",{class:"lab-res"});box.append(ctl,res);
-    ctl.append(E("h3",{},t("lb.build")));
-    // ¿En qué?
-    const opts=[...(holdings.length?[["mine",t("lb.mine")]]:[]),["VOO","S&P 500"]];if(c.mix==="mine"&&!holdings.length)c.mix="VOO";
-    const chips=E("div",{class:"chips lab-chips"});opts.forEach(([k,l])=>{const b=E("button",{type:"button",class:"chip","aria-pressed":String(c.mix===k)},l);b.onclick=()=>{c.mix=k;save();render(true)};chips.append(b)});
-    const sel=E("select",{class:"sm-sel","aria-label":t("lb.other")});sel.append(E("option",{value:""},t("lb.other")));ALL.filter(x=>D.precios[x]&&!/^\^|=F$/.test(x)&&x!=="VOO").sort((a,b)=>nm(a).localeCompare(nm(b))).forEach(x=>sel.append(E("option",{value:x},`${nm(x)} · ${lab(x)}`)));
-    if(!opts.some(o=>o[0]===c.mix))sel.value=c.mix;sel.onchange=()=>{if(sel.value){c.mix=sel.value;save();render(true)}};chips.append(sel);
-    ctl.append(E("span",{class:"lbl"},t("lb.with")),chips);
-    // Montos
-    const fld=(lbl,key,id)=>{const f=E("label",{class:"field"},E("span",{},lbl+" ("+CUR+")"));const i=E("input",{id,type:"text",inputmode:"decimal",autocomplete:"off"});i.value=(+c[key]||0).toLocaleString(loc(),{maximumFractionDigits:NODEC.includes(CUR)?0:2});
-      i.addEventListener("change",()=>{const n=PyParse.num(i.value);c[key]=Number.isFinite(n)&&n>=0&&n<1e13?n:0;i.value=c[key].toLocaleString(loc(),{maximumFractionDigits:NODEC.includes(CUR)?0:2});save();draw()});f.append(i);return f};
-    ctl.append(E("div",{class:"sm-fields"},fld(t("lb.p0"),"p0","labP0"),fld(t("lb.c"),"c","labC")));
-    const yl=E("span",{class:"lbl lab-yl"},t("lb.years",{n:c.y})),yr=E("input",{type:"range",min:"1",max:"40",step:"1",value:String(c.y),"aria-label":t("lb.years",{n:c.y})});
-    yr.oninput=()=>{c.y=+yr.value;yl.textContent=t("lb.years",{n:c.y});fixYears();save();draw()};ctl.append(yl,yr);
-    // Supuestos
-    const sup=E("div",{class:"lab-sup"});sup.append(E("span",{class:"lbl"},t("lb.sup")),E("p",{class:"note"},t("lb.supS")));
-    const yearSel=(v,on)=>{const s=E("select",{"aria-label":t("lb.inYear")});for(let k=1;k<=c.y;k++)s.append(E("option",{value:String(k)},String(k)));s.value=String(Math.min(v,c.y));s.onchange=()=>on(+s.value);return s};
-    const crBox=E("div",{class:"lab-opt"+(c.cr?" on":"")}),crT=E("button",{type:"button",class:"lab-tg","aria-pressed":String(!!c.cr)},(c.cr?"✓ ":"＋ ")+t("lb.addCr"));
-    crT.onclick=()=>{c.cr=c.cr?null:{k:"2007-10",y:Math.min(3,c.y)};save();render(true)};crBox.append(crT);
-    if(c.cr){const cs=E("select",{"aria-label":t("lb.which")});CRS.forEach(([d,k])=>cs.append(E("option",{value:d},t(k))));cs.value=c.cr.k;cs.onchange=()=>{c.cr.k=cs.value;save();draw()};
-      crBox.append(E("div",{class:"lab-row"},E("label",{class:"field"},E("span",{},t("lb.which")),cs),E("label",{class:"field lab-yr"},E("span",{},t("lb.inYear")),yearSel(c.cr.y,v=>{c.cr.y=v;save();draw()}))))}
-    const wdBox=E("div",{class:"lab-opt"+(c.wd?" on":"")}),wdT=E("button",{type:"button",class:"lab-tg","aria-pressed":String(!!c.wd)},(c.wd?"✓ ":"＋ ")+t("lb.addWd"));
-    wdT.onclick=()=>{c.wd=c.wd?null:{a:Math.round((c.p0+c.c*12*Math.min(5,c.y))*.3/100)*100||100,y:Math.min(5,c.y)};save();render(true)};wdBox.append(wdT);
-    if(c.wd){const f=E("label",{class:"field"},E("span",{},t("lb.amtWd")+" ("+CUR+")"));const i=E("input",{type:"text",inputmode:"decimal",autocomplete:"off"});i.value=c.wd.a.toLocaleString(loc(),{maximumFractionDigits:0});
-      i.onchange=()=>{const n=PyParse.num(i.value);c.wd.a=Number.isFinite(n)&&n>0?n:0;i.value=c.wd.a.toLocaleString(loc(),{maximumFractionDigits:0});save();draw()};f.append(i);
-      wdBox.append(E("div",{class:"lab-row"},f,E("label",{class:"field lab-yr"},E("span",{},t("lb.inYear")),yearSel(c.wd.y,v=>{c.wd.y=v;save();draw()}))))}
-    sup.append(crBox,wdBox);ctl.append(sup);
-    function fixYears(){if(c.cr&&c.cr.y>c.y)c.cr.y=c.y;if(c.wd&&c.wd.y>c.y)c.wd.y=c.y;ctl.querySelectorAll(".lab-yr select").forEach((s,k)=>{const v=+s.value;s.innerHTML="";for(let j=1;j<=c.y;j++)s.append(E("option",{value:String(j)},String(j)));s.value=String(Math.min(v,c.y))})}
-    // Escenarios guardados
-    const sv=E("div",{class:"lab-saved"});const paintSaved=()=>{sv.innerHTML="";const L=store.get("lab.saved",[]);sv.append(E("span",{class:"lbl"},t("lb.saved")));const g=E("div",{class:"chips"});
-      L.forEach((x,k)=>{const ch=E("span",{class:"chip lab-sv"}),b=E("button",{type:"button",class:"lab-svb"},x.n),d=E("button",{type:"button",class:"lab-svx","aria-label":t("lb.del",{n:x.n})},"×");
-        b.onclick=()=>{ST=Object.assign(def(),x.cfg);save();render(true)};d.onclick=()=>{const L2=store.get("lab.saved",[]);L2.splice(k,1);store.set("lab.saved",L2);paintSaved()};ch.append(b,d);g.append(ch)});
-      const add=E("button",{type:"button",class:"chip lab-add"},"＋ "+t("lb.save"));add.onclick=()=>nameIt();g.append(add);sv.append(g)};paintSaved();ctl.append(sv);
-    function nameIt(){sheet((sh,close)=>{sh.append(E("h2",{},t("lb.nameQ")));const i=E("input",{type:"text",maxlength:"40",placeholder:t("lb.namePh"),class:"lab-name"});const ok=E("button",{type:"button",class:"btn pri"},t("lb.save"));
-      const go=()=>{const n=i.value.trim()||t("lb.namePh").replace(/^[^:]*:\s*/,"");const L=store.get("lab.saved",[]).filter(x=>x.n!==n);L.unshift({n,cfg:JSON.parse(JSON.stringify(c))});store.set("lab.saved",L.slice(0,10));close();paintSaved();toast(t("lb.savedOk"))};
-      ok.onclick=go;i.onkeydown=e=>{if(e.key==="Enter")go()};sh.append(i,ok);setTimeout(()=>i.focus(),250)})}
-    ctl.append(E("a",{class:"lab-tm",href:"#sim"},E("b",{},t("lb.tm")+" ›"),E("span",{class:"note"},t("lb.tmS"))));
-    function draw(){res.innerHTML="";if(!(c.p0>0)&&!(c.c>0)){res.append(E("p",{class:"card pad muted"},t("lb.zero")));return}const R=compute(c);LAST=R;paint(res,R)}
-    draw();box.append(E("p",{class:"sm-disc"},"⚠ "+t("lb.disc")));box.style.minHeight="";if(soft)scrollTo(0,y0);else rollIn(box)}
-  /* ---------- Resultados ---------- */
-  function paint(res,R){const c=R.c,mixN=c.mix==="mine"?t("lb.mine"):c.mix==="VOO"?"S&P 500":nm(c.mix);
-    // 1) Abanico
-    {const s=E("section",{class:"card pad lab-main"});s.append(E("h3",{},t("lb.resT")),E("p",{class:"note"},t("lb.resS",{k:R.K.toLocaleString(loc()),y:c.y,d:mon(R.from)})));
-      const fb=E("div",{class:"chartbox lab-fan"});s.append(fb);
-      const lg=E("div",{class:"lab-lg"},E("span",{},E("i",{class:"b"}),t("lb.band")),E("span",{},E("i",{class:"m"}),t("lb.typ")),E("span",{},E("i",{class:"p"}),t("lb.put")),R.cr?E("span",{},E("i",{class:"c"}),t("lb.crL")):null);s.append(lg);
-      const tl=E("div",{class:"sm-tiles lab-tiles"});[["worst","bad","dn"],["mid","mid",""],["best","good","up"]].forEach(([k,cl,cc])=>{const v=R[k].v,d=v-(R.put-(R.wd?R.wd.a:0));
-        tl.append(E("div",{class:"sm-tile "+cl},E("span",{class:"lbl"},t(k==="mid"?"lb.typ":k==="worst"?"lb.worst":"lb.best")),E("b",{class:"lab-money"},money(v)),E("span",{class:"chg "+(d>=0?"up":"dn")},t("lb.x",{x:fix(R.put>0?v/R.put:1,v/R.put<10?1:0)})),
-          E("span",{class:"note"},k==="mid"?t("lb.midS"):t("lb.from",{d:mon(R[k].d)}))))});s.append(tl);
-      const k10=Math.round(R.wins*10),dots=E("div",{class:"sm-dots",role:"img","aria-label":t("lb.win",{k:k10})});for(let i=0;i<10;i++)dots.append(E("i",{class:i<k10?"up":"dn"}));
-      const pt=sent("lb.putTot",{v:R.put},"note");
-      s.append(E("div",{class:"lab-win"},dots,E("p",{},t("lb.win",{k:k10}))),pt);
-      if(R.stretched)s.append(E("p",{class:"note lab-warn"},t("lb.stretch",{s:mixN,y:c.y})));else if(R.proxy.length)s.append(E("p",{class:"note"},t("lb.proxy",{s:R.proxy.map(lab).join(", ")})));
-      const sh=E("button",{type:"button",class:"btn pri lab-share"},"⤴ "+t("lb.share"));sh.onclick=()=>shareSheet(R);s.append(sh);res.append(s);requestAnimationFrame(()=>fan(fb,R))}
-    // 2) Crisis
-    if(R.cr){const k=R.cr,s=E("section",{class:"card pad lab-cr"}),aN=k.proxy.length>=R.w.length?"S&P 500":c.mix==="mine"?t("lb.mine"):c.mix==="VOO"?"S&P 500":lab(c.mix);s.append(E("span",{class:"lbl"},t("lb.crK")),E("h3",{},t("lb.crT",{y:c.cr.y,c:t(k.key)})),E("p",{class:"note"},t("lb.crS")));
+    if(c.mix==="mine"&&!holdings.length)c.mix="VOO";
+    const lv2=PyLv.is("plan2"),lv3=PyLv.is("plan3"),fmtN=v=>(+v||0).toLocaleString(loc(),{maximumFractionDigits:NODEC.includes(CUR)?0:2});
+    // ===== Nivel 1 =====
+    const q=E("section",{class:"card pad lab-q lv1"}),ask=E("h2",{class:"lab-ask"}),l1=E("div",{class:"lab-l1"}),a1=E("div",{class:"lab-a1","aria-live":"polite"});
+    q.append(E("div",{class:"lab-qL"},ask,l1),a1);box.append(q);
+    {const f=E("label",{class:"field lv-big"},E("span",{},t("lb.amt")));const i=E("input",{id:"labAmt",type:"text",inputmode:"decimal",autocomplete:"off"});i.value=fmtN(once(c)?c.p0:c.c);
+      i.addEventListener("change",()=>{const n=PyParse.num(i.value),v=Number.isFinite(n)&&n>=0&&n<1e13?n:0;if(once(c))c.p0=v;else c.c=v;i.value=fmtN(v);save();draw()});f.append(i);
+      const fq=E("div",{class:"field"});const seg=E("div",{class:"seg lv-seg",role:"group","aria-label":t("lb.freq")});
+      [["1","lb.f1"],["m","lb.fm"]].forEach(([k,l])=>{const b=E("button",{type:"button","aria-pressed":String((k==="1")===once(c))},t(l));
+        b.onclick=()=>{if((k==="1")===once(c))return;if(k==="1"){c.cPrev=c.c;if(!(c.p0>0))c.p0=c.c;c.c=0}else{const fx=fxNow();c.c=c.cPrev>0?c.cPrev:Math.round(100*fx)}save();render(true)};seg.append(b)});fq.append(seg);
+      const yv=E("b",{class:"lab-yv"},yrs(c.y)),yr=E("input",{type:"range",min:"1",max:"40",step:"1",value:String(c.y),"aria-label":t("lb.years",{n:c.y})});
+      yr.oninput=()=>{c.y=+yr.value;yv.textContent=yrs(c.y);yr.setAttribute("aria-label",t("lb.years",{n:c.y}));fixYears();save();draw()};
+      l1.append(f,fq,E("div",{class:"lab-yrs"},yv,yr))}
+    // ===== Nivel 2 =====
+    const d2=PyLv.box("plan2","⚠️",t("lv.bad"),()=>render(true));box.append(d2);
+    const r2=E("div",{class:"lab-r2"}),crRes=E("div"),wdRes=E("div");
+    if(lv2){const B=d2.body;B.append(r2);
+      const sup=E("div",{class:"lab-sup"});sup.append(E("span",{class:"lbl"},t("lb.sup")),E("p",{class:"note"},t("lb.supS")));
+      const yearSel=(v,on)=>{const s=E("select",{"aria-label":t("lb.inYear")});for(let k=1;k<=c.y;k++)s.append(E("option",{value:String(k)},String(k)));s.value=String(Math.min(v,c.y));s.onchange=()=>on(+s.value);return s};
+      const crBox=E("div",{class:"lab-opt"+(c.cr?" on":"")}),crT=E("button",{type:"button",class:"lab-tg","aria-pressed":String(!!c.cr)},(c.cr?"✓ ":"＋ ")+"📉 "+t("lb.addCr"));
+      crT.onclick=()=>{c.cr=c.cr?null:{k:"2007-10",y:Math.min(3,c.y)};save();render(true)};crBox.append(crT);
+      if(c.cr){const cs=E("select",{"aria-label":t("lb.which")});CRS.forEach(([d,k])=>cs.append(E("option",{value:d},t(k))));cs.value=c.cr.k;cs.onchange=()=>{c.cr.k=cs.value;save();draw()};
+        crBox.append(E("div",{class:"lab-row"},E("label",{class:"field"},E("span",{},t("lb.which")),cs),E("label",{class:"field lab-yr"},E("span",{},t("lb.inYear")),yearSel(c.cr.y,v=>{c.cr.y=v;save();draw()}))),crRes)}
+      const wdBox=E("div",{class:"lab-opt"+(c.wd?" on":"")}),wdT=E("button",{type:"button",class:"lab-tg","aria-pressed":String(!!c.wd)},(c.wd?"✓ ":"＋ ")+"💸 "+t("lb.addWd"));
+      wdT.onclick=()=>{c.wd=c.wd?null:{a:Math.round((c.p0+c.c*12*Math.min(5,c.y))*.3/100)*100||100,y:Math.min(5,c.y)};save();render(true)};wdBox.append(wdT);
+      if(c.wd){const f=E("label",{class:"field"},E("span",{},t("lb.amtWd")+" ("+CUR+")"));const i=E("input",{type:"text",inputmode:"decimal",autocomplete:"off"});i.value=c.wd.a.toLocaleString(loc(),{maximumFractionDigits:0});
+        i.onchange=()=>{const n=PyParse.num(i.value);c.wd.a=Number.isFinite(n)&&n>0?n:0;i.value=c.wd.a.toLocaleString(loc(),{maximumFractionDigits:0});save();draw()};f.append(i);
+        wdBox.append(E("div",{class:"lab-row"},f,E("label",{class:"field lab-yr"},E("span",{},t("lb.inYear")),yearSel(c.wd.y,v=>{c.wd.y=v;save();draw()}))),wdRes)}
+      sup.append(crBox,wdBox);B.append(sup)}
+    function fixYears(){if(c.cr&&c.cr.y>c.y)c.cr.y=c.y;if(c.wd&&c.wd.y>c.y)c.wd.y=c.y;box.querySelectorAll(".lab-yr select").forEach(s=>{const v=+s.value;s.innerHTML="";for(let j=1;j<=c.y;j++)s.append(E("option",{value:String(j)},String(j)));s.value=String(Math.min(v,c.y))})}
+    // ===== Nivel 3 =====
+    const d3=PyLv.box("plan3","⚙️",t("lv.more"),()=>render(true));box.append(d3);const r3=E("div",{class:"lab-r3"});
+    if(lv3){const B=d3.body,ctl=E("div",{class:"lab-sec lab-ctl"});B.append(ctl);
+      // ¿En qué?
+      const opts=[...(holdings.length?[["mine",t("lb.mine")]]:[]),["VOO","S&P 500"]];
+      const chips=E("div",{class:"chips lab-chips"});opts.forEach(([k,l])=>{const b=E("button",{type:"button",class:"chip","aria-pressed":String(c.mix===k)},l);b.onclick=()=>{c.mix=k;save();render(true)};chips.append(b)});
+      const sel=E("select",{class:"sm-sel","aria-label":t("lb.other")});sel.append(E("option",{value:""},t("lb.other")));ALL.filter(x=>D.precios[x]&&!/^\^|=F$/.test(x)&&x!=="VOO").sort((a,b)=>nm(a).localeCompare(nm(b))).forEach(x=>sel.append(E("option",{value:x},`${nm(x)} · ${lab(x)}`)));
+      if(!opts.some(o=>o[0]===c.mix))sel.value=c.mix;sel.onchange=()=>{if(sel.value){c.mix=sel.value;save();render(true)}};chips.append(sel);
+      ctl.append(E("span",{class:"lbl"},t("lb.with")),chips);
+      // Con cuánto empiezas (solo si aportas cada mes: "una vez" ya es lo que pones al empezar)
+      if(!once(c)){const f=E("label",{class:"field lab-p0"},E("span",{},t("lb.p0")+" ("+CUR+")"));const i=E("input",{id:"labP0",type:"text",inputmode:"decimal",autocomplete:"off"});i.value=fmtN(c.p0);
+        i.addEventListener("change",()=>{const n=PyParse.num(i.value);c.p0=Number.isFinite(n)&&n>=0&&n<1e13?n:0;i.value=fmtN(c.p0);save();draw()});f.append(i);ctl.append(f)}
+      B.append(r3);
+      // Escenarios guardados
+      const sv=E("div",{class:"lab-sec lab-saved"});const paintSaved=()=>{sv.innerHTML="";const L=store.get("lab.saved",[]);sv.append(E("span",{class:"lbl"},t("lb.saved")));const g=E("div",{class:"chips"});
+        L.forEach((x,k)=>{const ch=E("span",{class:"chip lab-sv"}),b=E("button",{type:"button",class:"lab-svb"},x.n),d=E("button",{type:"button",class:"lab-svx","aria-label":t("lb.del",{n:x.n})},"×");
+          b.onclick=()=>{ST=Object.assign(def(),x.cfg);if(ST.cr||ST.wd)PyLv.set("plan2",true);save();render(true)};d.onclick=()=>{const L2=store.get("lab.saved",[]);L2.splice(k,1);store.set("lab.saved",L2);paintSaved()};ch.append(b,d);g.append(ch)});
+        const add=E("button",{type:"button",class:"chip lab-add"},"＋ "+t("lb.save"));add.onclick=()=>nameIt();g.append(add);sv.append(g)};paintSaved();B.append(sv);
+      function nameIt(){sheet((sh,close)=>{sh.append(E("h2",{},t("lb.nameQ")));const i=E("input",{type:"text",maxlength:"40",placeholder:t("lb.namePh"),class:"lab-name"});const ok=E("button",{type:"button",class:"btn pri"},t("lb.save"));
+        const go=()=>{const n=i.value.trim()||t("lb.namePh").replace(/^[^:]*:\s*/,"");const L=store.get("lab.saved",[]).filter(x=>x.n!==n);L.unshift({n,cfg:JSON.parse(JSON.stringify(eff(c)))});store.set("lab.saved",L.slice(0,10));close();paintSaved();toast(t("lb.savedOk"))};
+        ok.onclick=go;i.onkeydown=e=>{if(e.key==="Enter")go()};sh.append(i,ok);setTimeout(()=>i.focus(),250)})}
+      B.append(E("a",{class:"lab-tm",href:"#sim"},E("b",{},t("lb.tm")+" ›"),E("span",{class:"note"},t("lb.tmS"))))}
+    function draw(){a1.innerHTML="";r2.innerHTML="";r3.innerHTML="";crRes.innerHTML="";wdRes.innerHTML="";
+      const pv=once(c)?[c.p0]:c.p0>0?[c.p0,c.c]:[c.c];ask.replaceChildren(...fill(t(once(c)?"lb.ask1":c.p0>0?"lb.askPM":"lb.askM",{yy:yrs(c.y),m:mixIn(c),p:"\u0001",c:c.p0>0||once(c)?"\u0002":"\u0001"}),pv,m0));
+      if(!(c.p0>0)&&!(c.c>0)){a1.append(E("p",{class:"muted"},t("lb.zero")));return}
+      const R=compute(eff(c));LAST=R;paint1(a1,R,lv3);if(lv2)paint2(r2,crRes,wdRes,R);if(lv3)paint3(r3,R,draw)}
+    draw();box.style.minHeight="";if(soft)scrollTo(0,y0);else rollIn(box)}
+  /* ---------- Nivel 1: la respuesta ---------- */
+  function paint1(a1,R,axis){const c=R.c,k10=Math.round(R.wins*10);
+    a1.append(E("span",{class:"lbl lab-typk"},E("i",{class:"m"}),t("lb.typ")),E("b",{class:"lv-num lab-money","data-roll":""},money(R.mid.v)));
+    const wt=R.wd?t("lb.win",{k:k10}):null,dots=E("div",{class:"sm-dots",role:"img","aria-label":wt||t("lb.win",{k:k10})});for(let i=0;i<10;i++)dots.append(E("i",{class:i<k10?"up":"dn"}));
+    a1.append(E("div",{class:"lab-win"},dots,wt?E("p",{},wt):sent("lb.win2",{k:String(k10),v:R.put},"",m0)));
+    const fb=E("div",{class:"chartbox lab-fan"+(axis?"":" simple")});a1.append(fb);
+    a1.append(E("div",{class:"lab-lg"},axis?E("span",{},E("i",{class:"m"}),t("lb.typ")):null,E("span",{},E("i",{class:"p"}),t("lb.put")),E("span",{},E("i",{class:"b"}),t("lb.band")),R.cr?E("span",{},E("i",{class:"c"}),t("lb.crL")):null));
+    const sh=E("button",{type:"button",class:"btn lab-share"},"⤴ "+t("lb.share1"));sh.onclick=()=>shareSheet(R);a1.append(sh);
+    fb.dataset.axis=axis?"1":"";requestAnimationFrame(()=>fan(fb,R))}
+  /* ---------- Nivel 2: lo que podría salir mal ---------- */
+  function paint2(r2,crRes,wdRes,R){const c=R.c,mixN=c.mix==="mine"?t("lb.mine"):c.mix==="VOO"?"S&P 500":nm(c.mix);
+    const ul=E("ul",{class:"lab-wb"});
+    [["worst","📉","lb.worstS","dn"],["mid","🎯","lb.midS2",""],["best","📈","lb.bestS","up"]].forEach(([k,ic,key,cl])=>{const v=R[k].v;
+      const li=E("li",{class:"lab-wbi"},E("span",{class:"lab-wbic","aria-hidden":"true"},ic),sent2(t(key,{d:mon(R[k].d),v:"\u0001"}),[v],""),E("span",{class:"chg "+cl},t("lb.x",{x:fix(R.put>0?v/R.put:1,v/R.put<10?1:0)})));ul.append(li)});
+    r2.append(E("h3",{},t("lb.wbT")),ul,sent("lb.putTot",{v:R.put},"note"),E("p",{class:"note"},t("lb.resS",{k:R.K.toLocaleString(loc()),y:c.y,d:mon(R.from)})));
+    if(R.stretched)r2.append(E("p",{class:"note lab-warn"},t("lb.stretch",{s:mixN,y:c.y})));else if(R.proxy.length)r2.append(E("p",{class:"note"},t("lb.proxy",{s:R.proxy.map(lab).join(", ")})));
+    // Crisis
+    if(R.cr){const k=R.cr,s=E("div",{class:"lab-cr"}),aN=k.proxy.length>=R.w.length?"S&P 500":c.mix==="mine"?t("lb.mine"):c.mix==="VOO"?"S&P 500":lab(c.mix);s.append(E("h3",{},t("lb.crT",{y:c.cr.y,c:t(k.key)})),E("p",{class:"note"},t("lb.crS")));
       const g=E("div",{class:"lab-kpis"});
-      g.append(E("div",{class:"lab-kpi dn"},E("span",{class:"lbl"},t("lb.crDrop")),E("b",{},"−"+Math.abs(Math.round(k.dd*100))+" %"),E("span",{class:"note"},t("lb.crMkt",{s:aN,x:"−"+Math.abs(Math.round(k.assetDd*100))+" %"}))));
-      g.append(E("div",{class:"lab-kpi"},E("span",{class:"lbl"},t("lb.crBack")),E("b",{},k.back!=null?dur(k.back):"—"),E("span",{class:"note"},k.back==null?t("lb.crNoBack"):k.rec!=null?t("lb.crAsset",{s:aN,d:dur(k.rec)}):t("lb.crNoBack"))));
+      g.append(E("div",{class:"lab-kpi dn"},E("span",{class:"lbl"},"📉 "+t("lb.crDrop")),E("b",{},"−"+Math.abs(Math.round(k.dd*100))+" %"),E("span",{class:"note"},t("lb.crMkt",{s:aN,x:"−"+Math.abs(Math.round(k.assetDd*100))+" %"}))));
+      g.append(E("div",{class:"lab-kpi"},E("span",{class:"lbl"},"⏱ "+t("lb.crBack")),E("b",{},k.back!=null?dur(k.back):"—"),E("span",{class:"note"},k.back==null?t("lb.crNoBack"):k.rec!=null?t("lb.crAsset",{s:aN,d:dur(k.rec)}):t("lb.crNoBack"))));
       s.append(g);
       if(k.back!=null&&k.rec!=null&&k.back<k.rec&&c.c>0)s.append(E("p",{class:"lab-tip"},"💡 "+t("lb.crWhy")));
       const endN=k.path[R.n],noCr=R.medP[R.n];s.append(sent(endN>=noCr?"lb.crEndUp":"lb.crEnd",{a:endN,b:noCr},"lab-line"));
       if(c.c>0&&endN>k.endStop){s.append(sent("lb.crStop",{v:endN-k.endStop,p:k.putStop},"lab-line"))}
       if(k.proxy.length)s.append(E("p",{class:"note"},t("lb.crProxy",{s:k.proxy.map(lab).join(", ")})));if(k.cut)s.append(E("p",{class:"note"},t("lb.crCut")));
-      res.append(s)}
-    // 3) Retiro
-    if(R.wd){const s=E("section",{class:"card pad lab-wd"});const h=E("h3");h.append(...fill(t("lb.wdT",{v:"\u0001",y:c.wd.y}),[R.wd.a]));s.append(h);
+      crRes.append(s)}
+    // Retiro
+    if(R.wd){const s=E("div",{class:"lab-wd"});const h=E("h3");h.append(...fill(t("lb.wdT",{v:"\u0001",y:c.wd.y}),[R.wd.a]));s.append(h);
       if(R.wdHave!=null&&R.wdHave<R.wd.a)s.append(sent("lb.wdNo",{y:String(c.wd.y),v:R.wdHave},"lab-line"));
-      else{const x=R.wdCost/R.wd.a;s.append(sent2(t("lb.wdCost",{v:"\u0001",x:fix(x,1)}),[R.wdCost],"lab-line"));
-        const kk=Math.round(R.wdLow*10);s.append(E("p",{class:"note"},t("lb.wdLow",{k:kk})))}res.append(s)}
-    // 4) Comparar
-    {const s=E("section",{class:"card pad lab-cmp"});s.append(E("h3",{},t("lb.cmpT")),E("p",{class:"note"},t("lb.cmpS")));
+      else{const x=R.wdCost/R.wd.a;s.append(sent2("💸 "+t("lb.wdCost",{v:"\u0001",x:fix(x,1)}),[R.wdCost],"lab-line"));
+        const kk=Math.round(R.wdLow*10);s.append(E("p",{class:"note"},t("lb.wdLow",{k:kk})))}wdRes.append(s)}}
+  /* ---------- Nivel 3: más opciones ---------- */
+  function paint3(res,R,redraw){const c=R.c,ST0=st();
+    // Comparar
+    {const s=E("section",{class:"lab-sec lab-cmp"});s.append(E("h3",{},t("lb.cmpT")),E("p",{class:"note"},t("lb.cmpS")));
       const mx=Math.max(...R.alts.map(a=>a.p[2]),R.put)*1.04||1,L=E("div",{class:"lab-bars"});
       R.alts.forEach(a=>{const row=E("div",{class:"lab-br"+(a.k==="me"?" me":"")}),tr=E("div",{class:"lab-tr"}),rg=E("i",{class:"rg"}),dt=E("i",{class:"dt"}),pl=E("i",{class:"pl"});
         rg.style.left=a.p[0]/mx*100+"%";rg.style.width=Math.max(1,(a.p[2]-a.p[0])/mx*100)+"%";dt.style.left=a.p[1]/mx*100+"%";pl.style.left=R.put/mx*100+"%";tr.append(pl,rg,dt);
@@ -295,35 +344,35 @@ const PyLab=(()=>{
       s.append(L,E("p",{class:"note lab-putk"},"┆ "+t("lb.put")));if(CUR!=="USD"&&D.fx[CUR])s.append(E("p",{class:"note"},t("lb.fxNo")));
       const ul=E("ul",{class:"sx-facts"});
       R.alts.filter(a=>a.k!=="me").forEach(a=>{const k=Math.round(a.beat*10);ul.append(E("li",{},t("lb.beat",{a:t("lb.this"),b:LANG!=="de"&&a.k!=="VOO"?a.l.charAt(0).toLowerCase()+a.l.slice(1):a.l,k})))});s.append(ul);
-      const rf=E("label",{class:"field lab-rate"},E("span",{},t("lb.rate")));const ri=E("input",{type:"number",min:"0",max:"60",step:"0.5",value:String(c.rate)});ri.onchange=()=>{c.rate=Math.max(0,Math.min(60,+ri.value||0));save();const r2=compute(c);LAST=r2;res.innerHTML="";paint(res,r2)};rf.append(ri);s.append(rf);res.append(s)}
-    // 5) De una vez o de a poco
-    if(R.lump){const s=E("section",{class:"card pad lab-lump"}),l=R.lump;s.append(E("h3",{},t("lb.lumpT")),sent("lb.lumpS",{v:l.S},"note"));
+      const rf=E("label",{class:"field lab-rate"},E("span",{},t("lb.rate")));const ri=E("input",{type:"number",min:"0",max:"60",step:"0.5",value:String(c.rate)});ri.onchange=()=>{ST0.rate=Math.max(0,Math.min(60,+ri.value||0));save();redraw()};rf.append(ri);s.append(rf);res.append(s)}
+    // De una vez o de a poco
+    if(R.lump){const s=E("section",{class:"lab-sec lab-lump"}),l=R.lump;s.append(E("h3",{},t("lb.lumpT")),sent("lb.lumpS",{v:l.S},"note"));
       const k=Math.round(l.wins*10),duel=E("div",{class:"lab-duel"});const a=E("i",{class:"lab-dw a"}),b=E("i",{class:"lab-dw b"});
       a.style.flexGrow=String(Math.max(.3,k));b.style.flexGrow=String(Math.max(.3,10-k));duel.append(a,b);
       const dl=E("div",{class:"lab-dl"},E("span",{},E("i",{class:"a"}),E("b",{},t("lb.once"))," "+k+"/10"),E("span",{},E("i",{class:"b"}),E("b",{},t("lb.spread"))," "+(10-k)+"/10"));s.append(duel,dl,E("p",{},t("lb.lumpWin",{k})));
       s.append(sent2(t("lb.lumpW",{d:mon(l.worst.d),a:"\u0001",b:"\u0002"}),[l.worst.l,l.worst.s],"note"),E("p",{class:"lab-tip"},"💡 "+t("lb.lumpWhy")));res.append(s)}
-    // 6) Inflación y dólar
-    {const s=E("section",{class:"card pad lab-inf"});s.append(E("h3",{},t("lb.infT")));
+    // Inflación y dólar
+    {const s=E("section",{class:"lab-sec lab-inf"});s.append(E("h3",{},t("lb.infT")));
       const f=E("label",{class:"field lab-rate"},E("span",{},t("lb.inf")));const ii=E("input",{type:"number",min:"0",max:"100",step:"0.5",value:String(c.inf)});f.append(ii);
-      const out=E("div");const pi=()=>{out.innerHTML="";const real=R.mid.v/Math.pow(1+c.inf/100,c.y);
+      const out=E("div");const pi=()=>{out.innerHTML="";const real=R.mid.v/Math.pow(1+ST0.inf/100,c.y);
         const bars=E("div",{class:"sx-bars"});[[t("lb.typ"),R.mid.v,""],[t("lb.today"),real,"dn"]].forEach(([lb,v,cl])=>{const r=E("div",{class:"sx-bar"}),tr=E("span",{class:"sx-tr"}),fl=E("i",{class:cl});fl.style.width=Math.max(2,v/R.mid.v*100)+"%";tr.append(fl);r.append(E("span",{class:"note"},lb),tr,E("b",{class:"lab-money"},money(v)));bars.append(r)});
-        out.append(sent2(t("lb.infR",{i:fix(c.inf,c.inf%1?1:0),y:c.y,a:"\u0001",b:"\u0002"}),[R.mid.v,real],"lab-line"),bars,E("p",{class:"note"},t("lb.infS")))};
-      ii.onchange=()=>{c.inf=Math.max(0,Math.min(100,+ii.value||0));save();pi()};pi();s.append(f,out);
+        out.append(sent2(t("lb.infR",{i:fix(ST0.inf,ST0.inf%1?1:0),y:c.y,a:"\u0001",b:"\u0002"}),[R.mid.v,real],"lab-line"),bars,E("p",{class:"note"},t("lb.infS")))};
+      ii.onchange=()=>{ST0.inf=Math.max(0,Math.min(100,+ii.value||0));save();pi()};pi();s.append(f,out);
       const F=CUR!=="USD"&&D.fx[CUR]?.serie;if(F&&F.length>60){const a=F[0][1],b=D.fx[CUR].precio,ch=b/a-1;const yrs=[];for(let i=0;i<F.length;i++){const tt=T(F[i][0])+365*864e5;if(tt>T(F.at(-1)[0]))break;yrs.push(valAt(F,tt)/F[i][1]-1)}
         const lo=Math.min(...yrs),hi=Math.max(...yrs);s.append(E("hr"),E("p",{class:"lab-line"},t("lb.fx5",{d:mon(F[0][0].slice(0,7)),a:fix(a,a<20?2:0),b:fix(b,b<20?2:0),c:CUR,x:pctf(ch*100)})),E("p",{class:"note"},t(ch>=0?"lb.fxUp":"lb.fxDn",{c:CUR})));
         s.append(sent2(t("lb.fxR",{a:pctf(lo*100),b:pctf(hi*100),lo:"\u0001",hi:"\u0002"}),[R.mid.v*(1+lo),R.mid.v*(1+hi)],"lab-line"))}
       res.append(s)}}
   /* Frases con montos que se pueden ocultar: \u0001 y \u0002 marcan dónde va cada monto */
-  function fill(txt,vals){const parts=txt.split(/([\u0001\u0002])/),out=[];parts.forEach(p=>{if(p==="\u0001")out.push(M(vals[0]));else if(p==="\u0002")out.push(M(vals[1]));else if(p)out.push(document.createTextNode(p))});return out}
-  function sent2(txt,vals,cls){const p=E("p",{class:cls});p.append(...fill(txt,vals));return p}
-  function sent(key,v,cls){const keys=Object.keys(v).filter(k=>typeof v[k]==="number"),vv={},vals=[];keys.forEach((k,i)=>{vv[k]=i?"\u0002":"\u0001";vals.push(v[k])});Object.keys(v).forEach(k=>{if(!keys.includes(k))vv[k]=v[k]});return sent2(t(key,vv),vals,cls)}
+  function fill(txt,vals,f){const parts=txt.split(/([\u0001\u0002])/),out=[];parts.forEach(p=>{if(p==="\u0001")out.push(M(vals[0],f));else if(p==="\u0002")out.push(M(vals[1],f));else if(p)out.push(document.createTextNode(p))});return out}
+  function sent2(txt,vals,cls,f){const p=E("p",{class:cls});p.append(...fill(txt,vals,f));return p}
+  function sent(key,v,cls,f){const keys=Object.keys(v).filter(k=>typeof v[k]==="number"),vv={},vals=[];keys.forEach((k,i)=>{vv[k]=i?"\u0002":"\u0001";vals.push(v[k])});Object.keys(v).forEach(k=>{if(!keys.includes(k))vv[k]=v[k]});return sent2(t(key,vv),vals,cls,f)}
   /* ---------- Abanico en SVG ---------- */
-  function fan(box,R){if(!box.isConnected)return;box.innerHTML="";box.dataset.w=box.clientWidth;const W=Math.max(280,box.clientWidth),H=W<520?220:270,m={l:6,r:58,t:12,b:24};
+  function fan(box,R){if(!box.isConnected)return;box.innerHTML="";box.dataset.w=box.clientWidth;const AX=box.dataset.axis==="1",W=Math.max(280,box.clientWidth),H=W<520?220:270,m={l:6,r:AX?58:8,t:12,b:24};
     const svg=sv("svg",{viewBox:`0 0 ${W} ${H}`,class:"big",role:"img","aria-label":t("lb.resT")}),tip=E("div",{class:"tip lab-money",hidden:""});box.append(svg,tip);
     const n=R.n,ys=[...R.band.map(b=>b[2]),...R.medP,R.put];if(R.cr)ys.push(...R.cr.path);const y1=Math.max(...ys)*1.06||1;
     const X=mm=>m.l+(W-m.l-m.r)*mm/n,Y=v=>m.t+(H-m.t-m.b)*(1-Math.max(0,v)/y1);
-    for(let k=0;k<=4;k++){const v=y1*k/4,y=Y(v);svg.append(sv("line",{x1:m.l,x2:W-m.r,y1:y,y2:y,stroke:"var(--line)","stroke-dasharray":k?"2 4":"none"}),svt({x:W-m.r+6,y:y+4,"font-size":"11",fill:"var(--faint)",class:"lab-money","font-family":"IBM Plex Mono, monospace"},short(v)))}
-    const yrs=R.c.y,mxL=W<520?3:5,stepY=[1,2,5,10,20].find(s=>yrs/s<=mxL)||20;for(let yv=0;yv<=yrs;yv+=stepY){if(yv&&yrs-yv<stepY*.6&&yv!==yrs)continue;const x=X(yv*12);svg.append(svt({x,y:H-6,"text-anchor":yv===0?"start":yv===yrs?"end":"middle","font-size":"11",fill:"var(--faint)"},yv?t("lb.year",{n:yv}):t("lb.today")))}if(yrs%stepY)svg.append(svt({x:X(n),y:H-6,"text-anchor":"end","font-size":"11",fill:"var(--faint)"},t("lb.year",{n:yrs})));
+    for(let k=0;k<=4;k++){const v=y1*k/4,y=Y(v);svg.append(sv("line",{x1:m.l,x2:W-m.r,y1:y,y2:y,stroke:"var(--line)","stroke-dasharray":k?"2 4":"none"}));if(AX)svg.append(svt({x:W-m.r+6,y:y+4,"font-size":"11",fill:"var(--faint)",class:"lab-money","font-family":"IBM Plex Mono, monospace"},short(v)))}
+    const yrs=R.c.y,mxL=W<520?3:5,stepY=[1,2,5,10,20].find(s=>yrs/s<=mxL)||20;for(let yv=0;yv<=yrs;yv+=stepY){if(yv&&yrs-yv<stepY*.6&&yv!==yrs)continue;if(!AX&&yv&&yv!==yrs)continue;const x=X(yv*12);svg.append(svt({x,y:H-6,"text-anchor":yv===0?"start":yv===yrs?"end":"middle","font-size":"11",fill:"var(--faint)"},yv?t("lb.year",{n:yv}):t("lb.today")))}if(yrs%stepY)svg.append(svt({x:X(n),y:H-6,"text-anchor":"end","font-size":"11",fill:"var(--faint)"},t("lb.year",{n:yrs})));
     const up=R.ms.map((mm,k)=>[X(mm),Y(R.band[k][2])]),dn=R.ms.map((mm,k)=>[X(mm),Y(R.band[k][0])]).reverse();
     svg.append(sv("path",{d:"M"+[...up,...dn].map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join("L")+"Z",fill:"var(--accent)","fill-opacity":".14",stroke:"none"}));
     const line=(pts,a)=>sv("path",Object.assign({d:"M"+pts.map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join("L"),fill:"none","stroke-linejoin":"round"},a));
@@ -393,6 +442,6 @@ const PyLab=(()=>{
   window.PyAtt=Object.assign(window.PyAtt||{},{sim(a,c){c.classList.add("sim");const mx=a.m==="mine"?t("lb.mine"):a.m==="VOO"?"S&P 500":(D.precios[a.m]?nm(a.m):a.m);
     c.append(E("span",{class:"m-att-k"},"📈 "+t("lb.attK")),E("b",{},t("lb.cardT",{y:a.y})+" · "+mx),E("span",{class:"note"},t("lb.attS",{a:xf(a.mid||1),b:xf(a.lo||1),c:xf(a.hi||1)})));
     c.onclick=()=>{const cur=st(),cfg={mix:D.precios[a.m]||a.m==="mine"?a.m:"VOO",y:Math.max(1,Math.min(40,+a.y||10)),cr:a.cr||null,wd:a.wd||null};if(a.p0!=null&&a.cur===CUR){cfg.p0=+a.p0||0;cfg.c=+a.c||0}
-      ST=Object.assign(cur,cfg);save();TAB="plan";store.set("lab.tab","plan");location.hash="#what?plan"};return c}});
+      ST=Object.assign(cur,cfg);if(cfg.cr||cfg.wd)PyLv.set("plan2",true);save();TAB="plan";store.set("lab.tab","plan");location.hash="#what?plan"};return c}});
   return{wrap,compute,card,st,attOf}})();
 rWhat=PyLab.wrap;
