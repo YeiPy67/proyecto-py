@@ -1,4 +1,4 @@
-/* SEED — textos de Mensajes (pestaña propia, imágenes, grupos de ejemplo) y del selector de emojis. Orden: es, en, pt, fr, de */
+/* Seed — textos de Mensajes (pestaña propia, imágenes, grupos de ejemplo) y del selector de emojis. Orden: es, en, pt, fr, de */
 Object.assign(window.TXT,{
 "m.tab":["Mensajes","Messages","Mensagens","Messages","Nachrichten"],
 "m.back":["Volver a Mensajes","Back to Messages","Voltar às Mensagens","Retour aux messages","Zurück zu Nachrichten"],
@@ -33,7 +33,7 @@ Object.assign(window.TXT,{
 "m.sendChat":["Enviar por chat","Send by chat","Enviar por chat","Envoyer par message","Per Chat senden"],
 "m.cardT":["Mi reparto","My allocation","Minha distribuição","Ma répartition","Meine Aufteilung"],
 "m.cardS":["En qué tengo mi dinero, en %","Where my money is, in %","Onde está meu dinheiro, em %","Où est mon argent, en %","Wo mein Geld steckt, in %"],
-"m.cardFoot":["Hecho con SEED · no es un consejo de inversión","Made with SEED · not investment advice","Feito com SEED · não é recomendação de investimento","Fait avec SEED · pas un conseil en investissement","Erstellt mit SEED · keine Anlageberatung"],
+"m.cardFoot":["Hecho con Seed · no es un consejo de inversión","Made with Seed · not investment advice","Feito com Seed · não é recomendação de investimento","Fait avec Seed · pas un conseil en investissement","Erstellt mit Seed · keine Anlageberatung"],
 "emo.title":["Emojis","Emojis","Emojis","Émojis","Emojis"],
 "emo.open":["Emojis","Emojis","Emojis","Émojis","Emojis"],
 "emo.more":["Más emojis","More emojis","Mais emojis","Plus d’émojis","Mehr Emojis"],

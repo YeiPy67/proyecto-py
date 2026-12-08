@@ -1,5 +1,5 @@
 "use strict";
-/* SEED — Selector de emojis como el del celular: categorías, búsqueda en español, recientes.
+/* Seed — Selector de emojis como el del celular: categorías, búsqueda en español, recientes.
    PyEmoji.button(input) → botón 😊 que abre el selector e inserta en el cursor.
    PyEmoji.open({anchor, onPick, keep}) → abre el selector y llama onPick(emoji).
    PyEmoji.name(e) → nombre en español (para lectores de pantalla). Sin internet: todo está aquí. */

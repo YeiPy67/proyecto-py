@@ -1,6 +1,6 @@
 {
- "name": "SEED",
- "short_name": "SEED",
+ "name": "Seed",
+ "short_name": "Seed",
  "start_url": "./#home",
  "scope": "./",
  "display": "standalone",
@@ -30,7 +30,7 @@
   }
  ],
  "id": "./",
- "description": "SEED: todo tu dinero invertido en un solo lugar. Tu total, noticias explicadas en simple, fechas importantes y simulador. No es un bróker ni da consejos.",
+ "description": "Seed: todo tu dinero invertido en un solo lugar. Tu total, noticias explicadas en simple, fechas importantes y simulador. No es un bróker ni da consejos.",
  "lang": "es",
  "categories": [
   "finance",

@@ -1,6 +1,6 @@
 # Cuánto cuesta el resumen con IA de las noticias
 
-Este documento explica, en simple, cuánto dinero cuesta que cada noticia de SEED tenga un resumen
+Este documento explica, en simple, cuánto dinero cuesta que cada noticia de Seed tenga un resumen
 hecho con IA y un análisis de cómo puede afectar a las empresas. Todo está en **dólares (USD)**.
 
 ## Cómo funciona (en 4 líneas)
@@ -24,7 +24,7 @@ Fuente: <https://platform.claude.com/docs/en/about-claude/pricing>. "MTok" = un 
 | Claude Sonnet 5.5 (`claude-sonnet-5-5`) | 2,00 / MTok | 0,10 / MTok | 10,00 / MTok | 1,00 entrada · 5,00 salida |
 
 - **Batch** (Message Batches): se mandan todas las noticias juntas y la respuesta llega en minutos
-  (máximo 24 h). Cuesta **la mitad**. Es lo que usa SEED por defecto.
+  (máximo 24 h). Cuesta **la mitad**. Es lo que usa Seed por defecto.
 - **Caché de prompt**: las instrucciones fijas (iguales para todas las noticias) se cobran al 10 %
   (Haiku) o al 5 % (Sonnet) cuando se repiten. En Batch la caché funciona "cuando puede", así que es
   un ahorro probable, no seguro.

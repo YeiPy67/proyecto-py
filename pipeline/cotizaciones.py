@@ -1,4 +1,4 @@
-"""SEED: precio de hoy de muchos símbolos a la vez (cientos en 1-2 minutos), gratis y sin clave.
+"""Seed: precio de hoy de muchos símbolos a la vez (cientos en 1-2 minutos), gratis y sin clave.
 
 Usa el mismo proveedor que proveedores.precios_yahoo, pero en lotes de 20 (consulta "spark").
 Por cada símbolo devuelve, como lo muestran los brókers:

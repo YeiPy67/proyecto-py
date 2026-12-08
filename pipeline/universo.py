@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""SEED: arma la lista de todo lo que se puede anotar (pipeline/universo.json).
+"""Seed: arma la lista de todo lo que se puede anotar (pipeline/universo.json).
 
 - S&P 500 y Nasdaq-100: se leen de Wikipedia (tablas públicas, con su sector).
 - ETFs populares, acciones y ADR de Latinoamérica y criptos: listas fijas de abajo.

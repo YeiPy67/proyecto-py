@@ -1,4 +1,4 @@
-/* SEED — Simular: pestañas y laboratorio de escenarios ("Tu plan"). Va aparte de app.css para no chocar. */
+/* Seed — Simular: pestañas y laboratorio de escenarios ("Tu plan"). Va aparte de app.css para no chocar. */
 .lab-tabs{display:flex;width:100%;max-width:520px;margin:2px 0 6px}
 .lab-tabs button{flex:1 1 0;padding:8px 10px;font-size:.86rem}
 .lab-tabsub{margin:0 0 10px;max-width:70ch}

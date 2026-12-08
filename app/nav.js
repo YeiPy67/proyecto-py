@@ -1,5 +1,5 @@
 "use strict";
-/* SEED — navegación simplificada, Ajustes en grupos y la franja "Esta semana" del Inicio.
+/* Seed — navegación simplificada, Ajustes en grupos y la franja "Esta semana" del Inicio.
    Textos en 5 idiomas: es, en, pt, fr, de. */
 Object.assign(TXT,{
 "set.gAccount":["Cuenta","Account","Conta","Compte","Konto"],
@@ -15,12 +15,12 @@ Object.assign(TXT,{
 "set.pieS":["Muestra cómo está repartido tu dinero","Shows how your money is split","Mostra como seu dinheiro está dividido","Montre comment votre argent est réparti","Zeigt, wie dein Geld verteilt ist"],
 "set.langS":["Cambia todos los textos de la app","Changes every text in the app","Muda todos os textos do app","Change tous les textes de l’app","Ändert alle Texte der App"],
 "set.curS":["Todos los montos se muestran en esta moneda","All amounts are shown in this currency","Todos os valores aparecem nesta moeda","Tous les montants s’affichent dans cette devise","Alle Beträge werden in dieser Währung gezeigt"],
-"set.prem":["SEED Premium","SEED Premium","SEED Premium","SEED Premium","SEED Premium"],
+"set.prem":["Seed Premium","Seed Premium","Seed Premium","Seed Premium","Seed Premium"],
 "set.premOn":["Activo: sin anuncios y con alertas","Active: no ads, with alerts","Ativo: sem anúncios e com alertas","Actif : sans pubs, avec alertes","Aktiv: ohne Werbung, mit Alarmen"],
 "set.demoS":["Solo para probar cómo se ve","Only to try how it looks","Só para testar como fica","Juste pour voir le rendu","Nur zum Ausprobieren"],
 "set.welcomeS":["Vuelve a elegir idioma y empresas","Pick your language and companies again","Escolha de novo idioma e empresas","Rechoisir la langue et les entreprises","Sprache und Firmen neu wählen"],
 "set.installGo":["Instalar","Install","Instalar","Installer","Installieren"],
-"set.brandS":["Logo, colores y letras de SEED","SEED logo, colors and type","Logo, cores e letras do SEED","Logo, couleurs et typo de SEED","Logo, Farben und Schrift von SEED"],
+"set.brandS":["Logo, colores y letras de Seed","Seed logo, colors and type","Logo, cores e letras do Seed","Logo, couleurs et typo de Seed","Logo, Farben und Schrift von Seed"],
 "wk.title":["Esta semana","This week","Esta semana","Cette semaine","Diese Woche"],
 "wk.next":["Lo próximo","Coming up","Em breve","À venir","Demnächst"],
 "wk.all":["Todas las fechas","All dates","Todas as datas","Toutes les dates","Alle Termine"],

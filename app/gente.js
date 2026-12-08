@@ -1,5 +1,5 @@
 "use strict";
-/* SEED — Comunidad de EJEMPLO (solo para el modo demo, cuando no hay sesión o con ?shot=1 / ?social=demo).
+/* Seed — Comunidad de EJEMPLO (solo para el modo demo, cuando no hay sesión o con ?shot=1 / ?social=demo).
    30 personas ficticias de Colombia, México, Chile, Perú, Argentina, España y Brasil, con estilos distintos.
    Nadie promete ganancias ni dice qué comprar: cuentan lo que hacen y lo que aprendieron.
    Las fotos son dibujos SVG generados aquí mismo (sin internet), no se parecen a nadie real. */

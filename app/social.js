@@ -294,7 +294,7 @@ const PySocial=(()=>{
     show()}
   /* Imagen del movimiento para compartir en otras redes (sin montos) */
   async function shareCard(s){const blob=await cardBlob(s);if(!blob)return;const m=s.mov||{s:s.simbolo},f=new File([blob],"py-"+(m.s||"mov")+".png",{type:"image/png"});
-    try{if(navigator.canShare?.({files:[f]})){await navigator.share({files:[f],title:"SEED"});return}}catch(e){if(e?.name==="AbortError")return}
+    try{if(navigator.canShare?.({files:[f]})){await navigator.share({files:[f],title:"Seed"});return}}catch(e){if(e?.name==="AbortError")return}
     const a=el("a",{href:URL.createObjectURL(blob),download:f.name});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast(t("s2.saved"))}
   async function cardBlob(s){const m=s.mov||{s:s.simbolo,k:"aguanto"},k=MOODS[m.k]?m.k:"aguanto",W=1080,H=1920,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
     const G={bien:["#1f7aec","#38b6ff","#7ee0ff"],mal:["#ff5f6d","#ff8a5c","#ffc371"],compre:["#5b5bf7","#7b8cff","#38b6ff"],vendi:["#00a6a6","#2fd3b5","#a7f3d0"],aguanto:["#334e9b","#5a78d6","#9db4ff"]}[k];
@@ -304,7 +304,7 @@ const PySocial=(()=>{
     x.font=`800 92px ${F}`;x.fillText(t("s2.m."+k),W/2,860);if(m.s){x.font=`800 200px ${F}`;x.fillText(lab(m.s),W/2,1080);x.font=`500 54px ${F}`;x.globalAlpha=.85;x.fillText(nm(m.s),W/2,1160);x.globalAlpha=1}
     if(m.g!=null){x.font=`800 120px ${F}`;x.fillText(pctf(m.g),W/2,1340)}
     if(s.texto&&!(TXT["s2.m."+k]||[]).includes(s.texto)){x.font=`600 52px ${F}`;const words=s.texto.slice(0,SLIM).split(/\s+/).map(w=>w.slice(0,24));let line="",y=1480;for(const w of words){if(x.measureText(line+w).width>860){x.fillText(line.trim(),W/2,y);y+=66;line=""}line+=w+" "}x.fillText(line.trim(),W/2,y)}
-    x.font=`700 46px ${F}`;x.fillText("SEED",W/2,H-150);x.font=`400 34px ${F}`;x.globalAlpha=.85;x.fillText(t("s2.cardFoot"),W/2,H-95);x.globalAlpha=1;
+    x.font=`700 46px ${F}`;x.fillText("Seed",W/2,H-150);x.font=`400 34px ${F}`;x.globalAlpha=.85;x.fillText(t("s2.cardFoot"),W/2,H-95);x.globalAlpha=1;
     return new Promise(r=>c.toBlob(r,"image/png"))}
   /* El emoji sube flotando (como en las redes) */
   function fly(e,from){const r=from.getBoundingClientRect(),f=el("span",{class:"fly","aria-hidden":"true"},e);f.style.left=r.left+r.width/2+"px";f.style.top=r.top+"px";document.body.append(f);setTimeout(()=>f.remove(),1100)}

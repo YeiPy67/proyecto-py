@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <title>SEED</title>
+  <title>Seed</title>
   <rect width="64" height="64" rx="15" fill="#0a0a0a"/>
   <!-- Brote: tallo que nace de una semilla roja, con dos hojas -->
   <path d="M32 44.5C32 38.5 31.8 33.5 32.9 29.4" fill="none" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round"/>

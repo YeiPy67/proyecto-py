@@ -22,7 +22,7 @@ function welcome(done,startAt=0){
   const next=()=>go(i+1);back.onclick=()=>go(i-1);
   const btn=(txt,cls="wel-btn")=>{const b=el("button",{class:cls,type:"button"},txt);return b};
   function build(k,s){
-    if(k==="hello"){const hi=el("h1",{class:"wel-hi"},t("wel.hello"));s.append(el("span",{class:"logo xl"},"SEED"),hi,el("p",{class:"wel-tap"},t("wel.tap")));
+    if(k==="hello"){const hi=el("h1",{class:"wel-hi"},t("wel.hello"));s.append(el("span",{class:"logo xl"},"Seed"),hi,el("p",{class:"wel-tap"},t("wel.tap")));
       const words=TXT["wel.hello"];let j=0;const iv=setInterval(()=>{if(!s.isConnected)return clearInterval(iv);hi.classList.add("swap");setTimeout(()=>{j=(j+1)%words.length;hi.textContent=words[j];hi.classList.remove("swap")},380)},1900);
       s.onclick=()=>{clearInterval(iv);next()};s.classList.add("tappable")}
     if(k==="lang"){{const g=el("span",{class:"wel-glyph"});g.innerHTML='<svg viewBox="0 0 24 24" class="ico"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>';s.append(g,el("p",{class:"wel-sub"},t("onb.lang")))}const box=el("div",{class:"wel-list"});

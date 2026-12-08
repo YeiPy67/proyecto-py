@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""SEED: resumen y análisis de cada noticia hecho con IA (Claude), UNA sola vez por noticia.
+"""Seed: resumen y análisis de cada noticia hecho con IA (Claude), UNA sola vez por noticia.
 
 Qué hace
   1. Lee app/data/noticias.json y busca las noticias que todavía no tienen análisis.
@@ -47,7 +47,7 @@ SALIDA_EJEMPLO = RAIZ / "app/data/ia-ejemplo.json"
 CACHE = RAIZ / "pipeline/.ia.json"
 EJEMPLOS = RAIZ / "pipeline/ia_ejemplos.json"
 LANGS = ["es", "en", "pt", "fr", "de"]
-UA = "Mozilla/5.0 (compatible; SEED-noticias/1.0; +https://yeipy67.github.io/proyecto-py/)"
+UA = "Mozilla/5.0 (compatible; Seed-noticias/1.0; +https://yeipy67.github.io/proyecto-py/)"
 
 DEFECTO = {
     "modelo": "claude-haiku-5-5",            # todas las noticias
@@ -135,7 +135,7 @@ def esquema(tickers):
 
 def sistema(syms):
     lista = "\n".join(f"{s} = {n}" for s, n in syms.items())
-    return f"""Eres el redactor de noticias de SEED, una app gratuita que ayuda a personas que recién empiezan a invertir a entender las noticias. SEED no es un bróker y no da consejos de inversión.
+    return f"""Eres el redactor de noticias de Seed, una app gratuita que ayuda a personas que recién empiezan a invertir a entender las noticias. Seed no es un bróker y no da consejos de inversión.
 
 Recibes UNA noticia (título, descripción del medio y, a veces, parte del texto del artículo). Devuelve solo el JSON pedido, con cada texto en 5 idiomas: es (español latinoamericano neutro), en, pt (de Brasil), fr, de.
 
@@ -197,7 +197,7 @@ def permitido(url):
         except Exception:  # noqa: BLE001  sin robots.txt legible: se permite, como hacen los navegadores
             rp.parse([])
         _robots[base] = rp
-    return _robots[base].can_fetch("SEED-noticias", url)
+    return _robots[base].can_fetch("Seed-noticias", url)
 
 
 def articulo(url, maxc):

@@ -1,5 +1,5 @@
 "use strict";
-/* SEED — resumen y análisis de cada noticia hechos con IA (pipeline/ia.py, una sola vez por noticia, para todos).
+/* Seed — resumen y análisis de cada noticia hechos con IA (pipeline/ia.py, una sola vez por noticia, para todos).
    Aquí solo se lee data/ia.json y se combina, EN EL TELÉFONO, el efecto por empresa con lo que tiene cada persona.
    - "Resumen" (para todos): resumen formal, por qué importa y qué vigilar.
    - "Cómo afecta a tu cartera" (Premium): cuánto de tu dinero toca la noticia, en corto y largo plazo.

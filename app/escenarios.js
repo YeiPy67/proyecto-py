@@ -1,4 +1,4 @@
-/* SEED — Simular, una sola entrada con tres pestañas:
+/* Seed — Simular, una sola entrada con tres pestañas:
    · "Tu plan": laboratorio de escenarios. Toma tu plan (con cuánto empiezas, cuánto aportas, cuántos años) y lo pasa por
      TODOS los periodos reales de la historia (S&P 500 desde 1871 y cada inversión desde que existe), con supuestos que tú armas:
      una crisis real en el año N, sacar dinero en el año N, compararlo con otras opciones, de una vez o de a poco, inflación y dólar.
@@ -105,7 +105,7 @@ Object.assign(TXT,{
 "lb.shT":["Compartir simulación","Share simulation","Compartilhar simulação","Partager la simulation","Simulation teilen"],
 "lb.shFriend":["Enviar a un amigo","Send to a friend","Enviar a um amigo","Envoyer à un ami","An einen Freund senden"],
 "lb.shOut":["Guardar o compartir fuera","Save or share outside","Salvar ou compartilhar fora","Enregistrer ou partager ailleurs","Speichern oder extern teilen"],
-"lb.shLock":["Guardar la imagen o mandarla fuera de SEED es de Premium. Enviarla a un amigo dentro de SEED es gratis.","Saving the image or sending it outside SEED is Premium. Sending it to a friend inside SEED is free.","Salvar a imagem ou mandar para fora do SEED é Premium. Enviar a um amigo dentro do SEED é grátis.","Enregistrer l’image ou l’envoyer hors de SEED est Premium. L’envoyer à un ami dans SEED est gratuit.","Bild speichern oder außerhalb von SEED senden ist Premium. An Freunde in SEED senden ist kostenlos."],
+"lb.shLock":["Guardar la imagen o mandarla fuera de Seed es de Premium. Enviarla a un amigo dentro de Seed es gratis.","Saving the image or sending it outside Seed is Premium. Sending it to a friend inside Seed is free.","Salvar a imagem ou mandar para fora do Seed é Premium. Enviar a um amigo dentro do Seed é grátis.","Enregistrer l’image ou l’envoyer hors de Seed est Premium. L’envoyer à un ami dans Seed est gratuit.","Bild speichern oder außerhalb von Seed senden ist Premium. An Freunde in Seed senden ist kostenlos."],
 "lb.shSeePr":["Ver Premium","See Premium","Ver Premium","Voir Premium","Premium ansehen"],
 "lb.shHid":["Tienes los montos ocultos: la tarjeta muestra solo porcentajes.","Your amounts are hidden: the card only shows percentages.","Seus valores estão ocultos: o cartão mostra só porcentagens.","Vos montants sont masqués : la carte n’affiche que des pourcentages.","Ihre Beträge sind verborgen: Die Karte zeigt nur Prozente."],
 "lb.cardT":["Mi plan a {y} años","My {y}-year plan","Meu plano de {y} anos","Mon plan sur {y} ans","Mein {y}-Jahres-Plan"],
@@ -343,7 +343,7 @@ const PyLab=(()=>{
     const RED="#ff4d4f",GRN="#3ddc84",WHT="#f5f5f2",MUT="#9aa0a8",FNT="#5d636b";
     // marca
     x.fillStyle=RED;x.beginPath();x.arc(92,104,22,0,7);x.fill();x.fillStyle="#08090b";x.beginPath();x.ellipse(92,104,8,14,.6,0,7);x.fill();
-    x.fillStyle=WHT;x.font=F(800,46);x.textBaseline="middle";x.fillText("SEED",128,106);x.fillStyle=MUT;x.font=F(500,26);x.textAlign="right";x.fillText(t("lb.attK"),Wc-72,106);x.textAlign="left";
+    x.fillStyle=WHT;x.font=F(800,46);x.textBaseline="middle";x.fillText("Seed",128,106);x.fillStyle=MUT;x.font=F(500,26);x.textAlign="right";x.fillText(t("lb.attK"),Wc-72,106);x.textAlign="left";
     // título
     const mixN=c.mix==="mine"?t("lb.mine"):c.mix==="VOO"?"S&P 500":nm(c.mix);x.textBaseline="alphabetic";
     x.fillStyle=WHT;x.font=F(800,70);x.fillText(t("lb.cardT",{y:c.y}),72,236);
@@ -385,7 +385,7 @@ const PyLab=(()=>{
         if(window.PyMsg?.sendImage)window.PyMsg.sendImage(b,txt,attOf(R));else window.PyMsg?.share?.(attOf(R))};
       const acts=E("div",{class:"lab-acts"},fr);
       if(premium){const o=E("button",{type:"button",class:"btn"},"↗ "+t("lb.shOut"));o.onclick=async()=>{const b=await blobP,f=new File([b],"seed-simulacion.png",{type:"image/png"});
-          try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:"SEED",text:txt});return}}catch(e){if(e&&e.name==="AbortError")return}
+          try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:"Seed",text:txt});return}}catch(e){if(e&&e.name==="AbortError")return}
           const a=E("a",{href:url,download:"seed-simulacion.png"});document.body.append(a);a.click();a.remove();toast(t("lb.dl"))};acts.append(o)}
       else{const o=E("button",{type:"button",class:"btn lab-lock","aria-disabled":"true"},"🔒 "+t("lb.shOut"));o.onclick=()=>{close();setTimeout(()=>location.hash="#premium",220)};acts.append(o)}
       sh.append(acts);if(!premium)sh.append(E("p",{class:"note lab-lockS"},"★ "+t("lb.shLock")))})}

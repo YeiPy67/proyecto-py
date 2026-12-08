@@ -33,11 +33,11 @@ window.GLOS = [
     "L’endroit (aujourd’hui, un réseau d’ordinateurs) où l’on achète et vend des actions. Ouverte du lundi au vendredi aux heures de bureau ; fermée le week-end.",
     "Der Ort (heute ein Computernetz), an dem Aktien gekauft und verkauft werden. Geöffnet Montag bis Freitag zu Bürozeiten, am Wochenende geschlossen."]},
   {id:"cartera",re:"\\bcartera\\b|portfolio|\\bcarteira\\b|portefeuille|\\bdepot\\b",t:["Cartera","Portfolio","Carteira","Portefeuille","Depot"],d:[
-    "Todo lo que tienes invertido, junto. SEED la arma con lo que anotas, aunque esté repartido en varias apps.",
-    "Everything you have invested, together. SEED builds it from what you log, even if it’s spread across several apps.",
-    "Tudo o que você tem investido, junto. O SEED monta com o que você anota, mesmo espalhado em vários apps.",
-    "Tout ce que vous avez investi, réuni. SEED le construit avec ce que vous notez, même réparti sur plusieurs applis.",
-    "Alles, was Sie investiert haben, zusammen. SEED baut es aus Ihren Einträgen, auch wenn es auf mehrere Apps verteilt ist."]},
+    "Todo lo que tienes invertido, junto. Seed la arma con lo que anotas, aunque esté repartido en varias apps.",
+    "Everything you have invested, together. Seed builds it from what you log, even if it’s spread across several apps.",
+    "Tudo o que você tem investido, junto. O Seed monta com o que você anota, mesmo espalhado em vários apps.",
+    "Tout ce que vous avez investi, réuni. Seed le construit avec ce que vous notez, même réparti sur plusieurs applis.",
+    "Alles, was Sie investiert haben, zusammen. Seed baut es aus Ihren Einträgen, auch wenn es auf mehrere Apps verteilt ist."]},
   {id:"rent",re:"rentabilidad|rendimiento|\\breturns?\\b|rentabilidade|rendement|rendite",t:["Rentabilidad","Return","Rentabilidade","Rendement","Rendite"],d:[
     "Cuánto ganaste o perdiste, en porcentaje. Si pusiste 100 y hoy vale 110, tu rentabilidad es +10 %.",
     "How much you gained or lost, as a percentage. If you put in 100 and it’s worth 110 now, your return is +10%.",

@@ -1,4 +1,4 @@
-/* SEED — resumen con IA y "Cómo afecta a tu cartera" en la ventana de noticia (app/ia.js) */
+/* Seed — resumen con IA y "Cómo afecta a tu cartera" en la ventana de noticia (app/ia.js) */
 .ia-hd{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .ia-pill{font:700 .66rem var(--body);letter-spacing:.06em;padding:2px 8px;border-radius:99px;background:var(--accent-soft);color:var(--accent);text-transform:uppercase}
 .ia-sum .ia-sub{display:grid;gap:2px;padding-top:8px;border-top:1px solid var(--line);margin-top:4px}

@@ -1,7 +1,7 @@
-/* SEED — marca, Ajustes en grupos (estilo iOS), franja "Esta semana" del Inicio y anuncios nativos. */
+/* Seed — marca, Ajustes en grupos (estilo iOS), franja "Esta semana" del Inicio y anuncios nativos. */
 
-/* ---------- Marca: SEED con el punto rojo ---------- */
-.wm-seed{font-family:var(--display);font-weight:800;letter-spacing:.08em;font-style:normal}
+/* ---------- Marca: Seed con el punto rojo ---------- */
+.wm-seed{font-family:var(--display);font-weight:800;letter-spacing:-.01em;font-style:normal}
 .wm-seed::after{content:"";display:inline-block;width:.3em;height:.3em;margin-left:.14em;border-radius:50%;background:var(--red,#ff2d1f);vertical-align:.02em}
 .wordmark.wm-seed em{display:none}
 .side .brand .wm-seed{font-size:1.06rem}

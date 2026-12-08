@@ -121,7 +121,7 @@ def main():
     if "--prueba" in sys.argv:  # manda una notificación de prueba a todas las suscripciones
         for fila in filas:
             lang = fila[3] if fila[3] in TXT["resumen_t"] else "en"
-            if mandar(fila, {"title": "SEED", "body": {"es": "¡Las notificaciones funcionan! 🎉", "en": "Notifications work! 🎉",
+            if mandar(fila, {"title": "Seed", "body": {"es": "¡Las notificaciones funcionan! 🎉", "en": "Notifications work! 🎉",
                              "pt": "As notificações funcionam! 🎉", "fr": "Les notifications fonctionnent ! 🎉",
                              "de": "Benachrichtigungen funktionieren! 🎉"}[lang], "url": APP_URL, "tag": "prueba"}):
                 enviados += 1

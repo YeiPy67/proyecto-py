@@ -9,8 +9,8 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 DATA = RAIZ / "app" / "data"
 LANGS = ["es", "en", "pt", "fr", "de"]
-NOMBRE = {"es": "SEED · fechas", "en": "SEED · dates", "pt": "SEED · datas",
-          "fr": "SEED · dates", "de": "SEED · Termine"}
+NOMBRE = {"es": "Seed · fechas", "en": "Seed · dates", "pt": "Seed · datas",
+          "fr": "Seed · dates", "de": "Seed · Termine"}
 APROX = {"es": "fecha aprox.", "en": "approx. date", "pt": "data aprox.", "fr": "date approx.", "de": "ca.-Datum"}
 
 

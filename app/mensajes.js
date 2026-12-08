@@ -1,5 +1,5 @@
 "use strict";
-/* SEED — Mensajes: chats 1 a 1 entre amigos (y grupos en el modo de ejemplo), "Enviar a un amigo" para publicaciones, noticias,
+/* Seed — Mensajes: chats 1 a 1 entre amigos (y grupos en el modo de ejemplo), "Enviar a un amigo" para publicaciones, noticias,
    empresas e imágenes (las capturas que genera la app o una foto de la galería).
    Adjuntos (sin montos): {t:"post",id,u,x,s} · {t:"news",h,f,u,k} · {t:"asset",s} · {t:"img",path|src,w,h}.
    En la base: tabla social_mensajes (supabase/mensajes.sql) e imágenes en Storage (supabase/imagenes.sql, bucket privado "chat-imagenes").
@@ -119,7 +119,7 @@ window.PyMsg=(()=>{
     if(!ps.length){x.font=`600 40px ${F}`;x.fillText(t("s2.noHold"),80,600)}
     ps.forEach((p,i)=>{const a1=a0+p.p/100*Math.PI*2;x.beginPath();x.moveTo(cx,cy);x.arc(cx,cy,R,a0,a1);x.closePath();x.fillStyle=C[i];x.fill();a0=a1;
       x.fillStyle=C[i];x.fillRect(560,450+i*70,34,34);x.fillStyle="#fff";x.font=`700 36px ${F}`;let lb=(p.s==="CASH"?t("so.cash"):lab(p.s));while(lb.length>4&&x.measureText(lb+"  00 %").width>440)lb=lb.slice(0,-2)+"…";x.fillText(lb+"  "+fix(p.p,0)+" %",610,480+i*70)});
-    x.beginPath();x.arc(cx,cy,R*.55,0,7);x.fillStyle="rgba(31,122,236,.95)";x.fill();x.font=`700 34px ${F}`;x.textAlign="center";x.fillStyle="#fff";x.fillText("SEED",cx,cy+12);
+    x.beginPath();x.arc(cx,cy,R*.55,0,7);x.fillStyle="rgba(31,122,236,.95)";x.fill();x.font=`700 34px ${F}`;x.textAlign="center";x.fillStyle="#fff";x.fillText("Seed",cx,cy+12);
     x.textAlign="left";x.font=`400 30px ${F}`;x.globalAlpha=.85;x.fillText(t("m.cardFoot"),80,H-80);x.globalAlpha=1;
     return new Promise(r=>c.toBlob(r,"image/png"))}
   /* ---------- Lista de chats ---------- */

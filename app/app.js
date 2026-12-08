@@ -4,7 +4,7 @@ const todayISO=()=>(IS_SHOT&&END?new Date(END):new Date()).toLocaleDateString("s
 const HAS_VOICE=!!(window.SpeechRecognition||window.webkitSpeechRecognition); /* iPhone/Safari: no hay dictado en la web */
 if(!HAS_VOICE)document.documentElement.classList.add("no-voice"); /* modo captura, visible para todos los módulos */
 if(/[?&]shot=/.test(location.search)){addEventListener("error",e=>{const d=document.createElement("pre");d.style.cssText="position:fixed;bottom:0;left:0;right:0;z-index:99;background:#b00;color:#fff;font:12px monospace;padding:8px;white-space:pre-wrap";d.textContent="ERROR: "+e.message+" @"+e.lineno+":"+e.colno;document.body.append(d)});addEventListener("unhandledrejection",e=>{const d=document.createElement("pre");d.style.cssText="position:fixed;bottom:0;left:0;right:0;z-index:99;background:#b00;color:#fff;font:12px monospace;padding:8px;white-space:pre-wrap";d.textContent="ERROR: "+(e.reason&&(e.reason.message+" | "+e.reason.stack)||e.reason);document.body.append(d)})}
-/* SEED — app web instalable. Todo lo del usuario se guarda en este aparato (localStorage). */
+/* Seed — app web instalable. Todo lo del usuario se guarda en este aparato (localStorage). */
 const $=id=>document.getElementById(id);
 const el=(t,a={},txt)=>{const e=document.createElement(t);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;return e};
 const NS="http://www.w3.org/2000/svg";
@@ -221,7 +221,7 @@ const MORE_GROUPS=[["more.money",[["what",NI.what,"nav.what","more.what"],["anal
   ["more.app",[["share",MI.share,"more.share","more.shareS"],["tour",MI.tour,"more.tour","more.tourS"],["premium",MI.premium,"nav.premium","more.premium"],["settings",MI.settings,"nav.settings","more.settings"]]]];
 const SIDE_EXTRA=MORE_GROUPS.flatMap(g=>g[1]).filter(x=>!["tour","share","what","analysis"].includes(x[0]));
 async function sharePy(){const url=location.origin+location.pathname,txt=t("share.txt");PyMedir.ev("compartir","");
-  try{if(navigator.share){await navigator.share({title:"SEED",text:txt,url});return}await navigator.clipboard.writeText(txt+" "+url);toast(t("share.copied"))}catch(e){}}
+  try{if(navigator.share){await navigator.share({title:"Seed",text:txt,url});return}await navigator.clipboard.writeText(txt+" "+url);toast(t("share.copied"))}catch(e){}}
 const MORE_OF=new Set(["sim","analysis","dates","steps","premium","settings","more","search","what"]);
 const TAB_OF={market:"home",u:"friends",chat:"msgs",tema:"social",top:"social"};
 /* Dos modos: Tu dinero (negro/blanco/rojo) y Comunidad (azul). Se cambia con el botón de la esquina o deslizando. */
@@ -608,7 +608,7 @@ const pad=n=>String(n).padStart(2,"0"),zs=x=>`${x.getUTCFullYear()}${pad(x.getUT
 const nyOff=f=>{const d=new Date(f+"T12:00:00Z"),h=+new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",hour:"numeric",hourCycle:"h23"}).format(d);return 12-h};
 function evDates(e){if(e.h){const [h,m]=e.h.split(":").map(Number),s=new Date(T(e.f)+(h+nyOff(e.f))*36e5+m*6e4);return[zs(s),zs(new Date(s.getTime()+36e5))]}
   const n=new Date(T(e.f)+864e5);return[e.f.replace(/-/g,""),`${n.getUTCFullYear()}${pad(n.getUTCMonth()+1)}${pad(n.getUTCDate())}`]}
-const gLink=e=>{const [a,b]=evDates(e);return"https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent((e.imp?"⭐ ":"")+e.t[LANG])+"&dates="+a+"/"+b+"&details="+encodeURIComponent(e.d[LANG]+"\n\nSEED")};
+const gLink=e=>{const [a,b]=evDates(e);return"https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent((e.imp?"⭐ ":"")+e.t[LANG])+"&dates="+a+"/"+b+"&details="+encodeURIComponent(e.d[LANG]+"\n\nSeed")};
 function icsOne(e){const [a,b]=evDates(e),esc=x=>x.replace(/[\\;,]/g,m=>"\\"+m),dt=e.h?`DTSTART:${a}\r\nDTEND:${b}`:`DTSTART;VALUE=DATE:${a}\r\nDTEND;VALUE=DATE:${b}`;
   return`BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//proyecto-py//${LANG}\r\nBEGIN:VEVENT\r\nUID:${e.f}-${encodeURIComponent(e.t.en).slice(0,30)}@proyecto-py\r\nDTSTAMP:${zs(new Date())}\r\n${dt}\r\nSUMMARY:${esc(e.t[LANG])}\r\nDESCRIPTION:${esc(e.d[LANG])}\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n`}
 function rDates(){
@@ -698,7 +698,7 @@ async function boot(){
   const get=(f,def)=>fetch("data/"+f,{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{if(def===undefined)throw e;return def});
   try{[D,NEWS,AN,BR,EV]=await Promise.all([PyMkt.cargar(get),get("noticias.json",{temas:{}}),get("analisis.json",{}),get("resumenes.json",{}),get("eventos.json",[])])}
   catch(e){const k=$("skel");k.innerHTML="";const b=el("button",{class:"btn pri",type:"button"},t("off.retry"));b.onclick=()=>location.reload();
-    k.append(el("span",{class:"logo big"},"SEED"),el("p",{class:"muted",style:"margin:16px 24px;text-align:center"},t("off.msg")),b);return}
+    k.append(el("span",{class:"logo big"},"Seed"),el("p",{class:"muted",style:"margin:16px 24px;text-align:center"},t("off.msg")),b);return}
   if(CUR!=="USD"&&!D.fx?.[CUR])CUR="USD";document.body.classList.remove("loading");$("skel").remove();ALL=PyMkt.base();END=PyMkt.end();
   CURS.splice(0,CURS.length,...[["USD","US$"],["EUR","€"],["GBP","£"],["MXN","MX$"],["BRL","R$"],["COP","COL$"],["ARS","AR$"],["CLP","CL$"],["PEN","S/"],["CAD","CA$"],["JPY","¥"]].filter(c=>c[0]==="USD"||D.fx[c[0]]));
   // Vista previa para capturas: ?shot=1 salta la bienvenida y el anuncio y usa compras de ejemplo (no guarda nada).

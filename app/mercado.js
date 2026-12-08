@@ -1,5 +1,5 @@
 "use strict";
-/* SEED — mercado grande y UNA sola fuente de verdad para precio, cambio del día y estado del mercado.
+/* Seed — mercado grande y UNA sola fuente de verdad para precio, cambio del día y estado del mercado.
 
    Datos (los arma pipeline/datos.py):
    - data/mercado.json       monedas, fuentes y lista de populares (liviano)

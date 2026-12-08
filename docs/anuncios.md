@@ -1,4 +1,4 @@
-# Anuncios en SEED
+# Anuncios en Seed
 
 Cómo y dónde se muestran los anuncios. Mientras no haya AdSense (`PY_CONFIG.adsense.client` vacío en `app/config.js`),
 cada espacio muestra una **promo de la casa** con el mismo tamaño y la misma etiqueta, para ver cómo quedará.
