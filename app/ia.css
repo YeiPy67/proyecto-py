@@ -1,0 +1,33 @@
+/* SEED — resumen con IA y "Cómo afecta a tu cartera" en la ventana de noticia (app/ia.js) */
+.ia-hd{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ia-pill{font:700 .66rem var(--body);letter-spacing:.06em;padding:2px 8px;border-radius:99px;background:var(--accent-soft);color:var(--accent);text-transform:uppercase}
+.ia-sum .ia-sub{display:grid;gap:2px;padding-top:8px;border-top:1px solid var(--line);margin-top:4px}
+.ia-sum .ia-sub p{font-size:.95rem}
+.ia-port{gap:10px}
+.ia-big{font:700 1.05rem/1.35 var(--display,inherit)!important;margin:2px 0 0!important}
+.ia-hz{display:grid;gap:4px}
+.ia-hzl{font-size:.78rem;font-weight:600;color:var(--muted)}
+.ia-bar{display:flex;height:14px;border-radius:99px;overflow:hidden;background:var(--surface);border:1px solid var(--line)}
+.ia-seg{height:100%}
+.ia-seg.dn,.ia-chip.dn{background:var(--down)}
+.ia-seg.up,.ia-chip.up{background:var(--up)}
+.ia-seg.mx,.ia-chip.mx{background:#c98a12}
+.ia-seg.ne,.ia-chip.ne{background:var(--faint)}
+.ia-co{display:grid;gap:8px;padding:12px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.ia-cohd{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ia-cohd b{flex:1;min-width:0}
+.ia-w{font-size:.75rem;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--sunk);color:var(--muted)}
+.ia-w.own{background:var(--accent-soft);color:var(--accent)}
+.ia-hz2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media (max-width:420px){.ia-hz2{grid-template-columns:1fr}}
+.ia-cell{display:grid;gap:4px;align-content:start;padding:8px 10px;border-radius:10px;background:var(--sunk)}
+.ia-cell p{margin:0;font-size:.9rem;line-height:1.45}
+.ia-ctop{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.ia-chip{font:700 .7rem var(--body);padding:2px 8px;border-radius:99px;color:#fff;white-space:nowrap}
+.ia-chip.ne{color:var(--bg)}
+.ia-conf{display:flex;align-items:center;gap:3px;font-size:.75rem;color:var(--muted)}
+.ia-conf i{width:7px;height:7px;border-radius:50%;background:var(--line);display:inline-block}
+.ia-conf i.on{background:var(--fg)}
+.ia-lock{min-height:190px}
+.ia-lock .blur{display:grid;gap:10px}
+.ia-lock .over{text-decoration:none;color:var(--fg);padding:12px;text-align:center}

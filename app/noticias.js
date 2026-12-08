@@ -68,7 +68,8 @@ function newsSheet(n){PyMedir.ev("noticia",n.k+" "+(n.f||""));const s=nKey(n),p=
       if(/^https?:\/\//.test(n.u))B("↗",t("ns.read"),()=>open(n.u,"_blank","noopener"));sh.append(r)}
     // 1) En resumen
     {const x=nX(n),c=el("div",{class:"ss-box ns-sum"});c.append(el("span",{class:"ss-lbl"},t("st.sum")));
-      c.append(el("p",{},x||t("st.noSum")));if(x&&nSrc(n)!==LANG)c.append(el("small",{class:"note"},t("st.autoTr")));sh.append(c)}
+      c.append(el("p",{},x||t("st.noSum")));if(x&&nSrc(n)!==LANG)c.append(el("small",{class:"note"},t("st.autoTr")));sh.append(c);
+      typeof PyIA!=="undefined"&&PyIA.montar(n,sh,c)}// si hay análisis con IA (ia.js), reemplaza este resumen y agrega "Cómo afecta a tu cartera"
     // 2) ¿Qué significa? (sin repetir el porcentaje)
     if(p){const c=el("div",{class:"ss-box why "+toneTxt(tn)});c.append(el("span",{class:"ss-lbl"},t("ns.mean")));
       const same=newsOf(s).filter(o=>o.u!==n.u&&Date.now()-nDate(o)<2*864e5),pos=same.filter(o=>toneOf(o.t)>0).length,neg=same.filter(o=>toneOf(o.t)<0).length;

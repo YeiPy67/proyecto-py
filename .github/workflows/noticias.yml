@@ -17,7 +17,7 @@ concurrency:
 jobs:
   noticias:
     runs-on: ubuntu-latest
-    timeout-minutes: 55
+    timeout-minutes: 70
     steps:
       - uses: actions/checkout@v4
       - name: Noticias (con tope de 15 minutos)
@@ -31,6 +31,22 @@ jobs:
         continue-on-error: true
         timeout-minutes: 5
         run: python3 pipeline/resumen.py
+      - name: ¿Hay clave de IA? (secreto ANTHROPIC_API_KEY)
+        id: ia
+        env:
+          K: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: echo "hay=$([ -n "$K" ] && echo si || echo no)" >> "$GITHUB_OUTPUT"
+      - name: Resumen y análisis con IA (una vez por noticia; solo si existe el secreto)
+        if: steps.ia.outputs.hay == 'si'
+        continue-on-error: true
+        timeout-minutes: 16
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          IA_TOPE_LLAMADAS: ${{ vars.IA_TOPE_LLAMADAS }}
+          IA_TOPE_USD: ${{ vars.IA_TOPE_USD }}
+        run: |
+          pip install -q -U anthropic
+          python3 pipeline/ia.py
       - name: Traducir titulares y resúmenes a los 5 idiomas
         continue-on-error: true
         timeout-minutes: 25
@@ -44,6 +60,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add app/data pipeline/.traducciones.json pipeline/.extractos.json
+          [ -f pipeline/.ia.json ] && git add pipeline/.ia.json
           git diff --cached --quiet && exit 0
           git commit -m "Noticias actualizadas"
           for i in 1 2 3; do git pull --rebase -X theirs && git push && break; sleep 5; done

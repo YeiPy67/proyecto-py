@@ -1,0 +1,151 @@
+# Cuánto cuesta el resumen con IA de las noticias
+
+Este documento explica, en simple, cuánto dinero cuesta que cada noticia de SEED tenga un resumen
+hecho con IA y un análisis de cómo puede afectar a las empresas. Todo está en **dólares (USD)**.
+
+## Cómo funciona (en 4 líneas)
+
+1. Cada 3 horas, el robot de GitHub busca noticias nuevas (como hoy).
+2. `pipeline/ia.py` le pide a Claude **una sola vez por noticia** un resumen, por qué importa, qué vigilar
+   y el efecto posible en cada empresa (próximos días y meses/años), **ya en los 5 idiomas**.
+3. El resultado se guarda (`pipeline/.ia.json`) para no pagar nunca dos veces la misma noticia, y se
+   publica en `app/data/ia.json`, que leen **todos** los usuarios.
+4. "Cómo afecta a tu cartera" (Premium) se calcula **en el teléfono de cada persona**, mezclando ese
+   análisis con lo que tiene. No hace ninguna llamada extra: tener 10 o 10.000 usuarios cuesta lo mismo.
+
+## Precios oficiales (consultados el 7 de diciembre de 2026)
+
+Fuente: <https://platform.claude.com/docs/en/about-claude/pricing>. "MTok" = un millón de tokens
+(un token es un pedacito de palabra).
+
+| Modelo | Entrada normal | Entrada leída de la caché | Salida | Con Batch (50 % menos) |
+|---|---|---|---|---|
+| Claude Haiku 5.5 (`claude-haiku-5-5`) | 0,10 / MTok | 0,01 / MTok | 0,50 / MTok | 0,05 entrada · 0,25 salida |
+| Claude Sonnet 5.5 (`claude-sonnet-5-5`) | 2,00 / MTok | 0,10 / MTok | 10,00 / MTok | 1,00 entrada · 5,00 salida |
+
+- **Batch** (Message Batches): se mandan todas las noticias juntas y la respuesta llega en minutos
+  (máximo 24 h). Cuesta **la mitad**. Es lo que usa SEED por defecto.
+- **Caché de prompt**: las instrucciones fijas (iguales para todas las noticias) se cobran al 10 %
+  (Haiku) o al 5 % (Sonnet) cuando se repiten. En Batch la caché funciona "cuando puede", así que es
+  un ahorro probable, no seguro.
+- Los modelos nuevos (4.7 en adelante, incluidos Haiku 5.5 y Sonnet 5.5) usan un tokenizador que da
+  **~30 % más tokens** para el mismo texto. Ya está incluido en las cuentas de abajo.
+- No hay plan gratis: la compra mínima de créditos es de 5 USD.
+
+## Tokens medidos con los prompts reales
+
+Medido con `python3 pipeline/ia.py --medir` sobre 30 noticias reales del 7-dic-2026 (22 con texto del
+artículo accesible, 8 solo con título y descripción), y con las 5 respuestas de ejemplo
+(`pipeline/ia_ejemplos.json`) para el tamaño de la salida:
+
+| Parte | Caracteres | Tokens aprox.* |
+|---|---|---|
+| Instrucciones fijas (con la lista de 81 símbolos) | 4.796 | 1.683 (va a la caché) |
+| Formato JSON pedido (esquema) | 2.725 | 956 |
+| La noticia (promedio; con artículo 3.648, sin artículo 406) | 2.783 | 976 |
+| **Entrada total por noticia** | 10.304 | **≈ 3.615** |
+| Respuesta en 5 idiomas (promedio de los ejemplos) | 5.203 | 2.040 |
+| "Pensamiento" del modelo con esfuerzo bajo (estimado) | — | ≈ 300 |
+| **Salida total por noticia** | | **≈ 2.340** |
+
+\* Tokens = caracteres ÷ 3,7 (entrada) o ÷ 3,3 (salida multilingüe) con el tokenizador anterior, × 1,3
+por el tokenizador nuevo. Es una estimación conservadora (redondea hacia arriba). Cuando exista la clave,
+el costo real queda anotado cada día en `pipeline/.ia.json` → `"uso"`.
+
+## Costo por noticia
+
+| | Sin Batch | Con Batch (por defecto) |
+|---|---|---|
+| Haiku 5.5 | 0,0014 USD | **0,0007 USD** |
+| Sonnet 5.5 | 0,0274 USD | 0,0137 USD |
+
+Es decir: con Haiku y Batch, **1 dólar alcanza para unas 1.450 noticias**.
+
+## Escenarios por día y por mes (30 días)
+
+| Noticias nuevas al día | Haiku sin Batch | **Haiku con Batch** | Sonnet sin Batch | Sonnet con Batch | Mixto: 90 % Haiku + 10 % Sonnet (Batch) |
+|---|---|---|---|---|---|
+| 100 | 0,14 / día · 4,14 / mes | **0,07 / día · 2,07 / mes** | 2,74 / día · 82 / mes | 1,37 / día · 41 / mes | 5,98 / mes |
+| 300 | 0,41 / día · 12,42 / mes | **0,21 / día · 6,21 / mes** | 8,23 / día · 247 / mes | 4,12 / día · 123 / mes | 17,94 / mes |
+| 1000 | 1,38 / día · 41,41 / mes | **0,69 / día · 20,70 / mes** | 27,44 / día · 823 / mes | 13,72 / día · 412 / mes | 59,79 / mes |
+
+Hoy la app junta unas 80-100 noticias vivas; las nuevas por día suelen ser menos de 300. **Lo esperable
+hoy: entre 2 y 6 USD al mes.**
+
+## Análisis personal semanal (opcional, Premium) — todavía no está hecho
+
+Idea: una vez por semana, un resumen solo para ti de cómo le fue a tu cartera con las noticias de la
+semana. Este sí se hace **por usuario**, así que crece con la cantidad de usuarios Premium.
+Estimado por usuario y semana: ~5.650 tokens de entrada (tus empresas + los análisis de la semana en tu
+idioma) y ~1.200 de salida, con Batch.
+
+| Usuarios Premium | Haiku (0,0025 USD por usuario al mes) | Sonnet (0,05 USD por usuario al mes) |
+|---|---|---|
+| 100 | 0,25 USD / mes | 5,05 USD / mes |
+| 1.000 | 2,52 USD / mes | 50,48 USD / mes |
+| 10.000 | 25,24 USD / mes | 504,83 USD / mes |
+
+## Cuántos usuarios Premium hacen falta para cubrirlo
+
+Supuesto: la tienda de apps/pagos se queda con ~30 %, así que llega el 70 % del precio. Se cubre el
+costo de las noticias (fijo) más el análisis semanal de cada Premium.
+
+| Precio de Premium al mes | 300 noticias/día con Haiku (6,21 USD/mes) | 1000 noticias/día con Haiku (20,70 USD/mes) | 300 noticias/día con Sonnet (123 USD/mes) |
+|---|---|---|---|
+| 0,99 USD | 9 usuarios | 30 usuarios | 179 usuarios |
+| 1,99 USD | 5 usuarios | 15 usuarios | 89 usuarios |
+| 2,99 USD | 3 usuarios | 10 usuarios | 60 usuarios |
+| 4,99 USD | 2 usuarios | 6 usuarios | 36 usuarios |
+
+(Con el análisis semanal hecho con Sonnet en vez de Haiku se suman 0 a 14 usuarios a cada casilla.)
+Conclusión: **con Haiku + Batch, unos pocos usuarios Premium pagan toda la IA de noticias.** Sonnet para
+todas las noticias es ~20 veces más caro; por eso solo queda como opción para las más importantes.
+
+## Topes para no gastar de más
+
+En `pipeline/ia.py` (o en `pipeline/config.json`, clave `"ia"`):
+
+| Ajuste | Por defecto | Qué hace |
+|---|---|---|
+| `modelo` | `claude-haiku-5-5` | Modelo para todas las noticias |
+| `modelo_importantes` | `claude-sonnet-5-5` | Modelo para las más importantes |
+| `importantes_por_dia` | `0` (apagado) | Cuántas noticias al día van con Sonnet (las de empresas que se mueven ≥ 4 %) |
+| `tope_llamadas_dia` | `300` | Máximo de noticias analizadas por día |
+| `tope_usd_dia` | `1.00` | Máximo de dólares por día. Si se llega, el resto queda para mañana |
+| `usar_batch` | `true` | Batch = 50 % más barato |
+| `esfuerzo` | `low` | Cuánto "piensa" el modelo (más = más caro) |
+
+También se pueden cambiar sin tocar código, como variables del repositorio en GitHub
+(`IA_TOPE_LLAMADAS`, `IA_TOPE_USD`):
+`gh variable set IA_TOPE_USD --body "0.50"`
+
+El tope más seguro de todos: los créditos se compran **por adelantado**. Si dejas apagada la recarga
+automática en **Billing**, nunca se puede gastar más de lo que compraste; cuando se acaban, el paso de IA
+falla sin romper nada y la app sigue mostrando lo de siempre.
+
+## Cómo activarlo (cuando decidas comprarlo)
+
+1. Entra a <https://platform.claude.com> y crea una cuenta (es distinta de la de claude.ai).
+2. En **Billing**, compra créditos (mínimo 5 USD). Con Haiku + Batch eso alcanza para varios meses.
+3. En **API Keys**, toca **Create Key**, ponle de nombre `seed-noticias` y copia la clave (empieza con
+   `sk-ant-`). Solo se muestra una vez.
+4. En tu computador, dentro de la carpeta del proyecto, corre esto y **pega la clave cuando la pida**
+   (así no queda escrita en el historial de la terminal):
+
+   ```
+   gh secret set ANTHROPIC_API_KEY
+   ```
+
+5. Listo. En la siguiente ejecución del robot (cada 3 horas, o a mano en GitHub → Actions → Noticias →
+   Run workflow) aparece el paso "Resumen y análisis con IA". Si el secreto no existe, ese paso se salta
+   solo y la app muestra lo de siempre.
+
+Para quitarlo: `gh secret delete ANTHROPIC_API_KEY`.
+
+## Probar sin gastar
+
+```
+python3 pipeline/ia.py --simular     # escribe app/data/ia-ejemplo.json con 5 análisis de ejemplo
+python3 -m http.server 8072 -d app   # y abre http://localhost:8072/?shot=1&premium&iaejemplo
+python3 pipeline/ia.py --medir       # vuelve a medir el tamaño de los prompts con las noticias de hoy
+```
