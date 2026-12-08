@@ -46,6 +46,8 @@ const PyCuenta=(()=>{
   /* Cuenta obligatoria: si PY_CONFIG.cuentaObligatoria es true, después de la bienvenida se pide crear cuenta. */
   function muro(){const w=$("acctWall"),fz=/[?&]wall=/.test(location.search);if(!CFG.cuentaObligatoria||!ready||(!fz&&/^#(learn|glos)/.test(location.hash))||(typeof IS_SHOT!=="undefined"&&IS_SHOT&&!fz)){w?.remove();return}
     if(user||(!store.get("onboarded")&&!fz)){w?.remove();return}if(w)return;
+    /* No interrumpir: si hay una ventana abierta (por ejemplo "Anotar"), esperar a que se cierre. */
+    if(!fz&&document.querySelector('.sheet-wrap.open,.imp-wrap.open,[aria-modal="true"]:not(#acctWall):not(.tour),#impModal:not([hidden]),#onb:not([hidden]),.wel')){clearTimeout(muro.t);muro.t=setTimeout(muro,1500);return}
     document.querySelector(".tour")?.remove();const o=el("div",{id:"acctWall",class:"acct-wall",role:"dialog","aria-modal":"true"}),b=el("div",{class:"aw-box"});
     b.append(el("img",{class:"aw-logo",src:"icon.svg",alt:"Seed"}),el("h2",{},t("aw.title")),el("p",{class:"muted"},t("aw.sub")));
     const em=el("input",{type:"email",placeholder:t("acc.email"),autocomplete:"email"}),send=el("button",{class:"btn pri",type:"button"},t("acc.send")),msg=el("p",{class:"small muted"});
