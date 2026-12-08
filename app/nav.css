@@ -1,0 +1,98 @@
+/* SEED — marca, Ajustes en grupos (estilo iOS), franja "Esta semana" del Inicio y anuncios nativos. */
+
+/* ---------- Marca: SEED con el punto rojo ---------- */
+.wm-seed{font-family:var(--display);font-weight:800;letter-spacing:.08em;font-style:normal}
+.wm-seed::after{content:"";display:inline-block;width:.3em;height:.3em;margin-left:.14em;border-radius:50%;background:var(--red,#ff2d1f);vertical-align:.02em}
+.wordmark.wm-seed em{display:none}
+.side .brand .wm-seed{font-size:1.06rem}
+
+/* ---------- Ajustes ---------- */
+.settings.set-ios{display:grid;grid-template-columns:minmax(0,1fr);gap:26px;max-width:680px}
+@media (min-width:1100px){.settings.set-ios{display:block;columns:2;column-gap:22px;max-width:none}.settings.set-ios>.set-group{break-inside:avoid;margin-bottom:26px}}
+.set-group{display:grid;gap:8px;min-width:0}
+#v-settings h2.set-h,.set-h{margin:0 4px;padding:0;font:600 .74rem/1.2 var(--body)!important;letter-spacing:.08em!important;text-transform:uppercase;color:var(--muted)}
+.set-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.set-row{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:12px;min-height:60px;padding:10px 14px;width:100%;
+  border:0;border-top:1px solid var(--line);background:none;color:var(--fg);font:inherit;text-align:left;text-decoration:none;cursor:pointer}
+.set-card>.set-row:first-child,.set-card>.set-mod:first-child+.set-row:not(.col){}
+.set-card>:first-child{border-top:0}
+button.set-row:hover,a.set-row:hover,label.set-row:hover{background:var(--sunk)}
+.set-row:focus-visible{outline:2px solid var(--fg);outline-offset:-2px}
+.set-row.col{grid-template-columns:34px minmax(0,1fr);cursor:default}
+.set-row.col:hover{background:none}
+.set-row.col>.seg,.set-row.col>.set-btns{grid-column:2;justify-self:start}
+.set-row[hidden]{display:none}
+.set-ic{width:34px;height:34px;border-radius:10px;background:var(--sunk);display:grid;place-items:center;color:var(--fg)}
+.set-ic .ico{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.set-tx{display:grid;gap:2px;min-width:0}
+.set-tx b{font-weight:600;font-size:.97rem;line-height:1.25}
+.set-tx small{font-size:.8rem;line-height:1.3;color:var(--muted)}
+.set-chev{font-size:1.35rem;line-height:1;color:var(--faint)}
+.set-btns{display:flex;flex-wrap:wrap;gap:8px}
+.set-sel{appearance:none;-webkit-appearance:none;width:auto;max-width:40vw;text-overflow:ellipsis;min-height:38px;padding:7px 30px 7px 12px;border:1px solid var(--line);border-radius:12px;background:var(--sunk) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%23888' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") right 11px center/11px no-repeat;color:var(--fg);font-family:var(--body);font-size:.9rem;font-weight:500;cursor:pointer}
+.set-foot{margin:2px 6px 0;font-size:.76rem;line-height:1.45;color:var(--muted)}
+.set-foot+.set-foot{margin-top:0}
+
+/* Interruptor grande */
+.set-sw,.set-mod .pv-row input[type=checkbox]{appearance:none;-webkit-appearance:none;flex:none;width:52px;height:32px;margin:0;border-radius:16px;background:var(--line);position:relative;cursor:pointer;transition:background-color .25s var(--ease,ease)}
+.set-sw::before,.set-mod .pv-row input[type=checkbox]::before{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.28);transition:transform .3s var(--spring,ease)}
+.set-sw:checked,.set-mod .pv-row input[type=checkbox]:checked{background:var(--fg)}
+.set-sw:checked::before,.set-mod .pv-row input[type=checkbox]:checked::before{transform:translateX(20px)}
+:root[data-theme="dark"] .set-sw:checked::before,:root[data-theme="dark"] .set-mod .pv-row input:checked::before{background:#000}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .set-sw:checked::before,:root:not([data-theme="light"]) .set-mod .pv-row input:checked::before{background:#000}}
+.set-sw:disabled,.set-mod .pv-row input:disabled{opacity:.45;cursor:default}
+.set-sw:focus-visible,.set-mod .pv-row input:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+
+/* Bloques que dibujan otros módulos (cuenta, avisos, privacidad), con el mismo aspecto */
+.set-mod{display:grid;gap:12px;padding:14px 16px}
+.set-mod+.set-row{border-top:1px solid var(--line)}
+.set-mod>.lbl:first-child,.set-mod>.sh:first-child .lbl{display:none}
+.set-mod>.sh:first-child:not(:has(.pill-soon)){display:none}
+.set-mod>p.small.muted{margin:0;font-size:.85rem;line-height:1.4}
+.set-mod .pv-row{display:flex;flex-direction:row-reverse;align-items:center;justify-content:space-between;gap:14px;padding:8px 0;border:0;border-top:1px solid var(--line);margin:0;cursor:pointer}
+.set-mod .pv-row>span{display:grid;gap:2px;min-width:0}
+.set-mod .pv-row>span b{font-weight:600;font-size:.95rem}
+.set-mod .pv-row>span small{font-size:.8rem;line-height:1.3}
+.set-mod .row{gap:8px}
+.set-mod .btn{justify-self:start}
+.set-mod>.btn.pri{justify-self:stretch}
+.set-mod input[type=email]{width:100%}
+
+/* ---------- Inicio: franja "Esta semana" ---------- */
+.hw{padding:14px 16px 8px;display:grid;gap:6px}
+.hw-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.hw-h h3{margin:0;font:700 1rem var(--display)}
+.hw-h .more-link{font-size:.84rem;white-space:nowrap}
+.hw-list{display:grid}
+.hw-i{display:grid;grid-template-columns:46px minmax(0,1fr) auto;align-items:center;gap:12px;padding:9px 0;border:0;border-top:1px solid var(--line);background:none;color:var(--fg);font:inherit;text-align:left;cursor:pointer;width:100%}
+.hw-i:first-child{border-top:0}
+.hw-i:hover .hw-tt{text-decoration:underline;text-underline-offset:3px}
+.hw-d{display:grid;justify-items:center;line-height:1.05;padding:5px 0;border-radius:10px;background:var(--sunk)}
+.hw-d small{font-size:.64rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);max-width:44px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hw-d b{font:700 1.1rem var(--display);font-variant-numeric:tabular-nums}
+.hw-i.imp .hw-d{background:var(--red);color:#fff}.hw-i.imp .hw-d small{color:rgba(255,255,255,.85)}
+.hw-t{display:grid;gap:1px;min-width:0}
+.hw-tt{font-weight:600;font-size:.92rem;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hw-m{font-size:.76rem;color:var(--muted)}
+.hw-chev{color:var(--faint);font-size:1.2rem}
+
+/* Palabras con definición al tocarlas (fuera de la bienvenida) */
+[data-glos] .gw{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:help;text-decoration:underline dotted;text-decoration-color:var(--red);text-underline-offset:3px;text-decoration-thickness:1.5px}
+
+/* ---------- Anuncios nativos ---------- */
+.home-ad{margin:0}
+.ad-slot.home-ad{border:0!important;padding:0;background:none!important}
+.ad-house .ad-lab::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--faint);margin-right:5px;vertical-align:1px}
+.so-feed>.ad-house,.so-feed>.ad-real{margin:6px 0}
+#v-what>.ad-slot,#v-sim>.ad-slot{margin-top:8px}
+
+
+/* Inicio en computador: noticias en dos columnas para que las dos mitades queden parejas */
+@media (min-width:1100px){
+  .home-body.two #homeStories .st-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:stretch}
+  .home-body.two #homeStories .st-list>*{margin:0;height:100%}
+}
+
+/* En Privacidad los enlaces legales ya están en "Ayuda y legal" */
+#privCard>.row.small{display:none}
+@media (max-width:420px){.set-row{gap:10px;padding:10px 12px}.set-sel{font-size:.84rem;padding-right:26px;background-position:right 9px center}}

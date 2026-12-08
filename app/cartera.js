@@ -92,7 +92,7 @@ Object.assign(TXT,{
 "hold.saveSell":["Guardar venta","Save sale","Salvar venda","Enregistrer la vente","Verkauf speichern"],
 "hold.savedBuy":["Compra anotada.","Purchase saved.","Compra anotada.","Achat enregistré.","Kauf gespeichert."],
 "hold.savedSell":["Venta anotada.","Sale saved.","Venda anotada.","Vente enregistrée.","Verkauf gespeichert."],
-"hold.note":["Solo se anota aquí: Py no compra ni vende nada en tu bróker.","This only records it here: Py doesn't buy or sell anything at your broker.","Só anota aqui: o Py não compra nem vende nada na sua corretora.","Simple note : Py n'achète ni ne vend rien chez votre courtier.","Nur eine Notiz: Py kauft oder verkauft nichts bei deinem Broker."],
+"hold.note":["Solo se anota aquí: SEED no compra ni vende nada en tu bróker.","This only records it here: SEED doesn't buy or sell anything at your broker.","Só anota aqui: o SEED não compra nem vende nada na sua corretora.","Simple note : SEED n'achète ni ne vend rien chez votre courtier.","Nur eine Notiz: SEED kauft oder verkauft nichts bei deinem Broker."],
 "hold.none":["No tienes esta empresa anotada.","You don't have this company recorded.","Você não tem esta empresa anotada.","Cette entreprise n'est pas enregistrée.","Dieses Unternehmen ist nicht eingetragen."],
 "hold.delQ":["¿Borrar esta compra?","Delete this purchase?","Apagar esta compra?","Supprimer cet achat ?","Diesen Kauf löschen?"],
 "hold.done":["Listo","Done","Pronto","Terminé","Fertig"],

@@ -1,6 +1,6 @@
 {
- "name": "Proyecto Py",
- "short_name": "Py",
+ "name": "SEED",
+ "short_name": "SEED",
  "start_url": "./#home",
  "scope": "./",
  "display": "standalone",
@@ -18,14 +18,19 @@
    "type": "image/png"
   },
   {
-   "src": "icon-512.png",
+   "src": "icon-maskable-512.png",
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "maskable"
+  },
+  {
+   "src": "icon.svg",
+   "sizes": "any",
+   "type": "image/svg+xml"
   }
  ],
  "id": "./",
- "description": "Todo tu dinero invertido en un solo lugar: tu total, noticias explicadas en simple, análisis y simulador. No es un bróker ni da consejos.",
+ "description": "SEED: todo tu dinero invertido en un solo lugar. Tu total, noticias explicadas en simple, fechas importantes y simulador. No es un bróker ni da consejos.",
  "lang": "es",
  "categories": [
   "finance",

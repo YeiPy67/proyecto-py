@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>SEED</title>
   <rect width="64" height="64" rx="15" fill="#0a0a0a"/>
-  <g fill="none" stroke="#ffffff" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M13.5 26.5C21 23.5 33 25 47 18.5"/>
-    <path d="M25 25.5C25.5 34 24 41.5 19.5 47"/>
-    <path d="M39.5 23.2C38.8 32 39.5 40.5 44 45.3C46.3 47.6 49.4 46.6 50.6 44"/>
-  </g>
-  <circle cx="49.5" cy="17.4" r="4.4" fill="#ff2d1f"/>
+  <!-- Brote: tallo que nace de una semilla roja, con dos hojas -->
+  <path d="M32 44.5C32 38.5 31.8 33.5 32.9 29.4" fill="none" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M31.8 36.2C25.4 36.6 19.4 33 17.2 25.4C24.4 24.4 30.4 28.2 31.8 36.2Z" fill="#ffffff"/>
+  <path d="M32.8 28.6C33 20.2 38.6 13.6 47.6 12.4C48.2 21.4 42.2 27.8 32.8 28.6Z" fill="#ffffff"/>
+  <circle cx="32" cy="50.6" r="4.6" fill="#ff2d1f"/>
 </svg>
