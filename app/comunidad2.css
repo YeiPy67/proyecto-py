@@ -139,3 +139,9 @@ html.emo-open .so-ta{max-height:24vh;min-height:0}
   :root:not([data-theme="light"]) .m-from{color:hsl(var(--fh,210) 75% 72%)}
   :root.soc-mode:not([data-theme="light"]) .so-ava.grp{background:linear-gradient(135deg,#17345c,#2b2457)!important}
 }
+/* Perfiles de prueba (supabase/bots.sql): etiqueta discreta en la cabecera */
+.so-testb{display:inline-flex;align-items:center;gap:4px;margin:6px 6px 0 0;padding:3px 10px;border:1px dashed var(--line,#8884);border-radius:99px;background:transparent;color:var(--muted,#888);font:600 .74rem var(--body);cursor:pointer}
+.so-testb:hover{color:var(--accent)}
+/* Acceso a Buscar personas en el inicio de Comunidad (cuando hay pocos amigos) */
+.so-findp{display:flex;align-items:center;gap:12px;margin:10px 0;padding:12px 14px;border-radius:16px;background:var(--accent-soft);color:inherit;text-decoration:none}
+.so-findp>span:first-child{font-size:1.3rem}.so-findp .stack0{flex:1;min-width:0}.so-findp>span:last-child{font-size:1.4rem;color:var(--accent)}

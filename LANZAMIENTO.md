@@ -25,6 +25,7 @@ Estado: **beta pública** en https://yeipy67.github.io/proyecto-py/ (versión py
     - Textos permitidos, por ejemplo: "Ve todo lo que invertiste en un solo lugar".
     - **Nunca** usar: "gana dinero", "rentabilidad garantizada", "sin riesgo", "te decimos qué comprar".
 11. **Play Store** (opcional, más adelante): 25 USD una vez. Exige una prueba cerrada con 12 personas durante 14 días.
+12. **Si cargaste los perfiles de prueba (bots):** antes de anunciar la app, pegar `supabase/bots-borrar.sql` en Supabase → SQL Editor → Run. Ver `docs/bots.md`.
 
 ## Lo que ya está hecho en la app
 
