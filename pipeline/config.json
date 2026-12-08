@@ -26,5 +26,8 @@
   "ia_resumenes": "manual",
   "ia_importar": "local",
   "_ayuda_traductor": "Traducción de titulares: opus (gratis, libre, corre en el bot) o deepl (clave DEEPL_KEY, mejor calidad) o ninguno.",
-  "traductor": "opus"
+  "traductor": "opus",
+  "_ayuda_series": "Series largas (5 años): cada ronda de precios rehace hasta series_por_ronda (las que faltan y las de más de 20 h), sin pasar de series_max_minutos.",
+  "series_por_ronda": 120,
+  "series_max_minutos": 6
 }

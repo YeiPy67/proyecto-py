@@ -1,0 +1,6 @@
+/* SEED — mercado grande (mercado.js): estado del mercado, precio fuera de horario y buscador */
+.mk[data-k="pre"] i,.mk[data-k="post"] i{background:#e0a33a}
+.px-ext{display:block;margin-top:4px;line-height:1.4}
+.px-ext::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#e0a33a;margin-right:6px;vertical-align:1px}
+.px-nohist{display:block;margin-top:4px;line-height:1.4}
+.srch-hint{margin:0 0 10px}

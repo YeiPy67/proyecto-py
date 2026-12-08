@@ -58,7 +58,7 @@ const lab=s=>LAB[s]||s;
 const nm=s=>(INFO[s]||[D?.precios[s]?.nombre||s])[0];
 const unitOf=s=>s==="^VIX"?"pts":"USD";
 const fmtPx=(s,v)=>v>=10000?Math.round(v).toLocaleString(loc()):fix(v,v<1?4:2);
-const serie=s=>D.precios[s].serie;
+const serie=s=>PyMkt.serie(s); /* mercado.js: baja la historia a pedido y nunca falla */
 const fxNow=()=>CUR==="USD"?1:(D.fx[CUR]?.precio||1);
 function valAt(sr,date){const tt=typeof date==="number"?date:T(date);if(tt<=T(sr[0][0]))return sr[0][1];let lo=0,hi=sr.length-1;
   while(lo<hi){const m=(lo+hi+1)>>1;if(T(sr[m][0])<=tt)lo=m;else hi=m-1}return sr[lo][1]}
@@ -304,16 +304,12 @@ function render(){({home:rHome,market:rMarket,search:rSearch,what:rWhat,portfoli
 /* ---------- Encabezado ---------- */
 function header(){
   $("upd").textContent=t("upd",{t:new Date(D.generado).toLocaleString(loc(),{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"})});
-  const ny=new Date(new Date().toLocaleString("en-US",{timeZone:"America/New_York"})),day=ny.getDay(),mins=ny.getHours()*60+ny.getMinutes();
-  /* festivos (de eventos.json) y medias jornadas: la bolsa cierra a las 13:00 */
-  const HOL=new Set((EV||[]).filter(e=>/market closed/i.test(e.t?.en||"")).map(e=>e.f)),HALF=new Set(["2026-11-27","2026-12-24","2027-11-26","2027-12-23"]);
-  const ymd=dd=>dd.getFullYear()+"-"+String(dd.getMonth()+1).padStart(2,"0")+"-"+String(dd.getDate()).padStart(2,"0"),tradeDay=dd=>dd.getDay()>=1&&dd.getDay()<=5&&!HOL.has(ymd(dd));
-  const closeAt=HALF.has(ymd(ny))?780:960,open=tradeDay(ny)&&mins>=570&&mins<closeAt;
-  const hh=m=>`${Math.floor(m/60)} h ${m%60} min`;$("mk").classList.toggle("open",open);
-  if(open)$("mkTxt").textContent=t("mk.open",{t:hh(closeAt-mins)});
-  else{let add;if(tradeDay(ny)&&mins<570)add=570-mins;else{add=1440-mins+570;const nd=new Date(ny);nd.setDate(nd.getDate()+1);while(!tradeDay(nd)){add+=1440;nd.setDate(nd.getDate()+1)}}
-    {const sm=innerWidth<640,tt2=add>=1440?Math.floor(add/1440)+" d "+(sm?Math.floor(add%1440/60)+" h":hh(add%1440)):hh(add);$("mkTxt").textContent=t(sm?"mk.closedS":"mk.closed",{t:tt2})};}
-  $("mk").title=$("mkTxt").textContent;if(innerWidth<400)$("mkTxt").textContent=t(open?"mk.openXS":"mk.closedXS");
+  /* Estado del mercado: una sola función (PyMkt.us, en mercado.js) para todas las pantallas; festivos y medias jornadas incluidos */
+  const M=PyMkt.us(),open=M.k==="open",hh=m=>`${Math.floor(m/60)} h ${m%60} min`;$("mk").classList.toggle("open",open);$("mk").dataset.k=M.k;
+  if(open)$("mkTxt").textContent=t("mk.open",{t:hh(M.toClose)});
+  else{const add=M.toOpen,sm=innerWidth<640,tt2=add>=1440?Math.floor(add/1440)+" d "+(sm?Math.floor(add%1440/60)+" h":hh(add%1440)):hh(add),key=M.k==="pre"?"mk.pre":M.k==="post"?"mk.post":"mk.closed";
+    $("mkTxt").textContent=t(sm?key+"S":key,{t:tt2})}
+  $("mk").title=$("mkTxt").textContent;if(innerWidth<400)$("mkTxt").textContent=t(open?"mk.openXS":M.k==="pre"?"mk.preXS":M.k==="post"?"mk.postXS":"mk.closedXS");
   $("topPremium").style.opacity=premium?"1":".75";
 }
 setInterval(()=>D&&header(),60000);
@@ -364,10 +360,10 @@ function rHome(){const lv=level(),P=D.precios,tt=totals();
       if(!lt||old||lt.cur!==CUR)store.set("lastTot",{v:now,ts:Date.now(),cur:CUR})}
     {const by={};holdings.forEach(h=>{const p=D.precios[h.s];if(p)by[h.s]=(by[h.s]||0)+h.q*p.precio*p.cambio/(100+p.cambio)});
       const k=Object.keys(by).sort((a,b)=>(dc>=0?by[b]-by[a]:by[a]-by[b]))[0];
-      if(k&&Math.abs(pc)>=.1&&Math.sign(by[k])===Math.sign(dc)){const w=el("a",{class:"hm-why",href:"#market?"+encodeURIComponent(k)});w.append(document.createTextNode(t([0,6].includes(new Date(new Date().toLocaleString("en-US",{timeZone:"America/New_York"})).getDay())?"home.whyLast":"home.why",{s:nm(k)})+" "),el("b",{class:D.precios[k].cambio>=0?"up":"dn"},pctf(D.precios[k].cambio)));c.append(w)}}
+      if(k&&Math.abs(pc)>=.1&&Math.sign(by[k])===Math.sign(dc)){const w=el("a",{class:"hm-why",href:"#market?"+encodeURIComponent(k)});w.append(document.createTextNode(t(PyMkt.esHoy(k)?"home.why":"home.whyLast",{s:nm(k)})+" "),el("b",{class:D.precios[k].cambio>=0?"up":"dn"},pctf(D.precios[k].cambio)));c.append(w)}}
     const hist=portfolioHistory();if(hist.length>3){const box=el("div",{class:"chartbox hm-chart",id:"hmBox"}),svgE=sv("svg",{class:"big",id:"hmChart"}),tip=el("div",{class:"tip",id:"hmTip",hidden:""});box.append(svgE,tip);c.append(box);
       requestAnimationFrame(()=>chart("hmChart","hmBox","hmTip",{h:120,anim:!window.LIVE_TICK,lines:[{pts:hist.map(p=>[p[0],p[1]*fxNow()]),c:hist.at(-1)[1]>=hist[0][1]?"var(--up)":"var(--down)",area:true}],yfmt:q=>short(q),xfmt:timeFmt,tipx:timeTip,tipy:(x,q)=>money(q[1])}))}
-    const foot=el("div",{class:"hm-foot"});foot.append(el("span",{class:"note"},t("home.30d")+" · "+t("home.in",{n:tt.places})+(holdings.some(h=>D.precios[h.s]?.extK&&!D.precios[h.s].live)?" · "+t("px.extShort"):"")),el("a",{class:"more-link",href:"#portfolio"},t("home.detail")+" ›"));c.id="homeMoney";c.addEventListener("click",e=>{if(!e.target.closest("button,a,.chartbox"))location.hash="#portfolio"});c.append(foot);c.classList.add("a-money");add(c)}
+    const foot=el("div",{class:"hm-foot"});foot.append(el("span",{class:"note"},t("home.30d")+" · "+t("home.in",{n:tt.places})+(holdings.some(h=>PyMkt.ext(h.s))?" · "+PyMkt.etiqueta(PyMkt.us().k):"")),el("a",{class:"more-link",href:"#portfolio"},t("home.detail")+" ›"));c.id="homeMoney";c.addEventListener("click",e=>{if(!e.target.closest("button,a,.chartbox"))location.hash="#portfolio"});c.append(foot);c.classList.add("a-money");add(c)}
   else{const c=el("section",{class:"card start-card"});c.append(el("span",{class:"hand"},t("home.start")+" ↓"),el("p",{},t("home.startTxt")));const r=el("div",{class:"row"});
     [["photo","camera","imp.photo"],["voice","mic","imp.voice"],["text","keys","imp.text"]].filter(x=>x[0]!=="voice"||HAS_VOICE).forEach(([k,ic,l2],i)=>{const b=el("button",{class:"btn"+(i?"":" pri"),type:"button"});b.append(icoEl(ic,t(l2)));b.onclick=()=>PyImport.open(k);r.append(b)});c.append(r);c.classList.add("a-money");add(c)}
   // (el reparto va después de las noticias)
@@ -419,7 +415,9 @@ function linksFor(s){const y=`https://finance.yahoo.com/quote/${encodeURICompone
 function drawMarket(){ANIM=!window.LIVE_TICK;coRender(sel);const s=sel,p=D.precios[s];
   $("cName").textContent=`${lab(s)} · ${nm(s)}`;$("cPx").textContent=unitOf(s)==="USD"?usd(p.precio):fmtPx(s,p.precio)+" "+unitOf(s);
   const cc=$("cChg");cc.innerHTML="";cc.append(chg(p.cambio),el("span",{class:"small muted",style:"margin-left:6px"},t("mkt.today")));if(p.live)cc.append(el("span",{class:"live",style:"margin-left:8px"},t("live")));
-  if(p.extK&&!p.live)cc.append(el("div",{class:"small muted px-ext"},t(p.extK==="pre"?"px.pre":"px.post",{c:fmtPx(s,p.cierre),x:pctf(p.cierreChg)})));
+  {const x=PyMkt.ext(s);if(x)cc.append(el("div",{class:"small muted px-ext","data-ext":x.k},t("px.ext."+x.k,{p:unitOf(s)==="USD"?usd(x.p):fmtPx(s,x.p),x:pctf(x.cambio)})))}
+  if(!PyMkt.esHoy(s))cc.querySelector(".small.muted").textContent=t("px.lastSession");
+  if(!PyMkt.tieneSerie(s))cc.append(el("div",{class:"small muted px-nohist"},t("px.noHist")));
   if(CUR!=="USD"&&unitOf(s)==="USD")cc.append(el("span",{class:"small muted",style:"margin-left:8px"},t("px.approx",{x:money(p.precio*fxNow())})));
   const L=$("cLinks");L.innerHTML="";linksFor(s).forEach(([tx,u])=>L.append(el("a",{class:"pill",href:u,target:"_blank",rel:"noopener"},tx+" ↗")));
   $("targetRow").hidden=mode==="cmp";$("target").value=targets[s]??"";$("targetU").textContent="("+unitOf(s)+")";targetMsg();$("legend").hidden=mode!=="cmp";drawChart()}
@@ -686,19 +684,15 @@ function onboarding(done){
   o.querySelectorAll("[data-onb]").forEach(b=>b.onclick=()=>{store.set("onboarded",true);o.hidden=true;const k=b.dataset.onb;done(k==="skip");if(k!=="skip")PyImport.open(k)});
   step(1);draw()}
 
-/* Precio fuera de horario (después del cierre o antes de abrir), como lo muestran los brókers.
-   Se guarda el cierre oficial en p.cierre y el cambio se cuenta desde el cierre anterior (post) o desde el de hoy (pre). */
-function applyExt(){Object.entries(D.precios).forEach(([s,p])=>{const e=p.ext;if(!e||!(e.p>0)||p.cierre)return;
-  const prev=e.k==="pre"?p.precio:p.precio/(1+p.cambio/100);p.cierre=p.precio;p.cierreChg=p.cambio;p.precio=e.p;p.cambio=+((e.p/prev-1)*100).toFixed(2);p.extK=e.k;
-  const sr=p.serie;if(sr?.length&&e.k==="post")sr[sr.length-1][1]=e.p})}
+/* Precio fuera de horario: ya no se mezcla con el precio oficial; ver PyMkt.ext en mercado.js */
 /* ---------- Arranque ---------- */
 async function boot(){
   applyI18n();buildNav();
   const get=(f,def)=>fetch("data/"+f,{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{if(def===undefined)throw e;return def});
-  try{[D,NEWS,AN,BR,EV]=await Promise.all([get("mercado.json"),get("noticias.json",{temas:{}}),get("analisis.json",{}),get("resumenes.json",{}),get("eventos.json",[])])}
+  try{[D,NEWS,AN,BR,EV]=await Promise.all([PyMkt.cargar(get),get("noticias.json",{temas:{}}),get("analisis.json",{}),get("resumenes.json",{}),get("eventos.json",[])])}
   catch(e){const k=$("skel");k.innerHTML="";const b=el("button",{class:"btn pri",type:"button"},t("off.retry"));b.onclick=()=>location.reload();
     k.append(el("span",{class:"logo big"},"Py"),el("p",{class:"muted",style:"margin:16px 24px;text-align:center"},t("off.msg")),b);return}
-  if(CUR!=="USD"&&!D.fx?.[CUR])CUR="USD";applyExt();document.body.classList.remove("loading");$("skel").remove();ALL=Object.keys(D.precios);END=Math.max(...ALL.map(s=>T(serie(s).at(-1)[0])));
+  if(CUR!=="USD"&&!D.fx?.[CUR])CUR="USD";document.body.classList.remove("loading");$("skel").remove();ALL=PyMkt.base();END=PyMkt.end();
   CURS.splice(0,CURS.length,...[["USD","US$"],["EUR","€"],["GBP","£"],["MXN","MX$"],["BRL","R$"],["COP","COL$"],["ARS","AR$"],["CLP","CL$"],["PEN","S/"],["CAD","CA$"],["JPY","¥"]].filter(c=>c[0]==="USD"||D.fx[c[0]]));
   // Vista previa para capturas: ?shot=1 salta la bienvenida y el anuncio y usa compras de ejemplo (no guarda nada).
   const Q=new URLSearchParams(location.search),SHOT=Q.has("shot");if(SHOT&&!Q.has("anim"))document.documentElement.classList.add("noanim");

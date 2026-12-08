@@ -166,8 +166,10 @@ addEventListener("hashchange",e=>{coRender.from=/#(home|search|news|portfolio)/.
 /* Buscar: escribe un nombre o mira las listas; ＋ para seguir */
 function rSearch(){const box=$("srBody"),q=$("sq").value.trim().toLowerCase();box.innerHTML="";const redo=()=>rSearch();
   if(!rSearch.init){rSearch.init=true;$("sq").addEventListener("input",redo)}
-  if(q){const N=x=>String(x||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f\s.\-]/g,""),qq=N(q);const hits=ALL.filter(s=>D.precios[s]&&[s,nm(s),lab(s),D.precios[s].nombre].some(x=>N(x).includes(qq)));
-    const c=el("section",{class:"card co-list"});hits.forEach(s=>c.append(coRow(s,{toggle:1,after:redo})));if(!hits.length)c.append(el("p",{class:"note pad-h"},t("srch.none",{n:ALL.filter(s=>D.precios[s]).length})));box.append(c);return}
+  /* Busca en todo el universo (S&P 500, Nasdaq-100, ETFs, Latinoamérica, cripto): mercado.js */
+  if(q){const hits=PyMkt.buscar(q,41);
+    const c=el("section",{class:"card co-list"});hits.slice(0,40).forEach(s=>c.append(coRow(s,{toggle:1,after:redo})));if(!hits.length)c.append(el("p",{class:"note pad-h"},t("srch.none",{n:PyMkt.total()})));if(hits.length>40)c.append(el("p",{class:"note pad-h"},t("srch.more")));box.append(c);return}
+  box.append(el("p",{class:"note pad-h srch-hint"},t("srch.hint",{n:PyMkt.total()})));
   const sec=(title,syms)=>{const sy=syms.filter(s=>D.precios[s]);if(!sy.length)return;box.append(el("h3",{class:"sec-h"},title));const c=el("section",{class:"card co-list"});sy.forEach(s=>c.append(coRow(s,{toggle:1,after:redo})));box.append(c)};
   sec(t("srch.following"),watch);PRESETS.filter(p=>p.id!=="mine").forEach(p=>sec(t(p.k),p.syms()));rollIn(box)}
 
