@@ -70,13 +70,15 @@ const PyMkt=(()=>{
     if(td&&n.mins>=570&&n.mins<closeAt)k="open";else if(td&&n.mins>=240&&n.mins<570)k="pre";else if(td&&n.mins>=closeAt&&n.mins<1200)k="post";
     let toOpen=0;if(k!=="open"){if(td&&n.mins<570)toOpen=570-n.mins;else{toOpen=1440-n.mins+570;let d=nextYmd(n.ymd);while(!tradeDay(d)){toOpen+=1440;d=nextYmd(d)}}}
     return{k,ymd:n.ymd,toOpen,toClose:k==="open"?closeAt-n.mins:0}}
-  const kind=s=>/-USD$/.test(s)?"24h":/=X$/.test(s)?"fx":/=F$/.test(s)?"fut":"us";
+  const kind=s=>/-USD$/.test(s)?"24h":/=X$/.test(s)?"fx":/=F$/.test(s)?"fut":/^\^/.test(s)?"idx":"us";
   /* Futuros (petróleo, índices…): de domingo 18:00 a viernes 17:00 de Nueva York, con pausa diaria de 17:00 a 18:00. */
   function fut(now){const n=ny(now);if(n.dow===6)return"closed";if(n.dow===0)return n.mins>=1080?"open":"closed";if(n.dow===5&&n.mins>=1020)return"closed";return n.mins>=1020&&n.mins<1080?"closed":"open"}
   /* Estado de UN símbolo: cripto 24 h; monedas de lunes a viernes; futuros casi 23 h; el resto, el horario de Nueva York
      (y "Sesión nocturna" solo si hay un precio nocturno reciente de la fuente). */
   function estado(s,now){now=now||Date.now();const k=kind(s);if(k==="24h")return"24h";if(k==="fx"){const d=ny(now).dow;return d===0||d===6?"closed":"open"}
-    if(k==="fut")return fut(now);const m=us(now).k;if(m==="closed"&&ext(s,now)?.k==="night")return"night";return m}
+    if(k==="fut")return fut(now);const m=us(now).k;
+    /* Índices (^VIX…): algunos cotizan en horario extendido (Cboe desde las 3:00); si el dato es de hace menos de 30 min, está abierto */
+    if(k==="idx"){const p=D.precios[s];return p&&m!=="open"&&now-(p.t||0)*1e3<30*6e4&&tradeDay(ny(now).ymd)?"open":m==="open"?"open":"closed"}if(m==="closed"&&ext(s,now)?.k==="night")return"night";return m}
   const etiqueta=k=>t("mk.st."+k);
 
   /* ---------- Precio y cambio del día (único) ---------- */
@@ -98,12 +100,12 @@ const PyMkt=(()=>{
     if(day(ms)===day(now))return t("t.today",{h});if(day(ms)===day(now-DAY))return t("t.yday",{h});
     return new Date(ms).toLocaleDateString(loc(),{weekday:"short",day:"numeric",month:"short"})+" "+h}
   /* ¿Cuánto puede tener un dato antes de ser "viejo" con el mercado abierto? (el bot pasa cada 5 min; Yahoo va ~15 min atrás en algunas bolsas) */
-  const VIEJO={us:25,fut:40,"24h":30,fx:90};
+  const VIEJO={us:25,idx:40,fut:40,"24h":30,fx:90};
   /* Línea corta para debajo del precio: estado del símbolo + de cuándo es el precio. {txt, viejo, k} */
   function cuando(s,now){now=now||Date.now();const p=D.precios[s];if(!p)return null;const k=estado(s,now),ms=(p.t||0)*1e3;
     if(p.live)return{k,txt:etiqueta(k)+" · "+t("px.live2"),viejo:false};
     const abierto=k==="open"||k==="24h",min=(now-ms)/6e4,viejo=abierto&&min>(VIEJO[kind(s)]||25);
-    const txt=etiqueta(k)+" · "+(viejo?t("px.stale",{t:hora(ms,now)}):!abierto&&kind(s)==="us"?t("px.close",{t:hora(ms,now)}):t("px.when",{t:hora(ms,now)}));
+    const txt=etiqueta(k)+" · "+(viejo?t("px.stale",{t:hora(ms,now)}):!abierto&&/us|idx/.test(kind(s))&&p.d&&ny(ms).mins>=960?t("px.close",{t:hora(ms,now)}):t("px.when",{t:hora(ms,now)}));
     return{k,txt,viejo}}
 
   /* ---------- Precios frescos con la app abierta ---------- */
