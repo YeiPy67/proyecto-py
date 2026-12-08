@@ -10,8 +10,8 @@ window.PyGente=(()=>{
   const HAIR=["#2b2220","#4a2f22","#6b4430","#c99a55","#a2512c","#b8b4ae","#e4e0da"];
   const cache={};
   function svg(sp){const [sk,hs,hc,x,bg,sh]=sp,S=SKIN[sk%6],SD=SKIND[sk%6],H=HAIR[hc%7],o=[];
-    o.push(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="11 8 78 78"><rect width="100" height="100" fill="hsl(${bg} 70% 86%)"/>`);
-    o.push(`<circle cx="82" cy="18" r="16" fill="hsl(${bg} 75% 92%)"/>`);
+    o.push(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="6 6 88 88"><rect width="100" height="100" fill="hsl(${bg} 70% 86%)"/>`);
+    /* sin burbujas decorativas en el borde: el círculo del avatar las cortaba */
     /* pelo de atrás */
     if(hs===2||hs===8)o.push(`<path d="M27 42Q26 16 50 16Q74 16 73 42L76 80Q50 90 24 80Z" fill="${H}"/>`);
     if(hs===7)o.push(`<path d="M27 42Q27 17 50 17Q73 17 73 42L73 63Q50 68 27 63Z" fill="${H}"/>`);
