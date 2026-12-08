@@ -1,0 +1,68 @@
+/* Seed — ideas.js: "Lo que opina la comunidad" en la noticia, historia al anotar una compra,
+   racha de constancia con un amigo y resumen semanal en el feed. Botones siempre de 44 px o más. */
+
+/* ---------- 1) En la noticia ---------- */
+.id-op{display:grid;gap:10px}
+.id-op-b{display:grid;gap:10px}
+.id-op-n{margin:0;line-height:1.45}
+.id-op-list{display:grid;gap:8px}
+.id-op-c{all:unset;box-sizing:border-box;display:grid;gap:6px;padding:12px 14px;border-radius:14px;background:var(--bg);border:1px solid var(--line);cursor:pointer;min-height:44px;text-align:start;color:var(--fg)}
+.id-op-c:hover{border-color:var(--fg)}
+.id-op-c:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+.id-op-who{display:flex;align-items:center;gap:8px;min-width:0}
+.id-op-who b{font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.id-op-who .note{margin-inline-start:auto;flex:none}
+.id-op-who .so-ava{flex:none;width:28px;height:28px}
+.id-op-tx{font-size:.92rem;line-height:1.45;overflow-wrap:anywhere}
+.id-op-meta{font-size:.78rem}
+.id-op .btn.id-op-all{min-height:44px;justify-self:stretch;width:100%;font-weight:600}
+
+/* ---------- 2) Contarlo como historia ---------- */
+.id-st .id-st-pl{margin:12px 0 6px}
+.id-st .id-st-pv{min-height:0;aspect-ratio:auto;padding:24px 16px;max-width:320px;margin-inline:auto;width:100%;box-sizing:border-box}
+.id-st .id-st-aud{text-align:center;margin:8px 0 4px}
+.id-st .id-st-no{min-height:44px;margin:4px 0}
+.id-st .id-st-no input{width:22px;height:22px;flex:none}
+.id-st-acts,.id-r-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.id-st-acts .btn,.id-r-acts .btn{min-height:44px;flex:1 1 140px;justify-content:center}
+
+/* ---------- 3) Racha de constancia ---------- */
+.id-racha,.id-inv,.id-wk{display:grid;gap:10px;padding:16px;border-radius:20px}
+.id-r-hd{display:flex;align-items:center;gap:12px;min-width:0}
+.id-r-hd .stack0{flex:1;min-width:0}
+.id-r-t,.id-wk-t{font-size:1.02rem;line-height:1.3}
+.id-fire{font-size:1.6rem;line-height:1;flex:none}
+.id-pair,.id-stack{display:flex;flex:none}
+.id-pair .so-ava,.id-stack .so-ava{width:32px;height:32px;box-shadow:0 0 0 2px var(--surface)}
+.id-pair .so-ava+.so-ava,.id-stack .so-ava+.so-ava{margin-inline-start:-10px}
+.id-r-more{all:unset;box-sizing:border-box;min-height:44px;display:flex;align-items:center;justify-content:center;border-radius:12px;cursor:pointer;font-size:.84rem;font-weight:600;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+.id-r-more:hover{color:var(--fg)}
+.id-r-more:focus-visible{outline:2px solid currentColor}
+.id-r-st{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.id-chip{display:inline-flex;align-items:center;min-height:28px;padding:0 10px;border-radius:999px;font-size:.8rem;font-weight:600;border:1px dashed var(--line);color:var(--muted)}
+.id-chip.ok{border-style:solid;border-color:transparent;background:color-mix(in srgb,var(--up) 16%,transparent);color:var(--fg)}
+.id-r-msg{margin:0;font-size:.9rem;line-height:1.45}
+.id-r-msg.rem{padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--fg) 6%,transparent)}
+.soc-mode .id-r-msg.rem{background:var(--accent-soft)}
+/* En Comunidad: mismas piezas Lego que el resto del feed */
+.soc-mode .id-feedc{display:grid;gap:var(--lg-gap,12px);margin:12px 0}
+.soc-mode .id-racha,.soc-mode .id-inv,.soc-mode .id-wk{background:var(--surface);border:0;border-radius:var(--lg-r,24px);padding:var(--lg-pad,16px);box-shadow:var(--lg-sh)}
+.soc-mode .id-wk{background:linear-gradient(135deg,var(--accent-soft),var(--surface) 70%)}
+.id-wk .id-wk-x{position:static;flex:none;width:44px;height:44px;margin:-8px -8px -8px 0}
+.id-wk .lbl{font-size:.74rem}
+
+/* Elegir amigo */
+.id-pick-l{display:grid;gap:6px;margin:12px 0}
+.id-pick-r{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 12px;border-radius:14px;cursor:pointer;border:1px solid var(--line)}
+.id-pick-r .stack0{flex:1;min-width:0}
+.id-pick-r[aria-pressed="true"]{border-color:var(--accent,var(--fg));background:var(--accent-soft,transparent)}
+.id-pick-r:focus-visible{outline:2px solid var(--fg)}
+.id-pick-r:disabled{opacity:.5;cursor:wait}
+.id-pick-go{font-size:1.2rem;color:var(--muted)}
+
+@media (min-width:1100px){.id-op-list{grid-template-columns:1fr}}
+
+/* Texto editable de la historia y cierre de 44 px en estas hojas (también en computador) */
+.id-st .id-st-l{display:block;margin:14px 0 6px}
+.id-st .id-st-in{width:100%;box-sizing:border-box;min-height:48px;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:inherit;font-size:16px}
+.id-st .ob.x,.id-pick .ob.x,.id-rs .ob.x{min-width:44px;min-height:44px}

@@ -60,11 +60,13 @@ const PySocial=(()=>{
   /* ---------- Lo que se comparte de mi cartera (calculado aquí, nunca el resto de datos) ---------- */
   function snapshot(){const P=D.precios,by={},cost={},val={};let tot=0;
     holdings.forEach(h=>{const p=P[h.s];if(!p)return;const v=h.q*p.precio;by[h.s]=(by[h.s]||0)+v;tot+=v;if(h.px>0){cost[h.s]=(cost[h.s]||0)+h.q*h.px;val[h.s]=(val[h.s]||0)+v}});
-    const cashT=cash.reduce((a,c)=>a+cashUSD(c),0),all=tot+cashT;if(!(all>0))return{pesos:[],montos:[],total:0,ganancia:null,racha:racha()};
+    const cashT=cash.reduce((a,c)=>a+cashUSD(c),0),all=tot+cashT;if(!(all>0))return{meses:meses(),pesos:[],montos:[],total:0,ganancia:null,racha:racha()};
     const pesos=Object.entries(by).map(([s,v])=>({s,p:+(v/all*100).toFixed(1),g:cost[s]?+((val[s]/cost[s]-1)*100).toFixed(1):null}));
     if(cashT>0)pesos.push({s:"CASH",p:+(cashT/all*100).toFixed(1),g:null});pesos.sort((a,b)=>b.p-a.p);
     const c=Object.values(cost).reduce((a,b)=>a+b,0),v=Object.values(val).reduce((a,b)=>a+b,0);
-    return{pesos,montos:[...Object.entries(by).map(([s,v])=>({s,v:+v.toFixed(2)})),...(cashT>0?[{s:"CASH",v:+cashT.toFixed(2)}]:[])],total:+all.toFixed(2),ganancia:c>0?+((v/c-1)*100).toFixed(1):null,racha:racha()}}
+    return{meses:meses(),pesos,montos:[...Object.entries(by).map(([s,v])=>({s,v:+v.toFixed(2)})),...(cashT>0?[{s:"CASH",v:+cashT.toFixed(2)}]:[])],total:+all.toFixed(2),ganancia:c>0?+((v/c-1)*100).toFixed(1):null,racha:racha()}}
+  /* Meses (AAAA-MM) en los que anoté al menos una compra: lo único que ven mis amigos de mi constancia (sin montos) */
+  function meses(){const ms=new Set(holdings.map(h=>String(h.d||"").slice(0,7)));store.get("moves",[]).forEach(m=>{if(m.k==="buy")ms.add(String(m.d||"").slice(0,7))});return[...ms].filter(x=>/^\d{4}-\d{2}$/.test(x)).sort().slice(-36)}
   /* Racha: meses seguidos (hasta este mes o el pasado) en los que anoté al menos una compra */
   function racha(){const ms=new Set(holdings.map(h=>String(h.d||"").slice(0,7)).filter(Boolean)),d=new Date();d.setDate(1);const key=()=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");
     if(!ms.has(key()))d.setMonth(d.getMonth()-1);let k=0;while(ms.has(key())&&k<600){k++;d.setMonth(d.getMonth()-1)}return k}
@@ -72,7 +74,7 @@ const PySocial=(()=>{
   const myGain=s=>{const P=D.precios[s];if(!P)return null;let c=0,v=0;holdings.filter(h=>h.s===s&&h.px>0).forEach(h=>{c+=h.q*h.px;v+=h.q*P.precio});return c>0?+((v/c-1)*100).toFixed(1):null};
 
   /* ---------- Acceso a datos: Supabase real ---------- */
-  function realApi(sb,uid){const T=n=>sb.from(n),ok=r=>{if(r.error)throw r.error;return r.data};let v2=true,v3=true;
+  function realApi(sb,uid){const T=n=>sb.from(n),ok=r=>{if(r.error)throw r.error;return r.data};let v2=true,v3=true,ideas=true;
     const since=()=>new Date(Date.now()-DAY).toISOString();
     return{demo:false,uid,get v2(){return v2},
       check:async()=>{const r=await T("social_posts").select("tipo").limit(1);if(r.error?.code==="42703"){v2=false;return}const q=await T("social_vistas").select("post_id").limit(1),c=await T("social_cartera").select("racha").limit(1);if((q.error&&/42P01|PGRST205/.test(q.error.code||""))||c.error?.code==="42703")v3=false},
@@ -94,7 +96,7 @@ const PySocial=(()=>{
       report:async o=>{ok(await T("social_reportes").insert({quien:uid,...o}))},
       cartera:async id=>ok(await T("social_cartera").select(v3?"pesos,ganancia,actualizado,racha":"pesos,ganancia,actualizado").eq("user_id",id).maybeSingle()),
       montos:async id=>ok(await T("social_montos").select("montos,total").eq("user_id",id).maybeSingle()),
-      publish:async s=>{const now=new Date().toISOString();ok(await T("social_cartera").upsert({user_id:uid,pesos:s.pesos,ganancia:s.ganancia,actualizado:now,...(v3?{racha:s.racha}:{})}));ok(await T("social_montos").upsert({user_id:uid,montos:s.montos,total:s.total,actualizado:now}))},
+      publish:async s=>{const now=new Date().toISOString();ok(await T("social_cartera").upsert({user_id:uid,pesos:s.pesos,ganancia:s.ganancia,actualizado:now,...(v3?{racha:s.racha}:{})}));ok(await T("social_montos").upsert({user_id:uid,montos:s.montos,total:s.total,actualizado:now}));if(ideas&&s.meses)T("social_constancia").upsert({user_id:uid,meses:s.meses}).then(r=>{if(r.error&&/42P01|PGRST205/.test(r.error.code||""))ideas=false},()=>{})},
       posts:async ids=>{let q=T("social_posts").select(v2?"id,user_id,texto,simbolo,mov,creado":"id,user_id,texto,simbolo,creado").order("creado",{ascending:false}).limit(60);if(v2)q=q.eq("tipo","post");if(ids)q=q.in("user_id",ids);return ok(await q)},
       stories:async ids=>{if(!v2)return[];let q=T("social_posts").select("id,user_id,texto,simbolo,mov,creado").eq("tipo","historia").gte("creado",since()).order("creado",{ascending:false}).limit(150);if(ids)q=q.in("user_id",ids);return ok(await q).reverse()},
       likes:async pids=>pids.length?ok(await T("social_likes").select(v2?"post_id,user_id,emoji":"post_id,user_id").in("post_id",pids)).map(l=>({emoji:"util",...l})):[],
@@ -115,14 +117,23 @@ const PySocial=(()=>{
         const E={data:[],error:null},[L,C,M]=await Promise.all([ids.length?T("social_likes").select("*").in("post_id",ids).neq("user_id",uid).limit(200):E,ids.length?T("social_comentarios").select("id,post_id,user_id,texto,creado").in("post_id",ids).neq("user_id",uid).order("creado",{ascending:false}).limit(100):E,
           me?.usuario?T("social_comentarios").select("id,post_id,user_id,texto,creado").ilike("texto",`%@${me.usuario}%`).neq("user_id",uid).order("creado",{ascending:false}).limit(40):E]);
         return{mine,likes:ok(L),comments:ok(C),mentions:ok(M)}},
-      byIds:async ids=>ids.length?ok(await T("social_posts").select("id").in("id",ids)).map(r=>String(r.id)):[]}}
+      byIds:async ids=>ids.length?ok(await T("social_posts").select("id").in("id",ids)).map(r=>String(r.id)):[],
+      commenters:async pids=>pids.length&&v2?ok(await T("social_comentarios").select("user_id,post_id").in("post_id",pids).limit(1000)):[],
+      /* supabase/ideas.sql: constancia (meses con compra) y racha con un amigo. Sin esas tablas devuelve vacío. */
+      get ideas(){return ideas},
+      constancia:async ids=>{if(!ideas||!ids.length)return[];const r=await T("social_constancia").select("user_id,meses").in("user_id",ids);if(r.error){if(/42P01|PGRST205/.test(r.error.code||""))ideas=false;return[]}return r.data},
+      setConstancia:async m=>{if(ideas)await T("social_constancia").upsert({user_id:uid,meses:m})},
+      parejas:async()=>{if(!ideas)return[];const r=await T("social_racha").select("de,a,aceptada,creado").or(`de.eq.${uid},a.eq.${uid}`);if(r.error){if(/42P01|PGRST205/.test(r.error.code||""))ideas=false;return[]}return r.data},
+      parInvite:async id=>{ok(await T("social_racha").insert({de:uid,a:id}))},
+      parAccept:async id=>{ok(await T("social_racha").update({aceptada:true}).eq("de",id).eq("a",uid))},
+      parDrop:async(de,a)=>{ok(await T("social_racha").delete().eq("de",de).eq("a",a))}}}
 
   /* ---------- Acceso a datos: personas de EJEMPLO (sin base o para probar) ---------- */
   function demoApi(){const uid="yo",H=d=>new Date(Date.now()-d*36e5).toISOString(),G=window.PyGente;
     /* La comunidad de ejemplo vive en gente.js (30 personas, publicaciones, comentarios, reacciones e historias) */
     const P=G.people,C=G.C,TOT=G.TOT,RA=G.RA;
     const st=store.get("socDemo",null)||{};
-    st.amigos??=G.amigos.map(r=>[...r]);st.sol??=G.sol.map(r=>[...r]);st.posts??=[];st.likes??=[];st.blocks??=[];st.stories??=[];st.comments??=[];st.views??=[];
+    st.amigos??=G.amigos.map(r=>[...r]);st.sol??=G.sol.map(r=>[...r]);st.posts??=[];st.likes??=[];st.blocks??=[];st.stories??=[];st.comments??=[];st.views??=[];st.par??=G.parSol.map(([de,a])=>({de,a,aceptada:false,creado:H(20)}));
     /* quien ya tenía el ejemplo viejo recibe a los amigos nuevos (sin revivir bloqueos) */
     if(!st.g2){st.g2=1;G.amigos.forEach(r=>{if(!st.blocks.includes(r[0])&&!st.blocks.includes(r[1])&&!st.amigos.some(x=>x[0]===r[0]&&x[1]===r[1]))st.amigos.push([...r])});G.sol.forEach(r=>{if(!st.blocks.includes(r[0])&&!st.amigos.some(x=>x[0]===r[0]&&x[1]===r[1])&&!st.sol.some(x=>x[0]===r[0]&&x[1]===r[1]))st.sol.push([...r])})}
     st.likes=st.likes.map(l=>l.length===2?[l[0],l[1],"util"]:l);
@@ -178,6 +189,16 @@ const PySocial=(()=>{
         const comments=mine.slice(0,1).map(p=>({id:"ka",post_id:p.id,user_id:"u1",texto:"¡Qué bien! Gracias por compartirlo.",creado:plus(p.creado,15)})).filter(c=>Date.now()>new Date(c.creado)&&!blocked(c.user_id));
         const me0=store.get("socMe",null),mentions=me0&&!blocked("u5")?[{id:"km",post_id:"d3",user_id:"u5",texto:"@"+me0.usuario+" tú que lees informes, ¿qué opinas?",creado:H(30)}]:[];
         return w({mine,likes:[...likes,...st.likes.filter(()=>false)],comments:[...comments,...st.comments.filter(c=>ids.includes(c.post_id)&&c.user_id!==uid)],mentions})},
+      commenters:async pids=>w([...baseC,...st.comments].filter(c=>pids.includes(c.post_id)&&!blocked(c.user_id)).map(({user_id,post_id})=>({user_id,post_id}))),
+      /* Constancia de ejemplo: los meses salen de la racha de cada persona; quienes están en G.mes ya anotaron este mes */
+      ideas:true,
+      constancia:async ids=>{const ym=k=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-k);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")};
+        return w(ids.filter(id=>id!==uid&&nivel(id)).map(id=>{const off=G.mes.includes(id)?0:1;return{user_id:id,meses:Array.from({length:Math.min(36,RA[id]||0)},(_,k)=>ym(k+off)).reverse()}}))},
+      setConstancia:async()=>w(),
+      parejas:async()=>w(st.par.filter(r=>!blocked(r.de)&&!blocked(r.a)&&nivel(r.de===uid?r.a:r.de))),
+      parInvite:async id=>{st.par=st.par.filter(r=>!(r.de===uid&&r.a===id));st.par.push({de:uid,a:id,aceptada:true,creado:new Date().toISOString()});save();return w()},
+      parAccept:async id=>{const r=st.par.find(r=>r.de===id&&r.a===uid);if(r)r.aceptada=true;save();return w()},
+      parDrop:async(de,a)=>{st.par=st.par.filter(r=>!(r.de===de&&r.a===a));save();return w()},
       _nivel:nivel}}
 
   /* ---------- Arranque perezoso: solo cuando la persona entra a Comunidad ---------- */
@@ -454,7 +475,7 @@ const PySocial=(()=>{
       api.discover().then(ps=>{ps.filter(p=>!rel.amigos[p.user_id]).slice(0,10).forEach(p=>ppl.append(personCard(p)));if(!ppl.children.length){hh.remove();ppl.remove()}}).catch(()=>{})}
     const as=el("aside",{class:"so-aside"});v.append(as);if(matchMedia("(min-width:1100px)").matches)fillAside(as);
     const box=el("div",{class:"so-feed"});v.append(box);
-    await postList(box,feedTab==="friends"?[api.uid,...friendIds()]:null,feedTab==="friends"?"so.emptyFriends":"so.emptyAll",true,true);if(!live(v))return;
+    await postList(box,feedTab==="friends"?[api.uid,...friendIds()]:null,feedTab==="friends"?"so.emptyFriends":"so.emptyAll",true,true);if(!live(v))return;window.PyIdeas?.feed(v,box).catch(e=>console.warn(e));
     if(!store.get("socDblTip",false)&&box.querySelector(".so-post")){if(dblF)removeEventListener("scroll",dblF);const f=dblF=()=>{if(scrollY<300)return;removeEventListener("scroll",f);if(VIEW!=="social"||store.get("socDblTip",false))return;store.set("socDblTip",true);toast(t("s2.dbl"))};addEventListener("scroll",f,{passive:true})}}
   /* Columna derecha (computador): quizá conozcas + top de constancia */
   async function fillAside(as){try{const [ps,top]=await Promise.all([api.discover(),api.top()]);const sug=ps.filter(p=>!rel.amigos[p.user_id]&&!rel.salientes.has(p.user_id)).slice(0,4);
@@ -619,5 +640,17 @@ const PySocial=(()=>{
   /* Para Tu dinero: qué amigos tienen esta empresa (solo el %, nunca montos) */
   async function holders(sym){const a=await start();if(!me)return[];const ids=friendIds();if(!ids.length)return[];const cs=await a.carteras(ids);
     const hit=cs.filter(c=>(c.pesos||[]).some(x=>x.s===sym)).map(c=>c.user_id);if(!hit.length)return[];return a.profiles(hit)}
-  return{rTema,holders,friendIds:()=>friendIds(),ava:(p,c)=>ava(p,c),getMe:()=>me,needMe:()=>needMe(),ago:d=>ago(d),SOC_VIEWS,badge,rFeed,rFriends,rProfile,rTop,compose,create,changed,snapshot,start,_api:()=>api}
+  /* "Lo que opina la comunidad" en una noticia: cuántas personas hablaron de esta empresa y las 3 publicaciones más útiles */
+  async function opina(sym){const a=await start(),ps=(await a.postsBy(sym)).slice(0,40);if(!ps.length)return{n:0,posts:0,top:[],demo:a.demo};
+    const pids=ps.map(p=>p.id),[likes,cs]=await Promise.all([a.likes(pids),a.commenters(pids).catch(()=>[])]);const who=new Set(ps.map(p=>p.user_id));cs.forEach(c=>who.add(c.user_id));who.delete(a.uid);
+    const nl={},nc={};likes.forEach(l=>nl[l.post_id]=(nl[l.post_id]||0)+1);cs.forEach(c=>nc[c.post_id]=(nc[c.post_id]||0)+1);
+    const sc=p=>(nl[p.id]||0)+2*(nc[p.id]||0)+Math.max(0,8-(Date.now()-new Date(p.creado))/864e5),top=ps.filter(p=>p.user_id!==a.uid&&String(p.texto||"").trim()).sort((x,y)=>sc(y)-sc(x)).slice(0,3);
+    const profs=Object.fromEntries((await a.profiles([...new Set(top.map(p=>p.user_id))])).map(p=>[p.user_id,p]));
+    return{n:who.size,posts:ps.length,top:top.filter(p=>profs[p.user_id]).map(p=>({p,prof:profs[p.user_id],nl:nl[p.id]||0,nc:nc[p.id]||0})),demo:a.demo}}
+  /* Historia rápida (al anotar una compra): sin montos ni ganancia */
+  async function quickStory(sym,texto){await start();if(needMe())return false;const st=await api.story(texto,{s:sym,k:"compre"});(storyBy[api.uid]??=[]).push(st);return true}
+  return{opina,quickStory,okText:x=>!badText(x),meses:()=>meses(),aud:()=>aud(),isDemo:()=>!!api?.demo,rel:()=>rel,rTema,holders,friendIds:()=>friendIds(),ava:(p,c)=>ava(p,c),getMe:()=>me,needMe:()=>needMe(),ago:d=>ago(d),SOC_VIEWS,badge,rFeed,rFriends,rProfile,rTop,compose,create,changed,snapshot,start,_api:()=>api}
 })();
+
+/* para window.PySocial?.changed() en app.js (publicar la cartera y la constancia al cambiar) */
+window.PySocial=PySocial;
