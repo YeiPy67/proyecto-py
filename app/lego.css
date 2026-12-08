@@ -175,3 +175,4 @@
 .soc-mode .so-sec .so-soon{background:none;box-shadow:none;padding:12px 0;margin:0;border-radius:0}.soc-mode .so-sec .so-soon+.so-soon{border-top:1px solid var(--line)}
 /* Visor de historias en celular: ocupa toda la pantalla, sin franjas de la app asomando arriba y abajo */
 @media (max-width:499px){.st-box{width:100vw;height:100dvh;padding-top:calc(10px + env(safe-area-inset-top,0px))}}
+.soc-mode .so-vc{min-height:44px;display:inline-flex;align-items:center}
