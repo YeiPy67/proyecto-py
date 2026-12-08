@@ -5,8 +5,9 @@
    - "Cómo afecta a tu cartera" (Premium): cuánto de tu dinero toca la noticia, en corto y largo plazo.
    Si una noticia no tiene análisis, la ventana muestra lo de siempre. Con ?iaejemplo se cargan los ejemplos. */
 const PyIA=(()=>{
-  const EJ=/[?&]iaejemplo/.test(location.search);let datos=null,prom=null;
-  const cargar=()=>prom||(prom=fetch("data/"+(EJ?"ia-ejemplo.json":"ia.json"),{cache:"no-cache"})
+  /* Ejemplos: con ?iaejemplo o con "Ver la IA de noticias con ejemplos" del modo desarrollador (localStorage "seeddev.iaej") */
+  const EJ=()=>/[?&]iaejemplo/.test(location.search)||(()=>{try{return localStorage.getItem("seeddev.on")==="1"&&localStorage.getItem("seeddev.iaej")==="1"}catch(e){return false}})();let datos=null,prom=null;
+  const cargar=()=>prom||(prom=fetch("data/"+(EJ()?"ia-ejemplo.json":"ia.json"),{cache:"no-cache"})
     .then(r=>r.ok?r.json():{n:{}}).catch(()=>({n:{}})).then(d=>(datos=d&&d.n?d:{n:{}})));
   const de=n=>n&&n.u&&datos?.n?.[n.u]||null;
   const L=o=>o?(o[LANG]||o.es||o.en||""):"";
@@ -40,7 +41,7 @@ const PyIA=(()=>{
       const top=el("div",{class:"ia-ctop"});top.append(el("span",{class:"lbl"},t(k)),chip(f[h][0]));c.append(top,el("p",{},L(f[h][1])));g.append(c)});
     r.append(g,conf(f.q));return r}
 
-  function seccionCartera(a){const sec=el("div",{class:"ss-box ia-port"});const hd=el("div",{class:"ia-hd"});
+  function seccionCartera(a,n){const sec=el("div",{class:"ss-box ia-port"});const hd=el("div",{class:"ia-hd"});
     hd.append(el("span",{class:"ss-lbl"},t("ia.port")),el("span",{class:"pill-pr"},"★ Premium"));sec.append(hd);
     if(!premium){// Vista borrosa con candado (como el análisis del Inicio)
       const lk=el("div",{class:"locked ia-lock"}),bl=el("div",{class:"blur","aria-hidden":"true"});
@@ -54,7 +55,12 @@ const PyIA=(()=>{
     else if(!mias.length)sec.append(el("p",{class:"ia-big"},t("ia.none")));
     else{sec.append(el("p",{class:"ia-big"},t("ia.touch",{x:(tw<1?"<1":fix(tw,0))+" %"})));sec.append(barra(mias,"c"),barra(mias,"l"))}
     filas.forEach(f=>sec.append(filaEmpresa(f)));
-    sec.append(el("small",{class:"note"},t("ia.howCalc")));return sec}
+    sec.append(el("small",{class:"note"},t("ia.howCalc")));
+    /* Enviar a un amigo (solo Premium): solo porcentajes, nunca montos (adjunto "iap", ver dev.js) */
+    if(hayCartera&&window.PyMsg&&window.PyDev&&n){const sf=el("button",{class:"btn sm ia-send",type:"button"},"➤ "+t("m.sendFriend"));
+      sf.onclick=()=>PyDev.sendPort(n,{tw,c:sumas(mias,"c"),l:sumas(mias,"l"),e:filas.slice(0,4).map(f=>({s:f.s,w:Math.round(f.w*10)/10,c:f.c[0],l:f.l[0]}))});sec.append(sf)}
+    return sec}
+  function sumas(filas,h){const o={p:0,n:0,m:0,"0":0};filas.forEach(f=>{if(f.w>0)o[f[h][0]]=(o[f[h][0]]||0)+f.w});Object.keys(o).forEach(k=>o[k]=Math.round(o[k]*10)/10);return o}
 
   function cajaResumen(n,a,box){box.textContent="";box.classList.add("ia-sum");
     const hd=el("div",{class:"ia-hd"});hd.append(el("span",{class:"ss-lbl"},t("st.sum")),el("span",{class:"ia-pill"},a.ej?t("ia.example"):"IA"));box.append(hd);
@@ -66,11 +72,14 @@ const PyIA=(()=>{
   /* Lo llama newsSheet con la caja "En resumen": si hay análisis, la reemplaza y agrega la sección de cartera. */
   function montar(n,sh,box){cargar().then(()=>{const a=de(n);if(!a||!box.isConnected)return;
     cajaResumen(n,a,box);
-    if(a.rel&&a.e?.length){sh.querySelector(".ss-box.why")?.remove();box.after(seccionCartera(a))}})}
+    if(a.rel&&a.e?.length){sh.querySelector(".ss-box.why")?.remove();box.after(seccionCartera(a,n))}})}
 
   cargar();
-  return {cargar,de,montar};
+  /* Vuelve a leer (al cambiar entre ejemplos y datos reales en el modo desarrollador) */
+  const recargar=()=>{prom=null;datos=null;return cargar()};
+  return {cargar,de,montar,recargar,ejemplo:EJ,barra};
 })();
+window.PyIA=PyIA; /* visible para dev.js (recargar ejemplos, barras en el chat) */
 
 Object.assign(TXT,{
 "ia.example":["Ejemplo","Example","Exemplo","Exemple","Beispiel"],
