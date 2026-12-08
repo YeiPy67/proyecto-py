@@ -48,5 +48,10 @@ Object.assign(window.TXT,{
 "emo.c.comida":["Comida y bebida","Food & drink","Comida e bebida","Nourriture et boissons","Essen & Trinken"],
 "emo.c.objetos":["Objetos","Objects","Objetos","Objets","Objekte"],
 "emo.c.simbolos":["Símbolos","Symbols","Símbolos","Symboles","Symbole"],
-"emo.c.banderas":["Banderas","Flags","Bandeiras","Drapeaux","Flaggen"]
+"emo.c.banderas":["Banderas","Flags","Bandeiras","Drapeaux","Flaggen"],
+"so.botTag":["Perfil de prueba","Test profile","Perfil de teste","Profil de test","Testprofil"],
+"so.botD":["Este perfil es de prueba: lo maneja la app para que veas cómo se ve la comunidad. Publica y responde solo, con frases guardadas.","This is a test profile run by the app so you can see how the community looks. It posts and replies on its own with saved phrases.","Este perfil é de teste: o app o controla para você ver como fica a comunidade. Publica e responde sozinho, com frases salvas.","Ce profil est un test géré par l’app pour vous montrer la communauté. Il publie et répond seul, avec des phrases enregistrées.","Dies ist ein Testprofil der App, damit du siehst, wie die Community aussieht. Es postet und antwortet selbst mit gespeicherten Sätzen."],
+"so.findT":["Buscar personas y agregar amigos","Find people and add friends","Buscar pessoas e adicionar amigos","Trouver des personnes et ajouter des amis","Leute finden und Freunde hinzufügen"],
+"so.findD":["Busca por nombre o @usuario, o mira los perfiles públicos.","Search by name or @username, or browse public profiles.","Busque por nome ou @usuário, ou veja os perfis públicos.","Cherchez par nom ou @pseudo, ou parcourez les profils publics.","Suche nach Name oder @Nutzer oder sieh dir öffentliche Profile an."],
+"so.findReq":["Tienes {n} solicitudes de amistad esperando.","You have {n} friend requests waiting.","Você tem {n} pedidos de amizade esperando.","Vous avez {n} demandes d’ami en attente.","Du hast {n} offene Freundschaftsanfragen."]
 });

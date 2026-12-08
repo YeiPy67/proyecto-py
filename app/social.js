@@ -18,7 +18,9 @@ const PySocial=(()=>{
   /* Avatar con iniciales y color propio; con aro azul si tiene historia (gris si ya la viste) */
   const ava=(p,cls="")=>{const id=p?.user_id,st=id&&storyBy[id],a=el("span",{class:"so-ava "+cls+(st?" ring"+(st.every(x=>seen[x.id])?" seen":""):""),"aria-hidden":"true",...(st?{"data-u":id}:{})});
     a.style.setProperty("--h",hue(p?.usuario||p?.nombre));const ft=p?.mostrar?.foto;a.append(el("i",{},p?.grupo?[...String(p.nombre||"💬")].pop():ini(p?.nombre||p?.usuario)));if(p?.grupo)a.classList.add("emo","grp");
-    else if(Array.isArray(p?.mostrar?.ilus)&&window.PyGente&&!(typeof ft==="string"&&ft)){a.append(el("img",{src:PyGente.url(p.mostrar.ilus),alt:"",decoding:"async"}));a.classList.add("photo","ilus")}
+    /* "bot:<n>" = perfil de prueba de supabase/bots.sql: usa el mismo dibujo de la persona n de gente.js */
+    const bn=typeof ft==="string"&&/^bot:(\d{1,2})$/.exec(ft),bi=bn&&window.PyGente?.people.find(x=>x.user_id==="u"+bn[1])?.mostrar?.ilus;
+    if(!p?.grupo&&(bi||(Array.isArray(p?.mostrar?.ilus)&&window.PyGente&&!(typeof ft==="string"&&ft)))){a.append(el("img",{src:PyGente.url(bi||p.mostrar.ilus),alt:"",decoding:"async"}));a.classList.add("photo","ilus")}
     if(typeof ft==="string"&&/^https:\/\//.test(ft)){const im=el("img",{src:ft,alt:"",loading:"lazy",referrerpolicy:"no-referrer",decoding:"async"});im.onerror=()=>im.remove();a.append(im);a.classList.add("photo")}return a};
   const ago=d=>{const s=(Date.now()-new Date(d))/1e3,rt=new Intl.RelativeTimeFormat(loc(),{numeric:"auto",style:"short"});
     return s<60?t("so.now"):s<3600?rt.format(-Math.round(s/60),"minute"):s<86400?rt.format(-Math.round(s/3600),"hour"):s<604800?rt.format(-Math.round(s/86400),"day"):new Date(d).toLocaleDateString(loc(),{day:"numeric",month:"short"})};
@@ -79,7 +81,7 @@ const PySocial=(()=>{
       profiles:async ids=>ids.length?ok(await T("social_perfiles").select("user_id,usuario,nombre,bio,publico,mostrar").in("user_id",ids)):[],
       byUser:async u=>ok(await T("social_perfiles").select("user_id,usuario,nombre,bio,publico,mostrar").eq("usuario",u).maybeSingle()),
       search:async q=>{q=cleanQ(q);if(q.length<2)return[];return ok(await T("social_perfiles").select("user_id,usuario,nombre,bio,publico,mostrar").or(`usuario.ilike.%${q.replace(/ /g,"_")}%,nombre.ilike.%${q}%`).neq("user_id",uid).limit(20))},
-      discover:async()=>ok(await T("social_perfiles").select("user_id,usuario,nombre,bio,publico,mostrar").eq("publico",true).neq("user_id",uid).order("actualizado",{ascending:false}).limit(20)),
+      discover:async()=>ok(await T("social_perfiles").select("user_id,usuario,nombre,bio,publico,mostrar").eq("publico",true).neq("user_id",uid).order("actualizado",{ascending:false}).limit(40)),
       rel:async()=>{const [a,s]=await Promise.all([T("social_amigos").select("de,a,nivel").or(`de.eq.${uid},a.eq.${uid}`),T("social_solicitudes").select("de,a").or(`de.eq.${uid},a.eq.${uid}`)]);return{amigos:ok(a),sol:ok(s)}},
       request:async id=>{ok(await T("social_solicitudes").insert({de:uid,a:id}))},
       accept:async id=>{ok(await sb.rpc("social_aceptar",{otro:id}))},
@@ -429,7 +431,7 @@ const PySocial=(()=>{
     const sid=isMe?api.uid:p.user_id;if(storyBy[sid]){av.classList.add("tap");av.onclick=()=>{stProfs[sid]=p;openStories([sid],0)}}
     const nums=el("div",{class:"so-stats"});stats.forEach(([v,k,cls])=>nums.append(el("div",{},el("b",{class:"num "+(cls||"")},v),el("span",{},t(k)))));
     h.append(av,nums);const tx=el("div",{class:"so-hname"});tx.append(el("h1",{},p.nombre||"@"+p.usuario),el("span",{class:"note"},"@"+p.usuario+" · "+t(p.publico?"so.public":"so.privateP")));
-    if(isMe&&premium)tx.append(el("span",{class:"pill-pr so-prb"},"★ Premium"));if(p._racha>0)tx.append(el("span",{class:"so-streak"},"🔥 "+t(p._racha===1?"s2.streak1":"s2.streak",{n:p._racha})));if(p.bio)tx.append(el("p",{class:"so-bio"},p.bio));h.append(tx);
+    if(isMe&&premium)tx.append(el("span",{class:"pill-pr so-prb"},"★ Premium"));if(p.mostrar?.bot===true){const tb=el("button",{class:"so-testb",type:"button"},"🤖 "+t("so.botTag"));tb.onclick=()=>toast(t("so.botD"));tx.append(tb)}if(p._racha>0)tx.append(el("span",{class:"so-streak"},"🔥 "+t(p._racha===1?"s2.streak1":"s2.streak",{n:p._racha})));if(p.bio)tx.append(el("p",{class:"so-bio"},p.bio));h.append(tx);
     const act=el("div",{class:"so-hact"});
     if(isMe){const ed=el("button",{class:"btn sm",type:"button"},t("so.edit"));ed.onclick=()=>editMe(after);const pv=el("button",{class:"btn sm ghost",type:"button","aria-label":t("s2.privT")},"🔒");pv.onclick=privacySheet;const cr=el("button",{class:"btn sm pri",type:"button"},"+ "+t("s2.nav.create"));cr.onclick=()=>create(after);act.append(ed,cr,pv)}
     else{act.append(relBtn(p,after));if(rel.amigos[p.user_id]){const dm=el("a",{class:"btn sm",href:"#chat?"+encodeURIComponent(p.usuario)},"💬 "+t("m.msg"));act.append(dm)}const mo=el("button",{class:"btn sm ghost",type:"button","aria-label":t("so.opts")},"···");mo.onclick=()=>moreSheet(p);act.append(mo)}
@@ -447,6 +449,7 @@ const PySocial=(()=>{
     v.append(storyBar(profs));if(me)loadAct().then(n=>{bell.querySelector(".so-badge")?.remove();if(n)bell.append(el("span",{class:"so-badge"},String(Math.min(n,99))))}).catch(()=>{});
     if(!me)v.append(onbCard());
     else{const cp=el("button",{class:"so-compose",type:"button"});cp.append(ava(me),el("span",{class:"muted"},t("so.postPh")),el("span",{class:"so-cpic","aria-hidden":"true"},"⚡"));cp.onclick=()=>create(()=>rFeed(true));v.append(cp)}
+    if(friendIds().length<3)v.append(el("a",{class:"so-findp",href:"#friends"},el("span",{"aria-hidden":"true"},"🔍"),el("span",{class:"stack0"},el("b",{},t("so.findT")),el("span",{class:"note"},t(rel.entrantes.size?"so.findReq":"so.findD",{n:rel.entrantes.size}))),el("span",{"aria-hidden":"true"},"›")));
     if(feedTab==="discover"){const ppl=el("div",{class:"so-people","data-noswipe":""});const hh=el("h3",{class:"so-h"},t("so.people"));v.append(hh,ppl);
       api.discover().then(ps=>{ps.filter(p=>!rel.amigos[p.user_id]).slice(0,10).forEach(p=>ppl.append(personCard(p)));if(!ppl.children.length){hh.remove();ppl.remove()}}).catch(()=>{})}
     const as=el("aside",{class:"so-aside"});v.append(as);if(matchMedia("(min-width:1100px)").matches)fillAside(as);
