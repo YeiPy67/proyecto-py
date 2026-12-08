@@ -1,0 +1,84 @@
+/* Ventanas en el computador (≥901 px): panel ancho con cabecera fija y dos columnas (ver ventanas.js).
+   En el celular no aplica nada de esto. */
+@media (min-width:901px){
+  .sheet.vt-news,.sheet.vt-ins,.sheet.vt-sim,.sheet.vt-ev{width:min(1100px,92vw);max-height:90vh;max-height:90dvh;padding:0;gap:0;display:flex;flex-direction:column;overflow:hidden;min-height:0;border-radius:22px;box-shadow:0 30px 80px rgba(8,12,24,.35),0 0 0 1px var(--line)}
+  .sheet.vt-ev{width:min(940px,92vw)}
+  .sheet.vt-sim{width:min(1040px,92vw)}
+  .sheet.vt-mid{width:min(780px,92vw);padding:14px 28px 26px}
+
+  /* Cabecera fija: quién / título / cerrar */
+  .vt-top{flex:none;display:flex;align-items:flex-start;gap:16px;padding:20px 22px 18px 28px;border-bottom:1px solid var(--line);background:var(--surface)}
+  .vt-ttl{flex:1;min-width:0;display:grid;gap:10px}
+  .vt-ttl>h2{margin:0;max-width:72ch;text-wrap:balance}
+  .vt-ttl .ss-hd{padding-right:4px}
+  .vt-ttl .meta{font-size:.86rem}
+  .sheet.vt .vt-top>.x{position:static;margin:0;flex:none;align-self:flex-start}
+
+  /* Cuerpo con su propio scroll y dos columnas */
+  .vt-body{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(320px,1fr);gap:18px 28px;padding:22px 28px 26px;align-items:start;scrollbar-gutter:stable}
+  .vt-main,.vt-side{min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-content:start}
+  .vt-side:empty{display:none}
+  .vt-body:has(>.vt-side:empty){grid-template-columns:minmax(0,1fr)}
+  .vt-side.vt-stick{position:sticky;top:0}
+
+  /* Noticia */
+  .vt-news .vt-main .ns-sum p{font-size:1.06rem;line-height:1.65}
+  .vt-news .vt-side .ns-imp{grid-template-columns:1fr 1fr}
+  .vt-news .vt-side .ns-more .btn{flex:1 1 0;justify-content:center;min-height:40px}
+  .vt-rel{gap:2px}
+  .vt-rel .ss-lbl{margin-bottom:4px}
+  .vt-rel button{all:unset;cursor:pointer;padding:10px 0;border-top:1px solid var(--line);font-size:.9rem;line-height:1.4}
+  .vt-rel button:first-of-type{border-top:0}
+  .vt-rel button:hover{color:var(--accent,var(--fg));text-decoration:underline}
+  .vt-rel button:focus-visible{outline:2px solid var(--fg);outline-offset:2px;border-radius:4px}
+
+  /* Análisis */
+  .vt-ins .vt-main .ins-news{grid-template-columns:1fr}
+  .vt-chart{gap:8px}
+  .vt-ch-hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+  .vt-ch-hd b{font-size:1rem}
+  .vt-chart .chartbox{position:relative;min-height:190px}
+  .vt-ins .vt-side .ss-act{display:grid;grid-template-columns:1fr 1fr}
+  .vt-ins .vt-side .ss-act .btn.pri{grid-column:1/-1}
+  .vt-ins .vt-side .you>div{grid-template-columns:1fr 1fr}
+
+  /* Simular: controles a la izquierda, resultado siempre visible a la derecha */
+  .vt-sim .vt-main .sx-sc{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+  .vt-sim .vt-side .sx-res{margin-top:0}
+  .vt-sim .vt-main .sx-l:first-of-type{margin-top:0}
+
+  /* Fecha: detalle + calendario del mes */
+  .vt-ev .vt-body{grid-template-columns:minmax(0,1fr) 340px}
+  .vt-ev .vt-main>p{font-size:1.06rem;line-height:1.65}
+  .vt-cal{gap:10px}
+  .vt-cal .ss-lbl::first-letter{text-transform:uppercase}
+  .vt-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;text-align:center}
+  .vt-wd{font-size:.7rem;font-weight:600;color:var(--faint);text-transform:uppercase;padding-bottom:2px}
+  .vt-d{box-sizing:border-box;padding:0;display:grid;place-items:center;height:36px;min-width:0;min-height:0;border-radius:10px;font:500 .86rem var(--body);color:var(--muted);position:relative}
+  .vt-d.vt-empty{visibility:hidden}
+  .vt-d.vt-today{box-shadow:inset 0 0 0 1.5px var(--line);color:var(--fg)}
+  .vt-d.vt-has{color:var(--fg);font-weight:700}
+  .vt-d.vt-has::after{content:"";position:absolute;bottom:3px;width:5px;height:5px;border-radius:50%;background:var(--muted)}
+  .vt-d.vt-has.vt-imp::after{background:var(--red,#e5322d)}
+  button.vt-d{all:unset;box-sizing:border-box;display:grid;place-items:center;height:36px;min-width:0;min-height:0;border-radius:10px;font:700 .86rem var(--body);color:var(--fg);position:relative;cursor:pointer}
+  button.vt-d:hover{background:var(--line)}
+  button.vt-d:focus-visible{outline:2px solid var(--fg);outline-offset:1px}
+  .vt-d.vt-on{background:var(--fg);color:var(--surface)!important;font-weight:700}
+  .vt-d.vt-on::after{background:var(--surface)!important}
+  .vt-evl{gap:2px}
+  .vt-evi{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;padding:9px 6px;border-top:1px solid var(--line);font-size:.88rem;line-height:1.35;border-radius:8px}
+  .vt-evi:first-of-type{border-top:0}
+  .vt-evi:hover{background:var(--line)}
+  .vt-evi:focus-visible{outline:2px solid var(--fg)}
+  .vt-evi.past{color:var(--muted)}
+  .vt-evi b{font-size:.95rem}
+}
+@media (min-width:901px) and (max-width:1180px){
+  .vt-body{grid-template-columns:minmax(0,1.4fr) minmax(290px,1fr);gap:16px 22px;padding:20px 22px 24px}
+  .vt-top{padding:18px 18px 16px 22px}
+  .vt-ev .vt-body{grid-template-columns:minmax(0,1fr) 300px}
+}
+@media (min-width:901px) and (max-height:760px){
+  .sheet.vt-news,.sheet.vt-ins,.sheet.vt-sim,.sheet.vt-ev{max-height:94vh;max-height:94dvh}
+  .vt-top{padding-top:16px;padding-bottom:14px}
+}
