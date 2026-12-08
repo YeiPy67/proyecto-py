@@ -14,13 +14,15 @@ Object.assign(window.TXT,{
 "pr.sub":["Alertas al celular y sin anuncios.","Phone alerts, no ads.","Alertas no celular e sem anúncios.","Alertes sur mobile, sans pubs.","Handy-Alarme, keine Werbung."],
 "acc.why":["Lo mismo en el celular y el computador, sin perder nada.","The same on phone and computer, nothing lost.","O mesmo no celular e no computador, sem perder nada.","Pareil sur mobile et ordinateur, sans rien perdre.","Gleich auf Handy und Computer, nichts geht verloren."],
 "dt.subTxt":["Suscríbete una vez; las fechas nuevas llegan solas.","Subscribe once; new dates arrive on their own.","Assine uma vez; as novas datas chegam sozinhas.","Abonnez-vous une fois ; les nouvelles dates arrivent seules.","Einmal abonnieren; neue Termine kommen automatisch."],
-"co.whatIfNote":["Datos reales, con dividendos. El pasado no garantiza el futuro.","Real data, dividends included. The past is no guarantee.","Dados reais, com dividendos. O passado não garante o futuro.","Données réelles, dividendes inclus. Le passé ne garantit rien.","Echte Daten, inkl. Dividenden. Vergangenheit garantiert nichts."]
+"co.whatIfNote":["Datos reales, con dividendos. El pasado no garantiza el futuro.","Real data, dividends included. Past results don’t guarantee future ones.","Dados reais, com dividendos. O passado não garante o futuro.","Données réelles, dividendes inclus. Le passé ne garantit rien.","Echte Daten, inkl. Dividenden. Vergangenheit garantiert nichts."]
 });
 /* Etiquetas para lectores de pantalla que vienen fijas en español en index.html: se traducen al aplicar el idioma. */
 Object.assign(window.TXT,{
 "a11y.menu":["Menú","Menu","Menu","Menu","Menü"],
 "a11y.period":["Período","Time period","Período","Période","Zeitraum"],
-"a11y.chart":["Gráfico","Chart","Gráfico","Graphique","Diagramm"]
+"a11y.chart":["Gráfico","Chart","Gráfico","Graphique","Diagramm"],
+/* Mención de la fuente "frankfurter" (pipeline/proveedores.py la manda en español) */
+"src.ecb":["Banco Central Europeo (Frankfurter)","European Central Bank (Frankfurter)","Banco Central Europeu (Frankfurter)","Banque centrale européenne (Frankfurter)","Europäische Zentralbank (Frankfurter)"]
 });
 (()=>{const ETQ=[[".side","a11y.menu"],["#tabs","a11y.menu"],["#period","a11y.period"],["#big","a11y.chart"],["#cCur","onb.curAuto"],["#themeBtn","set.theme",1]];
   const poner=()=>{try{ETQ.forEach(([q,k,ti])=>document.querySelectorAll(q).forEach(e=>{e.setAttribute("aria-label",t(k));if(ti)e.title=t(k)}))}catch(e){}};

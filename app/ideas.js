@@ -160,7 +160,7 @@ Object.assign(TXT,{
 "id.remMe":["Quedan {d} días del mes. Anota tu compra, aunque sea pequeña, y siguen juntos con {n} 💪","{d} days left this month. Log your buy, even a small one, and keep going with {n} 💪","Faltam {d} dias no mês. Anote sua compra, mesmo pequena, e sigam juntos com {n} 💪","Il reste {d} jours ce mois-ci. Notez votre achat, même petit, et continuez avec {n} 💪","Noch {d} Tage diesen Monat. Trag deinen Kauf ein, auch einen kleinen, und macht weiter mit {n} 💪"],
 "id.remFr":["A {n} le falta anotar la de este mes. ¿Le mandas un saludo?","{n} hasn’t logged this month’s yet. Send a hello?","{n} ainda não anotou a deste mês. Manda um oi?","{n} n’a pas encore noté celui de ce mois. Un petit coucou ?","{n} hat diesen Monat noch nichts eingetragen. Hallo sagen?"],
 "id.remToast":["A mitad de mes: tu racha con {n} espera tu compra de este mes 🌱","Mid-month: your streak with {n} is waiting for this month’s buy 🌱","Metade do mês: sua sequência com {n} espera a compra deste mês 🌱","Mi-mois : votre série avec {n} attend l’achat de ce mois 🌱","Monatsmitte: Deine Serie mit {n} wartet auf den Kauf dieses Monats 🌱"],
-"id.addBuy":["Anotar mi compra","Log my buy","Anotar minha compra","Noter mon achat","Meinen Kauf eintragen"],
+"id.addBuy":["Anotar mi compra","Log my purchase","Anotar minha compra","Noter mon achat","Meinen Kauf eintragen"],
 "id.hello":["Mandar saludo","Say hello","Mandar um oi","Dire bonjour","Hallo sagen"],
 "id.rOpts":["Cambiar o terminar la racha","Change or end the streak","Trocar ou encerrar a sequência","Changer ou arrêter la série","Serie ändern oder beenden"],
 "id.opR":["{n} reacciones","{n} reactions","{n} reações","{n} réactions","{n} Reaktionen"],
@@ -188,8 +188,8 @@ Object.assign(TXT,{
 "id.wkL":["Resumen de la semana","This week’s recap","Resumo da semana","Résumé de la semaine","Wochenrückblick"],
 "id.wkQ":["{n} amigos invirtieron este mes, ¿y tú?","{n} friends invested this month. What about you?","{n} amigos investiram este mês. E você?","{n} amis ont investi ce mois-ci. Et vous ?","{n} Freunde haben diesen Monat investiert. Und du?"],
 "id.wkQ1":["1 amigo invirtió este mes, ¿y tú?","1 friend invested this month. What about you?","1 amigo investiu este mês. E você?","1 ami a investi ce mois-ci. Et vous ?","1 Freund hat diesen Monat investiert. Und du?"],
-"id.wkYes":["{n} amigos y tú invirtieron este mes 🌱","{n} friends and you invested this month 🌱","{n} amigos e você investiram este mês 🌱","{n} amis et vous avez investi ce mois-ci 🌱","{n} Freunde und du habt diesen Monat investiert 🌱"],
-"id.wkYes1":["1 amigo y tú invirtieron este mes 🌱","1 friend and you invested this month 🌱","1 amigo e você investiram este mês 🌱","1 ami et vous avez investi ce mois-ci 🌱","1 Freund und du habt diesen Monat investiert 🌱"],
+"id.wkYes":["{n} amigos y tú invirtieron este mes 🌱","You and {n} friends invested this month 🌱","{n} amigos e você investiram este mês 🌱","{n} amis et vous avez investi ce mois-ci 🌱","{n} Freunde und du habt diesen Monat investiert 🌱"],
+"id.wkYes1":["1 amigo y tú invirtieron este mes 🌱","You and 1 friend invested this month 🌱","1 amigo e você investiram este mês 🌱","1 ami et vous avez investi ce mois-ci 🌱","1 Freund und du habt diesen Monat investiert 🌱"],
 "id.wkS":["Cuenta quién anotó al menos una compra. Nunca cuánto ni cuánto ganó.","Counts who logged at least one buy. Never how much or how much they earned.","Conta quem anotou pelo menos uma compra. Nunca quanto nem quanto ganhou.","Compte qui a noté au moins un achat. Jamais combien ni combien c’a rapporté.","Zählt, wer mindestens einen Kauf eingetragen hat. Nie wie viel oder wie viel Gewinn."],
 "id.wkPair":["Racha con un amigo","Streak with a friend","Sequência com um amigo","Série avec un ami","Serie mit einem Freund"]
 });

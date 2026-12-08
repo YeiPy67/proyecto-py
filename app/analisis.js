@@ -217,7 +217,7 @@ Object.assign(TXT,{
 "an.b.sim":["Simular","Simulate","Simular","Simuler","Simulieren"],
 "an.b.dates":["Ver fechas","See dates","Ver datas","Voir les dates","Termine ansehen"],
 "an.b.search":["Comparar","Compare","Comparar","Comparer","Vergleichen"],
-"an.b.long":["Ahorro a largo plazo","Long-term saving","Poupança de longo prazo","Épargne long terme","Langfristig sparen"],
+"an.b.long":["Ahorro a largo plazo","Long-term savings","Poupança de longo prazo","Épargne long terme","Langfristig sparen"],
 "an.b.port":["Ver cartera","See portfolio","Ver carteira","Voir le portefeuille","Depot ansehen"],
 "an.b.see":["Ver","See","Ver","Voir","Ansehen"],
 "an.f.w":["semana {x}","week {x}","semana {x}","semaine {x}","Woche {x}"],

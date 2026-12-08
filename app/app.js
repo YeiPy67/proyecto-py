@@ -665,7 +665,7 @@ $("stepForm").addEventListener("submit",e=>{e.preventDefault();const v=$("stepNe
 $("stepsReset").addEventListener("click",e=>confirmBtn(e.currentTarget,()=>{steps=null;store.del("steps");rSteps()}));
 
 /* ---------- Premium y ajustes ---------- */
-function srcText(){const m=D?.menciones;const p=document.querySelector('[data-t="set.srcTxt"]');if(!p||!m?.length)return;p.textContent=t("set.srcDyn",{m:m.join(", ")})}
+function srcText(){const m=D?.menciones;const p=document.querySelector('[data-t="set.srcTxt"]');if(!p||!m?.length)return;p.textContent=t("set.srcDyn",{m:m.map(x=>/^Banco Central Europeo/.test(x)?t("src.ecb"):x).join(", ")})}
 function rPremium(){$("prState").textContent=premium?"★ "+t("pr.active"):""}
 const CURS=[["USD","US$"],["EUR","€"],["GBP","£"],["MXN","MX$"],["BRL","R$"],["COP","COL$"],["ARS","AR$"],["CLP","CL$"],["PEN","S/"],["CAD","CA$"],["JPY","¥"]].filter(c=>c[0]==="USD"||D?.fx?.[c[0]]);
 function rSettings(){

@@ -8,7 +8,7 @@ Object.assign(window.TXT,{
 "qa.kO":["Ocultar o mostrar los montos","Hide or show amounts","Ocultar ou mostrar valores","Masquer ou afficher les montants","Beträge aus- oder einblenden"],
 "qa.kS":["Buscar una empresa","Search a company","Buscar uma empresa","Chercher une entreprise","Unternehmen suchen"],
 "qa.kTabs":["Ir a Inicio, Cartera, Noticias, Análisis o Más","Go to Home, Portfolio, News, Analysis or More","Ir para Início, Carteira, Notícias, Análise ou Mais","Aller à Accueil, Portefeuille, Actus, Analyse ou Plus","Zu Start, Depot, News, Analyse oder Mehr"],
-"qa.kC":["Cambiar entre Tu dinero y Comunidad","Switch between Money and Community","Alternar entre Seu dinheiro e Comunidade","Basculer entre Argent et Communauté","Zwischen Geld und Community wechseln"],
+"qa.kC":["Cambiar entre Tu dinero y Comunidad","Switch between Your money and Community","Alternar entre Seu dinheiro e Comunidade","Basculer entre Argent et Communauté","Zwischen Geld und Community wechseln"],
 "qa.kEsc":["Cerrar la ventana abierta","Close the open window","Fechar a janela aberta","Fermer la fenêtre ouverte","Offenes Fenster schließen"],
 "qa.kHelp":["Ver esta ayuda","Show this help","Ver esta ajuda","Afficher cette aide","Diese Hilfe zeigen"],
 "qa.pull0":["Tira para actualizar","Pull to refresh","Puxe para atualizar","Tirez pour actualiser","Ziehen zum Aktualisieren"],
