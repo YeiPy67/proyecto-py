@@ -87,7 +87,7 @@ const PySemana=(()=>{
     if(!premium){const top=[...c.cos].sort((a,b)=>Math.abs(b.c)-Math.abs(a.c))[0];
       const ul=E("ul",{class:"sem-mini sem-teaser"});ul.append(E("li",{},"🔎 "+t(top?"sem.tWhy":"sem.tWhy0")));
       if(c.evs.length)ul.append(E("li",{},"◷ "+t(c.evs.length===1?"sem.ev1":"sem.evN",{n:c.evs.length})));ul.append(E("li",{},"🌱 "+t("sem.tPlan")));
-      const g=E("a",{class:"an-gate",href:"#premium"},E("b",{},"🔒 "+t("sem.lockT")),E("span",{class:"note"},t("sem.lockS")),E("span",{class:"btn pri sm"},t("an.gateBtn")));
+      const g=E("a",{class:"an-gate",href:"#premium"},E("b",{class:"lk"},t("sem.lockT")),E("span",{class:"note"},t("sem.lockS")),E("span",{class:"btn pri sm"},t("an.gateBtn")));
       card.append(nums,ul,g);if(!siempre()){const ok=E("button",{class:"btn sm ghost sem-ok",type:"button"},t("sem.done"));ok.onclick=()=>{visto();card.classList.add("bye");setTimeout(()=>card.remove(),260)};card.append(ok)}return card}
     card.append(nums,E("p",{class:"sem-line"},frasePor(c)));
     const ul=E("ul",{class:"sem-mini"});
@@ -124,7 +124,7 @@ const PySemana=(()=>{
     /* 1) Lo que pasó */
     const hero=E("section",{class:"card pad sem-hero"});hero.append(E("p",{class:"sem-h"},titular(c)),barras(c),E("p",{},fraseSP(c)));
     if(c.nuevo>0)hero.append(E("p",{class:"note"},t("sem.newNote",{v:money(c.nuevo)})));box.append(hero);
-    if(!premium){const g=E("a",{class:"card pad an-gate sem-gate",href:"#premium"},E("b",{},"🔒 "+t("sem.lockT")),E("span",{class:"note"},t("sem.lockS")),E("span",{class:"btn pri sm"},t("an.gateBtn")));box.append(g);return}
+    if(!premium){const g=E("a",{class:"card pad an-gate sem-gate",href:"#premium"},E("b",{class:"lk"},t("sem.lockT")),E("span",{class:"note"},t("sem.lockS")),E("span",{class:"btn pri sm"},t("an.gateBtn")));box.append(g);return}
     /* 1b) La semana explicada con IA (si existe; o el botón para pedirla) */
     {const ia=E("div",{});box.append(ia);iaBox(c).then(x=>{if(x)ia.replaceWith(x)})}
     /* 2) Por qué */
@@ -197,7 +197,7 @@ window.PySemana=PySemana;
 
 Object.assign(TXT,{
 "sem.title":["Tu semana","Your week","Sua semana","Votre semaine","Deine Woche"],
-"sem.sub":["Qué pasó con tu dinero en los últimos 7 días, explicado en simple","What happened to your money in the last 7 days, in plain words","O que aconteceu com seu dinheiro nos últimos 7 dias, explicado de forma simples","Ce qui est arrivé à votre argent ces 7 derniers jours, expliqué simplement","Was in den letzten 7 Tagen mit deinem Geld passiert ist – einfach erklärt"],
+"sem.sub":["Qué pasó con tu dinero en los últimos 7 días, explicado en simple","What happened to your money in the last 7 days, in plain words","O que aconteceu com seu dinheiro nos últimos 7 dias, explicado de forma simples","Ce qui est arrivé à votre argent ces 7 derniers jours, expliqué simplement","Was in den letzten 7 Tagen mit deinem Geld passiert ist, einfach erklärt"],
 "sem.entryS":["Qué pasó con tu dinero en 7 días, por qué y lo que viene","What happened to your money in 7 days, why, and what's next","O que aconteceu com seu dinheiro em 7 dias, por quê e o que vem","Votre argent sur 7 jours : ce qui s'est passé, pourquoi, et la suite","Dein Geld in 7 Tagen: was passiert ist, warum und was kommt"],
 "sem.youS":["Lo tuyo","Yours","O seu","Vous","Deins"],
 "sem.you":["Tu dinero invertido","Your invested money","Seu dinheiro investido","Votre argent investi","Dein angelegtes Geld"],

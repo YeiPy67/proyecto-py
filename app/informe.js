@@ -297,7 +297,7 @@ const PyInforme=(()=>{
       if(nN)ul.append(E("li",{},t(nN===1?"inf.g.nw1":"inf.g.nw",{n:nN})));
       ul.append(E("li",{},t("inf.g.risk")));if(c.esc?.length)ul.append(E("li",{},t("inf.g.esc",{n:c.esc.length})));
       ul.append(E("li",{},t(c.pos.length===1?"inf.g.pos1":"inf.g.pos",{n:c.pos.length})));
-      box.append(E("a",{class:"card pad an-gate inf-gate",href:"#premium"},E("b",{},"🔒 "+t("inf.lockT")),ul,E("span",{class:"btn pri sm"},t("an.gateBtn"))));return}
+      box.append(E("a",{class:"card pad an-gate inf-gate",href:"#premium"},E("b",{class:"lk"},t("inf.lockT")),ul,E("span",{class:"btn pri sm"},t("an.gateBtn"))));return}
     /* 2) Noticias */
     {const s=sec("noticias","📰",t("inf.s.noticias"));textos(s,ia?.noticias,P.noticias,iaEj);
       const g=E("div",{class:"inf-nws"});c.pos.forEach(p=>{const ns=noticiasDe(p.s);if(!ns.length)return;const blk=E("div",{class:"inf-nwb"});blk.append(E("span",{class:"lbl"},lab(p.s)+" · "+pc(p.w)));ns.slice(0,2).forEach(x=>blk.append(noticiaFila(x)));g.append(blk)});

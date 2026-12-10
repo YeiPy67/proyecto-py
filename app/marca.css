@@ -33,7 +33,7 @@ html:not(.soc-mode) .view h1:not(.so-logo){font-weight:800!important;letter-spac
 .big-n,.px,.kpi .v,.price,.an-c b,.hw-d b,.sem-big,.sem-mid,.lv-num,.lab-kpi b{font-family:var(--display)!important;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
 
 /* ---------- Etiquetas: en frase normal, no en MAYÚSCULAS espaciadas (la señal más "plantilla") ---------- */
-.lbl,.ss-lbl,.side-h,.sem-k,.fact-card .lbl,.tip-card .lbl,.mg-h,.imp-card h3,.hc h3,#v-settings h2.set-h,.set-h,th,.hw-d small{
+.lbl,.ss-lbl,.side-h,.sem-k,.fact-card .lbl,.tip-card .lbl,.imp-card h3,.hc h3,#v-settings h2.set-h,.set-h,th,.hw-d small{
   text-transform:none!important;letter-spacing:0!important}
 .lbl,.ss-lbl,.fact-card .lbl,.tip-card .lbl,.sem-k{font-size:.84rem!important;font-weight:600!important}
 .hw-d small{display:block}.hw-d small::first-letter{text-transform:uppercase}
@@ -59,8 +59,7 @@ html:not(.soc-mode) .empty{font-size:.95rem;line-height:1.45;text-align:left}
 .sem-eic{font-size:0!important;color:transparent!important;background:var(--sunk) url(seed-semilla.svg) center/60% no-repeat!important}
 
 /* ---------- Candado de Premium: ícono lineal propio (mismo trazo 2 px redondeado que el dibujo de los estados vacíos,
-   con el ojo de la cerradura en forma de semilla). Reemplaza al emoji 🔒. Se usa con la clase .lk;
-   en las pantallas que todavía traen el emoji en el texto, app/marca.js lo cambia por esta clase. ---------- */
+   con el ojo de la cerradura en forma de semilla). Reemplaza al emoji 🔒. Se usa con la clase .lk ---------- */
 :root{--candado:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4.5' y='10.5' width='15' height='10' rx='3'/%3E%3Cpath d='M8 10.5V7.6a4 4 0 0 1 8 0v2.9'/%3E%3C/g%3E%3Cellipse cx='12' cy='15.4' rx='1.35' ry='1.9' transform='rotate(16 12 15.4)'/%3E%3C/svg%3E")}
 .lk::before{content:"";display:inline-block;flex:none;width:1.05em;height:1.05em;margin-right:.38em;vertical-align:-.16em;background:currentColor;
   -webkit-mask:var(--candado) center/contain no-repeat;mask:var(--candado) center/contain no-repeat}

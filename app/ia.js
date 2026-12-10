@@ -47,7 +47,7 @@ const PyIA=(()=>{
       try{const fm=cruce(a).filter(f=>f.w>0),tw0=fm.reduce((q,f)=>q+f.w,0);if((totals().totalUSD||0)>0&&fm.length)sec.append(el("p",{class:"ia-big"},t("ia.touch",{x:(tw0<1?"<1":fix(tw0,0))+" %"})))}catch(e){}
       const lk=el("div",{class:"locked ia-lock"}),bl=el("div",{class:"blur","aria-hidden":"true"});["c","l"].forEach(h=>bl.append(barra([{w:12,c:["n"],l:["0"]},{w:6,c:["p"],l:["p"]}],h)));
       bl.append(el("p",{},"██████ ████ ███████ ██ ████ ██████ ███ ██████."));lk.append(bl);
-      const ov=el("a",{class:"over",href:"#premium"});ov.append(el("b",{},"🔒 "+t("ia.lockT")),el("span",{class:"note"},t("ia.lockS")),el("span",{class:"btn pri sm"},t("ia.lockB")));
+      const ov=el("a",{class:"over",href:"#premium"});ov.append(el("b",{class:"lk"},t("ia.lockT")),el("span",{class:"note"},t("ia.lockS")),el("span",{class:"btn pri sm"},t("ia.lockB")));
       lk.append(ov);sec.append(lk);return sec}
     const filas=cruce(a),mias=filas.filter(f=>f.w>0),tw=mias.reduce((s,f)=>s+f.w,0);
     let hayCartera=false;try{hayCartera=(totals().totalUSD||0)>0}catch(e){}
@@ -112,7 +112,7 @@ const PyIA=(()=>{
       if(L(d.cy))s.append(el("p",{},L(d.cy)));if(L(d.ns))s.append(el("span",{class:"lbl"},t("ia.dg.unknown")),el("p",{},L(d.ns)));
       s.append(el("span",{class:"lbl"},t("ia.dg.src")));const ul=el("ul",{class:"ia-src"});
       const li=el("li",{});if(/^https?:\/\//.test(n.u||""))li.append(el("a",{href:n.u,target:"_blank",rel:"noopener"},n.f||t("ia.outlet")));else li.append(document.createTextNode(n.f||t("ia.outlet")));
-      li.append(document.createTextNode(" — "+t(a.a==="art"?"ia.dg.read":"ia.dg.title2")));ul.append(li);
+      li.append(document.createTextNode(": "+t(a.a==="art"?"ia.dg.read":"ia.dg.title2")));ul.append(li);
       const otras=otrasFuentes(n);if(otras.length){const l2=el("li",{});l2.append(document.createTextNode(t("ia.dg.also")+": "));
         otras.forEach((o,i)=>{const b=el("button",{type:"button",class:"ia-lnk"},o.f);b.onclick=()=>cerrarY(b,()=>newsSheet(o));l2.append(b);if(i<otras.length-1)l2.append(document.createTextNode(", "))});ul.append(l2)}
       s.append(ul);wrap.append(s)}
