@@ -133,7 +133,7 @@ window.PyMsg=(()=>{
     x.textAlign="left";x.font=`400 30px ${F}`;x.globalAlpha=.85;x.fillText(t("m.cardFoot"),80,H-80);x.globalAlpha=1;
     return new Promise(r=>c.toBlob(r,"image/png"))}
   /* ---------- Lista de chats ---------- */
-  async function rList(quiet){const v=$("v-msgs");if(!quiet)v.innerHTML="";const hd=E("div",{class:"m-lhd"});
+  async function rList(quiet){const v=$("v-msgs");if(window.PyInvitado?.es()){PyInvitado.vacioMensajes(v);return}if(!quiet)v.innerHTML="";const hd=E("div",{class:"m-lhd"});
     const nw=E("button",{class:"m-icon",type:"button","aria-label":t("m.new"),title:t("m.new")});nw.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>';
     nw.onclick=()=>pickFriend(p=>{location.hash="#chat?"+encodeURIComponent(p.usuario)});hd.append(E("h1",{class:"so-logo"},t("m.title")),nw);
     if(!quiet){v.append(hd);await S().start();if(VIEW!=="msgs")return;if(S().needMe())return}
@@ -178,7 +178,7 @@ window.PyMsg=(()=>{
     hd.append(E("span",{class:"m-bk"},"‹"),E("i",{class:"sk-av"}),E("span",{class:"sk-tx"},E("i"),E("i")));bubSkel(th).append(E("i",{class:"m-skform"}));
     v.append(hd,th);return()=>{hd.remove();th.remove()}}
   function bubSkel(box){["","me","l","","me"].forEach(c=>box.append(E("i",c?{class:c}:{})));return box}
-  async function rChat(){const v=$("v-chat");v.innerHTML="";thread=null;lastDay="";lastFrom="";peer=null;openPeer=null;const unSk=chatSkel(v);const usuario=safeDec(ROUTE_ARG||"");await S().start();if(VIEW!=="chat")return;if(S().needMe()){unSk();return}
+  async function rChat(){const v=$("v-chat");if(window.PyInvitado?.es()){PyInvitado.vacioMensajes(v);return}v.innerHTML="";thread=null;lastDay="";lastFrom="";peer=null;openPeer=null;const unSk=chatSkel(v);const usuario=safeDec(ROUTE_ARG||"");await S().start();if(VIEW!=="chat")return;if(S().needMe()){unSk();return}
     const a=await start();if(/^unirse-[0-9a-f]{12}$/.test(usuario)&&window.PyGrupos){unSk();PyGrupos.joinView(v,usuario.slice(7),a);return}
     let p=a.groups.find(g=>g.usuario===usuario)||await S()._api().byUser(usuario).catch(()=>null);if(VIEW!=="chat")return;
     if(!p){unSk();v.append(E("p",{class:"so-empty muted"},t("m.noChat")),E("a",{class:"btn",href:"#msgs"},t("m.title")));return}peer=p;openPeer=p.user_id;pend=pend.filter(x=>x.key!==openPeer);

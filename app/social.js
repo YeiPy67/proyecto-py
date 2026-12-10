@@ -45,7 +45,7 @@ const PySocial=(()=>{
   function richText(node,txt){String(txt).split(/(@[a-z0-9_]{3,20})/g).forEach((part,i)=>{if(i%2)node.append(el("a",{class:"so-at",href:"#u?"+part.slice(1)},part));else if(part)node.append(document.createTextNode(part))});return node}
   const aud=()=>t(me?.publico?"s2.audPub":"s2.audFr");
   const saved=()=>store.get("socSaved",{});
-  const needMe=()=>{if(me)return false;if(!needMe.busy){needMe.busy=true;const el0=document.activeElement,retry=el0&&el0!==document.body&&el0.matches?.("button,a");toast(t("s2.creating"));autoMe(!retry).then(()=>{if(retry&&el0.isConnected)setTimeout(()=>{el0.click();setTimeout(()=>{if(!document.querySelector(".sheet-wrap.open"))route()},600)},350);else route()}).catch(e=>{console.warn(e);toast(t("so.err"))}).finally(()=>{needMe.busy=false})}return true};
+  const needMe=()=>{if(window.PyInvitado?.pedir("comunidad"))return true;if(me)return false;if(!needMe.busy){needMe.busy=true;const el0=document.activeElement,retry=el0&&el0!==document.body&&el0.matches?.("button,a");toast(t("s2.creating"));autoMe(!retry).then(()=>{if(retry&&el0.isConnected)setTimeout(()=>{el0.click();setTimeout(()=>{if(!document.querySelector(".sheet-wrap.open"))route()},600)},350);else route()}).catch(e=>{console.warn(e);toast(t("so.err"))}).finally(()=>{needMe.busy=false})}return true};
   /* Perfil automático con el nombre y la foto de la cuenta de Google (se puede cambiar después en Editar) */
   const gInfo=()=>{const u=window.PyCuenta?.user?.(),m=u?.user_metadata||{};const pf=store.get("profile",{});
     return{nombre:(m.full_name||m.name||pf.name||"").trim().slice(0,40),foto:/^https:\/\//.test(m.avatar_url||m.picture||"")?(m.avatar_url||m.picture):null,mail:(u?.email||"").split("@")[0]}};

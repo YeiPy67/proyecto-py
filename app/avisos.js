@@ -36,6 +36,7 @@ const PyAvisos=(()=>{
   /* Tarjeta en Ajustes */
   function draw(){const c=$("pushCard");if(!c)return;c.innerHTML="";const s=st();
     c.append(el("span",{class:"lbl"},t("push.title")),el("p",{class:"small muted"},t("push.sub")));
+    if(window.PyInvitado?.es()){const b=el("button",{class:"btn pri",type:"button"},t("inv.bandBtn"));b.onclick=()=>PyInvitado.pedir("avisos");c.append(el("p",{class:"note"},t("inv.avNote")),b);return}
     if(ios&&!inst()){c.append(el("p",{class:"note"},t("push.ios")));return}
     if(!soporta()){c.append(el("p",{class:"note"},t(KEY?"push.no":"push.soon")));return}
     const on=s.on&&Notification.permission==="granted";

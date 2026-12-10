@@ -290,6 +290,7 @@ let ROUTE_ARG="";
 function route(){const hs=(location.hash||"#home").slice(1).split("?");
   if(hs[0]==="learn"||hs[0]==="glos"||hs[0]==="lessons"){history.replaceState(null,"","#home");hs[0]="home";hs[1]="";if(!store.get("movedTip")){store.set("movedTip",1);setTimeout(()=>toast(t("nav.moved")),700)}}
   if(hs[0]==="brokers"){history.replaceState(null,"","#"+(route.last||"home"));openBrokers();if(route.last)return;hs[0]="home"}VIEW=hs[0];ROUTE_ARG=hs[1]||"";if(!$("v-"+VIEW))VIEW="home";
+  if(window.PyInvitado?.guardia(VIEW,route.last))return;
   {const soc=PySocial.SOC_VIEWS.has(VIEW),want=soc?NAV_SOC:NAV_MONEY,changed=soc!==isSoc();MODE_LAST[soc?"soc":"money"]="#"+VIEW+(ROUTE_ARG?"?"+ROUTE_ARG:"");
     if(changed){document.documentElement.classList.toggle("soc-mode",soc);const vs=$("views");vs.classList.remove("sw-l","sw-r");void vs.offsetWidth;if(route.did&&!goMode.busy)vs.classList.add(soc?"sw-l":"sw-r");
       document.querySelectorAll('meta[name="theme-color"]').forEach(m=>{m.dataset.c??=m.content;m.content=soc?(/dark/.test(m.media)?"#06111f":"#eef5ff"):m.dataset.c})}
@@ -377,16 +378,20 @@ function rHome(){const P=D.precios,tt=totals();
     [["photo","camera","imp.photo"],["voice","mic","imp.voice"],["text","keys","imp.text"]].filter(x=>x[0]!=="voice"||HAS_VOICE).forEach(([k,ic,l2],i)=>{const b=el("button",{class:"btn"+(i?"":" pri"),type:"button"});b.append(icoEl(ic,t(l2)));b.onclick=()=>PyImport.open(k);r.append(b)});c.append(r);c.classList.add("a-money");add(c)}
   // (el reparto va después de las noticias)
   // 3) Tu análisis (lo que da valor) y 4) las noticias en islas. Tus inversiones ya están en "Cómo está repartido" y en Cartera.
+  /* Orden: lo tuyo primero (dinero → Tu semana si eres Premium → fechas → noticias), después anuncio, reparto y análisis.
+     Sin Premium, "Tu semana" es una tarjeta pequeña al final (en PC, columna derecha debajo de "Tu análisis"). */
+  const guest=!!window.PyInvitado?.es(),sem=window.PySemana?.home();
+  if(sem&&premium&&!guest)add(sem);
   add(window.PyIdeas?.home());// racha de constancia con un amigo (si eligió uno)
-  /* "Tu semana" (Premium, semanal.js): los lunes o al volver tras 7 días */
-  add(window.PySemana?.home());
   {const wk=homeWeek();if(wk){wk.classList.add("a-side");add(wk)}}
   add(window.PyNotiVivo?.isla("home"));/* titulares recién llegados (supabase/vivo.sql), arriba de las noticias */
   add(homeStories());
   /* Anuncio nativo debajo de las noticias (nunca para Premium) */
   if(!premium&&window.PyAnuncios){const ad=el("div",{class:"ad-slot home-ad",id:"homeAd"});ad.append(PyAnuncios.espacio("inicio"));add(ad)}
   add(homePie());
-  add(homeAnalysis());
+  /* sin cuenta no hay análisis: tarjeta con candado que lleva a crear cuenta */
+  add(guest?(mySyms().length?PyInvitado.candado("an"):null):homeAnalysis());
+  if(sem&&(!premium||guest)){sem.classList.add("sem-mini","a-side");sem.querySelectorAll(".an-gate .btn.pri").forEach(b=>b.classList.remove("pri"));if(guest)PyInvitado.aCuenta(sem,"sem");add(sem)}
   // (Lo importante hoy: ahora vive dentro de "Tu análisis")
 
   // (ya no hay niveles: el Inicio es igual para todos)
@@ -463,7 +468,7 @@ function drawCompare(){const lg=$("legend");lg.innerHTML="";const syms=psyms();
 function targetMsg(){const v=(PyParse.num($("target").value)||0),m=$("targetMsg"),px=D.precios[sel].precio;if(!v){m.textContent=t("mkt.tHint");m.className="muted small";return}
   if(px<=v){m.textContent=t("mkt.tBelow");m.className="up small"}else{m.textContent=t("mkt.tLeft",{p:fix((px-v)/px*100,1)+" %"});m.className="muted small"}}
 $("target").addEventListener("input",()=>{const v=(PyParse.num($("target").value)||0);if(v)targets[sel]=v;else delete targets[sel];store.set("targets",targets);targetMsg();drawChart()});
-$("alertBtn").addEventListener("click",()=>{if(!premium){location.hash="#premium";toast(t("pr.locked"));return}const v=(PyParse.num($("target").value)||0);if(!v){toast(t("mkt.tHint"));return}alerts[sel]=v;store.set("alerts",alerts);toast(t("t.saved"));PyAvisos.trasAlerta()});
+$("alertBtn").addEventListener("click",()=>{if(window.PyInvitado?.pedir("avisos"))return;if(!premium){location.hash="#premium";toast(t("pr.locked"));return}const v=(PyParse.num($("target").value)||0);if(!v){toast(t("mkt.tHint"));return}alerts[sel]=v;store.set("alerts",alerts);toast(t("t.saved"));PyAvisos.trasAlerta()});
 
 /* ---------- Cartera ---------- */
 const CAT_DROP={funds:.3,tech:.5,ai:.5,fin:.5,latam:.5,crypto:.7};
@@ -497,7 +502,7 @@ function rPortfolio(){{const m=$("bMoneyL");if(m)m.textContent=t("imp.orMoney",{
   const svg=$("donut"),lg=$("dlegend"),tot=tt.totalUSD;svg.innerHTML="";lg.innerHTML="";const R=86,cx=110,cy=110,C=2*Math.PI*R;let off=0;
   svg.append(sv("circle",{cx,cy,r:R,fill:"none",stroke:"var(--sunk)","stroke-width":"28"}));
   const ent=Object.entries(by).sort((a,b)=>b[1]-a[1]),epc=pct100(ent.map(x=>x[1]));
-  ent.forEach(([s,v],i)=>{const len=C*v/tot,c=`var(${PAL[i%PAL.length]})`;svg.append(sv("circle",{cx,cy,r:R,fill:"none",stroke:c,"stroke-width":"28","stroke-dasharray":`${Math.max(0,len-2)} ${C}`,"stroke-dashoffset":String(-off),transform:`rotate(-90 ${cx} ${cy})`}));off+=len;
+  const cols=PyColor.lista(ent.map(x=>x[0]));ent.forEach(([s,v],i)=>{const len=C*v/tot,c=cols[i];svg.append(sv("circle",{cx,cy,r:R,fill:"none",stroke:c,"stroke-width":"28","stroke-dasharray":`${Math.max(0,len-2)} ${C}`,"stroke-dashoffset":String(-off),transform:`rotate(-90 ${cx} ${cy})`}));off+=len;
     const it=el("span");it.append(el("i",{style:`background:${c}`}),document.createTextNode(`${s==="__cash"?t("port.cashL"):lab(s)} ${epc[i]} %`));lg.append(it)});
   if(!ent.length)lg.append(el("span",{class:"note"},t("port.splitEmpty")));
   // Ahorro

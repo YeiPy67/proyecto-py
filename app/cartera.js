@@ -5,18 +5,21 @@
 /* ---------- Reparto (torta) ---------- */
 function splitData(){const tt=totals(),by={};holdings.forEach(h=>{const p=D.precios[h.s];if(p)by[h.s]=(by[h.s]||0)+h.q*p.precio});if(tt.cashUSD)by.__cash=tt.cashUSD;
   return{ent:Object.entries(by).sort((a,b)=>b[1]-a[1]),tot:tt.totalUSD}}
-function donutSvg(ent,tot,size=150){const R=size*.39,cx=size/2,cy=size/2,C=2*Math.PI*R,sw=size*.13,svg=sv("svg",{viewBox:`0 0 ${size} ${size}`,class:"hp-donut","aria-hidden":"true"});let off=0;
-  svg.append(sv("circle",{cx,cy,r:R,fill:"none",stroke:"var(--sunk)","stroke-width":sw}));
-  ent.forEach(([s,v],i)=>{const len=C*v/tot;svg.append(sv("circle",{cx,cy,r:R,fill:"none",stroke:`var(${PAL[i%PAL.length]})`,"stroke-width":sw,"stroke-dasharray":`${Math.max(0,len-1.5)} ${C}`,"stroke-dashoffset":String(-off),transform:`rotate(-90 ${cx} ${cy})`}));off+=len});return svg}
+/* cols: colores de cada porción (PyColor.lista, los mismos de la leyenda) */
+function donutSvg(ent,tot,size=150,cols){const R=size*.39,cx=size/2,cy=size/2,C=2*Math.PI*R,sw=size*.13,svg=sv("svg",{viewBox:`0 0 ${size} ${size}`,class:"hp-donut","aria-hidden":"true"});let off=0;
+  cols=cols||PyColor.lista(ent.map(x=>x[0]));svg.append(sv("circle",{cx,cy,r:R,fill:"none",stroke:"var(--sunk)","stroke-width":sw}));
+  ent.forEach(([s,v],i)=>{const len=C*v/tot;svg.append(sv("circle",{cx,cy,r:R,fill:"none",stroke:cols[i],"stroke-width":sw,"stroke-dasharray":`${Math.max(0,len-1.5)} ${C}`,"stroke-dashoffset":String(-off),transform:`rotate(-90 ${cx} ${cy})`}));off+=len});return svg}
 function homePie(){if(!store.get("homePie",true)||!hasAny())return null;const {ent,tot}=splitData();if(!ent.length||!tot)return null;
   const c=el("section",{class:"card hp-card",id:"homePie"}),hd=el("div",{class:"hp-h"}),x=el("button",{type:"button",class:"hp-x","aria-label":t("hp.hide"),title:t("hp.hide")},"✕");
   x.onclick=()=>{store.set("homePie",false);c.remove();toast(t("hp.hidden"))};hd.append(el("span",{class:"lbl"},t("hp.title")),x);c.append(hd);
   const row=el("div",{class:"hp-row"}),lg=el("div",{class:"hp-legend"});
   const top6=ent.slice(0,6),restV=ent.slice(6).reduce((a,x)=>a+x[1],0),pc=pct100([...top6.map(x=>x[1]),restV]);
+  /* la torta agrupa "el resto" en una sola porción para que coincida con la leyenda */
+  const parts=ent.length>6?[...top6,["__rest",restV]]:top6,cols=PyColor.lista(parts.map(x=>x[0]));
   top6.forEach(([s,v],i)=>{const it=el(s==="__cash"?"span":"a",{class:"hp-it",...(s==="__cash"?{}:{href:"#market?"+encodeURIComponent(s)})});
-    it.append(el("i",{style:`background:var(${PAL[i%PAL.length]})`}),el("span",{class:"hp-n"},s==="__cash"?t("port.cashL"):lab(s)),el("b",{},pc[i]+" %"));lg.append(it)});
-  if(ent.length>6){const rest=ent.slice(6).reduce((a,x)=>a+x[1],0);const it=el("span",{class:"hp-it"});it.append(el("i",{style:"background:var(--line)"}),el("span",{class:"hp-n"},t("hp.rest",{n:ent.length-6})),el("b",{},pc[6]+" %"));lg.append(it)}
-  row.append(donutSvg(ent,tot),lg);c.append(row);const a=el("a",{class:"more-link",href:"#portfolio"},t("home.detail")+" ›");c.append(a);return c}
+    it.append(el("i",{style:`background:${cols[i]}`}),el("span",{class:"hp-n"},s==="__cash"?t("port.cashL"):lab(s)),el("b",{},pc[i]+" %"));lg.append(it)});
+  if(ent.length>6){const it=el("span",{class:"hp-it"});it.append(el("i",{style:`background:${cols[6]}`}),el("span",{class:"hp-n"},t("hp.rest",{n:ent.length-6})),el("b",{},pc[6]+" %"));lg.append(it)}
+  row.append(donutSvg(parts,tot,150,cols),lg);c.append(row);const a=el("a",{class:"more-link",href:"#portfolio"},t("home.detail")+" ›");c.append(a);return c}
 
 /* ---------- Editar lo que tienes ---------- */
 const accts=()=>[...new Set([...holdings.map(h=>h.acct),...cash.map(c=>c.acct||c.name)].filter(Boolean))];

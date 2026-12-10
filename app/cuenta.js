@@ -6,12 +6,12 @@ const PyCuenta=(()=>{
   const CFG=window.PY_CONFIG||{};const ready=!!(CFG.supabaseUrl&&CFG.supabaseKey);
   let sb=null,user=null,pushT=null,lastSync=store.get("lastSync",null),applying=false;
   const AVATARS=["∑","π","∞","√","∫","Δ","φ","λ","≈","±","∂","θ"];
-  const dump=()=>{const o={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith("py.")&&k!=="py.lastSync"&&!/^py\.soc(Demo|Seen|PubAt|Msgs)$/.test(k))o[k]=localStorage.getItem(k)}return o};
+  const dump=()=>{const o={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith("py.")&&k!=="py.lastSync"&&!/^py\.soc(Demo|Seen|PubAt|Msgs)$/.test(k)&&k!=="py.invitado")o[k]=localStorage.getItem(k)}return o};
   async function load(){if(window.supabase)return;await new Promise((ok,ko)=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js";s.onload=ok;s.onerror=ko;document.head.append(s)})}
-  async function init(){if(!ready)return;try{await load();sb=window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseKey);
+  async function init(){if(!ready){window.PyInvitado?.banda();return}try{await load();sb=window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseKey);
       const {data}=await sb.auth.getSession();user=data.session?.user||null;if(user){await pull();perfil()}
-      sb.auth.onAuthStateChange(async(ev,session)=>{const was=user;user=session?.user||null;if(user&&!was){await pull();perfil()}if(VIEW==="settings")draw();muro()});}
-    catch(e){console.warn("cuenta",e)}muro()}
+      sb.auth.onAuthStateChange(async(ev,session)=>{const was=user;user=session?.user||null;if(user&&!was){await pull();perfil();window.PyInvitado?.salir()}if(VIEW==="settings")draw();muro()});}
+    catch(e){console.warn("cuenta",e?.message||e)}muro();window.PyInvitado?.banda()}
   const GSVG='<svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
   const gBtn=(cls)=>{const g=el("button",{class:cls,type:"button"});g.innerHTML=GSVG+"<span></span>";g.lastChild.textContent=t("acc.google");g.onclick=()=>{PyMedir.ev("login","google");sb.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname}})};return g};
   async function perfil(){if(!sb||!user)return;const prof=store.get("profile",{}),mk=store.get("mkt",null);
@@ -19,7 +19,8 @@ const PyCuenta=(()=>{
     if(mk){row.acepta_correos=!!mk.on;row.acepta_fecha=mk.fecha}
     try{await sb.from("perfiles").upsert(row)}catch(e){}}
   async function pull(){const {data,error}=await sb.from("datos").select("datos,actualizado").eq("user_id",user.id).maybeSingle();if(error)throw error;
-    if(data&&(!lastSync||data.actualizado>lastSync)&&Object.keys(data.datos||{}).length){applying=true;Object.entries(data.datos).forEach(([k,v])=>localStorage.setItem(k,v));
+    if(data&&(!lastSync||data.actualizado>lastSync)&&Object.keys(data.datos||{}).length){applying=true;const loc0=window.PyInvitado?.local?.();Object.entries(data.datos).forEach(([k,v])=>localStorage.setItem(k,v));
+      if(loc0){window.PyInvitado.mezclar(loc0);applying=false;window.PyInvitado.salir();await push();applying=true}
       lastSync=data.actualizado;store.set("lastSync",lastSync);location.reload();return}
     await push()}
   async function push(){if(!sb||!user||applying)return;const now=new Date().toISOString();
@@ -64,10 +65,16 @@ const PyCuenta=(()=>{
       catch(e){console.warn("eliminar cuenta",e);msg.textContent=t(/PGRST202|404|Could not find/.test((e?.code||"")+" "+(e?.message||""))?"acc.delMissing":"acc.delErr");go.disabled=false;no.disabled=false}};
     setTimeout(()=>inp.focus(),300)})}
   /* Cuenta obligatoria: si PY_CONFIG.cuentaObligatoria es true, después de la bienvenida se pide crear cuenta. */
-  function muro(){const w=$("acctWall"),fz=/[?&]wall=/.test(location.search);if(!CFG.cuentaObligatoria||!ready||(!fz&&/^#(learn|glos)/.test(location.hash))||(typeof IS_SHOT!=="undefined"&&IS_SHOT&&!fz)){w?.remove();return}
-    if(user||(!store.get("onboarded")&&!fz)){w?.remove();return}if(w)return;
+  /* Modo invitado (invitado.js): el muro no sale solo; se abre con muro(true) al tocar "Crear cuenta" o algo bloqueado,
+     y entonces se puede cerrar ("Seguir sin cuenta"). Debajo del muro normal está la opción "Probar sin cuenta". */
+  function muro(forzar){const w=$("acctWall"),fz=/[?&]wall=/.test(location.search),inv=!!window.PyInvitado?.es();forzar=forzar===true;
+    if(user){w?.remove();window.PyInvitado?.salir();return}
+    if(forzar){if(!ready){toast(t("acc.notReady"));return}w?.remove()}
+    else{if(!CFG.cuentaObligatoria||!ready||(!fz&&/^#(learn|glos)/.test(location.hash))||(typeof IS_SHOT!=="undefined"&&IS_SHOT&&!fz)){w?.remove();return}
+    if(inv&&!fz){if(w&&!w.dataset.inv)w.remove();return}
+    if(!store.get("onboarded")&&!fz){w?.remove();return}if(w)return;}
     /* No interrumpir: si hay una ventana abierta (por ejemplo "Anotar"), esperar a que se cierre. */
-    if(!fz&&document.querySelector('.sheet-wrap.open,.imp-wrap.open,[aria-modal="true"]:not(#acctWall):not(.tour),#impModal:not([hidden]),#onb:not([hidden]),.wel')){clearTimeout(muro.t);muro.t=setTimeout(muro,1500);return}
+    if(!fz&&!forzar&&document.querySelector('.sheet-wrap.open,.imp-wrap.open,[aria-modal="true"]:not(#acctWall):not(.tour),#impModal:not([hidden]),#onb:not([hidden]),.wel')){clearTimeout(muro.t);muro.t=setTimeout(muro,1500);return}
     document.querySelector(".tour")?.remove();const o=el("div",{id:"acctWall",class:"acct-wall",role:"dialog","aria-modal":"true"}),b=el("div",{class:"aw-box"});
     b.append(el("img",{class:"aw-logo",src:"icon.svg",alt:"Seed"}),el("h2",{},t("aw.title")),el("p",{class:"muted"},t("aw.sub")));
     const em=el("input",{type:"email",placeholder:t("acc.email"),autocomplete:"email"}),send=el("button",{class:"btn pri",type:"button"},t("acc.send")),msg=el("p",{class:"small muted"});
@@ -76,7 +83,11 @@ const PyCuenta=(()=>{
       const {error}=await sb.auth.signInWithOtp({email:em.value.trim(),options:{emailRedirectTo:location.origin+location.pathname}});msg.textContent=error?t("acc.err",{m:error.message}):t("acc.sent");send.disabled=false};
     const au=el("p",{class:"note"});au.append(t("acc.auth1")+" ",el("a",{href:"legal.html#terminos"},t("pv.terms"))," "+t("acc.auth2")+" ",el("a",{href:"legal.html#privacidad"},t("pv.policy")),".");
     if(CFG.googleLogin){send.className="btn";b.append(gBtn("btn pri g-btn"),el("div",{class:"note center"},t("acc.orMail")))}b.append(em,send,msg);
-    b.append(mk,au);o.append(b);document.body.append(o)}
+    b.append(mk,au);
+    if(window.PyInvitado){if(inv||forzar){o.dataset.inv="1";const no=el("button",{class:"btn ghost inv-later",type:"button"},t("inv.later"));const cerrar=()=>{removeEventListener("keydown",esc);o.remove();window.PyInvitado.banda()};
+        const esc=e=>{if(e.key==="Escape")cerrar()};addEventListener("keydown",esc);no.onclick=cerrar;b.append(no);if(inv)b.querySelector("h2").after(el("p",{class:"inv-keep small"},t("inv.keep")))}
+      else{const tr=el("button",{class:"btn ghost inv-try",type:"button"},t("inv.try"));tr.onclick=()=>PyInvitado.explicar(b,()=>{o.remove();PyInvitado.entrar()});b.append(tr)}}
+    o.append(b);document.body.append(o);if(forzar)setTimeout(()=>b.querySelector("button")?.focus(),60)}
   addEventListener("hashchange",()=>{if(ready)muro()});
   return{init,draw,changed,muro,push,hay:()=>!!(sb&&user),cliente:()=>({sb,user}),ready:()=>ready,user:()=>user};
 })();
