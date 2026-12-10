@@ -25,6 +25,7 @@ Object.assign(window.TXT,{
 "so.unblocked":["Desbloqueado","Unblocked","Desbloqueado","Débloqué","Entsperrt"],
 "so.nav.feed":["Para ti","For you","Para você","Pour vous","Für dich"],
 "so.nav.friends":["Amigos","Friends","Amigos","Amis","Freunde"],
+"so.nav.search":["Buscar amigos","Find friends","Encontrar amigos","Trouver des amis","Freunde finden"],
 "so.nav.post":["Publicar","Post","Publicar","Publier","Posten"],
 "so.nav.me":["Perfil","Profile","Perfil","Profil","Profil"],
 "so.nav.comm":["Comunidad","Community","Comunidade","Communauté","Community"],
