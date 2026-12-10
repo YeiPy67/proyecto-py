@@ -740,6 +740,9 @@ async function boot(){
   try{[D,NEWS,AN,BR,EV]=await Promise.all([PyMkt.cargar(get),get("noticias.json",{temas:{}}),get("analisis.json",{}),get("resumenes.json",{}),get("eventos.json",[])]);EV_RAW=Array.isArray(EV)?EV:[];evSync()}
   catch(e){const k=$("skel");k.innerHTML="";const b=el("button",{class:"btn pri",type:"button"},t("off.retry"));b.onclick=()=>location.reload();
     k.append(el("span",{class:"logo big"},"Seed"),el("p",{class:"muted",style:"margin:16px 24px;text-align:center"},t("off.msg")),b);return}
+  /* Los datos pueden llegar antes que los scripts que van después de app.js (cuenta.js, informe.js, semanal.js…):
+     con caché rápida salía "PyCuenta is not defined" y claves crudas en Inicio. Se espera a que estén todos. */
+  if(document.readyState==="loading")await new Promise(ok=>document.addEventListener("DOMContentLoaded",ok,{once:true}));
   if(CUR!=="USD"&&!D.fx?.[CUR])CUR="USD";document.body.classList.remove("loading");$("skel").remove();ALL=PyMkt.base();END=PyMkt.end();
   CURS.splice(0,CURS.length,...[["USD","US$"],["EUR","€"],["GBP","£"],["MXN","MX$"],["BRL","R$"],["COP","COL$"],["ARS","AR$"],["CLP","CL$"],["PEN","S/"],["CAD","CA$"],["JPY","¥"]].filter(c=>c[0]==="USD"||D.fx[c[0]]));
   // Vista previa para capturas: ?shot=1 salta la bienvenida y el anuncio y usa compras de ejemplo (no guarda nada).
