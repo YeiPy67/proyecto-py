@@ -84,7 +84,7 @@ let cash=store.get("cash",[]);
 /* Defensa ante datos dañados (respaldo viejo, edición manual): siempre listas de objetos con número válido. */
 if(!Array.isArray(holdings))holdings=[];holdings=holdings.filter(h=>h&&typeof h.s==="string"&&Number.isFinite(+h.q)&&+h.q>0);
 if(!Array.isArray(cash))cash=[];cash=cash.filter(c=>c&&Number.isFinite(+c.amt));
-const saveHoldings=()=>{store.set("holdings",holdings);store.set("cash",cash);window.PySocial?.changed()};
+const saveHoldings=()=>{store.set("holdings",holdings);store.set("holdT",Date.now());store.set("cash",cash);window.PySocial?.changed()};
 /* Historial de movimientos (compras, ventas, importaciones): solo para que la persona vea qué anotó y cuándo. */
 const logMove=o=>{const mv=store.get("moves",[]);mv.unshift({...o,d:o.d||todayISO()});store.set("moves",mv.slice(0,300))};
 const hasAny=()=>holdings.length||cash.length;
@@ -105,7 +105,9 @@ const profiles=()=>[...PRESETS.map(p=>({id:p.id,name:t(p.k),syms:p.syms()})),...
 const prof=()=>profiles().find(p=>p.id===profId)||profiles()[0];
 const psyms=()=>[...new Set([sel,...mySyms()])].filter(s=>D.precios[s]);
 const colorOf=s=>`var(${PAL[Math.max(0,psyms().indexOf(s))%PAL.length]})`;
-let watch=store.get("watch");if(!Array.isArray(watch)){watch=[...new Set([...(custom||[]).flatMap(c=>c.syms),"VOO","NVDA","GOOGL","AAPL"])];store.set("watch",watch)}
+/* Lo que se sigue: solo lo que la persona eligió. Quien llega nuevo empieza sin nada marcado (antes venían NVDA y GOOGL
+   y llenaban Noticias y Tu análisis de empresas que no tenía); a quien ya usaba la app se le dejan las de antes. */
+let watch=store.get("watch");if(!Array.isArray(watch)){watch=[...new Set([...(custom||[]).flatMap(c=>c.syms),...(store.get("onboarded")?["VOO","NVDA","GOOGL","AAPL"]:[])])];store.set("watch",watch)}
 const ownSyms=()=>[...new Set(holdings.map(b=>b.s))].filter(s=>D.precios[s]);
 const mySyms=()=>[...new Set([...ownSyms(),...watch])].filter(s=>D.precios[s]);
 const isWatched=s=>watch.includes(s);
@@ -407,6 +409,7 @@ function rHome(){const P=D.precios,tt=totals();
      → 5 cómo está repartido → anuncio y extras al final. Premium se ve en su tarjeta, sin bloques borrosos. */
   const guest=!!window.PyInvitado?.es(),sem=window.PySemana?.home();
   if(sem&&premium&&!guest)add(sem);
+  add(cardDejar());/* recién anotado: ofrecer dejar de seguir lo que solo se sigue */
   if(!guest)add(homeAnalysis());
   add(window.PyPremium?.avisosHome());/* avisos diarios gratis: invitación suave desde la 2.ª visita */
   add(window.PyIdeas?.home());// racha de constancia con un amigo (si eligió uno)
@@ -428,6 +431,14 @@ function rHome(){const P=D.precios,tt=totals();
   // En computador: dos columnas independientes (sin huecos negros entre tarjetas de distinta altura)
   body.classList.toggle("two",WIDE.matches);if(WIDE.matches){const Lc=el("div",{class:"hcol hcol-l"}),Rc=el("div",{class:"hcol hcol-r"}),right=new Set(["homeWeek","homePie","homeAn","homeWatch"]);
     [...body.children].forEach(c=>{if(c.classList.contains("a-day"))return;(right.has(c.id)||c.classList.contains("a-side")?Rc:Lc).append(c)});body.append(Lc,Rc)}}
+/* Después de anotar inversiones (hasta 3 días): si sigue empresas que no tiene, se ofrece dejar de seguirlas una vez.
+   Sin ventanas: una tarjeta en el Inicio que se cierra con cualquiera de los dos botones. */
+function cardDejar(){const own=ownSyms();if(!own.length||Date.now()-store.get("holdT",0)>3*864e5)return null;const solo=watch.filter(s=>!own.includes(s)&&D.precios[s]);if(!solo.length)return null;
+  const firma=solo.slice().sort().join(",");if(store.get("dejarVisto")===firma)return null;const uno=solo.length===1;
+  const c=el("section",{class:"card pad dejar-card",id:"homeDejar"});c.append(el("p",{},t(uno?"dj.txt1":"dj.txt",{s:(()=>{try{return new Intl.ListFormat(loc(),{type:"conjunction"}).format(solo.map(lab))}catch(e){return solo.map(lab).join(", ")}})()})));
+  const r=el("div",{class:"row",style:"margin-top:10px"}),si=el("button",{class:"btn sm",type:"button"},t(uno?"dj.go1":"dj.go")),no=el("button",{class:"btn ghost sm",type:"button"},t("dj.keep"));
+  si.onclick=()=>{watch=watch.filter(s=>!solo.includes(s));store.set("watch",watch);window.PyAvisos?.cambio?.();PyMedir.ev("dejar_solo",String(solo.length));toast(t("dj.done"));render()};
+  no.onclick=()=>{store.set("dejarVisto",firma);c.remove()};r.append(si,no);c.append(r);return c}
 const WIDE=matchMedia("(min-width:1100px)");WIDE.addEventListener?.("change",()=>{if(VIEW==="home")rHome()});
 const dayTxt=tt=>(tt.dayUSD>=0?"+":"−")+money(Math.abs(tt.dayUSD)*fxNow())+" · "+pctf(tt.dayPct);
 window.homeLive=()=>{const tt=totals(),n=$("homeTotal");if(n)countUp(n,tt.totalUSD*fxNow(),q=>money(q),"home");
