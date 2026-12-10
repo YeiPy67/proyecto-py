@@ -220,31 +220,35 @@ const SI={people:'<svg viewBox="0 0 24 24" class="ico"><circle cx="9" cy="8" r="
   money:'<svg viewBox="0 0 24 24" class="ico"><path d="M3.5 18.5 9 13l4 4 7.5-8.5"/><path d="M15 8.5h5.5V14"/></svg>'};
 SI.search='<svg viewBox="0 0 24 24" class="ico"><circle cx="11" cy="11" r="6.5"/><path d="M20.5 20.5 16 16"/></svg>';
 SI.top='<svg viewBox="0 0 24 24" class="ico"><path d="M7.5 4h9v5a4.5 4.5 0 0 1-9 0z"/><path d="M7.5 6H4.5a3 3 0 0 0 3 4M16.5 6h3a3 3 0 0 1-3 4M12 13.5V17M8.5 20.5h7M10 17h4"/></svg>';
-const NAV_MONEY=[["home",NI.home,"nav.home"],["portfolio",MI.portfolio,"nav.portfolio"],["news",NI.news,"nav.news"],["analysis",MI.analysis,"nav.analysis"],["more",NI.more,"nav.more"]];
 SI.msgs='<svg viewBox="0 0 24 24" class="ico"><path d="M20.5 11.5a8.5 8 0 0 1-12.3 7.2L3.5 20l1.4-4.1A8 8 0 0 1 3.5 11.5a8.5 8 0 0 1 17 0z"/></svg>';
-/* Mensajes es pestaña propia de Comunidad; Top queda en la cabecera del feed y en el menú lateral */
-const NAV_SOC=[["social",NI.home,"s2.nav.feed"],["friends",SI.search,"s2.nav.search"],["x-post",SI.post,"s2.nav.create"],["msgs",SI.msgs,"m.tab"],["me",SI.me,"s2.nav.me"]];
-let NAV=NAV_MONEY;
+/* Navegación: cinco destinos fijos, iguales en celular y computador. Lo demás vive como pestaña dentro de su sección
+   (SUBNAV) o en Ajustes. Comunidad conserva su color azul, pero ya no cambia la barra de abajo. */
+const NAV_MAIN=[["home",NI.home,"nav.home"],["portfolio",MI.portfolio,"nav.portfolio"],["news",NI.news,"nav.news"],["analysis",MI.analysis,"nav.analysis"],["social",SI.people,"so.nav.comm"]];
+const NAV_MONEY=NAV_MAIN,NAV_SOC=NAV_MAIN;
+let NAV=NAV_MAIN;
 const navItems=()=>NAV;
-/* Más, ordenado en grupos: tu dinero · entender · la app */
-const MORE_GROUPS=[["more.money",[["what",NI.what,"nav.what","more.what"],["analysis",MI.analysis,"an.title","more.analysis"],["steps",MI.steps,"nav.steps","more.steps"],["brokers",MI.brokers,"br.title","br.menu"]]],
-  ["more.learn",[["search",MI.search,"nav.search","more.searchS"],["dates",MI.dates,"nav.dates","more.dates"]]],
-  ["more.app",[["share",MI.share,"more.share","more.shareS"],["tour",MI.tour,"more.tour","more.tourS"],["premium",MI.premium,"nav.premium","more.premium"],["settings",MI.settings,"nav.settings","more.settings"]]]];
-const SIDE_EXTRA=MORE_GROUPS.flatMap(g=>g[1]).filter(x=>!["tour","share","what","analysis"].includes(x[0]));
+/* Pestañas dentro de cada sección: [vista, texto] */
+const SUBNAV={news:[["news","nav.news"],["dates","nav.dates"]],
+  analysis:[["analysis","nav.analysis"],["what","nav.what"]],
+  social:[["social","s2.side.feed"],["msgs","m.tab"],["friends","nav.people"],["me","s2.nav.me"]]};
+/* Rutas antiguas que ya no son pantalla propia: siguen funcionando (enlaces y avisos push) */
+const ALIAS={more:"settings"};
 async function sharePy(){const url=location.origin+location.pathname,txt=t("share.txt");PyMedir.ev("compartir","");
   try{if(navigator.share){await navigator.share({title:"Seed",text:txt,url});return}await navigator.clipboard.writeText(txt+" "+url);toast(t("share.copied"))}catch(e){}}
-const MORE_OF=new Set(["sim","analysis","dates","steps","premium","settings","more","search","what"]);
-const TAB_OF={semana:"analysis",informe:"analysis",market:"home",u:"friends",chat:"msgs",tema:"social",top:"social"};
-/* Dos modos: Tu dinero (negro/blanco/rojo) y Comunidad (azul). Se cambia con el botón de la esquina o deslizando. */
+/* Destino de la barra al que pertenece cada vista, y pestaña interna que se marca cuando la vista no tiene una propia */
+const TAB_OF={dates:"news",what:"analysis",sim:"analysis",semana:"analysis",informe:"analysis",friends:"social",me:"social",u:"social",top:"social",msgs:"social",chat:"social",tema:"social"};
+const SUB_OF={sim:"what",semana:"analysis",informe:"analysis",chat:"msgs",u:"friends",tema:"social",top:"social"};
+/* Dos colores: Tu dinero (negro/blanco/rojo) y Comunidad (azul). Se entra a Comunidad por su pestaña (o deslizando de lado);
+   al cruzar de un lado al otro, el color nuevo se esparce desde la pestaña tocada. */
 const MODE_LAST={money:"#home",soc:"#social"};
 const isSoc=()=>document.documentElement.classList.contains("soc-mode");
 function goSoc(h){MODE_LAST.soc=h;if(isSoc())location.hash=h;else goMode(true)}
-function goMode(soc,btn){if(soc===isSoc()||goMode.busy)return;if(btn&&!store.get("swipeTip",false)&&matchMedia("(pointer:coarse)").matches){store.set("swipeTip",true);setTimeout(()=>toast(t("s2.swipeTip")),1400)}
-  const go=()=>{location.hash=soc?MODE_LAST.soc:MODE_LAST.money};
-  if(RM.matches||document.hidden){go();return}goMode.busy=true;dropFx(soc,go).finally(()=>{goMode.busy=false})}
-/* Cambio de modo: el otro color se esparce como líquido desde el interruptor hasta la esquina opuesta (sin gota visible). */
-async function dropFx(soc,go){const sw=$("modeBtn"),r=sw?.getBoundingClientRect(),W=innerWidth,H=innerHeight,dark=document.documentElement.dataset.theme==="dark"||(document.documentElement.dataset.theme!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches);
-  const x=r?r.left+r.width*(soc?.75:.25):W-60,y=r?r.top+r.height/2:30;sw?.classList.add("flip");
+function goMode(soc,btn,hash,from){if(soc===isSoc()||goMode.busy)return;
+  const go=()=>{location.hash=hash||(soc?MODE_LAST.soc:MODE_LAST.money)};
+  if(RM.matches||document.hidden){go();return}goMode.busy=true;dropFx(soc,go,from).finally(()=>{goMode.busy=false})}
+/* Cambio de color: se esparce como líquido desde la pestaña tocada hasta la esquina opuesta (sin gota visible). */
+async function dropFx(soc,go,from){const sw=from||null,r=sw?.getBoundingClientRect(),W=innerWidth,H=innerHeight,dark=document.documentElement.dataset.theme==="dark"||(document.documentElement.dataset.theme!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches);
+  const x=r?r.left+r.width/2:(soc?W-60:60),y=r?r.top+r.height/2:H-40;
   const R=Math.hypot(Math.max(x,W-x),Math.max(y,H-y))*1.08,N=90,K=18,ph=Math.random()*6.28,ease=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
   const frames=[];for(let k=0;k<=K;k++){const f=k/K,rad=Math.max(2,R*ease(f)),amp=Math.sin(Math.PI*f)*Math.min(34,rad*.16),pts=[];
     for(let i=0;i<N;i++){const a=i/N*6.2832,w=Math.sin(a*4+ph+f*5)*.5+Math.sin(a*7-ph*1.3-f*7)*.3+Math.sin(a*11+ph*2+f*3)*.2,rr=Math.max(0,rad+amp*w);pts.push(`${(x+Math.cos(a)*rr).toFixed(1)}px ${(y+Math.sin(a)*rr).toFixed(1)}px`)}
@@ -258,19 +262,14 @@ async function dropFx(soc,go){const sw=$("modeBtn"),r=sw?.getBoundingClientRect(
   const fx=el("div",{class:"dropfx","aria-hidden":"true"}),lay=el("i",{class:"dfx-layer"});lay.style.background=soc?(dark?"#06111f":"#eef5ff"):(dark?"#0d131a":"#f4f6f8");fx.append(lay);document.body.append(fx);
   await lay.animate(frames,{duration:700,easing:"linear",fill:"forwards"}).finished;go();await new Promise(r=>setTimeout(r,120));
   await lay.animate([{opacity:1},{opacity:0}],{duration:260,fill:"forwards"}).finished;fx.remove();done()}
-/* Interruptor tipo barrita: se toca o se arrastra el botón */
-function modeBtn(){let b=$("modeBtn");if(!b){b=el("button",{id:"modeBtn",class:"mode-sw",type:"button",role:"switch"});
-    const th=el("span",{class:"ms-thumb","aria-hidden":"true"}),m=el("span",{class:"ms-opt ms-m","aria-hidden":"true"}),c=el("span",{class:"ms-opt ms-s","aria-hidden":"true"});
-    m.innerHTML=SI.money;c.innerHTML=SI.people;m.append(el("span",{class:"lb"},t("so.nav.money")));c.append(el("span",{class:"lb"},t("so.nav.comm")));b.append(th,m,c);
-    let x0=null,dx=0,moved=false;
-    b.addEventListener("pointerdown",e=>{x0=e.clientX;dx=0;moved=false;b.setPointerCapture?.(e.pointerId)});
-    b.addEventListener("pointermove",e=>{if(x0==null)return;dx=e.clientX-x0;if(Math.abs(dx)>6)moved=true;if(!moved)return;const half=b.clientWidth/2-4,base=isSoc()?half:0;th.style.transition="none";th.style.transform=`translateX(${Math.max(0,Math.min(half,base+dx))}px)`});
-    const up=()=>{if(x0==null)return;x0=null;th.style.transition="";th.style.transform="";if(moved){const want=isSoc()?dx>-b.clientWidth/5:dx>b.clientWidth/5;b.dataset.skip="1";setTimeout(()=>delete b.dataset.skip,50);if(want!==isSoc())goMode(want,true)}};
-    b.addEventListener("pointerup",up);b.addEventListener("pointercancel",up);
-    b.onclick=()=>{if(b.dataset.skip)return;goMode(!isSoc(),true)};
-    b.onkeydown=e=>{if(e.key==="ArrowRight"&&!isSoc())goMode(true,true);if(e.key==="ArrowLeft"&&isSoc())goMode(false,true)};
-    document.querySelector(".top-actions").prepend(b)}
-  const soc=isSoc();b.classList.toggle("on",soc);b.setAttribute("aria-checked",String(soc));b.setAttribute("aria-label",t("so.nav.comm"));window.PySocial?.badge()}
+/* El interruptor "Tu dinero / Comunidad" de arriba ya no existe: Comunidad es la quinta pestaña.
+   Se deja la función para no romper llamadas antiguas; solo quita un interruptor viejo si quedara. */
+function modeBtn(){$("modeBtn")?.remove()}
+/* Globo de la pestaña Comunidad: solicitudes de amistad + mensajes sin leer, en un solo número */
+function navBadge(){const req=window.PySocial?.rel?.()?.entrantes?.size||0,un=window.PyMsg?.unread?.()||0,n=req+un;
+  document.querySelectorAll('#tabs a[data-v="social"],#sidenav a[data-v="social"]').forEach(a=>{a.querySelector(".so-badge")?.remove();
+    if(n)a.append(el("span",{class:"so-badge","aria-label":t("nav.commN",{n})},String(Math.min(n,99))))})}
+window.navBadge=navBadge;
 /* Deslizar de lado (celular): a la izquierda → Comunidad; a la derecha → Tu dinero */
 (()=>{let sx=0,sy=0,st=0,ok=false;
   const blocked=n=>{for(;n&&n!==document.body;n=n.parentElement){if(n.matches?.("input,textarea,select,canvas,.sheet-wrap,.st-ov,[data-noswipe],.tabs,.chartbox"))return true;
@@ -280,36 +279,47 @@ function modeBtn(){let b=$("modeBtn");if(!b){b=el("button",{id:"modeBtn",class:"
   addEventListener("touchend",e=>{if(!ok)return;ok=false;const p=e.changedTouches[0],dx=p.clientX-sx,dy=p.clientY-sy;
     if(Date.now()-st>650||Math.abs(dx)<70||Math.abs(dy)>Math.abs(dx)*.55)return;if(dx<0&&!isSoc())goMode(true);else if(dx>0&&isSoc())goMode(false)},{passive:true})})();
 function buildNav(){
-  const side=$("sidenav");side.innerHTML="";
-  const HREF={"x-post":"#social"};
-  const add=(box,[id,ic,k])=>{const a=el("a",{href:HREF[id]||"#"+id,"data-v":id}),i=el("span",{class:"ic","aria-hidden":"true"});if(ic.startsWith("<"))i.innerHTML=ic;else i.textContent=ic;a.append(i,el("span",{},t(k)));
-    if(id==="x-post"){a.classList.add("cta");a.onclick=e=>{e.preventDefault();PySocial.create(()=>{if(VIEW==="social"||VIEW==="me")render()})}}box.append(a)};
-  side.append(el("h3",{class:"side-h"},t("so.nav.money")));NAV_MONEY.filter(n=>n[0]!=="more").forEach(n=>add(side,n));add(side,["what",NI.what,"nav.what"]);
-  side.append(el("h3",{class:"side-h"},t("so.nav.comm")));[...NAV_SOC,["top",SI.top,"s2.nav.top"]].map(n=>n[0]==="social"?[n[0],n[1],"s2.side.feed"]:n[0]==="friends"?[n[0],n[1],"s2.side.search"]:n).forEach(n=>add(side,n));
-  side.append(el("hr"));SIDE_EXTRA.forEach(n=>add(side,n));
-  const tabs=$("tabs");tabs.innerHTML="";tabs.classList.toggle("soc",NAV===NAV_SOC);tabs.append(el("span",{class:"ind","aria-hidden":"true"}));NAV.forEach(n=>add(tabs,n));window.PySocial?.badge();
-  const mg=$("moreGrid");mg.innerHTML="";
-  MORE_GROUPS.forEach(([gk,items])=>{mg.append(el("h3",{class:"mg-h"},t(gk)));const box=el("div",{class:"mg-box"});
-    items.forEach(([id,ic,k,sub])=>{const a=el("a",{class:"mg",href:"#"+id}),tx=el("span",{class:"stack0"});tx.append(el("b",{},t(k)),el("span",{class:"note"},t(sub)));
-      const ii=el("span",{class:"ic sym-tile"});if(String(ic).startsWith("<"))ii.innerHTML=ic;else ii.textContent=ic;a.append(ii,tx,el("span",{class:"chev","aria-hidden":"true"},"›"));
-      if(id==="share")a.onclick=e=>{e.preventDefault();sharePy()};if(id==="tour")a.onclick=e=>{e.preventDefault();PyTour.reset();location.hash="#home"};if(id==="brokers")a.onclick=e=>{e.preventDefault();openBrokers()};box.append(a)});mg.append(box)})}
+  const add=(box,[id,ic,k])=>{const a=el("a",{href:"#"+id,"data-v":id}),i=el("span",{class:"ic","aria-hidden":"true"});i.innerHTML=ic;a.append(i,el("span",{},t(k)));
+    /* Al cruzar entre Tu dinero y Comunidad, el color nuevo se esparce desde la pestaña tocada */
+    a.addEventListener("click",e=>{const soc=id==="social";if(soc===isSoc()||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();
+      goMode(soc,false,soc?MODE_LAST.soc:a.getAttribute("href"),a)});box.append(a);return a};
+  const side=$("sidenav");side.innerHTML="";NAV_MAIN.forEach(n=>add(side,n));
+  const tabs=$("tabs");tabs.innerHTML="";tabs.classList.remove("soc");tabs.append(el("span",{class:"ind","aria-hidden":"true"}));NAV_MAIN.forEach(n=>add(tabs,n));
+  subNav.done=null;window.PySocial?.badge();navBadge()}
+/* Pestañas de la sección (Noticias · Fechas, Análisis · Simular, Feed · Mensajes · Personas · Perfil; Top sigue en la copa del feed).
+   Viven fuera de las vistas para que no se borren al redibujarlas. */
+function subNav(){let s=$("subnav");const grp=TAB_OF[VIEW]||VIEW,items=SUBNAV[grp];
+  if(!s){s=el("nav",{id:"subnav",class:"subnav"});$("views").prepend(s)}
+  s.hidden=!items;if(!items)return;const cur=SUB_OF[VIEW]||VIEW,key=grp+"|"+LANG+"|"+cur;
+  if(subNav.done===key)return;subNav.done=key;s.innerHTML="";s.setAttribute("aria-label",t(NAV_MAIN.find(n=>n[0]===grp)[2]));
+  const row=el("div",{class:"sn-row"});
+  items.forEach(([id,k])=>{const a=el("a",{href:"#"+id,"data-v":id},t(k));if(id===cur)a.setAttribute("aria-current","page");row.append(a)});s.append(row);
+  if(grp==="social"){const c=el("button",{type:"button",class:"sn-new"});c.innerHTML=SI.post;c.append(el("span",{},t("s2.nav.create")));
+    c.onclick=()=>PySocial.create(()=>{if(VIEW==="social"||VIEW==="me")render()});s.append(c)}
+  row.querySelector("[aria-current]")?.scrollIntoView?.({block:"nearest",inline:"nearest"});
+  window.PySocial?.badge()}
 let VIEW="home";
 let ROUTE_ARG="";
 function route(){const hs=(location.hash||"#home").slice(1).split("?");
   if(hs[0]==="learn"||hs[0]==="glos"||hs[0]==="lessons"){history.replaceState(null,"","#home");hs[0]="home";hs[1]="";if(!store.get("movedTip")){store.set("movedTip",1);setTimeout(()=>toast(t("nav.moved")),700)}}
-  if(hs[0]==="brokers"){history.replaceState(null,"","#"+(route.last||"home"));openBrokers();if(route.last)return;hs[0]="home"}VIEW=hs[0];ROUTE_ARG=hs[1]||"";if(!$("v-"+VIEW))VIEW="home";
+  if(hs[0]==="brokers"){history.replaceState(null,"","#"+(route.last||"home"));openBrokers();if(route.last)return;hs[0]="home"}
+  if(ALIAS[hs[0]]){hs[0]=ALIAS[hs[0]];history.replaceState(history.state,"","#"+hs[0]+(hs[1]?"?"+hs[1]:""))}
+  VIEW=hs[0];ROUTE_ARG=hs[1]||"";if(!$("v-"+VIEW))VIEW="home";
   if(window.PyInvitado?.guardia(VIEW,route.last))return;
-  {const soc=PySocial.SOC_VIEWS.has(VIEW),want=soc?NAV_SOC:NAV_MONEY,changed=soc!==isSoc();MODE_LAST[soc?"soc":"money"]="#"+VIEW+(ROUTE_ARG?"?"+ROUTE_ARG:"");
+  {const soc=PySocial.SOC_VIEWS.has(VIEW),changed=soc!==isSoc();MODE_LAST[soc?"soc":"money"]="#"+VIEW+(ROUTE_ARG?"?"+ROUTE_ARG:"");
     if(changed){document.documentElement.classList.toggle("soc-mode",soc);const vs=$("views");vs.classList.remove("sw-l","sw-r");void vs.offsetWidth;if(route.did&&!goMode.busy)vs.classList.add(soc?"sw-l":"sw-r");
       document.querySelectorAll('meta[name="theme-color"]').forEach(m=>{m.dataset.c??=m.content;m.content=soc?(/dark/.test(m.media)?"#06111f":"#eef5ff"):m.dataset.c})}
-    route.did=true;if(want!==NAV||changed){NAV=want;buildNav()}modeBtn()}
+    route.did=true;modeBtn()}
   document.querySelectorAll(".view").forEach(v=>v.hidden=v.id!=="v-"+VIEW);
-  if(VIEW!=="market")route.tab=NAV.some(n=>n[0]===VIEW)?VIEW:MORE_OF.has(VIEW)?"more":"home";const tabOf=VIEW==="market"?(NAV.some(n=>n[0]===route.tab)?route.tab:"home"):TAB_OF[VIEW];
-  document.querySelectorAll("#sidenav a").forEach(a=>a.classList.toggle("on",a.dataset.v===VIEW||a.dataset.v===tabOf));
-  const inTabs=NAV.some(n=>n[0]===VIEW);document.querySelectorAll("#tabs a").forEach(a=>a.classList.toggle("on",a.dataset.v===VIEW||a.dataset.v===tabOf||(a.dataset.v==="more"&&!inTabs&&MORE_OF.has(VIEW))));
+  /* Pestaña marcada: la de la sección; la ficha de una empresa marca la pestaña desde la que se abrió */
+  if(VIEW!=="market")route.tab=TAB_OF[VIEW]||(NAV_MAIN.some(n=>n[0]===VIEW)?VIEW:"");const tabOf=VIEW==="market"?(route.tab==="social"?"":route.tab||"home"):(TAB_OF[VIEW]||VIEW);
+  /* Sin cuenta, Análisis abre Simular (el análisis personal pide cuenta) */
+  {const g=!!window.PyInvitado?.es();document.querySelectorAll('#tabs a[data-v="analysis"],#sidenav a[data-v="analysis"]').forEach(a=>a.setAttribute("href",g?"#what":"#analysis"))}
+  document.querySelectorAll("#sidenav a,#tabs a").forEach(a=>{const on=a.dataset.v===tabOf;a.classList.toggle("on",on);if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  subNav();
   ROUTE_T=performance.now();render();window.scrollTo(0,0);
   const v=$("v-"+VIEW);[...v.children].forEach((c,i)=>c.style.setProperty("--i",Math.min(i,8)));v.classList.remove("enter");void v.offsetWidth;v.classList.add("enter");moveInd();route.last=VIEW+(ROUTE_ARG?"?"+ROUTE_ARG:"");PyTour.maybe(VIEW);PyMedir.vista(VIEW,ROUTE_ARG);PyMedir.quizas();interMaybe()}
-function moveInd(){const tb=$("tabs"),a=tb.querySelector("a.on"),ind=tb.querySelector(".ind");if(!a||!ind)return;ind.style.width=(a.offsetWidth-12)+"px";ind.style.transform=`translateX(${a.offsetLeft+6}px)`}
+function moveInd(){const tb=$("tabs"),a=tb.querySelector("a.on"),ind=tb.querySelector(".ind");if(!ind)return;ind.style.opacity=a?"":"0";if(!a)return;ind.style.width=(a.offsetWidth-12)+"px";ind.style.transform=`translateX(${a.offsetLeft+6}px)`}
 addEventListener("resize",()=>moveInd());
 addEventListener("hashchange",route);
 addEventListener("hashchange",()=>setTimeout(()=>{const sh=document.querySelector(".shell");if(sh?.inert&&!document.querySelector(".sheet-wrap.open,.st-ov,.wel:not(.bye)"))sh.inert=false},500));{const tb=document.querySelector(".tabs");if(tb&&window.ResizeObserver)new ResizeObserver(()=>document.documentElement.style.setProperty("--tabs-h",(getComputedStyle(tb).display==="none"?0:tb.getBoundingClientRect().height)+"px")).observe(tb)}{const tp=document.querySelector(".top");if(tp&&window.ResizeObserver)new ResizeObserver(()=>document.documentElement.style.setProperty("--top-h",tp.offsetHeight+"px")).observe(tp)}
@@ -383,24 +393,30 @@ function rHome(){const P=D.precios,tt=totals();
       requestAnimationFrame(()=>chart("hmChart","hmBox","hmTip",{h:120,anim:!window.LIVE_TICK,lines:[{pts:hist.map(p=>[p[0],p[1]*fxNow()]),c:hist.at(-1)[1]>=hist[0][1]?"var(--up)":"var(--down)",area:true}],yfmt:q=>short(q),xfmt:timeFmt,tipx:timeTip,tipy:(x,q)=>money(q[1])}))}
     const foot=el("div",{class:"hm-foot"});foot.append(el("span",{class:"note"},(hist.length>3?t("home.30d")+" · ":"")+t(tt.places===1?"home.in1":"home.in",{n:tt.places})+" · "+PyMkt.etiqueta(PyMkt.us().k)+" · "+t("upd.ago",{t:PyMkt.hora(Date.parse(D.generado))})),el("a",{class:"more-link",href:"#portfolio"},t("home.detail")+" ›"));c.id="homeMoney";c.addEventListener("click",e=>{if(!e.target.closest("button,a,.chartbox"))location.hash="#portfolio"});c.append(foot);c.classList.add("a-money");add(c)}
   else{const c=el("section",{class:"card start-card"});c.append(el("span",{class:"hand"},t("home.start")+" ↓"),el("p",{},t("home.startTxt")));const r=el("div",{class:"row"});
-    [["photo","camera","imp.photo"],["voice","mic","imp.voice"],["text","keys","imp.text"]].filter(x=>x[0]!=="voice"||HAS_VOICE).forEach(([k,ic,l2],i)=>{const b=el("button",{class:"btn"+(i?"":" pri"),type:"button"});b.append(icoEl(ic,t(l2)));b.onclick=()=>PyImport.open(k);r.append(b)});c.append(r);c.classList.add("a-money");add(c)}
+    [["photo","camera","imp.photo"],["voice","mic","imp.voice"],["text","keys","imp.text"]].filter(x=>x[0]!=="voice"||HAS_VOICE).forEach(([k,ic,l2],i)=>{const b=el("button",{class:"btn"+(i?"":" pri"),type:"button"});b.append(icoEl(ic,t(l2)));b.onclick=()=>PyImport.open(k);r.append(b)});c.append(r);
+    /* Para quien llega nuevo: su lista de pasos (antes escondida en "Más") */
+    c.append(el("a",{class:"more-link start-steps",href:"#steps"},t("more.steps")+" ›"));c.classList.add("a-money");add(c)}
   // (el reparto va después de las noticias)
   // 3) Tu análisis (lo que da valor) y 4) las noticias en islas. Tus inversiones ya están en "Cómo está repartido" y en Cartera.
   /* Orden: lo tuyo primero (dinero → Tu semana si eres Premium → fechas → noticias), después anuncio, reparto y análisis.
      Sin Premium, "Tu semana" es una tarjeta pequeña al final (en PC, columna derecha debajo de "Tu análisis"). */
+  /* Orden (v68): cada bloque responde "¿qué le pasó a mi dinero y por qué?".
+     1 cuánto tienes y qué lo movió → 2 por qué (Tu análisis) → 3 lo que viene esta semana → 4 las noticias de lo tuyo
+     → 5 cómo está repartido → anuncio y extras al final. Premium se ve en su tarjeta, sin bloques borrosos. */
   const guest=!!window.PyInvitado?.es(),sem=window.PySemana?.home();
   if(sem&&premium&&!guest)add(sem);
+  if(!guest)add(homeAnalysis());
   add(window.PyPremium?.avisosHome());/* avisos diarios gratis: invitación suave desde la 2.ª visita */
   add(window.PyIdeas?.home());// racha de constancia con un amigo (si eligió uno)
   {const wk=homeWeek();if(wk){wk.classList.add("a-side");add(wk)}}
   add(window.PyNotiVivo?.isla("home"));/* titulares recién llegados (supabase/vivo.sql), arriba de las noticias */
   add(homeStories());
-  /* Anuncio nativo debajo de las noticias (nunca para Premium) */
-  if(!premium&&window.PyAnuncios){const ad=el("div",{class:"ad-slot home-ad",id:"homeAd"});ad.append(PyAnuncios.espacio("inicio"));add(ad)}
   add(homePie());
-  /* sin cuenta no hay análisis: tarjeta con candado que lleva a crear cuenta */
-  add(guest?(mySyms().length?PyInvitado.candado("an"):null):homeAnalysis());
+  /* sin cuenta no hay análisis: tarjeta con candado que lleva a crear cuenta (después de ver lo gratis) */
+  if(guest&&mySyms().length)add(PyInvitado.candado("an"));
   if(sem&&(!premium||guest)){sem.classList.add("sem-mini","a-side");sem.querySelectorAll(".an-gate .btn.pri").forEach(b=>b.classList.remove("pri"));if(guest)PyInvitado.aCuenta(sem,"sem");add(sem)}
+  /* Anuncio nativo al final (nunca para Premium) */
+  if(!premium&&window.PyAnuncios){const ad=el("div",{class:"ad-slot home-ad",id:"homeAd"});ad.append(PyAnuncios.espacio("inicio"));add(ad)}
   // (Lo importante hoy: ahora vive dentro de "Tu análisis")
 
   // (ya no hay niveles: el Inicio es igual para todos)
@@ -702,6 +718,7 @@ $("setWelcome").addEventListener("click",()=>welcome(a=>{applyI18n();buildNav();
 $("ctBtn").addEventListener("click",()=>openContact());
 $("setTour")?.addEventListener("click",()=>{PyTour.reset();location.hash="#home"});
 $("setShare")?.addEventListener("click",()=>sharePy());
+$("setBrokers")?.addEventListener("click",()=>openBrokers());
 $("setPie").addEventListener("change",e=>{store.set("homePie",e.target.checked);toast(t("t.saved"))});
 /* El viejo interruptor "Modo demo: activar Premium" se quitó: ahora Premium sí/no está solo en el modo desarrollador (dev.js). */
 $("expBtn").addEventListener("click",()=>{const dump={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith("py."))dump[k]=localStorage.getItem(k)}
@@ -781,7 +798,7 @@ let navN=history.state?.qaN||0;if(!navN){navN=1;try{history.replaceState(Object.
 addEventListener("hashchange",()=>{const st=history.state;let back=false;
   if(st?.qaN){back=st.qaN<navN;navN=st.qaN}else{navN++;try{history.replaceState(Object.assign({},st,{qaN:navN}),"")}catch(e){}}
   if(back&&SCR[location.hash]>0){const y=SCR[location.hash];requestAnimationFrame(()=>requestAnimationFrame(()=>scrollTo(0,y)))}
-  const a=document.activeElement;if(performance.now()-kbdNav<1000&&a&&a.closest?.("#sidenav,#tabs,#moreGrid,.top-actions,.brand")){const v=$("v-"+VIEW),h=v?.querySelector("h1,h2");if(h){if(!h.hasAttribute("tabindex"))h.setAttribute("tabindex","-1");h.focus({preventScroll:true})}}
+  const a=document.activeElement;if(performance.now()-kbdNav<1000&&a&&a.closest?.("#sidenav,#tabs,#subnav,.top-actions,.brand")){const v=$("v-"+VIEW),h=v?.querySelector("h1,h2");if(h){if(!h.hasAttribute("tabindex"))h.setAttribute("tabindex","-1");h.focus({preventScroll:true})}}
   if(!IS_SHOT)try{localStorage.setItem("seed.lastRoute",JSON.stringify({h:location.hash,ts:Date.now()}))}catch(e){}});
 /* Si Atrás cae en la entrada de una hoja o de "Anotar" que ya se cerró, se salta (no hay toques de Atrás "muertos") */
 addEventListener("popstate",e=>{const s=e.state;if(!(s?.sheet||s?.imp))return;setTimeout(()=>{const h=history.state;if((h?.sheet&&!document.querySelector(".sheet-wrap.open"))||(h?.imp&&!h?.sheet&&$("impModal").hidden))history.back()},30)});

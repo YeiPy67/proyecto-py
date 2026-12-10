@@ -23,7 +23,7 @@ function homeStories(){const own=ownSyms(),mine=[...new Set([...own,...mySyms()]
   pick.sort((a,b)=>(own.includes(nKey(b))-own.includes(nKey(a)))||Math.abs(D.precios[nKey(b)]?.cambio||0)-Math.abs(D.precios[nKey(a)]?.cambio||0));
   if(!pick.length)return null;const c=el("section",{class:"st-home",id:"homeStories"});
   const hd=el("div",{class:"st-hd"});hd.append(el("h2",{},t("st.today")),el("a",{class:"more-link",href:"#news"},t("st.all")+" ›"));c.append(hd);
-  const list=el("div",{class:"st-list"});pick.slice(0,6).forEach(n=>list.append(storyCard(n,true)));c.append(list);return c}
+  const list=el("div",{class:"st-list"});/* en el Inicio, pocas: el resto está en Noticias */pick.slice(0,typeof WIDE!=="undefined"&&WIDE.matches?4:3).forEach(n=>list.append(storyCard(n,true)));c.append(list);return c}
 
 /* "Cómo te afecta": lo que tienes, lo de hoy, cuánto pesa y una semana muy buena / muy mala. */
 function youBox(s,o){o=o||{};const p=D.precios[s],fx=fxNow(),c=el("div",{class:"ss-box you"});c.append(el("span",{class:"ss-lbl"},t("st.you")));const q=ownQty(s);
