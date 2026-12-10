@@ -67,7 +67,7 @@ const PySemana=(()=>{
   const rango=c=>fT(c.ini,{day:"numeric",month:"short"})+" – "+fT(c.fin,{day:"numeric",month:"short"});
   function titular(c){return t(Math.abs(c.pct)<.3?"sem.flat":c.pct>0?"sem.up":"sem.dn",{x:pctf(c.pct).replace(/^[+−]/,""),v:signo(c.cambio)})}
   function frasePor(c){const top=c.cos[0];if(!top||Math.abs(c.cambio)<.005)return t("sem.whyNone");
-    return t(top.c>=0?"sem.whyUp":"sem.whyDn",{s:nm(top.s),x:top.w==null?"":pctf(top.w),v:signo(top.c)})}
+    return t(top.c>=0?"sem.whyUp":"sem.whyDn",{s:nm(top.s),x:top.w==null?"":pctf(top.w),v:top.c>=0?signo(top.c):money(Math.abs(top.c))})}
   function fraseSP(c){if(c.sp==null)return"";const d=c.pct-c.sp;return t(Math.abs(d)<.5?"sem.spSame":d>0?"sem.spBetter":"sem.spWorse",{m:pctf(c.sp)})}
   function fraseNoticias(c){if(!c.nws.length)return t("sem.nNone");const s=nm(c.nws[0].s);
     return t(c.pos>=c.neg+2?"sem.nPos":c.neg>=c.pos+2?"sem.nNeg":"sem.nMix",{n:c.nws.length,p:c.pos,q:c.neg,s})}
