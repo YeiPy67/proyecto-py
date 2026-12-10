@@ -23,7 +23,7 @@ Object.assign(TXT,{
 "co.noNews":["No hay noticias recientes de esta empresa. Prueba en los enlaces de abajo.","No recent news for this company. Try the links below.","Sem notícias recentes desta empresa. Tente os links abaixo.","Pas d’actualités récentes. Essayez les liens ci-dessous.","Keine aktuellen News. Probier die Links unten."],
 "co.dates":["Fechas que vienen","Coming up","Próximas datas","À venir","Demnächst"],
 "co.whatIf":["¿Y si hubieras invertido?","What if you had invested?","E se você tivesse investido?","Et si vous aviez investi ?","Was wäre, wenn …?"],
-"co.whatIfSub":["{m} puestos una sola vez, ¿cuánto serían hoy?","{m} invested once — what would it be today?","{m} investidos uma vez, quanto seriam hoje?","{m} investis une fois : combien aujourd’hui ?","{m} einmal investiert – wie viel heute?"],
+"co.whatIfSub":["{m} puestos una sola vez, ¿cuánto serían hoy?","{m} invested once: what would it be worth today?","{m} investidos uma vez, quanto seriam hoje?","{m} investis une fois : combien aujourd’hui ?","{m} einmal investiert: wie viel wäre es heute?"],
 "co.ago":["Hace {n} {u}","{n} {u} ago","Há {n} {u}","Il y a {n} {u}","Vor {n} {u}"],
 "co.yr1":["año","year","ano","an","Jahr"],"co.yrs":["años","years","anos","ans","Jahren"],
 "co.whatIfNote":["Datos reales, con dividendos. El pasado no garantiza el futuro.","Real data, dividends included. Past results don’t guarantee future ones.","Com o que aconteceu de verdade, dividendos incluídos. O passado não garante o futuro.","D’après ce qui s’est vraiment passé, dividendes inclus. Le passé ne garantit pas l’avenir.","Nach dem tatsächlichen Verlauf, inkl. Dividenden. Vergangenheit garantiert nichts."],
@@ -41,7 +41,7 @@ Object.assign(TXT,{
 "more.money":["Tu dinero","Your money","Seu dinheiro","Votre argent","Dein Geld"],
 "more.learn":["Entender el mercado","Understand the market","Entender o mercado","Comprendre le marché","Den Markt verstehen"],
 "more.app":["La app","The app","O app","L’app","Die App"],
-"more.portfolio":["Todo lo que tienes, repartido y con dividendos","Everything you own, split up, with dividends","Tudo o que você tem, dividido e com dividendos","Tout ce que vous avez, réparti, avec dividendes","Alles, was du besitzt – aufgeteilt, mit Dividenden"],
+"more.portfolio":["Todo lo que tienes, repartido y con dividendos","Everything you own, split up, with dividends","Tudo o que você tem, dividido e com dividendos","Tout ce que vous avez, réparti, avec dividendes","Alles, was du besitzt, aufgeteilt und mit Dividenden"],
 "more.sim":["Cuánto podrías tener en unos años","How much you could have in a few years","Quanto você poderia ter em alguns anos","Combien vous pourriez avoir dans quelques années","Wie viel du in ein paar Jahren haben könntest"],
 "more.steps":["Tu lista para empezar","Your getting-started list","Sua lista para começar","Votre liste pour démarrer","Deine Start-Checkliste"],
 "more.dates":["Resultados, festivos y anuncios","Earnings, holidays and announcements","Resultados, feriados e anúncios","Résultats, jours fériés, annonces","Zahlen, Feiertage, Termine"],
@@ -128,32 +128,32 @@ function coRender(s){const p=D.precios[s],own=ownQty(s);
     k(t("co.qty"),own.toLocaleString(loc(),{maximumFractionDigits:4}));k(t("co.value"),money(v*fxNow()));
     const known=hs.filter(h=>h.px),cost=known.reduce((a,h)=>a+h.q*h.px,0),vk=known.reduce((a,h)=>a+h.q,0)*p.precio;
     if(known.length){const G=gainLocal(known),gn=G.g;k(t("co.gain"),(gn>=0?"+":"−")+money(Math.abs(gn))+" · "+pctf(G.pc),gn>=0?"up":"dn")}/* misma cuenta que Cartera (en tu moneda) */
-    c.append(el("h3",{},t("co.yours")),g);if(!known.length)c.append(el("p",{class:"note"},t("co.noCost")));
+    c.append(el("h2",{class:"h3"},t("co.yours")),g);if(!known.length)c.append(el("p",{class:"note"},t("co.noCost")));
     const br=el("div",{class:"row hold-btns"});[["buy","＋ ","hold.buy"],["sell","− ","hold.sell"],["edit","✎ ","hold.edit"]].forEach(([m,ic,l])=>{const b=el("button",{class:"btn sm"+(m==="buy"?" pri":""),type:"button"},ic+t(l));b.onclick=()=>holdSheet(s,m);br.append(b)});
     c.append(br);body.append(c)}
   else{const c=el("section",{class:"card pad co-yours none"}),b=el("button",{class:"btn sm",type:"button"},"＋ "+t("co.haveIt"));b.onclick=()=>holdSheet(s,"buy");
     const w=el("button",{class:"btn sm",type:"button"},t("co.where")+" ↗");w.onclick=()=>openBrokers();const r=el("div",{class:"row"});r.append(b,w);c.append(el("p",{class:"small muted"},t("co.notOwn")),r);body.append(c)}
   // Noticias
-  {const c=el("section",{class:"card co-news"}),ns=newsOf(s);c.append(el("h3",{class:"pad-h"},t("co.news")));
+  {const c=el("section",{class:"card co-news"}),ns=newsOf(s);c.append(el("h2",{class:"h3 pad-h"},t("co.news")));
     const br=brOf(s);if(br){const b=el("div",{class:"ai-brief in"});b.append(el("span",{class:"lbl"},"✦ "+t("news.ai")),el("p",{class:"small"},br));c.append(b)}
     if(ns.length){ns.slice(0,5).forEach(n=>c.append(newsRow(n)));if(ns.length>5){const a=el("a",{class:"more-link",href:"#news?"+encodeURIComponent(s)},t("co.newsAll",{s:nm(s)})+" ›");c.append(a)}}
     else c.append(el("p",{class:"note pad-h"},t("co.noNews")));body.append(c)}
   // Fechas de esta empresa
   {const w=nm(s).split(" ")[0].toLowerCase(),today=new Date(new Date().toDateString()),evs=EV.filter(e=>new Date(e.f+"T12:00")>=today&&(e.t.es+" "+e.t.en).toLowerCase().includes(w)).slice(0,3);
-    if(evs.length){const c=el("section",{class:"card pad co-dates"});c.append(el("h3",{},t("co.dates")));
+    if(evs.length){const c=el("section",{class:"card pad co-dates"});c.append(el("h2",{class:"h3"},t("co.dates")));
       evs.forEach(e=>{const n=Math.floor((new Date(e.f+"T12:00")-today)/864e5),b=el("button",{class:"ev-row",type:"button"});b.append(el("span",{class:"sym-tile"},"◷"),el("span",{class:"stack0"}));
         b.lastChild.append(el("b",{},e.t[LANG]),el("span",{class:"note"},fD(e.f,{day:"numeric",month:"long"})+" · "+inDays(n)));b.onclick=()=>eventSheet(e,n);c.append(b)});body.append(c)}}
   // ¿Y si hubieras invertido?
   {const c=el("section",{class:"card pad co-whatif"});body.append(c);
     const draw=()=>{c.innerHTML="";const {sr}=tmSerie(s),now=sr.at(-1)[1],amt=Number((100*fxNow()).toPrecision(1)),first=T(sr[0][0]);
-      c.append(el("h3",{},t("co.whatIf")),el("p",{class:"note"},t("co.whatIfSub",{m:money(amt)})));const ul=el("div",{class:"wi-list"});
+      c.append(el("h2",{class:"h3"},t("co.whatIf")),el("p",{class:"note"},t("co.whatIfSub",{m:money(amt)})));const ul=el("div",{class:"wi-list"});
       [1,5,10,20].forEach(y=>{const d=END-y*365.25*864e5;if(d<first)return;const v=amt*now/valAt(sr,d),gn=(v/amt-1)*100,row=el("div",{class:"wi-r"});
         row.append(el("span",{},t("co.ago",{n:y,u:t(y===1?"co.yr1":"co.yrs")})),el("b",{"data-roll":""},money(v)),el("span",{class:"chg "+(gn>=0?"up":"dn")},pctf(gn)));ul.append(row)});
       if(!ul.children.length)return c.remove();c.append(ul,el("p",{class:"note"},t("co.whatIfNote")));
       const a=el("a",{class:"btn sm pri",href:"#what?"+encodeURIComponent(s)},t("sm.open")+" ›");c.append(a);rollIn(c);coBalance()};
     draw();if(!HIST)loadHist().then(h=>h&&VIEW==="market"&&sel===s&&draw())}
   // Para comprobar
-  {const c=el("section",{class:"card pad co-links"});c.append(el("h3",{},t("co.check")));const L=el("div",{class:"links"});linksFor(s).forEach(([tx,u])=>L.append(el("a",{class:"pill",href:u,target:"_blank",rel:"noopener"},tx+" ↗")));c.append(L);body.append(c)}
+  {const c=el("section",{class:"card pad co-links"});c.append(el("h2",{class:"h3"},t("co.check")));const L=el("div",{class:"links"});linksFor(s).forEach(([tx,u])=>L.append(el("a",{class:"pill",href:u,target:"_blank",rel:"noopener"},tx+" ↗")));c.append(L);body.append(c)}
   rollIn(body);coBalance()}
 /* En computador: pasa las últimas tarjetas debajo del gráfico hasta que las dos columnas queden parejas. */
 function coBalance(){const L=$("coLeft"),B=$("coBody");if(!L||!B)return;L.querySelectorAll("[data-moved]").forEach(x=>{x.removeAttribute("data-moved");B.append(x)});

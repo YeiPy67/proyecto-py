@@ -6,7 +6,6 @@ window.TXT = {
 "nav.market":["Mercado","Market","Mercado","Marché","Markt"],
 "nav.portfolio":["Cartera","Portfolio","Carteira","Portefeuille","Portfolio"],
 "nav.news":["Noticias","News","Notícias","Actualités","News"],
-"nav.more":["Más","More","Mais","Plus","Mehr"],
 "nav.sim":["Simulador","Simulator","Simulador","Simulateur","Simulator"],
 "nav.analysis":["Análisis","Analysis","Análise","Analyse","Analyse"],
 "nav.dates":["Fechas","Dates","Datas","Dates","Termine"],

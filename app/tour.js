@@ -21,7 +21,6 @@ Object.assign(TXT,{
 "tour.w2":["Tres resultados posibles según cómo se movió en el pasado: si va mal, lo común y si va bien. No es una predicción.","Three possible outcomes based on how it moved in the past: bad, typical, good. Not a prediction.","Três resultados possíveis conforme o passado: ruim, comum e bom. Não é previsão.","Trois résultats possibles selon le passé : mauvais, courant, bon. Pas une prévision.","Drei mögliche Ergebnisse nach der Vergangenheit: schlecht, üblich, gut. Keine Prognose."],
 "tour.w3":["Prueba tú: si sube o baja tanto, ¿cómo quedaría tu dinero?","Try it: if it rose or fell this much, where would your money be?","Teste: se subir ou cair tanto, como ficaria seu dinheiro?","Essayez : si ça montait ou baissait autant, que deviendrait votre argent ?","Probier es: Wenn es so stark steigt oder fällt, wo stünde dein Geld?"],
 "tour.w4":["Noticias de esa empresa. Toca «Simular» para ver qué pasaría si pesara como una semana muy buena o muy mala.","News about it. Tap “Simulate” to see what would happen if it weighed like a very good or very bad week.","Notícias dela. Toque em “Simular” para ver o efeito de uma semana muito boa ou muito ruim.","Ses actualités. Touchez « Simuler » pour l’effet d’une très bonne ou très mauvaise semaine.","News dazu. „Simulieren“ zeigt die Wirkung einer sehr guten oder sehr schlechten Woche."],
-"tour.m1":["Lo demás está aquí, en tres grupos: tu dinero, entender el mercado y la app.","Everything else is here, in three groups: your money, the market, and the app.","O resto está aqui, em três grupos: seu dinheiro, o mercado e o app.","Le reste est ici, en trois groupes : votre argent, le marché, l’app.","Alles Weitere hier, in drei Gruppen: dein Geld, der Markt, die App."]
 });
 
 const PyTour=(()=>{
@@ -31,8 +30,7 @@ const PyTour=(()=>{
     news:[["#ntabs","tour.n1"],["#newsPick","tour.n2"],["#newsList .ni","tour.n3"]],
     market:[["#rangeSeg","tour.c1"],["#coFollow","tour.c2"],["#coBody .co-news","tour.c3"]],
     search:[[".srch","tour.s1"],["#srBody .co-fl","tour.s2"]],
-    what:[[".sm-chips","tour.w1"],[".sm-tiles","tour.w2"],[".sm-slide .sm-rt","tour.w3"],[".sm-news .sm-n","tour.w4"]],
-    more:[["#moreGrid","tour.m1"]]};
+    what:[[".sm-chips","tour.w1"],[".sm-tiles","tour.w2"],[".sm-slide .sm-rt","tour.w3"],[".sm-news .sm-n","tour.w4"]]};
   const done=()=>store.get("tourDone",{});
   let o=null,steps=[],i=0,view="",retry=0;
   const vis=e=>e&&e.getClientRects().length&&getComputedStyle(e).visibility!=="hidden";

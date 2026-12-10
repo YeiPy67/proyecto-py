@@ -117,6 +117,12 @@ applyTheme();
 $("themeBtn").addEventListener("click",()=>{const cur=document.documentElement.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");store.set("theme",cur==="dark"?"light":"dark");applyTheme();render()});
 
 /* ---------- Gráfico genérico ---------- */
+/* Marcas "redondas" del eje Y (1, 2 o 5 × 10^n) dentro de [lo, hi]; tickLbl quita los ",00" que sobran en una marca redonda. */
+function niceTicks(lo,hi,n=5){const span=hi-lo;if(!(span>0))return[lo];const p=Math.pow(10,Math.floor(Math.log10(span/n)));
+  const mk=st=>{const out=[];for(let v=Math.ceil(lo/st-1e-9)*st;v<=hi+st*1e-9;v+=st)out.push(+(Math.round(v/st)*st).toPrecision(12));return out};
+  /* el paso 1-2-5 que deja un número de marcas más cercano a n (si empatan, el de menos marcas) */
+  return[.5,1,2,5,10,20].map(k=>mk(k*p)).filter(o=>o.length>1).sort((a,b)=>Math.abs(a.length-n)-Math.abs(b.length-n)||a.length-b.length)[0]||[lo]}
+const tickLbl=s=>String(s).replace(/[.,]0{1,2}(?=\D*$)/,"");
 function chart(svgId,boxId,tipId,cfg){
   const svg=$(svgId),box=$(boxId),tip=$(tipId);const W=Math.max(280,box.clientWidth),H=cfg.h||(W<520?220:290),m={l:8,r:72,t:14,b:26};
   svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.innerHTML="";tip.hidden=true;
@@ -126,8 +132,9 @@ function chart(svgId,boxId,tipId,cfg){
   const ys=lines.flatMap(l=>l.pts.map(p=>p[1]));(cfg.refs||[]).forEach(r=>ys.push(r.v));if(cfg.zero)ys.push(0);
   let y0=Math.min(...ys),y1=Math.max(...ys);const pd=(y1-y0||Math.abs(y1)*.05||1)*.08;y0-=pd;y1+=pd;if(cfg.floor0&&y0<0)y0=0;
   const X=v=>m.l+(W-m.l-m.r)*(x1===x0?.5:(v-x0)/(x1-x0)),Y=v=>m.t+(H-m.t-m.b)*(1-(v-y0)/(y1-y0));
-  chart._ly=null;for(let k=0;k<=4;k++){const v=y0+(y1-y0)*k/4,y=Y(v);svg.append(sv("line",{x1:m.l,x2:W-m.r,y1:y,y2:y,stroke:"var(--line)","stroke-dasharray":k?"2 4":"none"}));
-    const lb=cfg.yfmt(v);if(lb!==chart._ly)svg.append(svt({x:W-m.r+6,y:y+4,"font-size":"11",fill:"var(--faint)","font-family":"Seed Grotesca, system-ui, sans-serif"},lb));chart._ly=lb}chart._ly=null;
+  svg.append(sv("line",{x1:m.l,x2:W-m.r,y1:H-m.b,y2:H-m.b,stroke:"var(--line)"}));
+  {let ly=null;niceTicks(y0,y1).forEach(v=>{const y=Y(v);if(y<H-m.b-1)svg.append(sv("line",{x1:m.l,x2:W-m.r,y1:y,y2:y,stroke:"var(--line)","stroke-dasharray":"2 4"}));
+    const lb=tickLbl(cfg.yfmt(v));if(lb!==ly)svg.append(svt({x:W-m.r+6,y:y+4,"font-size":"11",fill:"var(--faint)","font-family":"Seed Grotesca, system-ui, sans-serif"},lb));ly=lb})}
   const nt=W<520?3:5,seen=new Set();
   for(let k=0;k<nt;k++){const v=x1===x0?x0:x0+(x1-x0)*k/(nt-1),s=cfg.xfmt(v,x1-x0);if(seen.has(s))continue;seen.add(s);
     svg.append(svt({x:X(v),y:H-6,"text-anchor":k===0?"start":k===nt-1?"end":"middle","font-size":"11",fill:"var(--faint)"},s))}
@@ -325,7 +332,7 @@ function moveInd(){const tb=$("tabs"),a=tb.querySelector("a.on"),ind=tb.querySel
 addEventListener("resize",()=>moveInd());
 addEventListener("hashchange",route);
 addEventListener("hashchange",()=>setTimeout(()=>{const sh=document.querySelector(".shell");if(sh?.inert&&!document.querySelector(".sheet-wrap.open,.st-ov,.wel:not(.bye)"))sh.inert=false},500));{const tb=document.querySelector(".tabs");if(tb&&window.ResizeObserver)new ResizeObserver(()=>document.documentElement.style.setProperty("--tabs-h",(getComputedStyle(tb).display==="none"?0:tb.getBoundingClientRect().height)+"px")).observe(tb)}{const tp=document.querySelector(".top");if(tp&&window.ResizeObserver)new ResizeObserver(()=>document.documentElement.style.setProperty("--top-h",tp.offsetHeight+"px")).observe(tp)}
-function render(){({home:rHome,market:rMarket,search:rSearch,what:rWhat,portfolio:rPortfolio,news:rNews,sim:rSim,analysis:rAnalysis,semana:()=>window.PySemana?.page(),informe:()=>window.PyInforme?.page(),learn:rLearn,dates:rDates,steps:rSteps,premium:rPremium,settings:rSettings,social:PySocial.rFeed,friends:PySocial.rFriends,me:()=>PySocial.rProfile(),top:PySocial.rTop,msgs:PyMsg.rList,tema:PySocial.rTema,chat:PyMsg.rChat,u:()=>PySocial.rProfile(safeDec(ROUTE_ARG)),more:()=>{}})[VIEW]?.();fillAds()}
+function render(){({home:rHome,market:rMarket,search:rSearch,what:rWhat,portfolio:rPortfolio,news:rNews,sim:rSim,analysis:rAnalysis,semana:()=>window.PySemana?.page(),informe:()=>window.PyInforme?.page(),learn:rLearn,dates:rDates,steps:rSteps,premium:rPremium,settings:rSettings,social:PySocial.rFeed,friends:PySocial.rFriends,me:()=>PySocial.rProfile(),top:PySocial.rTop,msgs:PyMsg.rList,tema:PySocial.rTema,chat:PyMsg.rChat,u:()=>PySocial.rProfile(safeDec(ROUTE_ARG))})[VIEW]?.();fillAds()}
 
 
 /* ---------- Encabezado ---------- */
@@ -614,7 +621,7 @@ function drawProj(){if(VIEW!=="sim")return;
   const yr=new Date().getFullYear();
   chart("projChart","projBox","ptip",{lines:SC.map((s,k)=>({name:`${t(s.k)} (${s.r} %)`,c:["var(--faint)","var(--p2)","var(--fg)","var(--p1)"][k],w:k===2?2.8:1.8,dash:k===0?"4 4":"none",pts:res[k].o.map((v,i)=>[i,v])})),refs:meta?[{v:meta,label:t("sim.goalL")+" "+short(meta),c:"var(--accent)"}]:[],
     floor0:true,yfmt:short,xfmt:v=>Math.round(v)===0?t("sim.now"):String(yr+Math.round(v)),tipx:v=>v===0?t("sim.now"):t("sim.year",{n:v})+` (${yr+v})`,tipy:(l,q)=>money(q[1])});
-  const box=$("scen");box.innerHTML="";box.append(el("h3",{},t("sim.have",{n:Y})),el("p",{class:"small muted"},t("sim.put",{x:money(put)})));
+  const box=$("scen");box.innerHTML="";box.append(el("h2",{class:"h3"},t("sim.have",{n:Y})),el("p",{class:"small muted"},t("sim.put",{x:money(put)})));
   SC.forEach((s,k)=>{const d=el("div",{class:"sc"+(k===2?" main":"")}),inp=el("input",{type:"number",step:"0.5",min:"-20",max:"30","aria-label":t(s.k)});inp.value=s.r;
     inp.addEventListener("change",()=>{s.r=+inp.value||0;store.set("scen",SC);drawProj()});const pc=el("span",{style:"display:flex;align-items:center;gap:3px"});pc.append(inp,document.createTextNode("%"));
     d.append(el("i",{style:`background:${["var(--faint)","var(--p2)","var(--fg)","var(--p1)"][k]}`}),el("span",{},t(s.k)),pc,el("b",{},short(res[k].o.at(-1))));box.append(d);
@@ -706,6 +713,7 @@ function srcText(){const m=D?.menciones;const p=document.querySelector('[data-t=
 function rPremium(){window.PyPremium?.page();$("prState").textContent=""}
 const CURS=[["USD","US$"],["EUR","€"],["GBP","£"],["MXN","MX$"],["BRL","R$"],["COP","COL$"],["ARS","AR$"],["CLP","CL$"],["PEN","S/"],["CAD","CA$"],["JPY","¥"]].filter(c=>c[0]==="USD"||D?.fx?.[c[0]]);
 function rSettings(){
+  {const w=$("setWhat");if(w)w.href=LANG==="es"?"conoce/":"conoce/en/"}
   const sl=$("setLang");sl.innerHTML="";LANGS.forEach(([c,n])=>sl.append(el("option",{value:c},n)));sl.value=LANG;sl.onchange=()=>setLang(sl.value);{const ps=$("setPremS");if(ps)ps.textContent=premium?t("set.premOn"):t("pr.sub")}
   const sc=$("setCur");sc.innerHTML="";CURS.forEach(([c,s])=>sc.append(el("option",{value:c},`${c} · ${s}`)));sc.value=CUR;
   const st=$("setTheme");st.innerHTML="";[["system","set.system"],["light","set.light"],["dark","set.dark"]].forEach(([k,l])=>{const b=el("button",{type:"button","aria-pressed":String(store.get("theme","system")===k)},t(l));b.addEventListener("click",()=>{store.set("theme",k);applyTheme();rSettings()});st.append(b)});

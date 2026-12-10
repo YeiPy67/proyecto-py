@@ -36,6 +36,8 @@ Object.assign(TXT,{
 "nav.people":["Personas","People","Pessoas","Personnes","Leute"],
 "nav.commN":["{n} novedades en Comunidad","{n} new in Community","{n} novidades na Comunidade","{n} nouveautés dans la Communauté","{n} Neuigkeiten in der Community"],
 "set.gStart":["Para empezar","Getting started","Para começar","Pour commencer","Erste Schritte"],
+"set.what":["Qué es Seed","What is Seed","O que é o Seed","Qu’est-ce que Seed","Was ist Seed"],
+"set.whatS":["Lo que hace, en una página","What it does, on one page","O que ele faz, em uma página","Ce qu’il fait, en une page","Was es kann, auf einer Seite"],
 "wk.title":["Esta semana","This week","Esta semana","Cette semaine","Diese Woche"],
 "wk.next":["Lo próximo","Coming up","Em breve","À venir","Demnächst"],
 "wk.all":["Todas las fechas","All dates","Todas as datas","Toutes les dates","Alle Termine"],
