@@ -71,7 +71,11 @@ const PyParse=(()=>{
     // Un mismo activo mencionado dos veces seguidas sin datos se junta
     // ...y si el mismo activo trae unidades leídas, gana a la que se calculó con el dinero
     return rows.filter((r,i)=>!((r.q==null||r.note==="value")&&rows.some((o,j)=>j!==i&&o.s===r.s&&o.q!=null&&o.note!=="value")))}
-  return{parse,num};
+  /* Lo que escribe la persona: si hay un solo separador y es el decimal de su idioma, es decimal ("1,125" en español = 1,125 unidades; "1.125" en inglés = 1.125).
+     parse() (texto de pantallazos de otras apps) sigue usando num(), que no depende del idioma. */
+  function numL(str){let s=String(str??"").replace(/\s/g,"").replace(/[.,]+$/,"");const dec=(1.5).toLocaleString(typeof loc==="function"?loc():"en").includes(",")?",":".",c=(s.match(/,/g)||[]).length,d=(s.match(/\./g)||[]).length;
+    if(c+d===1&&s.includes(dec)){const v=parseFloat(s.replace(",","."));return isFinite(v)?v:null}return num(s)}
+  return{parse,num:numL,numRaw:num};
 })();
 
 /* ---------- Ventana de importar ---------- */

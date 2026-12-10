@@ -481,7 +481,7 @@ $("alertBtn").addEventListener("click",()=>{if(window.PyInvitado?.pedir("avisos"
 
 /* ---------- Cartera ---------- */
 const CAT_DROP={funds:.3,tech:.5,ai:.5,fin:.5,latam:.5,crypto:.7};
-function rPortfolio(){{const m=$("bMoneyL");if(m)m.textContent=t("imp.orMoney",{c:CUR})}
+function rPortfolio(){{const m=$("bMoneyL");if(m)m.textContent=t("imp.orMoney",{c:CUR});$("bQ").placeholder=(.5).toLocaleString(loc());if($("bMoney"))$("bMoney").placeholder=(50000).toLocaleString(loc())}
   {const empty=!holdings.length&&!cash.length;document.querySelector("#v-portfolio .donutcard").hidden=empty;$("v-portfolio").classList.toggle("is-empty",empty)}
   const sel2=$("bSym");if(!sel2.options.length){ALL.filter(s=>!["^VIX","BZ=F"].includes(s)).forEach(s=>sel2.append(el("option",{value:s},`${lab(s)} · ${nm(s)}`)));sel2.value="VOO"}
   else[...sel2.options].forEach(o=>o.textContent=`${lab(o.value)} · ${nm(o.value)}`);
