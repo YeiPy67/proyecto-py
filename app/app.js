@@ -334,7 +334,7 @@ setInterval(()=>D&&header(),60000);
 /* ---------- Precios de Premium (regionales, redondos) ---------- */
 const PRICES={USD:[2.99,19.99],COP:[12900,79900],MXN:[59,399],BRL:[14.9,99.9],EUR:[2.99,19.99],ARS:[2999,19999],CLP:[2990,19990],PEN:[11.9,79.9],GBP:[2.49,16.99],CAD:[3.99,26.99],JPY:[450,2900]};
 function fillPrices(){if(!$("prM"))return;const [m,y]=PRICES[CUR]||PRICES.USD,c=PRICES[CUR]?CUR:"USD",f=v=>money(v,c),sv=Math.round((1-y/(m*12))*100);
-  const set=(id,v,per,extra)=>{const e=$(id);e.innerHTML="";e.append(document.createTextNode(v));if(per)e.append(el("small",{},"/"+t(per)));if(extra)e.append(el("span",{class:"pr-save"},extra))};
+  const set=(id,v,per,extra)=>{const e=$(id);if(!e)return;e.innerHTML="";e.append(document.createTextNode(v));if(per)e.append(el("small",{},"/"+t(per)));if(extra)e.append(el("span",{class:"pr-save"},extra))};
   set("pr0",f(0));set("prM",f(m),"pr.perM");set("prY",f(y),"pr.perY",t("pr.save",{x:sv}))}
 /* ---------- Anuncios (AdSense o promos de la casa) ---------- */
 function fillAds(){fillPrices();document.querySelectorAll("[data-ad]").forEach(s=>{s.innerHTML="";s.hidden=premium;if(!premium)s.append(PyAnuncios.espacio("normal"))});
@@ -390,6 +390,7 @@ function rHome(){const P=D.precios,tt=totals();
      Sin Premium, "Tu semana" es una tarjeta pequeña al final (en PC, columna derecha debajo de "Tu análisis"). */
   const guest=!!window.PyInvitado?.es(),sem=window.PySemana?.home();
   if(sem&&premium&&!guest)add(sem);
+  add(window.PyPremium?.avisosHome());/* avisos diarios gratis: invitación suave desde la 2.ª visita */
   add(window.PyIdeas?.home());// racha de constancia con un amigo (si eligió uno)
   {const wk=homeWeek();if(wk){wk.classList.add("a-side");add(wk)}}
   add(window.PyNotiVivo?.isla("home"));/* titulares recién llegados (supabase/vivo.sql), arriba de las noticias */
@@ -684,7 +685,7 @@ $("stepsReset").addEventListener("click",e=>confirmBtn(e.currentTarget,()=>{step
 
 /* ---------- Premium y ajustes ---------- */
 function srcText(){const m=D?.menciones;const p=document.querySelector('[data-t="set.srcTxt"]');if(!p||!m?.length)return;p.textContent=t("set.srcDyn",{m:m.map(x=>/^Banco Central Europeo/.test(x)?t("src.ecb"):x).join(", ")})}
-function rPremium(){$("prState").textContent=premium?"★ "+t("pr.active"):""}
+function rPremium(){window.PyPremium?.page();$("prState").textContent=""}
 const CURS=[["USD","US$"],["EUR","€"],["GBP","£"],["MXN","MX$"],["BRL","R$"],["COP","COL$"],["ARS","AR$"],["CLP","CL$"],["PEN","S/"],["CAD","CA$"],["JPY","¥"]].filter(c=>c[0]==="USD"||D?.fx?.[c[0]]);
 function rSettings(){
   const sl=$("setLang");sl.innerHTML="";LANGS.forEach(([c,n])=>sl.append(el("option",{value:c},n)));sl.value=LANG;sl.onchange=()=>setLang(sl.value);{const ps=$("setPremS");if(ps)ps.textContent=premium?t("set.premOn"):t("pr.sub")}

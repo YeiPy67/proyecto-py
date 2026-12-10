@@ -43,9 +43,9 @@ const PyIA=(()=>{
 
   function seccionCartera(a,n){const sec=el("div",{class:"ss-box ia-port"});const hd=el("div",{class:"ia-hd"});
     hd.append(el("span",{class:"ss-lbl"},t("ia.port")),el("span",{class:"pill-pr"},"★ Premium"));sec.append(hd);
-    if(!premium){// Vista borrosa con candado (como el análisis del Inicio)
-      const lk=el("div",{class:"locked ia-lock"}),bl=el("div",{class:"blur","aria-hidden":"true"});
-      bl.append(el("p",{class:"ia-big"},t("ia.touch",{x:"18 %"})));["c","l"].forEach(h=>bl.append(barra([{w:12,c:["n"],l:["0"]},{w:6,c:["p"],l:["p"]}],h)));
+    if(!premium){// Gratis: qué parte de TU dinero toca la noticia (dato real); el efecto en días y años queda con candado
+      try{const fm=cruce(a).filter(f=>f.w>0),tw0=fm.reduce((q,f)=>q+f.w,0);if((totals().totalUSD||0)>0&&fm.length)sec.append(el("p",{class:"ia-big"},t("ia.touch",{x:(tw0<1?"<1":fix(tw0,0))+" %"})))}catch(e){}
+      const lk=el("div",{class:"locked ia-lock"}),bl=el("div",{class:"blur","aria-hidden":"true"});["c","l"].forEach(h=>bl.append(barra([{w:12,c:["n"],l:["0"]},{w:6,c:["p"],l:["p"]}],h)));
       bl.append(el("p",{},"██████ ████ ███████ ██ ████ ██████ ███ ██████."));lk.append(bl);
       const ov=el("a",{class:"over",href:"#premium"});ov.append(el("b",{},"🔒 "+t("ia.lockT")),el("span",{class:"note"},t("ia.lockS")),el("span",{class:"btn pri sm"},t("ia.lockB")));
       lk.append(ov);sec.append(lk);return sec}

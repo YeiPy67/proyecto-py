@@ -288,9 +288,16 @@ const PyInforme=(()=>{
       box.append(s)}
     /* 1b) Lo que la pantalla no muestra (sin IA; con IA de ejemplo o real, el texto de la IA va primero y esto queda en "base") */
     {const hz=hallazgosTexto(c);if(hz.length){const s=sec("claves","✶",t("inf.s.claves"));
-      if(premium)hz.forEach(h=>s.append(hallazgoBloque(h)));else{s.append(hallazgoBloque(hz[0]));if(hz.length>1)s.append(E("p",{class:"note"},t("inf.h.mas",{n:hz.length-1})))}
+      if(premium)hz.forEach(h=>s.append(hallazgoBloque(h)));else{s.append(hallazgoBloque(hz[0]));if(hz.length>1){/* sin Premium: los títulos reales de lo que falta, no un texto borroso */
+        const ul=E("ul",{class:"inf-hzlock"});hz.slice(1).forEach(h=>ul.append(E("li",{},E("span",{class:"lk","aria-hidden":"true"}),t("inf.hk."+h.k))));
+        s.append(E("p",{class:"note"},t("inf.h.mas",{n:hz.length-1})),ul)}}
       s.append(E("small",{class:"note"},t("inf.h.nota")));box.append(s)}}
-    if(!premium){box.append(E("a",{class:"card pad an-gate inf-gate",href:"#premium"},E("b",{},"🔒 "+t("inf.lockT")),E("span",{class:"note"},t("inf.lockS")),E("span",{class:"btn pri sm"},t("an.gateBtn"))));return}
+    if(!premium){/* lo que trae el resto del informe, contado con su propia cartera */
+      const nN=c.pos.reduce((a,p)=>a+Math.min(2,noticiasDe(p.s).length),0),ul=E("ul",{class:"inf-glist"});
+      if(nN)ul.append(E("li",{},t(nN===1?"inf.g.nw1":"inf.g.nw",{n:nN})));
+      ul.append(E("li",{},t("inf.g.risk")));if(c.esc?.length)ul.append(E("li",{},t("inf.g.esc",{n:c.esc.length})));
+      ul.append(E("li",{},t(c.pos.length===1?"inf.g.pos1":"inf.g.pos",{n:c.pos.length})));
+      box.append(E("a",{class:"card pad an-gate inf-gate",href:"#premium"},E("b",{},"🔒 "+t("inf.lockT")),ul,E("span",{class:"btn pri sm"},t("an.gateBtn"))));return}
     /* 2) Noticias */
     {const s=sec("noticias","📰",t("inf.s.noticias"));textos(s,ia?.noticias,P.noticias,iaEj);
       const g=E("div",{class:"inf-nws"});c.pos.forEach(p=>{const ns=noticiasDe(p.s);if(!ns.length)return;const blk=E("div",{class:"inf-nwb"});blk.append(E("span",{class:"lbl"},lab(p.s)+" · "+pc(p.w)));ns.slice(0,2).forEach(x=>blk.append(noticiaFila(x)));g.append(blk)});
@@ -394,7 +401,7 @@ const PyInforme=(()=>{
     proxima_semana:c.evs.map(({e,n})=>({f:e.f,que:Lx(e.t),detalle:Lx(e.d),s:e.sym||null})),
     contexto:k?{mayor:{s:k.pos[0].s,peso:r1(k.pos[0].w)},tecnologia_con_fondos:r1(k.tecTot)}:null}}
 
-  return{page,entry,calc,entrada,semanaSecs,semanaEntrada,semanaDias,semanaCadena,hallazgos:c=>(c||calc())?.hall||null,iaTexto,botonIA,noticiasDe}})();
+  return{page,entry,calc,nHall:()=>{const c=calc();return c?hallazgosTexto(c).length:0},entrada,semanaSecs,semanaEntrada,semanaDias,semanaCadena,hallazgos:c=>(c||calc())?.hall||null,iaTexto,botonIA,noticiasDe}})();
 window.PyInforme=PyInforme;
 
 Object.assign(TXT,{
@@ -430,6 +437,12 @@ Object.assign(TXT,{
 "inf.h.crMas":["Entre las crisis con todos tus datos, caes bastante más que el S&P 500 en {n} de {k} ({c}), hasta {d} puntos más.","Among the crises with all your data, you fall clearly more than the S&P 500 in {n} of {k} ({c}), up to {d} points more.","Entre as crises com todos os dados, você cai bem mais que o S&P 500 em {n} de {k} ({c}), até {d} pontos a mais.","Parmi les crises avec toutes vos données, vous baissez nettement plus que le S&P 500 dans {n} sur {k} ({c}), jusqu’à {d} points de plus.","Bei den Krisen mit allen Daten fällst du in {n} von {k} ({c}) deutlich stärker als der S&P 500, bis zu {d} Punkte mehr."],
 "inf.h.crMenos":["En las {k} crisis con todos tus datos no caes bastante más que el S&P 500.","In the {k} crises with all your data you don't fall clearly more than the S&P 500.","Nas {k} crises com todos os dados você não cai bem mais que o S&P 500.","Dans les {k} crises avec toutes vos données, vous ne baissez pas nettement plus que le S&P 500.","In den {k} Krisen mit allen Daten fällst du nicht deutlich stärker als der S&P 500."],
 "inf.h.crPN":["Las parciales no son la cifra de toda tu cartera: lo que no existía entonces queda fuera.","Partial ones aren't the figure for your whole portfolio: what didn't exist then is left out.","As parciais não são o número da carteira toda: o que não existia fica de fora.","Les partiels ne valent pas pour tout le portefeuille : ce qui n’existait pas est exclu.","Teilwerte gelten nicht für dein ganzes Depot: Was es damals nicht gab, fehlt."],
+"inf.g.nw":["{n} noticias que tocaron tus empresas, explicadas","{n} stories that touched your companies, explained","{n} notícias que tocaram suas empresas, explicadas","{n} actualités qui ont touché vos entreprises, expliquées","{n} Meldungen zu deinen Firmen, erklärt"],
+"inf.g.nw1":["1 noticia que tocó tus empresas, explicada","1 story that touched your companies, explained","1 notícia que tocou suas empresas, explicada","1 actualité qui a touché vos entreprises, expliquée","1 Meldung zu deinen Firmen, erklärt"],
+"inf.g.risk":["Cuánto riesgo aporta cada inversión, con tus números","How much risk each investment adds, with your numbers","Quanto risco cada investimento traz, com seus números","Le risque apporté par chaque placement, chiffré","Wie viel Risiko jede Anlage bringt, mit deinen Zahlen"],
+"inf.g.esc":["{n} escenarios: cómo quedaría tu cartera si se repitiera algo que ya pasó","{n} scenarios: where your portfolio would be if past events repeated","{n} cenários: como ficaria sua carteira se algo do passado se repetisse","{n} scénarios : votre portefeuille si un épisode passé se répétait","{n} Szenarien: dein Depot, falls sich Vergangenes wiederholt"],
+"inf.g.pos":["Tus {n} inversiones, una por una","Your {n} investments, one by one","Seus {n} investimentos, um a um","Vos {n} placements, un par un","Deine {n} Anlagen, einzeln erklärt"],
+"inf.g.pos1":["Tu inversión, explicada","Your investment, explained","Seu investimento, explicado","Votre placement, expliqué","Deine Anlage, erklärt"],
 "inf.h.mas":["Hay {n} hallazgos más en Premium.","There are {n} more findings in Premium.","Há mais {n} descobertas no Premium.","{n} autres constats avec Premium.","{n} weitere Erkenntnisse mit Premium."],
 "inf.h.nota":["Cálculos aproximados con tus datos y el peso de cada empresa en los fondos; no son predicciones ni consejos.","Approximate calculations with your data and each company's weight in the funds; not predictions or advice.","Cálculos aproximados com seus dados e o peso de cada empresa nos fundos; não são previsões nem conselhos.","Calculs approximatifs avec vos données et le poids de chaque entreprise dans les fonds ; ni prévisions ni conseils.","Ungefähre Rechnungen mit deinen Daten und dem Gewicht jeder Firma in den Fonds; keine Prognosen oder Ratschläge."],
 "inf.sc.parcial":["parcial: {p} de tu cartera","partial: {p} of your portfolio","parcial: {p} da carteira","partiel : {p} du portefeuille","Teilwert: {p} des Depots"],

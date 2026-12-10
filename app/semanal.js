@@ -80,12 +80,15 @@ const PySemana=(()=>{
   function home(){if(!holdings.length||!toca()||!D?.precios?.VOO)return null;const c=calc();
     const card=E("section",{class:"card sem-home"+(premium?"":" locked"),id:"homeSemana"});
     const hd=E("div",{class:"sem-hd"});hd.append(E("span",{class:"sem-k"},"✦ "+t("sem.title")+" · "+rango(c)),E("span",{class:"pill-pr"},"★ Premium"));card.append(hd);
-    if(!premium){const bl=E("div",{class:"sem-blur","aria-hidden":"true"},E("b",{class:"sem-big"},"▲ ██ %"),E("p",{},"███████ ██ ████ ███ ██████ ████ ██████"));
-      const g=E("a",{class:"an-gate",href:"#premium"},E("b",{},"🔒 "+t("sem.lockT")),E("span",{class:"note"},t("sem.lockS")),E("span",{class:"btn pri sm"},t("an.gateBtn")));
-      card.append(bl,g);return card}
     const nums=E("div",{class:"sem-nums"});
     nums.append(E("div",{class:"sem-n"},E("span",{class:"lbl"},t("sem.you")),E("b",{class:"sem-big "+(c.pct>=0?"up":"dn")},pctf(c.pct)),E("span",{class:"note num"},signo(c.cambio))));
     if(c.sp!=null)nums.append(E("div",{class:"sem-n"},E("span",{class:"lbl"},"S&P 500"),E("b",{class:"sem-mid "+(c.sp>=0?"up":"dn")},pctf(c.sp))));
+    /* Sin Premium: el número real de su semana (el "ajá") y, debajo, lo que falta explicar, con sus propios datos */
+    if(!premium){const top=[...c.cos].sort((a,b)=>Math.abs(b.c)-Math.abs(a.c))[0];
+      const ul=E("ul",{class:"sem-mini sem-teaser"});ul.append(E("li",{},"🔎 "+t(top?"sem.tWhy":"sem.tWhy0")));
+      if(c.evs.length)ul.append(E("li",{},"◷ "+t(c.evs.length===1?"sem.ev1":"sem.evN",{n:c.evs.length})));ul.append(E("li",{},"🌱 "+t("sem.tPlan")));
+      const g=E("a",{class:"an-gate",href:"#premium"},E("b",{},"🔒 "+t("sem.lockT")),E("span",{class:"note"},t("sem.lockS")),E("span",{class:"btn pri sm"},t("an.gateBtn")));
+      card.append(nums,ul,g);if(!siempre()){const ok=E("button",{class:"btn sm ghost sem-ok",type:"button"},t("sem.done"));ok.onclick=()=>{visto();card.classList.add("bye");setTimeout(()=>card.remove(),260)};card.append(ok)}return card}
     card.append(nums,E("p",{class:"sem-line"},frasePor(c)));
     const ul=E("ul",{class:"sem-mini"});
     if(c.evs.length)ul.append(E("li",{},"◷ "+t(c.evs.length===1?"sem.ev1":"sem.evN",{n:c.evs.length})));
@@ -238,8 +241,11 @@ Object.assign(TXT,{
 "sem.iaNote":["Lo escribe una IA con tus porcentajes (nunca tus montos). Puede equivocarse y no es un consejo.","Written by an AI from your percentages (never your amounts). It can be wrong and it isn't advice.","Escrito por uma IA com suas porcentagens (nunca seus valores). Pode errar e não é conselho.","Rédigé par une IA à partir de vos pourcentages (jamais vos montants). Elle peut se tromper ; ce n'est pas un conseil.","Von einer KI aus deinen Prozenten geschrieben (nie deinen Beträgen). Kann sich irren, keine Beratung."],
 "sem.open":["Ver mi semana","See my week","Ver minha semana","Voir ma semaine","Meine Woche ansehen"],
 "sem.done":["Listo, lo vi","Got it","Pronto, vi","C'est vu","Gesehen"],
-"sem.lockT":["Tu semana es Premium","Your week is Premium","Sua semana é Premium","Votre semaine est Premium","Deine Woche ist Premium"],
-"sem.lockS":["Cuánto cambió tu dinero, por qué, qué viene y cómo vas con tu plan.","How much your money changed, why, what's next and how your plan is going.","Quanto seu dinheiro mudou, por quê, o que vem e como vai seu plano.","Combien votre argent a bougé, pourquoi, la suite et où en est votre plan.","Wie sich dein Geld verändert hat, warum, was kommt und wie dein Plan läuft."],
+"sem.lockT":["El porqué de tu semana está en Premium","The why behind your week is in Premium","O porquê da sua semana está no Premium","Le pourquoi de votre semaine est dans Premium","Das Warum deiner Woche gibt es mit Premium"],
+"sem.tWhy":["Qué empresa movió más tu dinero y la noticia detrás","Which company moved your money most, and the news behind it","Qual empresa mais mexeu no seu dinheiro e a notícia por trás","Quelle entreprise a le plus bougé votre argent, et pourquoi","Welche Firma dein Geld am meisten bewegt hat und die News dazu"],
+"sem.tWhy0":["Por qué cambió tu dinero","Why your money changed","Por que seu dinheiro mudou","Pourquoi votre argent a bougé","Warum sich dein Geld verändert hat"],
+"sem.tPlan":["Cómo vas con tu plan del mes","How your monthly plan is going","Como vai seu plano do mês","Où en est votre plan du mois","Wie dein Monatsplan läuft"],
+"sem.lockS":["Las noticias que lo explican, las fechas que vienen y tu plan, con tus números.","The news that explains it, the dates ahead and your plan, with your numbers.","As notícias que explicam, as datas que vêm e seu plano, com seus números.","Les actualités qui l’expliquent, les dates à venir et votre plan, avec vos chiffres.","Die News dazu, die kommenden Termine und dein Plan, mit deinen Zahlen."],
 "sem.empty":["Anota lo que tienes y cada semana verás aquí qué pasó con tu dinero.","Log what you own and each week you'll see here what happened to your money.","Anote o que tem e toda semana verá aqui o que aconteceu com seu dinheiro.","Notez vos avoirs et chaque semaine vous verrez ici ce qui est arrivé à votre argent.","Erfasse deine Anlagen und sieh hier jede Woche, was mit deinem Geld passiert ist."],
 "sem.disc":["Hecho automáticamente con precios, noticias y fechas. Describe lo que pasó; no es un consejo de inversión. Seed no es un bróker.","Made automatically from prices, news and dates. It describes what happened; it isn't investment advice. Seed is not a broker.","Feito automaticamente com preços, notícias e datas. Descreve o que aconteceu; não é conselho de investimento. O Seed não é corretora.","Généré automatiquement à partir des cours, actualités et dates. Décrit ce qui s'est passé ; ce n'est pas un conseil. Seed n'est pas un courtier.","Automatisch aus Kursen, Nachrichten und Terminen erstellt. Beschreibt, was passiert ist; keine Anlageberatung. Seed ist kein Broker."],
 "sem.attW":["semana {x}","week {x}","semana {x}","semaine {x}","Woche {x}"],

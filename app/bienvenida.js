@@ -48,7 +48,7 @@ function welcome(done,startAt=0){
         const vb=el("div",{class:"wel-vbox"});s.append(vb);const a=btn(t("wel.startLearn")),b=btn(t("wel.later"),"wel-link");
         {const q=new URLSearchParams(location.search),vt=q.has("shot")&&q.get("wvt");setTimeout(()=>{if(s.isConnected)PyVideo.mount(vb,vt?{autoplay:false,at:+vt}:{onEnd:()=>a.classList.add("pulse")})},vt?0:450)}
         a.onclick=()=>finish("");b.onclick=()=>finish("");s.append(a,b)}
-      else{s.append(el("h2",{},t("onb.how")));const box=el("div",{class:"wel-grid"});
+      else{s.append(el("h2",{},t("onb.how")),el("p",{class:"wel-sub"},t("onb.howS")));const box=el("div",{class:"wel-grid"});
         [["photo","camera","imp.photo"],["voice","mic","imp.voice"],["text","keys","imp.text"]].filter(x=>x[0]!=="voice"||HAS_VOICE).forEach(([m,ic,l])=>{const c=el("button",{class:"wel-card sm",type:"button"});const ie=el("span",{class:"ic"});ie.innerHTML=ICON[ic];c.append(ie,el("b",{},t(l)));c.onclick=()=>finish("imp:"+m);box.append(c)});
         const sk=btn(t("imp.skip"),"wel-link");sk.onclick=()=>finish("");s.append(box,sk)}}
     if(k==="ready"){const ck=sv("svg",{viewBox:"0 0 80 80",class:"wel-check"});ck.append(sv("circle",{cx:40,cy:40,r:36,fill:"none",stroke:"rgba(255,255,255,.25)","stroke-width":"4"}),sv("path",{d:"M24 41l11 11 22-24",fill:"none",stroke:"#fff","stroke-width":"6","stroke-linecap":"round","stroke-linejoin":"round",class:"ck"}));
