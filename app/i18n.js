@@ -195,6 +195,7 @@ window.TXT = {
 "dt.d":["{n} d","{n} d","{n} d","{n} j","{n} T"],
 "st.add":["Agregar","Add","Adicionar","Ajouter","Hinzufügen"],
 "st.ph":["Escribe un paso nuevo…","Write a new step…","Escreva um novo passo…","Écrivez une nouvelle étape…","Neuen Schritt eingeben…"],
+"st.stepN":["Paso {n}","Step {n}","Passo {n}","Étape {n}","Schritt {n}"],
 "st.reset":["Restaurar lista","Reset list","Restaurar lista","Réinitialiser","Liste zurücksetzen"],
 "st.hint":["Toca un paso para editarlo. Usa las flechas para moverlo.","Tap a step to edit it. Use the arrows to move it.","Toque em um passo para editar. Use as setas para mover.","Touchez une étape pour la modifier. Flèches pour la déplacer.","Schritt antippen zum Bearbeiten. Pfeile zum Verschieben."],
 "st.of":["{a} de {b}","{a} of {b}","{a} de {b}","{a} sur {b}","{a} von {b}"],

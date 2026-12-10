@@ -118,7 +118,7 @@ Object.assign(window.TXT,{
 "s2.b.spread":["Bien repartida","Well spread","Bem dividida","Bien répartie","Gut verteilt"],
 "s2.b.spreadD":["4 o más inversiones y ninguna pasa del 40 %","4+ holdings, none above 40 %","4+ investimentos, nenhum acima de 40 %","4+ placements, aucun au-dessus de 40 %","4+ Positionen, keine über 40 %"],
 "s2.b.r3":["3 meses constante","3 months steady","3 meses constante","3 mois réguliers","3 Monate beständig"],
-"s2.b.r3D":["3 meses seguidos anotando compras","3 months in a row logging purchases","3 meses seguidos anotando compras","3 mois d’affilée","3 Monate in Folge"],
+"s2.b.r3D":["3 meses seguidos anotando compras","3 months in a row logging purchases","3 meses seguidos registrando compras","3 mois d’affilée","3 Monate in Folge"],
 "s2.b.r6":["6 meses constante","6 months steady","6 meses constante","6 mois réguliers","6 Monate beständig"],
 "s2.b.r6D":["6 meses seguidos anotando compras","6 months in a row logging purchases","6 meses seguidos","6 mois d’affilée","6 Monate in Folge"],
 "s2.b.r12":["Un año constante","A steady year","Um ano constante","Une année régulière","Ein beständiges Jahr"],

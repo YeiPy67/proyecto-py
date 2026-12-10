@@ -7,7 +7,7 @@
   --t-fast:150ms; --t-med:220ms; --ease-out:cubic-bezier(.2,.8,.2,1);
   --press:color-mix(in srgb,var(--fg) 7%,transparent);
   /* Rojo de los porcentajes pequeños sobre fondo rosado: un poco más oscuro para leerse bien (4,6:1) */
-  --down-ink:#d02217;
+  --down-ink:#b81d13; /* 4.5:1 también sobre fondos rosados (era #d02217, 4.1:1) */
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--down-ink:var(--down)}}
 :root[data-theme="dark"]{--down-ink:var(--down)}

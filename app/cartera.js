@@ -63,7 +63,9 @@ function holdSheet(s,mode){const p=D.precios[s],fx=fxNow(),today=todayISO();
         const lab2=(k,i)=>{const l=el("label",{class:"field"});l.append(el("span",{},k),i);return l};
         r.append(el("span",{class:"note"},h.d?new Date(h.d+"T12:00").toLocaleDateString(loc(),{day:"numeric",month:"short",year:"numeric"}):""),lab2(t("co.qty"),q),lab2(t("hold.pxUSD"),pr),lab2(t("hold.acct"),ac),del);
         const N=v=>PyParse.num(v);
-        const upd=()=>{const nq=N(q.value),np=pr.value.trim()?N(pr.value):0;if(!(nq>0)||np==null||np<0||Number.isNaN(np)){toast(t("hold.badNum"));q.value=h.q.toLocaleString(loc(),{maximumFractionDigits:8,useGrouping:false});return}h.q=nq;h.px=np>0?np:null;h.acct=ac.value.trim();saveHoldings();toast(t("t.saved"))};q.onchange=pr.onchange=ac.onchange=upd;
+        /* Si el campo no se tocó se usa el valor guardado: releer "1,125"/"1.125" lo volvía 1125 y el precio redondeado a 2 decimales perdía el costo de monedas baratas */
+        let q0=q.value,p0=pr.value;
+        const upd=()=>{const nq=q.value===q0?h.q:N(q.value),np=pr.value===p0?(h.px||0):pr.value.trim()?N(pr.value):0;if(!(nq>0)||np==null||np<0||Number.isNaN(np)){toast(t("hold.badNum"));q.value=q0=h.q.toLocaleString(loc(),{maximumFractionDigits:8,useGrouping:false});return}h.q=nq;h.px=np>0?np:null;h.acct=ac.value.trim();q0=q.value;p0=pr.value;saveHoldings();toast(t("t.saved"))};q.onchange=pr.onchange=ac.onchange=upd;
         del.onclick=()=>{if(!confirm(t("hold.delQ")))return;holdings=holdings.filter(o=>o.id!==h.id);saveHoldings();body.innerHTML="";drawEdit();route()};body.append(r)});
       const ok=el("button",{class:"btn pri",type:"button"},t("hold.done"));ok.onclick=()=>{close();route()};body.append(ok)};
     draw(mode||"buy")})}

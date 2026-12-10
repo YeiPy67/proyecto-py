@@ -20,7 +20,7 @@ let LANG=store.get("lang")||(LCODES.includes(navigator.language.slice(0,2))?navi
 const t=(k,v={})=>{const row=TXT[k];let s=row?row[LCODES.indexOf(LANG)]||row[1]:k;for(const x in v)s=s.replace("{"+x+"}",v[x]);return s};
 function applyI18n(){document.documentElement.lang=LANG;if(typeof PyGlos!=="undefined")PyGlos.label();
   document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));
-  document.querySelectorAll("[data-tp]").forEach(e=>e.placeholder=t(e.dataset.tp));try{const m=document.getElementById("bMoneyL");if(m)m.textContent=t("imp.orMoney",{c:CUR})}catch(e){}}
+  document.querySelectorAll("[data-tp]").forEach(e=>{e.placeholder=t(e.dataset.tp);if(!e.labels?.length&&(!e.hasAttribute("aria-label")||e.dataset.tpl))e.setAttribute("aria-label",e.dataset.tpl=e.placeholder)});try{const m=document.getElementById("bMoneyL");if(m)m.textContent=t("imp.orMoney",{c:CUR})}catch(e){}}
 
 /* ---------- Formatos ---------- */
 const loc=()=>LOCALE[LANG];
@@ -497,7 +497,7 @@ $("alertBtn").addEventListener("click",()=>{if(window.PyInvitado?.pedir("avisos"
 
 /* ---------- Cartera ---------- */
 const CAT_DROP={funds:.3,tech:.5,ai:.5,fin:.5,latam:.5,crypto:.7};
-function rPortfolio(){{const m=$("bMoneyL");if(m)m.textContent=t("imp.orMoney",{c:CUR})}
+function rPortfolio(){{const m=$("bMoneyL");if(m)m.textContent=t("imp.orMoney",{c:CUR});$("bQ").placeholder=(.5).toLocaleString(loc());if($("bMoney"))$("bMoney").placeholder=(50000).toLocaleString(loc())}
   {const empty=!holdings.length&&!cash.length;document.querySelector("#v-portfolio .donutcard").hidden=empty;$("v-portfolio").classList.toggle("is-empty",empty)}
   const sel2=$("bSym");if(!sel2.options.length){ALL.filter(s=>!["^VIX","BZ=F"].includes(s)).forEach(s=>sel2.append(el("option",{value:s},`${lab(s)} · ${nm(s)}`)));sel2.value="VOO"}
   else[...sel2.options].forEach(o=>o.textContent=`${lab(o.value)} · ${nm(o.value)}`);
@@ -690,7 +690,7 @@ let steps=store.get("steps");
 const saveSteps=()=>store.set("steps",steps);
 function rSteps(){const list=steps||defSteps(),ol=$("steps");ol.innerHTML="";
   const own=()=>{if(!steps){steps=list;}};
-  list.forEach((s,i)=>{const li=el("li",{class:s.done?"done":""}),cb=el("input",{type:"checkbox","aria-label":"✓"}),tx=el("textarea",{class:"tx",rows:"1"}),ops=el("div",{class:"ops"});
+  list.forEach((s,i)=>{const li=el("li",{class:s.done?"done":""}),cb=el("input",{type:"checkbox","aria-label":"✓"}),tx=el("textarea",{class:"tx",rows:"1","aria-label":t("st.stepN",{n:i+1})}),ops=el("div",{class:"ops"});
     cb.checked=s.done;cb.addEventListener("change",()=>{own();s.done=cb.checked;saveSteps();rSteps()});tx.value=s.t;const fit=()=>{tx.style.height="auto";tx.style.height=tx.scrollHeight+"px"};tx.addEventListener("input",fit);tx.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();tx.blur()}});requestAnimationFrame(fit);document.fonts?.ready.then(fit);tx.addEventListener("change",()=>{own();s.t=tx.value.replace(/\s+/g," ").trim()||s.t;saveSteps()});
     const mk=(sym,f)=>{const b=el("button",{class:"ob",type:"button"},sym);b.addEventListener("click",()=>{own();f();saveSteps();rSteps()});ops.append(b)};
     mk("↑",()=>{if(i>0)[steps[i-1],steps[i]]=[steps[i],steps[i-1]]});mk("↓",()=>{if(i<steps.length-1)[steps[i+1],steps[i]]=[steps[i],steps[i+1]]});mk("✕",()=>steps.splice(i,1));
@@ -757,6 +757,9 @@ async function boot(){
   try{[D,NEWS,AN,BR,EV]=await Promise.all([PyMkt.cargar(get),get("noticias.json",{temas:{}}),get("analisis.json",{}),get("resumenes.json",{}),get("eventos.json",[])]);EV_RAW=Array.isArray(EV)?EV:[];evSync()}
   catch(e){const k=$("skel");k.innerHTML="";const b=el("button",{class:"btn pri",type:"button"},t("off.retry"));b.onclick=()=>location.reload();
     k.append(el("span",{class:"logo big"},"Seed"),el("p",{class:"muted",style:"margin:16px 24px;text-align:center"},t("off.msg")),b);return}
+  /* Los datos pueden llegar antes que los scripts que van después de app.js (cuenta.js, informe.js, semanal.js…):
+     con caché rápida salía "PyCuenta is not defined" y claves crudas en Inicio. Se espera a que estén todos. */
+  if(document.readyState==="loading")await new Promise(ok=>document.addEventListener("DOMContentLoaded",ok,{once:true}));
   if(CUR!=="USD"&&!D.fx?.[CUR])CUR="USD";document.body.classList.remove("loading");$("skel").remove();ALL=PyMkt.base();END=PyMkt.end();
   CURS.splice(0,CURS.length,...[["USD","US$"],["EUR","€"],["GBP","£"],["MXN","MX$"],["BRL","R$"],["COP","COL$"],["ARS","AR$"],["CLP","CL$"],["PEN","S/"],["CAD","CA$"],["JPY","¥"]].filter(c=>c[0]==="USD"||D.fx[c[0]]));
   // Vista previa para capturas: ?shot=1 salta la bienvenida y el anuncio y usa compras de ejemplo (no guarda nada).
