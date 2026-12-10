@@ -7,17 +7,18 @@
 <title>Seed · Marca</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&family=STIX+Two+Text:ital,wght@1,500;1,600&family=Caveat:wght@700&display=swap">
+<link rel="preload" href="fuentes/BricolageGrotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="marca.css">
 <style>
-:root{--bg:#fff;--fg:#0a0a0a;--muted:#6b6b6b;--line:#e9e9e9;--surface:#fff;--math:"STIX Two Text",Georgia,serif;--display:"Inter Tight",system-ui,sans-serif}
+:root{--bg:#fff;--fg:#0a0a0a;--muted:#6b6b6b;--line:#e9e9e9;--surface:#fff;--math:var(--voz);--display:"Seed Grotesca",system-ui,sans-serif}
 @media (prefers-color-scheme:dark){:root{--bg:#000;--fg:#f5f5f5;--muted:#9a9a9a;--line:#232323;--surface:#0d0d0d;color-scheme:dark}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 Inter,system-ui,sans-serif}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 "Seed Grotesca",system-ui,sans-serif}
 
 .hero{background:#000;color:#fff;padding:64px max(20px,env(safe-area-inset-left,0px)) 56px;text-align:center}
-.hero img{width:120px;height:120px;border-radius:28px;box-shadow:0 24px 60px rgba(0,0,0,.4)}
+.hero img{width:120px;height:120px;border-radius:28px}
 .hero h1{font:800 clamp(2.4rem,7vw,4rem)/1 var(--display);margin:22px 0 8px;letter-spacing:-.02em}
-.hero h1{letter-spacing:.08em}.hero h1::after,.wm::after{content:"";display:inline-block;width:.28em;height:.28em;margin-left:.12em;border-radius:50%;background:#ff2d1f}
+.hero h1{letter-spacing:-.045em}.hero h1::after,.wm::after{content:"";display:inline-block;width:.2em;height:.28em;margin-left:.07em;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;transform:rotate(16deg);background:#e4271b}
 .hero p{color:#9a9a9a;max-width:52ch;margin:0 auto}
 main{max-width:1000px;margin:0 auto;padding:40px max(20px,env(safe-area-inset-right,0px)) 80px max(20px,env(safe-area-inset-left,0px));display:grid;gap:48px}
 h2{font:800 1.6rem var(--display);margin:0 0 6px;letter-spacing:-.01em}
@@ -28,22 +29,22 @@ h2{font:800 1.6rem var(--display);margin:0 0 6px;letter-spacing:-.01em}
 .sw div{height:110px}
 .sw p{margin:0;padding:12px 14px;font-size:.88rem}
 .sw b{display:block;font-family:var(--display)}
-.sw code{font:600 .8rem "IBM Plex Mono",monospace;color:var(--muted)}
+.sw code{font:600 .8rem var(--display);color:var(--muted)}
 .logos{display:flex;flex-wrap:wrap;gap:18px;align-items:center}
 .logos img{border-radius:18px}
-.wm{font:800 2.2rem var(--display);letter-spacing:.08em}
+.wm{font:800 2.6rem var(--display);letter-spacing:-.045em}
 .wm em{font:italic 600 1.15em var(--math)}.wm em::after{content:".";color:#e4271b;font-style:normal}
 .type{display:grid;gap:18px}
 .type .s1{font:800 3rem/1.05 var(--display);letter-spacing:-.02em}
-.type .s2{font:italic 600 2.6rem var(--math)}
-.type .s3{font:400 1.05rem Inter,sans-serif;color:var(--muted)}
+.type .s2{font:italic 400 2.6rem var(--voz)}
+.type .s3{font:400 1.05rem var(--display);color:var(--muted)}
 .type .s4{font:600 2rem var(--display);font-variant-numeric:tabular-nums}
-.type .s5{font:500 1rem "IBM Plex Mono",monospace}
-.type small{display:block;font:600 .72rem Inter;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.type .s5{font:500 1rem var(--display);font-variant-numeric:tabular-nums}
+.type small{display:block;font:600 .84rem var(--display);color:var(--muted);margin-bottom:4px}
 .syms{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px}
 .syms div{aspect-ratio:1;border-radius:20px;display:grid;place-items:center;font:italic 500 2.2rem var(--math);color:var(--fg);background:var(--surface);border:1px solid var(--line)}
 
-.syms span{font:500 .7rem Inter;color:var(--muted);font-style:normal}
+.syms span{font:500 .7rem var(--display);color:var(--muted);font-style:normal}
 .rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
 .rules .card b{font-family:var(--display);font-size:1.05rem;display:block;margin-bottom:4px}
 .rules .card p{margin:0;color:var(--muted);font-size:.94rem}
@@ -59,22 +60,23 @@ a{color:var(--fg)}
 <header class="hero">
   <img src="icon.svg" alt="Logo de Seed">
   <h1>Seed</h1>
-  <p>Tu copiloto financiero. Seed significa semilla: lo que inviertes hoy, por poco que sea, crece con el tiempo. Blanco, negro y un solo rojo en la interfaz; verde y rojo solo en los datos: lo mínimo para que tu dinero se entienda.</p>
+  <p>Tu copiloto financiero. Seed (se dice “sid”) significa semilla: lo que inviertes hoy, por poco que sea, crece con el tiempo. Blanco, negro y un solo rojo en la interfaz; verde y rojo solo en los datos: lo mínimo para que tu dinero se entienda.</p>
 </header>
 <main>
   <section>
     <h2>El logo</h2>
-    <p class="lead">Un brote que nace de una semilla roja: un tallo y dos hojas, la de la derecha más grande, como una curva que sube. El punto rojo es la semilla, el primer dinero que pones. Blanco sobre negro, sin adornos. En el nombre, el mismo punto rojo va al final: Seed.</p>
+    <p class="lead">Una semilla roja partida por una S: la S de Seed es la grieta por donde va a brotar. Una sola forma, un solo color, inclinada como si acabara de caer. Funciona a 16 px (una mancha roja con una raya) y no depende de texto. En el nombre, la misma semilla reemplaza al punto final: Seed. Archivos: <code>icon.svg</code> (con fondo) y <code>seed-semilla.svg</code> (sola, para cualquier fondo).</p>
     <div class="card logos">
       <img src="icon.svg" width="120" height="120" alt="">
       <img src="icon.svg" width="72" height="72" alt="">
       <img src="icon.svg" width="40" height="40" alt="">
+      <img src="seed-semilla.svg" width="56" height="56" alt="" style="border-radius:0">
       <span class="wm">Seed</span>
     </div>
   </section>
   <section>
     <h2>Colores: negro, blanco y un rojo (más verde en los datos)</h2>
-    <p class="lead">La interfaz es blanco y negro, con el rojo solo en el punto del logo y en la sección en la que estás. En los datos manda la costumbre de cualquier mercado: lo que sube va en verde ▲ y lo que baja en rojo ▼. El verde nunca se usa en botones, fondos ni adornos.</p>
+    <p class="lead">La interfaz es blanco y negro, con el rojo solo en la semilla del logo y en la sección en la que estás. En los datos manda la costumbre de cualquier mercado: lo que sube va en verde ▲ y lo que baja en rojo ▼. El verde nunca se usa en botones, fondos ni adornos.</p>
     <div class="grid">
       <div class="sw"><div style="background:#0a0a0a"></div><p><b>Negro</b><code>#0A0A0A</code><br>Texto y botones principales.</p></div>
       <div class="sw"><div style="background:#ffffff;border-bottom:1px solid #e9e9e9"></div><p><b>Blanco</b><code>#FFFFFF</code><br>Fondo y superficies.</p></div>
@@ -87,12 +89,12 @@ a{color:var(--fg)}
   </section>
   <section>
     <h2>Tipografía</h2>
-    <p class="lead">Tres voces: una para hablar claro, una para las matemáticas y una para los datos.</p>
+    <p class="lead">Dos voces, autoalojadas y con licencia libre (SIL OFL 1.1, ver <code>fuentes/OFL.txt</code>). Una grotesca con carácter para todo, y una itálica con serifa que aparece poco, como una nota escrita a mano.</p>
     <div class="card type">
-      <div><small>Títulos y cifras grandes · Inter Tight</small><div class="s1">Tu dinero hoy</div><div class="s4">1.091.522 COP</div></div>
-      <div><small>Matemática y marca · STIX Two Text itálica</small><div class="s2">∑ π ∞ √ ∫ Δ φ λ</div></div>
-      <div><small>Texto · Inter</small><div class="s3">Seed no es un bróker: junta lo que tienes en cualquier app, te explica qué le pasa y te avisa.</div></div>
-      <div><small>Tablas y precios · IBM Plex Mono, cifras alineadas</small><div class="s5">NVDA 125,53 −14,0 %<br>VOO&nbsp; 635,54 &nbsp;−3,4 %</div></div>
+      <div><small>Títulos, texto y cifras · Bricolage Grotesque (alias “Seed Grotesca”)</small><div class="s1">Tu dinero hoy</div><div class="s4">1.091.522 COP</div></div>
+      <div><small>La voz de la marca · Instrument Serif itálica (alias “Seed Voz”)</small><div class="s2">tu dinero, en simple</div></div>
+      <div><small>Texto</small><div class="s3">Seed no es un bróker: junta lo que tienes en cualquier app, te explica qué le pasa y te avisa.</div></div>
+      <div><small>Tablas y precios · la misma grotesca con cifras tabulares</small><div class="s5">NVDA 125,53 −14,0 %<br>VOO&nbsp; 635,54 &nbsp;−3,4 %</div></div>
     </div>
   </section>
   <section>

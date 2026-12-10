@@ -92,7 +92,7 @@ const PySemana=(()=>{
     a.append(E("span",{class:"sem-eic","aria-hidden":"true"},"✦"),E("span",{class:"stack0"},E("b",{},t("sem.title")),E("span",{class:"note"},t("sem.entryS"))),E("span",{class:"pill-pr"},"★ Premium"),E("span",{class:"chev","aria-hidden":"true"},"›"));return a}
 
   /* ---------- Página #semana ---------- */
-  function sec(tit,ic){const s=E("section",{class:"card pad sem-sec"});s.append(E("h3",{},(ic?ic+" ":"")+tit));return s}
+  function sec(tit,ic){const s=E("section",{class:"card pad sem-sec"});s.append(E("h3",{},tit));return s}  /* títulos sin emoji delante (docs/marca.md) */
   function barras(c){const box=E("div",{class:"sem-bars",role:"img"});const mx=Math.max(1,Math.abs(c.pct),Math.abs(c.sp||0));
     const fila=(l,v)=>{const r=E("div",{class:"sem-br"}),tr=E("span",{class:"sem-tr"}),b=E("i",{class:v>=0?"up":"dn"});b.style.width=Math.max(2,Math.abs(v)/mx*50)+"%";if(v<0)b.style.right="50%";else b.style.left="50%";tr.append(b);r.append(E("span",{class:"sem-bl"},l),tr,E("b",{class:"num "+(v>=0?"up":"dn")},pctf(v)));box.append(r)};
     fila(t("sem.youS"),c.pct);if(c.sp!=null)fila("S&P 500",c.sp);box.setAttribute("aria-label",t("sem.you")+" "+pctf(c.pct)+(c.sp!=null?" · S&P 500 "+pctf(c.sp):""));return box}

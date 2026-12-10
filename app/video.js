@@ -33,7 +33,7 @@ const PyVideo=(()=>{
   const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,eo=x=>1-Math.pow(1-x,3);
   const ph=(t,a,b)=>cl((t-a)/(b-a));
   const back=x=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
-  const F={d:'"Inter Tight",system-ui,sans-serif',b:'Inter,system-ui,sans-serif',m:'"IBM Plex Mono",ui-monospace,monospace',x:'"STIX Two Text",Georgia,serif'};
+  const F={d:'"Seed Grotesca",system-ui,sans-serif',b:'"Seed Grotesca",system-ui,sans-serif',m:'"Seed Grotesca",ui-monospace,monospace',x:'"Seed Voz",Georgia,serif'};
   const SY="0123456789";
   const scr=(s,k,seed)=>{if(k>=1)return s;let n=0,out="";const ch=[...s],dg=ch.filter(c=>/\d/.test(c)).length||1;
     for(const c of ch){if(/\d/.test(c)){n++;out+=k>=n/dg?c:SY[(Math.floor(k*24)+n*7+seed)%SY.length]}else out+=c}return out};
@@ -123,7 +123,7 @@ const PyVideo=(()=>{
     ctx.globalAlpha=1;ctx.fillStyle="#fff";ctx.font=`italic 600 ${u*(port?4.4:3.4)}px ${F.x}`;ctx.textAlign="right";ctx.fillText("π",W-u*(port?6:4.4),port?u*9:u*6.4);ctx.fillStyle="#ff3b30";ctx.beginPath();ctx.arc(W-u*(port?4.8:3.5),port?u*8.6:u*6.1,u*.7,0,7);ctx.fill();
   }
 
-  let DATA=null;const FONTS=['800 20px "Inter Tight"','700 20px "Inter Tight"','400 20px Inter','500 20px Inter','600 20px Inter','500 20px "IBM Plex Mono"','600 20px "IBM Plex Mono"','italic 600 20px "STIX Two Text"'];
+  let DATA=null;const FONTS=['800 20px "Seed Grotesca"','700 20px "Seed Grotesca"','400 20px "Seed Grotesca"','italic 400 20px "Seed Voz"'];
   const load=()=>DATA?Promise.resolve(DATA):Promise.all([fetch("data/cinco.json",{cache:"no-cache"}).then(r=>r.json()),...FONTS.map(f=>document.fonts?.load(f,"0123456789 Aa∑∞∂").catch(()=>null))]).then(([d])=>DATA=d);
   const li=()=>Math.max(0,["es","en","pt","fr","de"].indexOf(typeof LANG!=="undefined"?LANG:"es"));
   /* Reproductor: lo pone dentro de `box`. Devuelve {stop}. onEnd se llama al terminar. */
