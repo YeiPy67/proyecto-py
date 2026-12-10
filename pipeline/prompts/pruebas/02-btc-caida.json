@@ -1,0 +1,21 @@
+{
+ "_nota": "Cripto en caída, efectos mixtos. Entrada real de app/data/noticias.json; el texto del artículo se lee en vivo al correr el pipeline (aquí no, sin red).",
+ "tema": "BTC-USD",
+ "noticia": {
+  "t": "Bitcoin crash: Deutsche Bank says watch these 3 things before the sell-off ends",
+  "u": "https://www.aol.com/articles/bitcoin-crash-deutsche-bank-says-110546000.html",
+  "f": "aol.com",
+  "l": "English",
+  "d": "20261207T1145",
+  "x": null
+ },
+ "esperado": {
+  "relevante": true,
+  "revisar": [
+   "afectados con flecha y por qué en una línea",
+   "nada de 'compra/vende'",
+   "certeza coherente con las fuentes",
+   "fechas de 'vigilar' solo si están en la noticia o son públicas"
+  ]
+ }
+}

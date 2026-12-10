@@ -1,0 +1,21 @@
+{
+ "_nota": "Caso límite: noticia legal poco relevante para el precio. Entrada real de app/data/noticias.json; el texto del artículo se lee en vivo al correr el pipeline (aquí no, sin red).",
+ "tema": "META",
+ "noticia": {
+  "t": "Meta Assures Bombay HC It Will Not Suspend World Hindu Foundation Instagram Account",
+  "u": "https://www.freepressjournal.in/mumbai/meta-assures-bombay-hc-it-will-not-suspend-world-hindu-foundations-instagram-account",
+  "f": "freepressjournal.in",
+  "l": "English",
+  "d": "20261207T1145",
+  "x": "Meta has assured the Bombay High Court that it will not suspend or delete the World Hindu Foundation"
+ },
+ "esperado": {
+  "relevante": false,
+  "revisar": [
+   "afectados con flecha y por qué en una línea",
+   "nada de 'compra/vende'",
+   "certeza coherente con las fuentes",
+   "fechas de 'vigilar' solo si están en la noticia o son públicas"
+  ]
+ }
+}

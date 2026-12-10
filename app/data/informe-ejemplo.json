@@ -1,0 +1,142 @@
+{
+"ejemplo": 1,
+"_nota": "Ejemplo de lo que devuelve supabase/functions/informe (tipos 'informe' y 'semana') para la cartera de pipeline/prompts/pruebas/informe-cartera.json (NVDA, META, VOO, GLD, BTC-USD, AAPL; datos del 7-dic-2026). Lo ve el modo desarrollador con 'IA de noticias con ejemplos' o ?iaejemplo. Otros idiomas caen al inglés.",
+"informe": {
+ "es": {
+  "titulo": "Una cartera repartida, pero que hoy depende mucho de la tecnología",
+  "estado_general": [
+   "Tienes seis inversiones y, en conjunto, vas 3,8 % abajo desde que las compraste. Ese número esconde dos historias muy distintas: Apple (+34 %), VOO (+12 %) y Meta (+8 %) van ganando, mientras que bitcoin (−44 %), Nvidia (−27 %) y el oro (−9 %) van perdiendo. Las ganadoras pesan más en tu dinero, pero las perdedoras cayeron tan fuerte que casi borraron lo ganado.",
+   "El último mes fue duro: la mezcla que tienes hoy bajó 9,8 %, cuando el S&P 500 bajó solo 1,6 %. En un año, esta misma mezcla habría hecho −8,2 %, frente a +5,7 % del S&P 500, y hoy está 18,6 % por debajo de su punto más alto del año. La diferencia viene casi toda de Nvidia y de bitcoin, que cayeron alrededor de 30 % en un mes.",
+   "Lo que está bien: tienes un fondo amplio (VOO, casi un cuarto de tu dinero) que reparte el riesgo entre 500 empresas, y tu dinero se comporta como unas 5,5 apuestas independientes, un buen reparto para seis posiciones. Lo que puede preocupar: más de la mitad de tu dinero depende de la tecnología, y dos posiciones pequeñas, Nvidia y bitcoin, explican una parte de los sube y baja mucho mayor que su peso."
+  ],
+  "noticias": [
+   "La noticia que más te tocó fue la de Nvidia: no presentó a tiempo su informe trimestral obligatorio (el 10-Q) mientras la junta investiga a su director ejecutivo. El análisis le da un efecto posible negativo en los próximos días, con certeza media, porque todavía no se sabe qué está revisando. En la semana, Nvidia cayó 14,2 % mientras el mercado bajó 1,5 %: el movimiento es propio de la empresa, no del ánimo general.",
+   "Bitcoin perdió 18 % en la semana. Las noticias lo conectan con tres cosas: la decisión de tasas de la Reserva Federal del 9 de diciembre, el dinero que está saliendo de los fondos de bitcoin y el miedo a las computadoras cuánticas. El análisis lo marca como mixto: una Fed más dura lo presionaría y una pausa podría frenar la caída.",
+   "La caída de Microsoft por las dudas sobre OpenAI también te toca de forma indirecta: el análisis pone a Nvidia y al S&P 500 (tu VOO) entre los posibles perdedores, porque si las grandes tecnológicas gastan menos en inteligencia artificial, compran menos chips. Meta, en cambio, subió 2,7 % en la semana y el oro 4,3 %, y eso amortiguó parte del golpe."
+  ],
+  "riesgos": [
+   "Tu mayor posición es VOO, con 24,7 % de tu dinero, y tus tres más grandes (VOO, Apple y Meta) suman 62,6 %. Eso no es extremo. El punto débil está en otro lado: contando la tecnología que hay dentro de VOO (cerca de un tercio del S&P 500), 58,5 % de tu dinero depende del mismo sector. Cuando a la tecnología le va mal, le va mal a casi toda tu cartera al mismo tiempo.",
+   "La correlación mide si dos inversiones suben y bajan a la vez: 1 es siempre juntas y 0 es sin relación. Tu media es 0,30, moderada, pero VOO y Nvidia tienen 0,69. Nvidia es solo 12,2 % de tu dinero y aun así explica cerca de 23 % de los movimientos de tu cartera, porque se mueve casi 80 % al año. En conjunto, tu cartera se mueve 21 % al año, frente a 15 % del S&P 500; en una semana mala, de las que pasan cerca de una vez cada 20, podría bajar alrededor de 4,5 %.",
+   "Todo lo que tienes cotiza en dólares y tu moneda es el peso colombiano. En el último mes el dólar subió 8 % frente al peso: por eso tu total en pesos cayó bastante menos que tus inversiones. Funciona también al revés: si el dólar bajara 10 % frente al peso, tu total en pesos bajaría 10 % aunque tus inversiones no se movieran. En el último año, el dólar bajó 5,3 % frente al peso."
+  ],
+  "escenarios": [
+   "Si la bolsa de EE. UU. cayera 15 %, tu total bajaría cerca de 16,8 %: un poco más que el mercado, porque Nvidia y Meta suelen moverse más fuerte que el promedio. Si solo cayera la tecnología 20 %, bajarías cerca de 11,7 %. Una caída de 50 % de las criptomonedas te costaría 4,6 % del total, y una de 15 % del oro, 2,4 %.",
+   "Con precios reales, lo que tienes hoy habría caído 40,9 % en la crisis de 2008 (el S&P 500 cayó 49 %) y habría tardado unos 16 meses en volver; Meta y bitcoin no existían entonces y quedan fuera de esa cuenta. En 2022, con inflación y tasas altas, habría caído 29,6 %, bastante más que el 17,6 % del S&P 500, porque la tecnología fue la más golpeada. Son cuentas para entender tu riesgo, no predicciones."
+  ],
+  "fechas": [
+   {"f": "2026-12-09", "texto": "La Reserva Federal decide la tasa de interés y se espera una subida. Las tasas mueven sobre todo a la tecnología, a bitcoin y al oro, que juntos son cerca de 84 % de tu dinero contando lo que hay dentro de VOO."},
+   {"f": "2026-12-10", "texto": "Sale el dato de inflación de EE. UU. Si viene alto, se esperarían tasas altas por más tiempo, y eso suele pesar sobre lo mismo."},
+   {"f": "2027-01-06", "texto": "Empieza el CES en Las Vegas, donde Nvidia suele anunciar productos. Puede mover su precio, que hoy está cerca del mínimo del año."},
+   {"f": "2027-01-27", "texto": "Primera decisión de tasas de 2027: otra fecha que toca a casi toda tu cartera."},
+   {"f": "2027-01-28", "texto": "Meta presenta resultados (16,2 % de tu dinero). La clave será cuánto dice que gastará en inteligencia artificial."}
+  ],
+  "activos": [
+   {"s": "VOO", "parrafos": ["VOO compra las 500 empresas más grandes de EE. UU., así que es tu inversión más repartida. La tienes desde diciembre de 2025 y vas ganando 12,4 %; en un año su precio hizo +5,1 % y en el último mes −1,9 %. Reparte dividendos de cerca de 1,1 % al año.", "Lo que la mueve son las tasas de interés y las grandes tecnológicas, que son cerca de un tercio del fondo. Por eso se movió bastante junto con Nvidia (correlación de 0,69)."]},
+   {"s": "AAPL", "parrafos": ["Apple es tu mejor inversión: +34,4 % desde noviembre de 2025 y +25,4 % en un año. Hoy está en el 90 % de su rango del año, cerca del máximo, y se mueve menos que el mercado (unos 20 % al año). No tuvo noticias analizadas esta semana; lo que suele moverla son las ventas del iPhone, sus servicios y su relación con China."]},
+   {"s": "META", "parrafos": ["Meta (Facebook, Instagram y WhatsApp) va +8,4 % desde febrero, aunque en un año su precio hizo −3,4 %. Esta semana subió 2,7 %. Se mueve bastante, unos 47 % al año, y explica cerca de 21 % de los movimientos de tu cartera. Su fecha clave es el 28 de enero, cuando presente resultados y diga cuánto gastará en IA."]},
+   {"s": "GLD", "parrafos": ["GLD sigue al oro. Vas perdiendo 8,8 % desde mayo, y en un año el oro hizo −10,4 %; hoy está en el 17 % de su rango anual, cerca del mínimo. Esta semana subió 4,3 %, justo cuando bitcoin y Nvidia caían: por eso funciona como contrapeso. Al oro le afectan mucho las tasas de interés, así que la decisión del 9 de diciembre también le toca."]},
+   {"s": "NVDA", "parrafos": ["Nvidia diseña los chips de casi todos los centros de datos de inteligencia artificial. Es tu acción más golpeada: −27,3 % desde marzo, −29,9 % en un mes y −14,2 % solo esta semana; hoy está en el 5 % de su rango del año.", "Al retraso de su informe trimestral se suman las dudas sobre cuánto gastarán sus clientes en IA. Se mueve casi 80 % al año, por eso con 12 % de tu dinero explica cerca de 23 % de tus sube y baja. Qué vigilar: que presente el 10-Q, si cambia alguna cifra y el resultado de la investigación de la junta."]},
+   {"s": "BTC-USD", "parrafos": ["Bitcoin es lo que más perdió: −44,4 % desde enero y −34,4 % en el último mes. No paga intereses ni dividendos, así que su precio depende solo de lo que otros estén dispuestos a pagar. Pesa 9,1 % de tu dinero: otra caída de 50 % te costaría cerca de 4,6 % del total. Qué vigilar: la decisión de la Fed del 9 de diciembre y si el dinero vuelve a entrar en los fondos de bitcoin."]}
+  ],
+  "vigilar": [
+   "Si Nvidia presenta su informe trimestral (10-Q) y si corrige alguna cifra.",
+   "La decisión de tasas de la Fed del 9 de diciembre y el dato de inflación del 10.",
+   "Si el dinero sigue saliendo de los fondos de bitcoin o vuelve a entrar.",
+   "El dólar frente al peso: este mes explicó buena parte de lo que viste en pesos.",
+   "Los resultados de Meta del 28 de enero y lo que diga sobre su gasto en IA."
+  ],
+  "cierre": "Tu cartera no está mal armada: tiene un fondo amplio, oro y un reparto razonable. Lo que este mes dejó a la vista es que más de la mitad depende de la tecnología y que dos posiciones pequeñas mueven mucho el total. Como piensas seguir aportando, las caídas también cambian el precio al que compras; con los años suele pesar más la constancia que una mala semana."
+ },
+ "en": {
+  "titulo": "A spread-out portfolio that leans heavily on tech today",
+  "estado_general": [
+   "You have six investments and, overall, you're 3.8% down since you bought them. That number hides two very different stories: Apple (+34%), VOO (+12%) and Meta (+8%) are up, while bitcoin (−44%), Nvidia (−27%) and gold (−9%) are down. The winners weigh more in your money, but the losers fell so hard they nearly erased the gains.",
+   "The last month was tough: your current mix fell 9.8%, while the S&P 500 fell only 1.6%. Over a year, this same mix would have done −8.2%, versus +5.7% for the S&P 500, and today it sits 18.6% below its highest point of the year. Almost all of the gap comes from Nvidia and bitcoin, which fell around 30% in a month.",
+   "What's working: you have a broad fund (VOO, almost a quarter of your money) that spreads risk across 500 companies, and your money behaves like about 5.5 independent bets, a good spread for six positions. What may be a concern: more than half of your money depends on tech, and two small positions, Nvidia and bitcoin, explain a much bigger share of the ups and downs than their weight."
+  ],
+  "noticias": [
+   "The story that hit you hardest was Nvidia's: it didn't file its mandatory quarterly report (the 10-Q) on time while the board investigates its CEO. The analysis gives it a possible negative effect in the coming days, with medium certainty, because it's still unclear what is being reviewed. This week Nvidia fell 14.2% while the market fell 1.5%: the move is company-specific, not the general mood.",
+   "Bitcoin lost 18% this week. The news links it to three things: the Federal Reserve's rate decision on December 9, money leaving bitcoin funds, and fears about quantum computers. The analysis marks it as mixed: a tougher Fed would weigh on it and a pause could slow the fall.",
+   "Microsoft's drop over doubts about OpenAI also touches you indirectly: the analysis lists Nvidia and the S&P 500 (your VOO) among the possible losers, because if big tech spends less on AI, it buys fewer chips. Meta, on the other hand, rose 2.7% this week and gold 4.3%, which cushioned part of the blow."
+  ],
+  "riesgos": [
+   "Your largest position is VOO, with 24.7% of your money, and your three largest (VOO, Apple and Meta) add up to 62.6%. That isn't extreme. The weak spot is elsewhere: counting the tech inside VOO (about a third of the S&P 500), 58.5% of your money depends on the same sector. When tech does badly, almost your whole portfolio does badly at the same time.",
+   "Correlation measures whether two investments rise and fall together: 1 means always together and 0 means unrelated. Your average is 0.30, which is moderate, but VOO and Nvidia are at 0.69. Nvidia is only 12.2% of your money yet explains about 23% of your portfolio's moves, because it swings almost 80% a year. Overall, your portfolio swings 21% a year, versus 15% for the S&P 500; in a bad week, the kind that happens about once every 20, it could drop around 4.5%.",
+   "Everything you own is priced in dollars and your currency is the Colombian peso. Over the last month the dollar rose 8% against the peso: that's why your total in pesos fell much less than your investments did. It also works the other way: if the dollar fell 10% against the peso, your total in pesos would drop 10% even if your investments didn't move. Over the last year, the dollar fell 5.3% against the peso."
+  ],
+  "escenarios": [
+   "If the US stock market fell 15%, your total would drop about 16.8%: slightly more than the market, because Nvidia and Meta tend to move harder than average. If only tech fell 20%, you'd drop about 11.7%. A 50% fall in crypto would cost you 4.6% of your total, and a 15% fall in gold, 2.4%.",
+   "With real prices, what you own today would have fallen 40.9% in the 2008 crisis (the S&P 500 fell 49%) and taken about 16 months to recover; Meta and bitcoin didn't exist then and are left out. In 2022, with high inflation and rates, it would have fallen 29.6%, well more than the S&P 500's 17.6%, because tech was hit hardest. These are calculations to understand your risk, not predictions."
+  ],
+  "fechas": [
+   {"f": "2026-12-09", "texto": "The Federal Reserve decides interest rates and a hike is expected. Rates mostly move tech, bitcoin and gold, which together are about 84% of your money counting what's inside VOO."},
+   {"f": "2026-12-10", "texto": "US inflation data comes out. If it's high, rates would be expected to stay high for longer, which usually weighs on the same things."},
+   {"f": "2027-01-06", "texto": "CES starts in Las Vegas, where Nvidia usually announces products. It can move its price, which is near its yearly low today."},
+   {"f": "2027-01-27", "texto": "First rate decision of 2027: another date that touches almost your whole portfolio."},
+   {"f": "2027-01-28", "texto": "Meta reports earnings (16.2% of your money). The key will be how much it says it will spend on AI."}
+  ],
+  "activos": [
+   {"s": "VOO", "parrafos": ["VOO buys the 500 largest US companies, so it's your most spread-out investment. You've had it since December 2025 and you're up 12.4%; over a year its price did +5.1% and over the last month −1.9%. It pays dividends of about 1.1% a year.", "What moves it is interest rates and big tech, which is about a third of the fund. That's why it moved quite closely with Nvidia (correlation 0.69)."]},
+   {"s": "AAPL", "parrafos": ["Apple is your best investment: +34.4% since November 2025 and +25.4% over a year. Today it sits at 90% of its yearly range, near the high, and it moves less than the market (about 20% a year). It had no analyzed news this week; what usually moves it is iPhone sales, services and its ties to China."]},
+   {"s": "META", "parrafos": ["Meta (Facebook, Instagram and WhatsApp) is up 8.4% since February, although its price did −3.4% over a year. This week it rose 2.7%. It swings quite a lot, about 47% a year, and explains about 21% of your portfolio's moves. Its key date is January 28, when it reports earnings and says how much it will spend on AI."]},
+   {"s": "GLD", "parrafos": ["GLD tracks gold. You're down 8.8% since May, and gold did −10.4% over a year; today it's at 17% of its yearly range, near the low. This week it rose 4.3%, right as bitcoin and Nvidia fell: that's why it works as a counterweight. Gold is very sensitive to interest rates, so the December 9 decision touches it too."]},
+   {"s": "NVDA", "parrafos": ["Nvidia designs the chips in almost every AI data center. It's your hardest-hit stock: −27.3% since March, −29.9% in a month and −14.2% this week alone; today it's at 5% of its yearly range.", "On top of the late quarterly report come doubts about how much its customers will spend on AI. It swings almost 80% a year, so with 12% of your money it explains about 23% of your ups and downs. What to watch: whether it files the 10-Q, whether any figures change, and the outcome of the board's investigation."]},
+   {"s": "BTC-USD", "parrafos": ["Bitcoin lost the most: −44.4% since January and −34.4% over the last month. It pays no interest or dividends, so its price depends only on what others are willing to pay. It's 9.1% of your money: another 50% drop would cost you about 4.6% of your total. What to watch: the Fed decision on December 9 and whether money starts flowing back into bitcoin funds."]}
+  ],
+  "vigilar": [
+   "Whether Nvidia files its quarterly report (10-Q) and whether it restates any figures.",
+   "The Fed rate decision on December 9 and inflation data on the 10th.",
+   "Whether money keeps leaving bitcoin funds or starts coming back.",
+   "The dollar against the peso: this month it explained much of what you saw in pesos.",
+   "Meta's earnings on January 28 and what it says about AI spending."
+  ],
+  "cierre": "Your portfolio isn't badly built: it has a broad fund, gold and a reasonable spread. What this month revealed is that more than half depends on tech and that two small positions move your total a lot. Since you plan to keep adding money, drops also change the price you buy at; over the years, consistency tends to matter more than a bad week."
+ }
+},
+"semana": {
+ "es": {
+  "titulo": "Una semana negativa, explicada casi entera por Nvidia y bitcoin",
+  "parrafos": [
+   "Esta semana tu cartera bajó 3,4 %, más del doble que el S&P 500, que cayó 1,5 %. No fue una semana mala para todo lo que tienes: fue muy mala para dos posiciones y bastante tranquila para el resto.",
+   "Nvidia (−14,2 %) le restó cerca de 2 puntos a tu cartera y bitcoin (−17,8 %), otros 1,9. Del otro lado, el oro subió 4,3 % y Meta 2,7 %, y entre los dos sumaron cerca de 1 punto. VOO y Apple bajaron poco, en línea con el mercado.",
+   "El golpe de bitcoin se concentró el jueves y el viernes, con caídas de 10 % y 14 % en dos días, en medio de salidas de dinero de los fondos de bitcoin y dudas sobre la Fed. El lunes 7, Nvidia cayó 5,7 % tras conocerse que presentó tarde su informe trimestral mientras la junta investiga a su director ejecutivo; ese día tu cartera quedó plana porque Meta y bitcoin subieron y compensaron.",
+   "La próxima semana trae dos fechas que te tocan: el miércoles 9 la Reserva Federal decide la tasa de interés (se espera una subida) y el jueves 10 sale el dato de inflación de EE. UU. Las tasas mueven sobre todo a la tecnología, a bitcoin y al oro, que son la mayor parte de tu dinero, así que es normal ver más movimiento esos días.",
+   "Una semana así pesa poco frente a años de inversión. Lo útil es entender qué se movió y por qué: esta vez, dos posiciones pequeñas explicaron casi toda la caída, y el oro hizo de contrapeso."
+  ],
+  "dias": [
+   {"f": "2026-12-01", "texto": "+0,7 %: un buen día, en línea con el mercado; Nvidia subió 2,7 %."},
+   {"f": "2026-12-02", "texto": "−0,4 %: el mercado quedó plano, pero Nvidia bajó 3,2 %."},
+   {"f": "2026-12-03", "texto": "−1,5 %: bitcoin cayó 10,4 % mientras el S&P 500 no se movió."},
+   {"f": "2026-12-04", "texto": "−2,7 %: el peor día; bitcoin cayó otro 14 % y el S&P 500 bajó 1,5 %."},
+   {"f": "2026-12-07", "texto": "0 %: Nvidia cayó 5,7 % por su informe atrasado, pero Meta y bitcoin compensaron."}
+  ],
+  "vigilar": [
+   "La decisión de la Fed del miércoles 9 y el dato de inflación del jueves 10.",
+   "Si Nvidia presenta su informe trimestral antes del plazo.",
+   "Si el dinero vuelve a entrar o sigue saliendo de los fondos de bitcoin."
+  ]
+ },
+ "en": {
+  "titulo": "A down week, explained almost entirely by Nvidia and bitcoin",
+  "parrafos": [
+   "This week your portfolio fell 3.4%, more than twice the S&P 500, which fell 1.5%. It wasn't a bad week for everything you own: it was a very bad week for two positions and a fairly quiet one for the rest.",
+   "Nvidia (−14.2%) took about 2 points off your portfolio and bitcoin (−17.8%) another 1.9. On the other side, gold rose 4.3% and Meta 2.7%, adding about 1 point between them. VOO and Apple dipped slightly, in line with the market.",
+   "Bitcoin's hit came on Thursday and Friday, with drops of 10% and 14% in two days, amid money leaving bitcoin funds and doubts about the Fed. On Monday the 7th, Nvidia fell 5.7% after it emerged that it filed its quarterly report late while the board investigates its CEO; that day your portfolio ended flat because Meta and bitcoin rose and made up for it.",
+   "Next week brings two dates that affect you: on Wednesday the 9th the Federal Reserve decides interest rates (a hike is expected) and on Thursday the 10th US inflation data comes out. Rates mostly move tech, bitcoin and gold, which are most of your money, so more movement on those days is normal.",
+   "A week like this matters little compared with years of investing. What helps is understanding what moved and why: this time, two small positions explained almost the whole drop, and gold acted as a counterweight."
+  ],
+  "dias": [
+   {"f": "2026-12-01", "texto": "+0.7%: a good day, in line with the market; Nvidia rose 2.7%."},
+   {"f": "2026-12-02", "texto": "−0.4%: the market was flat, but Nvidia fell 3.2%."},
+   {"f": "2026-12-03", "texto": "−1.5%: bitcoin fell 10.4% while the S&P 500 didn't move."},
+   {"f": "2026-12-04", "texto": "−2.7%: the worst day; bitcoin fell another 14% and the S&P 500 dropped 1.5%."},
+   {"f": "2026-12-07", "texto": "0%: Nvidia fell 5.7% on its late report, but Meta and bitcoin made up for it."}
+  ],
+  "vigilar": [
+   "The Fed decision on Wednesday the 9th and inflation data on Thursday the 10th.",
+   "Whether Nvidia files its quarterly report before the deadline.",
+   "Whether money flows back into bitcoin funds or keeps leaving."
+  ]
+ }
+}
+}

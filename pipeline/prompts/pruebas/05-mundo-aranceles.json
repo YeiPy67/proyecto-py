@@ -1,0 +1,21 @@
+{
+ "_nota": "Macro: aranceles, ganadores y perdedores por país. Entrada real de app/data/noticias.json; el texto del artículo se lee en vivo al correr el pipeline (aquí no, sin red).",
+ "tema": "MUNDO",
+ "noticia": {
+  "t": "Statistically, President Donald Trump Tariffs Are Failing the U. S. Economy and Stock Market",
+  "u": "https://www.fool.com/investing/2026/12/06/statistically-president-donald-trump-tariffs-are-failing-the-us-economy-and-stock-market/",
+  "f": "fool.com",
+  "l": "English",
+  "d": "20261206T1600",
+  "x": "Although stocks have thrived under Donald Trump, it’s not because of his tariffs -- it’s in spite of them."
+ },
+ "esperado": {
+  "relevante": true,
+  "revisar": [
+   "afectados con flecha y por qué en una línea",
+   "nada de 'compra/vende'",
+   "certeza coherente con las fuentes",
+   "fechas de 'vigilar' solo si están en la noticia o son públicas"
+  ]
+ }
+}

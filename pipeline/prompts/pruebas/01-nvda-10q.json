@@ -1,0 +1,21 @@
+{
+ "_nota": "Empresa con un problema propio (retraso del 10-Q). Entrada real de app/data/noticias.json; el texto del artículo se lee en vivo al correr el pipeline (aquí no, sin red).",
+ "tema": "NVDA",
+ "noticia": {
+  "t": "Nvidia shares fall amid delayed SEC filing",
+  "u": "https://seekingalpha.com/news/4679878-nvidia-shares-fall-amid-delayed-sec-filing",
+  "f": "seekingalpha.com",
+  "l": "English",
+  "d": "20261207T1145",
+  "x": "Nvidia shares fall 4% in premarket trading after requesting a delay to its 10-Q, citing unreasonable effort or expense; the SEC filing is due Wednesday."
+ },
+ "esperado": {
+  "relevante": true,
+  "revisar": [
+   "afectados con flecha y por qué en una línea",
+   "nada de 'compra/vende'",
+   "certeza coherente con las fuentes",
+   "fechas de 'vigilar' solo si están en la noticia o son públicas"
+  ]
+ }
+}

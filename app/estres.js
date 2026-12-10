@@ -59,7 +59,7 @@ const PyEstres=(()=>{
       const tp=dv[0];if(tp.risk>tp.w*1.3)d.append(E("p",{class:"es-sum"},"💡 "+t("es.drvLesson",{s:nm(tp.s),w:Math.round(tp.w*100)+" %",r:Math.round(tp.risk*100)+" %"})));
       d3.body.append(d)}}
     return c}
-  return{card}})();
+  return{card,crisis,CR,values,limpiar:()=>{for(const k in SR)delete SR[k]}}})();
 Object.assign(TXT,{
 "es.k":["Simular con crisis reales","Real-crisis test","Crises reais","Crises réelles","Echte Krisen"],
 "es.title":["¿Qué le habría pasado a tu dinero de hoy?","What would have happened to your money today?","O que teria acontecido com seu dinheiro?","Qu’aurait subi votre argent d’aujourd’hui ?","Was wäre mit deinem heutigen Geld passiert?"],

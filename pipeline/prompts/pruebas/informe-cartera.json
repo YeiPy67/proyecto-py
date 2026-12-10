@@ -1,0 +1,319 @@
+{
+ "_nota": "Entrada real del tipo 'informe' para la Edge Function (generada en la app con PyInforme.entrada() y la cartera NVDA, META, VOO, GLD, BTC-USD, AAPL). Solo porcentajes: nunca montos.",
+ "tipo": "informe",
+ "datos": {
+  "idioma": "es",
+  "fecha": "2026-12-07",
+  "moneda_usuario": "COP",
+  "plan": "more",
+  "cartera": {
+   "posiciones": [
+    {
+     "s": "VOO",
+     "nombre": "Vanguard S&P 500",
+     "grupo": "amplio",
+     "pais": "us",
+     "peso": 24.7,
+     "ganancia_pct": 12.4,
+     "dia": -1,
+     "semana": -1.5,
+     "mes": -1.9,
+     "anio": 5.1,
+     "vol_anual": 20,
+     "rango_52s": 60,
+     "dividendo_pct": 1.1,
+     "beta": 1,
+     "aporte_riesgo_pct": 14.7,
+     "desde": "2025-12-15"
+    },
+    {
+     "s": "AAPL",
+     "nombre": "Apple",
+     "grupo": "tec",
+     "pais": "us",
+     "peso": 21.7,
+     "ganancia_pct": 34.4,
+     "dia": 1,
+     "semana": -1.3,
+     "mes": 2.1,
+     "anio": 25.4,
+     "vol_anual": 20.2,
+     "rango_52s": 90,
+     "dividendo_pct": 0.3,
+     "beta": 0.6,
+     "aporte_riesgo_pct": 9.8,
+     "desde": "2025-11-20"
+    },
+    {
+     "s": "META",
+     "nombre": "Meta Platforms",
+     "grupo": "tec",
+     "pais": "us",
+     "peso": 16.2,
+     "ganancia_pct": 8.4,
+     "dia": 4,
+     "semana": 2.7,
+     "mes": 6.6,
+     "anio": -3.4,
+     "vol_anual": 47.5,
+     "rango_52s": 50,
+     "dividendo_pct": 0.3,
+     "beta": 1.4,
+     "aporte_riesgo_pct": 20.7,
+     "desde": "2026-02-02"
+    },
+    {
+     "s": "GLD",
+     "nombre": "SPDR Gold",
+     "grupo": "oro",
+     "pais": "ninguno",
+     "peso": 16.1,
+     "ganancia_pct": -8.8,
+     "dia": -0.1,
+     "semana": 4.3,
+     "mes": -7,
+     "anio": -10.4,
+     "vol_anual": 25.9,
+     "rango_52s": 17,
+     "dividendo_pct": 0,
+     "beta": 0.8,
+     "aporte_riesgo_pct": 13.4,
+     "desde": "2026-05-04"
+    },
+    {
+     "s": "NVDA",
+     "nombre": "Nvidia",
+     "grupo": "tec",
+     "pais": "us",
+     "peso": 12.2,
+     "ganancia_pct": -27.3,
+     "dia": -5.7,
+     "semana": -14.2,
+     "mes": -29.9,
+     "anio": -28.3,
+     "vol_anual": 79.7,
+     "rango_52s": 5,
+     "dividendo_pct": 0.6,
+     "beta": 2.5,
+     "aporte_riesgo_pct": 23.2,
+     "desde": "2026-03-10"
+    },
+    {
+     "s": "BTC-USD",
+     "nombre": "Bitcoin",
+     "grupo": "cripto",
+     "pais": "ninguno",
+     "peso": 9.1,
+     "ganancia_pct": -44.4,
+     "dia": 3.2,
+     "semana": -17.9,
+     "mes": -34.4,
+     "anio": -45.9,
+     "vol_anual": 54.6,
+     "rango_52s": 14,
+     "dividendo_pct": 0,
+     "beta": 1.1,
+     "aporte_riesgo_pct": 12.5,
+     "desde": "2026-01-12"
+    }
+   ],
+   "efectivo_pct": 0
+  },
+  "metricas": {
+   "mayor": {
+    "s": "VOO",
+    "peso": 24.7
+   },
+   "grupos": {
+    "amplio": 24.7,
+    "tec": 50.1,
+    "oro": 16.1,
+    "cripto": 9.1
+   },
+   "tecnologia_directa": 50.1,
+   "tecnologia_con_fondos": 58.5,
+   "paises": {
+    "us": 74.8,
+    "ninguno": 25.2
+   },
+   "en_dolares_pct": 100,
+   "dolar_vs_tu_moneda_30d": 8,
+   "dolar_vs_tu_moneda_1a": -5.3,
+   "apuestas_efectivas": 5.5,
+   "ganancia_total_pct": -3.7,
+   "vol_anual": 21.1,
+   "vol_sp500": 15.1,
+   "semana_mala_pct": -4.5,
+   "semana_buena_pct": 4.8,
+   "bajo_maximo_anio_pct": -18.6,
+   "anio_pct": -8.2,
+   "anio_sp500": 5.7,
+   "mes_pct": -9.8,
+   "mes_sp500": -1.6,
+   "correlacion_media": 0.299,
+   "pares_mas_correlacionados": [
+    [
+     "VOO",
+     "NVDA",
+     0.69
+    ],
+    [
+     "VOO",
+     "META",
+     0.48
+    ],
+    [
+     "VOO",
+     "GLD",
+     0.39
+    ]
+   ]
+  },
+  "escenarios": [
+   {
+    "nombre": "La bolsa de EE. UU. cae 15 %",
+    "efecto_pct": -16.8
+   },
+   {
+    "nombre": "La tecnología cae 20 %",
+    "efecto_pct": -11.7
+   },
+   {
+    "nombre": "VOO cae 30 %",
+    "efecto_pct": -7.4
+   },
+   {
+    "nombre": "Las criptomonedas caen 50 %",
+    "efecto_pct": -4.6
+   },
+   {
+    "nombre": "El dólar baja 10 % frente al COP",
+    "efecto_pct": -10
+   },
+   {
+    "nombre": "El oro cae 15 %",
+    "efecto_pct": -2.4
+   },
+   {
+    "nombre": "Burbuja de internet (2000) — con lo que tienes hoy",
+    "caida_pct": -57.4,
+    "sp500_pct": -38.6,
+    "meses_para_volver": 28,
+    "sin_datos": [
+     "META",
+     "GLD",
+     "BTC-USD"
+    ]
+   },
+   {
+    "nombre": "Crisis financiera (2008) — con lo que tienes hoy",
+    "caida_pct": -40.9,
+    "sp500_pct": -49,
+    "meses_para_volver": 16,
+    "sin_datos": [
+     "META",
+     "BTC-USD"
+    ]
+   },
+   {
+    "nombre": "Covid (2020) — con lo que tienes hoy",
+    "caida_pct": -11,
+    "sp500_pct": -18.9,
+    "meses_para_volver": 1,
+    "sin_datos": []
+   },
+   {
+    "nombre": "Inflación y tasas altas (2022) — con lo que tienes hoy",
+    "caida_pct": -29.6,
+    "sp500_pct": -17.6,
+    "meses_para_volver": 7,
+    "sin_datos": []
+   }
+  ],
+  "noticias": [
+   {
+    "s": "VOO",
+    "url": "https://www.bendigoadvertiser.com.au/story/9404897/stocks-ease-as-caution-prevails-before-nvidia-earnings/"
+   },
+   {
+    "s": "VOO",
+    "url": "https://www.aol.com/articles/microsoft-stock-getting-crushed-openais-105251000.html"
+   },
+   {
+    "s": "GLD",
+    "url": "https://www.bendigoadvertiser.com.au/story/9404897/stocks-ease-as-caution-prevails-before-nvidia-earnings/"
+   },
+   {
+    "s": "NVDA",
+    "url": "https://www.aol.com/articles/microsoft-stock-getting-crushed-openais-105251000.html"
+   },
+   {
+    "s": "NVDA",
+    "url": "https://www.fool.com/investing/2026/12/06/nvidia-s-q-10-report-is-late-here-s-what-you-need-to-know/"
+   },
+   {
+    "s": "BTC-USD",
+    "url": "https://www.bendigoadvertiser.com.au/story/9404897/stocks-ease-as-caution-prevails-before-nvidia-earnings/"
+   },
+   {
+    "s": "BTC-USD",
+    "url": "https://www.ibtimes.com.au/bitcoin-price-outlook-fed-etf-outflows-quantum-fears-1879857"
+   }
+  ],
+  "fechas": [
+   {
+    "f": "2026-12-09",
+    "que": "La Fed decide la tasa de interés",
+    "detalle": "El mercado espera una subida. Anuncio a las 2 p. m. de Nueva York.",
+    "tipo": "fed",
+    "s": null
+   },
+   {
+    "f": "2026-12-10",
+    "que": "Inflación de EE. UU.",
+    "detalle": "Mueve las expectativas de tasas para 2027.",
+    "tipo": "cpi",
+    "s": null
+   },
+   {
+    "f": "2027-01-06",
+    "que": "CES 2027 en Las Vegas",
+    "detalle": "Nvidia, AMD y otras suelen anunciar productos de IA.",
+    "tipo": "men",
+    "s": "NVDA"
+   },
+   {
+    "f": "2027-01-27",
+    "que": "La Fed decide la tasa (primera de 2027)",
+    "detalle": "Reunión del 26 y 27 de enero.",
+    "tipo": "fed",
+    "s": null
+   },
+   {
+    "f": "2027-01-28",
+    "que": "Meta presenta resultados",
+    "detalle": "Ojo con cuánto dice que gastará en IA.",
+    "tipo": "co",
+    "s": "META"
+   }
+  ],
+  "dividendos": [
+   {
+    "s": "VOO",
+    "pct_anual": 1.1
+   },
+   {
+    "s": "AAPL",
+    "pct_anual": 0.3
+   },
+   {
+    "s": "META",
+    "pct_anual": 0.3
+   },
+   {
+    "s": "NVDA",
+    "pct_anual": 0.6
+   }
+  ]
+ }
+}

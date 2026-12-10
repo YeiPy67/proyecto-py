@@ -66,22 +66,112 @@ const PyIA=(()=>{
     const hd=el("div",{class:"ia-hd"});hd.append(el("span",{class:"ss-lbl"},t("st.sum")),el("span",{class:"ia-pill"},a.ej?t("ia.example"):"IA"));box.append(hd);
     box.append(el("p",{},L(a.r)));
     if(!a.rel)box.append(el("p",{class:"note"},t("ia.notRel")));
-    [["ia.why",a.p],["ia.watch",a.w]].forEach(([k,o])=>{const x=L(o);if(!x)return;const d=el("div",{class:"ia-sub"});d.append(el("span",{class:"lbl"},t(k)),el("p",{},x));box.append(d)});
+    [["ia.why",a.p],["ia.watch",a.d?null:a.w]].forEach(([k,o])=>{const x=L(o);if(!x)return;const d=el("div",{class:"ia-sub"});d.append(el("span",{class:"lbl"},t(k)),el("p",{},x));box.append(d)});
     box.append(el("small",{class:"note"},t(a.a==="art"?"ia.srcArt":"ia.srcTit",{f:n.f||t("ia.outlet")})))}
+
+  /* ---------- Desglose completo (para todos): qué pasó, quiénes ganan y pierden, efectos en cadena, qué vigilar, certeza y fuentes ---------- */
+  const FLECHA={u:["up","↑","ia.dg.x.u"],d:["dn","↓","ia.dg.x.d"],m:["mx","↔","ia.dg.x.m"],"0":["ne","•","ia.dg.x.0"]};
+  const tengo=s=>!!s&&hermanos(s).some(x=>{try{return ownQty(x)>0}catch(e){return false}});
+  const existe=s=>!!s&&!!(D?.precios?.[s]);
+  function cerrarY(nodo,f){const x=nodo?.closest?.(".sheet")?.querySelector(".ob.x");if(x)x.click();setTimeout(f,240)}
+  function plegable(tit,abierto,cls){const d=el("details",{class:"ia-dgs"+(cls?" "+cls:"")});if(abierto)d.open=true;
+    const sm=el("summary",{});sm.append(el("span",{},tit));d.append(sm);return d}
+  function puntos(q,max){const s=el("span",{class:"ia-dots","aria-hidden":"true"});for(let i=1;i<=(max||3);i++)s.append(el("i",{class:i<=q?"on":""}));return s}
+  function filaAfectado(x){const [c,ic,k]=FLECHA[x.x]||FLECHA["0"],mia=tengo(x.s),r=el("div",{class:"ia-af "+c+(mia?" mine":"")});
+    r.append(el("span",{class:"ia-arw "+c,title:t(k),"aria-label":t(k)},ic));
+    const cuerpo=el("div",{class:"ia-afb"}),top=el("div",{class:"ia-aft"});
+    if(existe(x.s)){const b=el("button",{type:"button",class:"ia-co-chip",title:t("ia.dg.tap")});b.append(el("b",{},lab(x.s)),document.createTextNode(" "+L(x.n)+" ›"));b.onclick=()=>cerrarY(b,()=>location.hash="#market?"+encodeURIComponent(x.s));top.append(b)}
+    else top.append(el("span",{class:"ia-co-chip off"},(x.sx?x.sx+" · ":"")+L(x.n)));
+    if(x.k&&x.k!=="e")top.append(el("span",{class:"ia-kind"},t("ia.dg.k."+x.k)));
+    if(mia)top.append(el("span",{class:"ia-mine"},"● "+t("ia.dg.own")));
+    cuerpo.append(top,el("p",{},L(x.y)));
+    const meta=el("div",{class:"ia-afm"});meta.append(puntos(x.i),el("span",{},t("ia.dg.int"+(x.i||1))+" · "+t("ia.dg.h."+(x.h||"c"))));cuerpo.append(meta);
+    r.append(cuerpo);return r}
+  /* Otros medios que cubren lo mismo (mismo par de días y al menos 3 palabras largas en común en el título) */
+  function otrasFuentes(n){const pal=w=>new Set(String(w||"").toLowerCase().normalize("NFD").replace(/[^a-z0-9 ]/g," ").split(/\s+/).filter(x=>x.length>3));
+    const a=pal(n.t),out=[];try{Object.entries(NEWS?.temas||{}).forEach(([k,v])=>v.forEach(o=>{if(o.u===n.u||!o.f||o.f===n.f||out.some(z=>z.f===o.f))return;
+      if(Math.abs(nDate(o)-nDate(n))>3*864e5)return;const b=pal(o.t);let c=0;a.forEach(w=>{if(b.has(w))c++});if(c>=3)out.push({...o,k})}))}catch(e){}return out.slice(0,4)}
+  function desglose(n,a){const d=a.d,wrap=el("div",{class:"ia-dg"});
+    wrap.append(el("span",{class:"ia-dgk"},t("ia.dg.title")));
+    // 1) Qué pasó y por qué importa
+    {const s=plegable(t("ia.dg.what"),true);if(L(d.q))s.append(el("p",{},L(d.q)));if(L(d.cx))s.append(el("span",{class:"lbl"},t("ia.dg.ctx")),el("p",{},L(d.cx)));
+      const dk=(d.dk||[]).map(L).filter(Boolean);if(dk.length){const ul=el("ul",{class:"ia-keys"});dk.forEach(x=>ul.append(el("li",{},x)));s.append(el("span",{class:"lbl"},t("ia.dg.keys")),ul)}
+      wrap.append(s)}
+    // 2) Quiénes ganan y quiénes pierden (primero lo que tienes; luego por intensidad)
+    if(d.af?.length){const s=plegable(t("ia.dg.who"),true,"ia-who");const u=d.af.filter(x=>x.x==="u").length,dn=d.af.filter(x=>x.x==="d").length,mias=d.af.filter(x=>tengo(x.s)).length;
+      const res=el("p",{class:"ia-whos"});res.append(el("span",{class:"ia-arw up"},"↑"),document.createTextNode(" "+t("ia.dg.nUp",{n:u})+"   "),el("span",{class:"ia-arw dn"},"↓"),document.createTextNode(" "+t("ia.dg.nDn",{n:dn})));
+      if(mias)res.append(el("b",{class:"ia-mine"}," · "+t(mias===1?"ia.dg.have1":"ia.dg.haveN",{n:mias})));s.append(res);
+      const list=el("div",{class:"ia-afs"});[...d.af].sort((x,y)=>(tengo(y.s)-tengo(x.s))||(y.i-x.i)).forEach(x=>list.append(filaAfectado(x)));s.append(list);wrap.append(s)}
+    // 3) Efectos en cadena
+    {const so=(d.so||[]).map(L).filter(Boolean);if(so.length){const s=plegable(t("ia.dg.chain"),false);const ol=el("ol",{class:"ia-chain"});so.forEach(x=>ol.append(el("li",{},x)));s.append(ol);wrap.append(s)}}
+    // 4) Qué vigilar
+    {const vg=(d.vg||[]).filter(v=>L(v.y));if(vg.length||L(a.w)){const s=plegable(t("ia.dg.watch"),false);const ul=el("div",{class:"ia-watch"});
+      (vg.length?vg:[{f:"",y:a.w}]).forEach(v=>{const r=el("div",{class:"ia-wr"});r.append(el("span",{class:"ia-wd"+(v.f?"":" off")},v.f?fD(v.f,{day:"numeric",month:"short"}):t("ia.dg.noDate")),el("p",{},L(v.y)));ul.append(r)});s.append(ul);wrap.append(s)}}
+    // 5) Certeza y fuentes
+    {const s=plegable(t("ia.dg.sure"),false,"ia-sure");const m=el("div",{class:"ia-ctm"});m.append(puntos(d.ct||1),el("b",{},t("ia.dg.c"+(d.ct||1))));s.append(m);
+      if(L(d.cy))s.append(el("p",{},L(d.cy)));if(L(d.ns))s.append(el("span",{class:"lbl"},t("ia.dg.unknown")),el("p",{},L(d.ns)));
+      s.append(el("span",{class:"lbl"},t("ia.dg.src")));const ul=el("ul",{class:"ia-src"});
+      const li=el("li",{});if(/^https?:\/\//.test(n.u||""))li.append(el("a",{href:n.u,target:"_blank",rel:"noopener"},n.f||t("ia.outlet")));else li.append(document.createTextNode(n.f||t("ia.outlet")));
+      li.append(document.createTextNode(" — "+t(a.a==="art"?"ia.dg.read":"ia.dg.title2")));ul.append(li);
+      const otras=otrasFuentes(n);if(otras.length){const l2=el("li",{});l2.append(document.createTextNode(t("ia.dg.also")+": "));
+        otras.forEach((o,i)=>{const b=el("button",{type:"button",class:"ia-lnk"},o.f);b.onclick=()=>cerrarY(b,()=>newsSheet(o));l2.append(b);if(i<otras.length-1)l2.append(document.createTextNode(", "))});ul.append(l2)}
+      s.append(ul);wrap.append(s)}
+    wrap.append(el("small",{class:"note"},t("ia.dg.note")));return wrap}
 
   /* Lo llama newsSheet con la caja "En resumen": si hay análisis, la reemplaza y agrega la sección de cartera. */
   function montar(n,sh,box){cargar().then(()=>{const a=de(n);if(!a||!box.isConnected)return;
     cajaResumen(n,a,box);
-    if(a.rel&&a.e?.length){sh.querySelector(".ss-box.why")?.remove();box.after(seccionCartera(a,n))}})}
+    let tras=box;if(a.d&&a.rel){const dg=el("div",{class:"ss-box ia-dgbox"});dg.append(desglose(n,a));box.after(dg);tras=dg}
+    if(a.rel&&a.e?.length){sh.querySelector(".ss-box.why")?.remove();tras.after(seccionCartera(a,n))}})}
 
   cargar();
   /* Vuelve a leer (al cambiar entre ejemplos y datos reales en el modo desarrollador) */
   const recargar=()=>{prom=null;datos=null;return cargar()};
-  return {cargar,de,montar,recargar,ejemplo:EJ,barra};
+  return {cargar,de,montar,recargar,ejemplo:EJ,barra,datos:()=>datos,hermanos,L};
 })();
 window.PyIA=PyIA; /* visible para dev.js (recargar ejemplos, barras en el chat) */
 
 Object.assign(TXT,{
+"ia.dg.title":["Desglose completo","Full breakdown","Análise completa","Analyse complète","Vollständige Analyse"],
+"ia.dg.what":["Qué pasó y por qué importa","What happened and why it matters","O que aconteceu e por que importa","Ce qui s’est passé et pourquoi c’est important","Was passiert ist und warum es zählt"],
+"ia.dg.ctx":["Contexto","Context","Contexto","Contexte","Hintergrund"],
+"ia.dg.keys":["Datos clave","Key facts","Dados-chave","Chiffres clés","Wichtige Fakten"],
+"ia.dg.who":["Quiénes ganan y quiénes pierden","Who wins and who loses","Quem ganha e quem perde","Qui gagne, qui perd","Wer gewinnt, wer verliert"],
+"ia.dg.nUp":["{n} podrían ganar","{n} could gain","{n} podem ganhar","{n} pourraient gagner","{n} könnten gewinnen"],
+"ia.dg.nDn":["{n} podrían perder","{n} could lose","{n} podem perder","{n} pourraient perdre","{n} könnten verlieren"],
+"ia.dg.have1":["tienes 1 de ellas","you own 1 of them","você tem 1 delas","vous en avez 1","du hast 1 davon"],
+"ia.dg.haveN":["tienes {n} de ellas","you own {n} of them","você tem {n} delas","vous en avez {n}","du hast {n} davon"],
+"ia.dg.own":["La tienes","You own it","Você tem","Vous l’avez","Im Depot"],
+"ia.dg.tap":["Ver ficha","See details","Ver ficha","Voir la fiche","Details ansehen"],
+"ia.dg.x.u":["Podría ganar","Could gain","Pode ganhar","Pourrait gagner","Könnte gewinnen"],
+"ia.dg.x.d":["Podría perder","Could lose","Pode perder","Pourrait perdre","Könnte verlieren"],
+"ia.dg.x.m":["Efecto mixto","Mixed effect","Efeito misto","Effet mitigé","Gemischte Wirkung"],
+"ia.dg.x.0":["Sin efecto claro","No clear effect","Sem efeito claro","Pas d’effet clair","Keine klare Wirkung"],
+"ia.dg.int1":["Efecto leve","Mild effect","Efeito leve","Effet léger","Schwache Wirkung"],
+"ia.dg.int2":["Efecto moderado","Moderate effect","Efeito moderado","Effet modéré","Mittlere Wirkung"],
+"ia.dg.int3":["Efecto fuerte","Strong effect","Efeito forte","Effet fort","Starke Wirkung"],
+"ia.dg.h.c":["se notaría en días","within days","em dias","sous quelques jours","in Tagen"],
+"ia.dg.h.m":["se notaría en meses","over months","em meses","sur des mois","über Monate"],
+"ia.dg.h.l":["se notaría en años","over years","em anos","sur des années","über Jahre"],
+"ia.dg.k.f":["Fondo","Fund","Fundo","Fonds","Fonds"],
+"ia.dg.k.s":["Sector","Sector","Setor","Secteur","Sektor"],
+"ia.dg.k.r":["Materia prima","Commodity","Matéria-prima","Matière première","Rohstoff"],
+"ia.dg.k.x":["Moneda","Currency","Moeda","Devise","Währung"],
+"ia.dg.k.c":["Cripto","Crypto","Cripto","Crypto","Krypto"],
+"ia.dg.k.p":["País","Country","País","Pays","Land"],
+"ia.dg.chain":["Efectos en cadena","Knock-on effects","Efeitos em cadeia","Effets en chaîne","Folgeeffekte"],
+"ia.dg.watch":["Qué vigilar en los próximos días","What to watch in the coming days","O que acompanhar nos próximos dias","À surveiller ces prochains jours","Worauf du in den nächsten Tagen achten solltest"],
+"ia.dg.noDate":["Sin fecha","No date","Sem data","Sans date","Ohne Datum"],
+"ia.dg.sure":["Qué tan seguro es esto","How sure is this","Quão certo é isto","Quel degré de certitude","Wie sicher ist das"],
+"ia.dg.c1":["Certeza baja","Low certainty","Certeza baixa","Certitude faible","Geringe Sicherheit"],
+"ia.dg.c2":["Certeza media","Medium certainty","Certeza média","Certitude moyenne","Mittlere Sicherheit"],
+"ia.dg.c3":["Certeza alta","High certainty","Certeza alta","Certitude élevée","Hohe Sicherheit"],
+"ia.dg.unknown":["Lo que aún no sabemos","What we don’t know yet","O que ainda não sabemos","Ce qu’on ne sait pas encore","Was wir noch nicht wissen"],
+"ia.dg.src":["Fuentes","Sources","Fontes","Sources","Quellen"],
+"ia.dg.read":["la IA leyó el artículo","the AI read the article","a IA leu o artigo","l’IA a lu l’article","die KI hat den Artikel gelesen"],
+"ia.dg.title2":["solo título y descripción (el artículo no era accesible)","headline and description only (the article wasn’t accessible)","só título e descrição (o artigo não estava acessível)","titre et description seulement (article inaccessible)","nur Titel und Beschreibung (Artikel nicht zugänglich)"],
+"ia.dg.also":["También lo cubren","Also covered by","Também cobrem","Aussi couvert par","Auch berichtet von"],
+"ia.dg.note":["Son efectos posibles, no seguros, pensados para entender la noticia. Información, no consejo de inversión.","These are possible effects, not certain ones, to help you understand the story. Information, not investment advice.","São efeitos possíveis, não certos, para entender a notícia. Informação, não recomendação.","Effets possibles, pas certains, pour comprendre l’actualité. Information, pas un conseil.","Mögliche, keine sicheren Effekte, um die Nachricht zu verstehen. Information, keine Anlageberatung."],
 "ia.example":["Ejemplo","Example","Exemplo","Exemple","Beispiel"],
 "ia.why":["Por qué importa","Why it matters","Por que importa","Pourquoi c’est important","Warum es wichtig ist"],
 "ia.watch":["Qué vigilar","What to watch","O que acompanhar","À surveiller","Worauf achten"],
