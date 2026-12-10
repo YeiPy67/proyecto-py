@@ -20,7 +20,7 @@ let LANG=store.get("lang")||(LCODES.includes(navigator.language.slice(0,2))?navi
 const t=(k,v={})=>{const row=TXT[k];let s=row?row[LCODES.indexOf(LANG)]||row[1]:k;for(const x in v)s=s.replace("{"+x+"}",v[x]);return s};
 function applyI18n(){document.documentElement.lang=LANG;if(typeof PyGlos!=="undefined")PyGlos.label();
   document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));
-  document.querySelectorAll("[data-tp]").forEach(e=>e.placeholder=t(e.dataset.tp));try{const m=document.getElementById("bMoneyL");if(m)m.textContent=t("imp.orMoney",{c:CUR})}catch(e){}}
+  document.querySelectorAll("[data-tp]").forEach(e=>{e.placeholder=t(e.dataset.tp);if(!e.labels?.length&&(!e.hasAttribute("aria-label")||e.dataset.tpl))e.setAttribute("aria-label",e.dataset.tpl=e.placeholder)});try{const m=document.getElementById("bMoneyL");if(m)m.textContent=t("imp.orMoney",{c:CUR})}catch(e){}}
 
 /* ---------- Formatos ---------- */
 const loc=()=>LOCALE[LANG];
@@ -270,6 +270,7 @@ function modeBtn(){let b=$("modeBtn");if(!b){b=el("button",{id:"modeBtn",class:"
     b.onclick=()=>{if(b.dataset.skip)return;goMode(!isSoc(),true)};
     b.onkeydown=e=>{if(e.key==="ArrowRight"&&!isSoc())goMode(true,true);if(e.key==="ArrowLeft"&&isSoc())goMode(false,true)};
     document.querySelector(".top-actions").prepend(b)}
+  {const lm=b.querySelector(".ms-m .lb"),lc=b.querySelector(".ms-s .lb");if(lm)lm.textContent=t("so.nav.money");if(lc)lc.textContent=t("so.nav.comm")} /* al cambiar de idioma */
   const soc=isSoc();b.classList.toggle("on",soc);b.setAttribute("aria-checked",String(soc));b.setAttribute("aria-label",t("so.nav.comm"));window.PySocial?.badge()}
 /* Deslizar de lado (celular): a la izquierda → Comunidad; a la derecha → Tu dinero */
 (()=>{let sx=0,sy=0,st=0,ok=false;
@@ -673,7 +674,7 @@ let steps=store.get("steps");
 const saveSteps=()=>store.set("steps",steps);
 function rSteps(){const list=steps||defSteps(),ol=$("steps");ol.innerHTML="";
   const own=()=>{if(!steps){steps=list;}};
-  list.forEach((s,i)=>{const li=el("li",{class:s.done?"done":""}),cb=el("input",{type:"checkbox","aria-label":"✓"}),tx=el("textarea",{class:"tx",rows:"1"}),ops=el("div",{class:"ops"});
+  list.forEach((s,i)=>{const li=el("li",{class:s.done?"done":""}),cb=el("input",{type:"checkbox","aria-label":"✓"}),tx=el("textarea",{class:"tx",rows:"1","aria-label":t("st.stepN",{n:i+1})}),ops=el("div",{class:"ops"});
     cb.checked=s.done;cb.addEventListener("change",()=>{own();s.done=cb.checked;saveSteps();rSteps()});tx.value=s.t;const fit=()=>{tx.style.height="auto";tx.style.height=tx.scrollHeight+"px"};tx.addEventListener("input",fit);tx.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();tx.blur()}});requestAnimationFrame(fit);document.fonts?.ready.then(fit);tx.addEventListener("change",()=>{own();s.t=tx.value.replace(/\s+/g," ").trim()||s.t;saveSteps()});
     const mk=(sym,f)=>{const b=el("button",{class:"ob",type:"button"},sym);b.addEventListener("click",()=>{own();f();saveSteps();rSteps()});ops.append(b)};
     mk("↑",()=>{if(i>0)[steps[i-1],steps[i]]=[steps[i],steps[i-1]]});mk("↓",()=>{if(i<steps.length-1)[steps[i+1],steps[i]]=[steps[i],steps[i+1]]});mk("✕",()=>steps.splice(i,1));
