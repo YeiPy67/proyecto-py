@@ -56,12 +56,45 @@ SHIB-USD LTC-USD BCH-USD XLM-USD UNI7083-USD ATOM-USD NEAR-USD APT21794-USD ARB1
 ICP-USD FIL-USD ETC-USD VET-USD ALGO-USD AAVE7278-USD SUI20947-USD PEPE24478-USD POL28321-USD USDT-USD USDC-USD
 """.split()
 
+# Bolsa Mexicana (BMV): lo que más se compra desde GBM, Bursanet o Flink. Yahoo los pide con ".MX" y cotizan en pesos;
+# cotizaciones.py y proveedores.py los pasan a dólares como todo lo demás.
+BMV = """
+WALMEX.MX NAFTRAC.MX AMXB.MX GFNORTEO.MX FEMSAUBD.MX GMEXICOB.MX CEMEXCPO.MX BIMBOA.MX KOFUBL.MX GAPB.MX ASURB.MX
+ORBIA.MX ALSEA.MX TLEVISACPO.MX BBAJIOO.MX IVVPESO.MX
+""".split()
+
+# Bolsa de Valores de Colombia (Yahoo usa ".CL" para Colombia; cotizan en pesos colombianos).
+BVC = """
+ECOPETROL.CL PFCIBEST.CL CIBEST.CL ISA.CL GEB.CL ICOLCAP.CL PFAVAL.CL CELSIA.CL GRUPOSURA.CL NUTRESA.CL
+""".split()
+
+# Europa: ETF UCITS populares (Trade Republic, DEGIRO, XTB, Revolut) y algunas acciones grandes de España.
+EUROPA = """
+VWCE.DE CSPX.L IWDA.AS IWDA.L EUNL.DE SXR8.DE VUAA.DE VUSA.L VWRL.L EIMI.L SXRV.DE
+SAN.MC ITX.MC BBVA.MC IBE.MC
+""".split()
+
+# Oro y plata (futuros, USD por onza troy): la app deriva de aquí el "oro físico por gramo" (ver app/mercado.js).
+METALES = ["GC=F", "SI=F"]
+
 # Lo que ya estaba en la app y no es acción del S&P (índices, petróleo, Anthropic, etc.).
 EXTRA = ["^VIX", "BZ=F", "ANT", "TSM", "ASML", "BABA", "SHOP", "SPOT", "HOOD", "MSTR", "COIN"]
 
 # Nombres de la app cuando son más claros que el oficial
 NOMBRE_BONITO = {"GOOGL": "Alphabet (Google) clase A", "GOOG": "Alphabet (Google) clase C", "META": "Meta (Facebook)",
-                 "BRK-B": "Berkshire Hathaway", "^VIX": "Índice del miedo (VIX)", "BZ=F": "Petróleo Brent"}
+                 "BRK-B": "Berkshire Hathaway", "^VIX": "Índice del miedo (VIX)", "BZ=F": "Petróleo Brent",
+                 "GC=F": "Oro (onza)", "SI=F": "Plata (onza)", "WALMEX.MX": "Walmart de México (Walmex)",
+                 "NAFTRAC.MX": "iShares NAFTRAC (IPC México)", "AMXB.MX": "América Móvil", "GFNORTEO.MX": "Grupo Financiero Banorte",
+                 "FEMSAUBD.MX": "FEMSA", "GMEXICOB.MX": "Grupo México", "CEMEXCPO.MX": "Cemex", "BIMBOA.MX": "Grupo Bimbo",
+                 "KOFUBL.MX": "Coca-Cola FEMSA", "TLEVISACPO.MX": "Televisa", "ECOPETROL.CL": "Ecopetrol (Bolsa de Colombia)",
+                 "PFCIBEST.CL": "Grupo Cibest (Bancolombia) preferencial", "CIBEST.CL": "Grupo Cibest (Bancolombia)",
+                 "ICOLCAP.CL": "iShares MSCI COLCAP", "VWCE.DE": "Vanguard FTSE All-World UCITS (Acc)",
+                 "CSPX.L": "iShares Core S&P 500 UCITS (Acc)", "IWDA.AS": "iShares Core MSCI World UCITS (Acc)",
+                 "IWDA.L": "iShares Core MSCI World UCITS (Acc)", "EUNL.DE": "iShares Core MSCI World UCITS (Acc)",
+                 "SXR8.DE": "iShares Core S&P 500 UCITS (Acc)", "VUAA.DE": "Vanguard S&P 500 UCITS (Acc)",
+                 "VUSA.L": "Vanguard S&P 500 UCITS", "VWRL.L": "Vanguard FTSE All-World UCITS", "EIMI.L": "iShares Core MSCI EM IMI UCITS",
+                 "SXRV.DE": "iShares Nasdaq 100 UCITS (Acc)", "SAN.MC": "Banco Santander", "ITX.MC": "Inditex", "BBVA.MC": "BBVA",
+                 "IBE.MC": "Iberdrola"}
 
 
 class Tablas(HTMLParser):
@@ -154,6 +187,12 @@ def main():
     for s in LATAM:
         x = lista.setdefault(s, {"s": s, "t": "accion", "i": []})
         x["i"].append("latam")
+    for grupo, marca in ((BMV, "mx"), (BVC, "co"), (EUROPA, "eu")):
+        for s in grupo:
+            x = lista.setdefault(s, {"s": s, "t": "accion", "i": []})
+            x["i"].append(marca)
+    for s in METALES:
+        lista.setdefault(s, {"s": s, "t": "indice", "i": []})
     for s in CRIPTO:
         lista.setdefault(s, {"s": s, "t": "cripto", "i": []})
     for s in EXTRA:
@@ -172,7 +211,7 @@ def main():
         x = {k: v for k, v in x.items() if v not in ("", [], None)}
         lista[s] = x
     datos = sorted(lista.values(), key=lambda x: x["s"])
-    SALIDA.write_text(json.dumps({"_ayuda": "Lo genera pipeline/universo.py. t: accion|etf|cripto|indice; i: índices (sp, ndx, latam).",
+    SALIDA.write_text(json.dumps({"_ayuda": "Lo genera pipeline/universo.py. t: accion|etf|cripto|indice; i: índices (sp, ndx, latam, mx, co, eu).",
                                   "simbolos": datos}, ensure_ascii=False, indent=0), encoding="utf-8")
     cuenta = {}
     for x in datos:

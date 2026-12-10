@@ -1,5 +1,5 @@
 {
-"_ayuda": "Lo genera pipeline/universo.py. t: accion|etf|cripto|indice; i: índices (sp, ndx, latam).",
+"_ayuda": "Lo genera pipeline/universo.py. t: accion|etf|cripto|indice; i: índices (sp, ndx, latam, mx, co, eu).",
 "simbolos": [
 {
 "s": "A",
@@ -299,6 +299,14 @@
 ]
 },
 {
+"s": "ALSEA.MX",
+"n": "Alsea, S.A.B. de C.V.",
+"t": "accion",
+"i": [
+"mx"
+]
+},
+{
 "s": "AMAT",
 "n": "Applied Materials",
 "t": "accion",
@@ -378,6 +386,14 @@
 "latam"
 ],
 "n": "América Móvil, S.A.B. de C.V."
+},
+{
+"s": "AMXB.MX",
+"n": "América Móvil",
+"t": "accion",
+"i": [
+"mx"
+]
 },
 {
 "s": "AMZN",
@@ -584,6 +600,14 @@
 "n": "Grupo Aeroportuario del Sureste, S. A. B. de C. V."
 },
 {
+"s": "ASURB.MX",
+"n": "Grupo Aeroportuario del Sureste, S. A. B. de C. V.",
+"t": "accion",
+"i": [
+"mx"
+]
+},
+{
 "s": "ATO",
 "n": "Atmos Energy",
 "t": "accion",
@@ -740,6 +764,14 @@
 ]
 },
 {
+"s": "BBAJIOO.MX",
+"n": "Banco del Bajío, S.A., Institución de Banca Múltiple",
+"t": "accion",
+"i": [
+"mx"
+]
+},
+{
 "s": "BBAR",
 "t": "accion",
 "i": [
@@ -762,6 +794,14 @@
 "latam"
 ],
 "n": "Banco Bradesco S.A."
+},
+{
+"s": "BBVA.MC",
+"n": "BBVA",
+"t": "accion",
+"i": [
+"eu"
+]
 },
 {
 "s": "BBY",
@@ -850,6 +890,14 @@
 "s": "BIL",
 "t": "etf",
 "n": "State Street SPDR Bloomberg 1-3 Month T-Bill ETF"
+},
+{
+"s": "BIMBOA.MX",
+"n": "Grupo Bimbo",
+"t": "accion",
+"i": [
+"mx"
+]
 },
 {
 "s": "BITB",
@@ -1205,6 +1253,22 @@
 ]
 },
 {
+"s": "CELSIA.CL",
+"n": "CELSIA S.A. E.S.P.",
+"t": "accion",
+"i": [
+"co"
+]
+},
+{
+"s": "CEMEXCPO.MX",
+"n": "Cemex",
+"t": "accion",
+"i": [
+"mx"
+]
+},
+{
 "s": "CEPU",
 "t": "accion",
 "i": [
@@ -1279,6 +1343,14 @@
 "latam"
 ],
 "n": "Grupo Cibest S.A."
+},
+{
+"s": "CIBEST.CL",
+"n": "Grupo Cibest (Bancolombia)",
+"t": "accion",
+"i": [
+"co"
+]
 },
 {
 "s": "CIBR",
@@ -1618,6 +1690,14 @@
 "sub": "Real Estate Services",
 "i": [
 "sp"
+]
+},
+{
+"s": "CSPX.L",
+"n": "iShares Core S&P 500 UCITS (Acc)",
+"t": "etf",
+"i": [
+"eu"
 ]
 },
 {
@@ -2025,6 +2105,14 @@
 ]
 },
 {
+"s": "ECOPETROL.CL",
+"n": "Ecopetrol (Bolsa de Colombia)",
+"t": "accion",
+"i": [
+"co"
+]
+},
+{
 "s": "ED",
 "n": "Consolidated Edison",
 "t": "accion",
@@ -2070,6 +2158,14 @@
 "sub": "Reinsurance",
 "i": [
 "sp"
+]
+},
+{
+"s": "EIMI.L",
+"n": "iShares Core MSCI EM IMI UCITS",
+"t": "etf",
+"i": [
+"eu"
 ]
 },
 {
@@ -2251,6 +2347,14 @@
 "sub": "Electric Utilities",
 "i": [
 "sp"
+]
+},
+{
+"s": "EUNL.DE",
+"n": "iShares Core MSCI World UCITS (Acc)",
+"t": "etf",
+"i": [
+"eu"
 ]
 },
 {
@@ -2457,6 +2561,14 @@
 ]
 },
 {
+"s": "FEMSAUBD.MX",
+"n": "FEMSA",
+"t": "accion",
+"i": [
+"mx"
+]
+},
+{
 "s": "FER",
 "n": "Ferrovial N.V.",
 "t": "accion",
@@ -2629,9 +2741,22 @@
 "n": "iShares China Large-Cap ETF"
 },
 {
+"s": "GAPB.MX",
+"n": "Grupo Aeroportuario del Pacífico, S.A.B. de C.V.",
+"t": "accion",
+"i": [
+"mx"
+]
+},
+{
 "s": "GBTC",
 "t": "etf",
 "n": "Grayscale Bitcoin Trust ETF"
+},
+{
+"s": "GC=F",
+"n": "Oro (onza)",
+"t": "indice"
 },
 {
 "s": "GD",
@@ -2674,6 +2799,14 @@
 ]
 },
 {
+"s": "GEB.CL",
+"n": "Grupo Energía Bogotá S.A. E.S.P.",
+"t": "accion",
+"i": [
+"co"
+]
+},
+{
 "s": "GEHC",
 "n": "GE HealthCare",
 "t": "accion",
@@ -2702,6 +2835,14 @@
 "sub": "Heavy Electrical Equipment",
 "i": [
 "sp"
+]
+},
+{
+"s": "GFNORTEO.MX",
+"n": "Grupo Financiero Banorte",
+"t": "accion",
+"i": [
+"mx"
 ]
 },
 {
@@ -2790,6 +2931,14 @@
 ]
 },
 {
+"s": "GMEXICOB.MX",
+"n": "Grupo México",
+"t": "accion",
+"i": [
+"mx"
+]
+},
+{
 "s": "GNRC",
 "n": "Generac",
 "t": "accion",
@@ -2862,6 +3011,14 @@
 "sub": "Consumer Electronics",
 "i": [
 "sp"
+]
+},
+{
+"s": "GRUPOSURA.CL",
+"n": "Grupo de Inversiones Suramericana S.A.",
+"t": "accion",
+"i": [
+"co"
 ]
 },
 {
@@ -3117,6 +3274,14 @@
 "n": "iShares Biotechnology ETF"
 },
 {
+"s": "IBE.MC",
+"n": "Iberdrola",
+"t": "accion",
+"i": [
+"eu"
+]
+},
+{
 "s": "IBIT",
 "t": "etf",
 "n": "iShares Bitcoin Trust ETF"
@@ -3155,6 +3320,14 @@
 "s": "ICLN",
 "t": "etf",
 "n": "iShares Global Clean Energy ETF"
+},
+{
+"s": "ICOLCAP.CL",
+"n": "iShares MSCI COLCAP",
+"t": "etf",
+"i": [
+"co"
+]
 },
 {
 "s": "ICP-USD",
@@ -3341,6 +3514,14 @@
 "n": "IRSA Inversiones y Representaciones Sociedad Anónima"
 },
 {
+"s": "ISA.CL",
+"n": "Interconexión Eléctrica S.A. E.S.P.",
+"t": "accion",
+"i": [
+"co"
+]
+},
+{
 "s": "ISRG",
 "n": "Intuitive Surgical",
 "t": "accion",
@@ -3395,6 +3576,14 @@
 ]
 },
 {
+"s": "ITX.MC",
+"n": "Inditex",
+"t": "accion",
+"i": [
+"eu"
+]
+},
+{
 "s": "IVE",
 "t": "etf",
 "n": "iShares S&P 500 Value ETF"
@@ -3403,6 +3592,14 @@
 "s": "IVV",
 "t": "etf",
 "n": "iShares Core S&P 500 ETF"
+},
+{
+"s": "IVVPESO.MX",
+"n": "iShares S&P 500 Peso Hedged TRAC",
+"t": "accion",
+"i": [
+"mx"
+]
 },
 {
 "s": "IVW",
@@ -3428,6 +3625,22 @@
 "s": "IWD",
 "t": "etf",
 "n": "iShares Russell 1000 Value ETF"
+},
+{
+"s": "IWDA.AS",
+"n": "iShares Core MSCI World UCITS (Acc)",
+"t": "etf",
+"i": [
+"eu"
+]
+},
+{
+"s": "IWDA.L",
+"n": "iShares Core MSCI World UCITS (Acc)",
+"t": "etf",
+"i": [
+"eu"
+]
 },
 {
 "s": "IWF",
@@ -3658,6 +3871,14 @@
 "latam"
 ],
 "n": "Coca-Cola FEMSA, S.A.B. de C.V."
+},
+{
+"s": "KOFUBL.MX",
+"n": "Coca-Cola FEMSA",
+"t": "accion",
+"i": [
+"mx"
+]
 },
 {
 "s": "KR",
@@ -4271,6 +4492,14 @@
 "n": "iShares National Muni Bond ETF"
 },
 {
+"s": "NAFTRAC.MX",
+"n": "iShares NAFTRAC (IPC México)",
+"t": "accion",
+"i": [
+"mx"
+]
+},
+{
 "s": "NBIS",
 "n": "Nebius Group N.V.",
 "t": "accion",
@@ -4448,6 +4677,14 @@
 ]
 },
 {
+"s": "NUTRESA.CL",
+"n": "Grupo Nutresa S. A.",
+"t": "accion",
+"i": [
+"co"
+]
+},
+{
 "s": "NVDA",
 "n": "Nvidia",
 "t": "accion",
@@ -4572,6 +4809,14 @@
 "s": "OP-USD",
 "t": "cripto",
 "n": "Optimism USD"
+},
+{
+"s": "ORBIA.MX",
+"n": "Orbia Advance Corporation, S.A.B. de C.V.",
+"t": "accion",
+"i": [
+"mx"
+]
 },
 {
 "s": "ORCL",
@@ -4750,6 +4995,22 @@
 "s": "PEPE24478-USD",
 "t": "cripto",
 "n": "Pepe USD"
+},
+{
+"s": "PFAVAL.CL",
+"n": "Grupo Aval Acciones y Valores S.A.",
+"t": "accion",
+"i": [
+"co"
+]
+},
+{
+"s": "PFCIBEST.CL",
+"n": "Grupo Cibest (Bancolombia) preferencial",
+"t": "accion",
+"i": [
+"co"
+]
 },
 {
 "s": "PFE",
@@ -5201,6 +5462,14 @@
 ]
 },
 {
+"s": "SAN.MC",
+"n": "Banco Santander",
+"t": "accion",
+"i": [
+"eu"
+]
+},
+{
 "s": "SBAC",
 "n": "SBA Communications",
 "t": "accion",
@@ -5324,6 +5593,11 @@
 "s": "SHY",
 "t": "etf",
 "n": "iShares 1-3 Year Treasury Bond ETF"
+},
+{
+"s": "SI=F",
+"n": "Plata (onza)",
+"t": "indice"
 },
 {
 "s": "SID",
@@ -5690,6 +5964,22 @@
 ]
 },
 {
+"s": "SXR8.DE",
+"n": "iShares Core S&P 500 UCITS (Acc)",
+"t": "etf",
+"i": [
+"eu"
+]
+},
+{
+"s": "SXRV.DE",
+"n": "iShares Nasdaq 100 UCITS (Acc)",
+"t": "etf",
+"i": [
+"eu"
+]
+},
+{
 "s": "SYF",
 "n": "Synchrony Financial",
 "t": "accion",
@@ -5850,6 +6140,14 @@
 "sub": "Movies & Entertainment",
 "i": [
 "sp"
+]
+},
+{
+"s": "TLEVISACPO.MX",
+"n": "Televisa",
+"t": "accion",
+"i": [
+"mx"
 ]
 },
 {
@@ -6525,9 +6823,25 @@
 "n": "Vanguard Morningstar Value ETF"
 },
 {
+"s": "VUAA.DE",
+"n": "Vanguard S&P 500 UCITS (Acc)",
+"t": "etf",
+"i": [
+"eu"
+]
+},
+{
 "s": "VUG",
 "t": "etf",
 "n": "Vanguard Morningstar Growth ETF"
+},
+{
+"s": "VUSA.L",
+"n": "Vanguard S&P 500 UCITS",
+"t": "etf",
+"i": [
+"eu"
+]
 },
 {
 "s": "VV",
@@ -6535,9 +6849,25 @@
 "n": "Vanguard Morningstar Large-Cap ETF"
 },
 {
+"s": "VWCE.DE",
+"n": "Vanguard FTSE All-World UCITS (Acc)",
+"t": "etf",
+"i": [
+"eu"
+]
+},
+{
 "s": "VWO",
 "t": "etf",
 "n": "Vanguard FTSE Emerging Markets Index Fund ETF Shares"
+},
+{
+"s": "VWRL.L",
+"n": "Vanguard FTSE All-World UCITS",
+"t": "etf",
+"i": [
+"eu"
+]
 },
 {
 "s": "VXUS",
@@ -6577,6 +6907,14 @@
 "sub": "Construction Machinery & Heavy Transportation Equipment",
 "i": [
 "sp"
+]
+},
+{
+"s": "WALMEX.MX",
+"n": "Walmart de México (Walmex)",
+"t": "accion",
+"i": [
+"mx"
 ]
 },
 {
