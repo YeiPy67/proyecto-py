@@ -499,12 +499,17 @@ function rPortfolio(){{const m=$("bMoneyL");if(m)m.textContent=t("imp.orMoney",{
   else ps.append(el("p",{class:"small muted"},t("home.moneyEmpty")));
   // Torta (inversiones + ahorro)
   if(tt.cashUSD)by["__cash"]=tt.cashUSD;
-  const svg=$("donut"),lg=$("dlegend"),tot=tt.totalUSD;svg.innerHTML="";lg.innerHTML="";const R=86,cx=110,cy=110,C=2*Math.PI*R;let off=0;
-  svg.append(sv("circle",{cx,cy,r:R,fill:"none",stroke:"var(--sunk)","stroke-width":"28"}));
+  const svg=$("donut"),lg=$("dlegend"),tot=tt.totalUSD;svg.innerHTML="";lg.innerHTML="";const R=84,cx=110,cy=110,C=2*Math.PI*R;let off=0;
+  svg.append(sv("circle",{cx,cy,r:R,fill:"none",stroke:"var(--sunk)","stroke-width":"34"}));
   const ent=Object.entries(by).sort((a,b)=>b[1]-a[1]),epc=pct100(ent.map(x=>x[1]));
-  const cols=PyColor.lista(ent.map(x=>x[0]));ent.forEach(([s,v],i)=>{const len=C*v/tot,c=cols[i];svg.append(sv("circle",{cx,cy,r:R,fill:"none",stroke:c,"stroke-width":"28","stroke-dasharray":`${Math.max(0,len-2)} ${C}`,"stroke-dashoffset":String(-off),transform:`rotate(-90 ${cx} ${cy})`}));off+=len;
-    const it=el("span");it.append(el("i",{style:`background:${c}`}),document.createTextNode(`${s==="__cash"?t("port.cashL"):lab(s)} ${epc[i]} %`));lg.append(it)});
+  const cols=PyColor.lista(ent.map(x=>x[0]));ent.forEach(([s,v],i)=>{const len=C*v/tot,c=cols[i];svg.append(sv("circle",{cx,cy,r:R,fill:"none",stroke:c,"stroke-width":"34",class:"dseg","data-i":i,"stroke-dasharray":`${Math.max(0,len-(ent.length>1?3:0))} ${C}`,"stroke-dashoffset":String(-off),transform:`rotate(-90 ${cx} ${cy})`}));off+=len;
+    const it=el("span",{"data-i":i});it.append(el("i",{style:`background:${c}`}),document.createTextNode(`${s==="__cash"?t("port.cashL"):lab(s)} ${epc[i]} %`));lg.append(it)});
   if(!ent.length)lg.append(el("span",{class:"note"},t("port.splitEmpty")));
+  /* centro de la rueda: la porción elegida (al empezar, la más grande); tocar una porción o la leyenda la cambia */
+  if(ent.length){const tN=sv("text",{x:cx,y:cy-6,"text-anchor":"middle",class:"dc-n"}),tP=sv("text",{x:cx,y:cy+22,"text-anchor":"middle",class:"dc-p"});svg.append(tN,tP);
+    const pick=(i,dim=true)=>{const [s0]=ent[i];tN.textContent=s0==="__cash"?t("port.cashL"):lab(s0);tP.textContent=epc[i]+" %";
+      svg.querySelectorAll(".dseg").forEach(x=>x.classList.toggle("off",dim&&+x.dataset.i!==i));lg.querySelectorAll("[data-i]").forEach(x=>x.classList.toggle("on",dim&&+x.dataset.i===i))};
+    pick(0,false);svg.onclick=e=>{const g=e.target.closest(".dseg");if(g)pick(+g.dataset.i)};lg.onclick=e=>{const g=e.target.closest("[data-i]");if(g)pick(+g.dataset.i)}}
   // Ahorro
   {let mb=$("movesBox");if(!mb){mb=el("details",{class:"card pad an-det",id:"movesBox"});$("v-portfolio").append(mb)}const mv=store.get("moves",[]);mb.hidden=!mv.length;mb.innerHTML="";
     if(mv.length){mb.append(el("summary",{},t("mv.title",{n:mv.length})));const L=el("div",{class:"mv-list"});mv.slice(0,50).forEach(x=>{const r=el("div",{class:"mv-row"});

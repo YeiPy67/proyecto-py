@@ -1873,3 +1873,10 @@ body{font-variant-numeric:tabular-nums}
 body:has(.sheet-wrap.open) .toast{bottom:auto;top:calc(14px + env(safe-area-inset-top,0px))}
 .ss-more summary::before,.an-det summary::before{content:none!important}.ss-more summary{display:flex;justify-content:space-between;align-items:center}
 .es-pct{white-space:nowrap}
+/* Rueda de Cartera: colores vivos, centro con la porción elegida */
+svg.donut .dseg{transition:opacity .2s,stroke-width .2s;cursor:pointer}
+svg.donut .dseg.off{opacity:.38}
+svg.donut .dc-n{font-size:16px;font-weight:600;fill:var(--text,currentColor)}
+svg.donut .dc-p{font-size:28px;font-weight:800;fill:var(--text,currentColor);font-variant-numeric:tabular-nums}
+#dlegend [data-i]{cursor:pointer;border-radius:999px;padding:2px 8px;transition:background .2s}
+#dlegend [data-i].on{background:var(--sunk)}

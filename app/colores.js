@@ -58,7 +58,10 @@ const PyColor=(()=>{
   function base(s,dk){if(s==="__cash")return CASH[dk?1:0];if(s==="__rest")return REST[dk?1:0];const b=B[alias(s)];
     if(b)return Array.isArray(b)?b[dk?1:0]:b;const h=hash(s);return r2h(hsl2r([h%360,.05+(h>>9)%5/100,(dk?.5:.36)+((h>>3)%9)*.03]))}
   /* asegura contraste ≥ 3:1 con el fondo de la tarjeta */
-  function fit(rgb,bg,dk){let [h,s,l]=r2hsl(rgb);for(let i=0;i<30&&ratio(hsl2r([h,s,l]),bg)<3;i++)l=Math.max(0,Math.min(1,l+(dk?.03:-.03)));return hsl2r([h,s,l])}
+  function fit(rgb,bg,dk){let [h,s,l]=r2hsl(rgb);
+    /* colores vivos: los de marca con saturación alta y luz media (nada de tonos lavados o barrosos) */
+    if(s>=.3){s=Math.max(s,.72);l=dk?Math.min(.66,Math.max(.5,l)):Math.min(.56,Math.max(.4,l))}
+    for(let i=0;i<30&&ratio(hsl2r([h,s,l]),bg)<(s>=.3?2:3);i++)l=Math.max(0,Math.min(1,l+(dk?.03:-.03)));return hsl2r([h,s,l])}
   const gris=rgb=>r2hsl(rgb)[1]<.16;
   /* ajusta la porción i para que se distinga de sus vecinas */
   function separa(c,i,bg,dk,min){const n=c.length;const vec=()=>[i>0?c[i-1]:null,i===n-1&&n>2?c[0]:null].filter(Boolean);
