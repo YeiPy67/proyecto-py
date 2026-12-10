@@ -36,7 +36,7 @@ const PySemana=(()=>{
       const pIni=dentro?(h.px||precioHace(h.s,hd)||p.precio):precioHace(h.s,ini);if(!pIni)return;
       const a=h.q*pIni,b=h.q*p.precio;if(dentro)nuevo+=a;base+=a;end+=b;
       const o=by[h.s]||(by[h.s]={s:h.s,a:0,b:0});o.a+=a;o.b+=b});
-    const cos=Object.values(by).map(o=>{const p0=precioHace(o.s,ini),w=p0?(P[o.s].precio/p0-1)*100:null;return{s:o.s,c:o.b-o.a,w,peso:end?o.b/end*100:0}})
+    const cos=Object.values(by).map(o=>{const p0=precioHace(o.s,ini),w=p0?(P[o.s].precio/p0-1)*100:null;return{s:o.s,c:(o.b-o.a)*fx,w,peso:end?o.b/end*100:0}})
       .sort((x,y)=>Math.abs(y.c)-Math.abs(x.c));
     const cambio=end-base,pct=base>0?cambio/base*100:0;
     const v0=precioHace("VOO",ini),sp=v0&&P.VOO?(P.VOO.precio/v0-1)*100:null;
@@ -96,11 +96,18 @@ const PySemana=(()=>{
   function barras(c){const box=E("div",{class:"sem-bars",role:"img"});const mx=Math.max(1,Math.abs(c.pct),Math.abs(c.sp||0));
     const fila=(l,v)=>{const r=E("div",{class:"sem-br"}),tr=E("span",{class:"sem-tr"}),b=E("i",{class:v>=0?"up":"dn"});b.style.width=Math.max(2,Math.abs(v)/mx*50)+"%";if(v<0)b.style.right="50%";else b.style.left="50%";tr.append(b);r.append(E("span",{class:"sem-bl"},l),tr,E("b",{class:"num "+(v>=0?"up":"dn")},pctf(v)));box.append(r)};
     fila(t("sem.youS"),c.pct);if(c.sp!=null)fila("S&P 500",c.sp);box.setAttribute("aria-label",t("sem.you")+" "+pctf(c.pct)+(c.sp!=null?" · S&P 500 "+pctf(c.sp):""));return box}
-  async function iaBox(){const cfg=window.PY_CONFIG||{};let txt=null,ej=false;
-    try{if(dev()&&localStorage.getItem("seeddev.iaej")==="1"){const d=await fetch("data/semana-ia-ejemplo.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null);txt=d?.t?.[LANG]||d?.t?.en;ej=!!txt}
-      else if(cfg.semanaIA&&window.PyCuenta?.hay?.()){const {sb,user}=PyCuenta.cliente();const r=await sb.from("semana_ia").select("texto,semana").eq("user_id",user.id).order("semana",{ascending:false}).limit(1).maybeSingle();txt=r.data?.texto?.[LANG]||null}}catch(e){}
-    if(!txt)return null;const s=sec(t("sem.iaT"),"✦");s.classList.add("sem-ia");if(ej)s.querySelector("h3").append(" ",E("span",{class:"tag soft"},t("sem.iaEj")));
-    String(txt).split(/\n+/).forEach(p=>s.append(E("p",{},p)));s.append(E("small",{class:"note"},t("sem.iaNote")));return s}
+  async function iaBox(c){const cfg=window.PY_CONFIG||{};let txt=null,ej=false,est=null;
+    /* Texto estructurado (función de servidor "informe", tipo "semana"; o el ejemplo de data/informe-ejemplo.json) */
+    try{est=await window.PyInforme?.iaTexto?.("semana");if(est?.ej)ej=true}catch(e){}
+    if(!est)try{if(dev()&&localStorage.getItem("seeddev.iaej")==="1"){const d=await fetch("data/semana-ia-ejemplo.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null);txt=d?.t?.[LANG]||d?.t?.en;ej=!!txt}
+      else if(cfg.semanaIA&&window.PyCuenta?.hay?.()){const {sb,user}=PyCuenta.cliente();const r=await sb.from("semana_ia").select("texto,semana").eq("user_id",user.id).order("semana",{ascending:false}).limit(1).maybeSingle();const x=r.data?.texto?.[LANG]||null;if(x&&typeof x==="object")est=x;else txt=x}}catch(e){}
+    const s=sec(t("sem.iaT"),"✦");s.classList.add("sem-ia");if(ej)s.querySelector("h3").append(" ",E("span",{class:"tag soft"},t("sem.iaEj")));
+    if(est){if(est.titulo)s.append(E("p",{class:"sem-iat"},est.titulo));(est.parrafos||[]).forEach(p=>s.append(E("p",{},p)));
+      if(est.dias?.length){const ul=E("ul",{class:"sem-iad"});est.dias.forEach(d=>ul.append(E("li",{},E("b",{},fD(d.f,{weekday:"short",day:"numeric"})+" "),d.texto)));s.append(ul)}
+      if(est.vigilar?.length){s.append(E("span",{class:"lbl"},t("inf.s.vigilar")));const ul=E("ul",{class:"sem-list"});est.vigilar.forEach(v=>ul.append(E("li",{},v)));s.append(ul)}}
+    else if(txt)String(txt).split(/\n+/).forEach(p=>s.append(E("p",{},p)));
+    else{const b=c&&window.PyInforme?.botonIA?.("semana",PyInforme.semanaEntrada(c),()=>page());if(!b)return null;s.append(b)}
+    s.append(E("small",{class:"note"},t("sem.iaNote")));return s}
   function page(){const box=$("semBody");if(!box)return;box.innerHTML="";visto();
     document.querySelectorAll("#v-semana [data-t]").forEach(e=>e.textContent=t(e.dataset.t));
     if(!holdings.length){const c=E("section",{class:"card pad"});c.append(E("p",{},t("sem.empty")));c.append(E("a",{class:"btn pri",href:"#portfolio"},t("home.addMore")));box.append(c);return}
@@ -109,12 +116,16 @@ const PySemana=(()=>{
     const hero=E("section",{class:"card pad sem-hero"});hero.append(E("p",{class:"sem-h"},titular(c)),barras(c),E("p",{},fraseSP(c)));
     if(c.nuevo>0)hero.append(E("p",{class:"note"},t("sem.newNote",{v:money(c.nuevo)})));box.append(hero);
     if(!premium){const g=E("a",{class:"card pad an-gate sem-gate",href:"#premium"},E("b",{},"🔒 "+t("sem.lockT")),E("span",{class:"note"},t("sem.lockS")),E("span",{class:"btn pri sm"},t("an.gateBtn")));box.append(g);return}
+    /* 1b) La semana explicada con IA (si existe; o el botón para pedirla) */
+    {const ia=E("div",{});box.append(ia);iaBox(c).then(x=>{if(x)ia.replaceWith(x)})}
     /* 2) Por qué */
     {const s=sec(t("sem.whyT"),"🔎");s.append(E("p",{},frasePor(c)));const mx=Math.max(...c.cos.map(x=>Math.abs(x.c)),1e-9),ul=E("div",{class:"sem-cos"});
       c.cos.slice(0,5).forEach(x=>{const b=E("button",{type:"button",class:"sem-co"}),bar=E("span",{class:"sem-cb"}),i=E("i",{class:x.c>=0?"up":"dn"});i.style.width=Math.max(3,Math.abs(x.c)/mx*100)+"%";bar.append(i);
         b.append(E("span",{class:"st-tile "+((x.w||0)>=0?"up":"dn")},lab(x.s).slice(0,5)),E("span",{class:"stack0"},E("b",{},nm(x.s)),bar),E("span",{class:"sem-cv"},E("b",{class:"num "+(x.c>=0?"up":"dn")},signo(x.c)),E("small",{class:"note"},x.w==null?"":t("an.f.w",{x:pctf(x.w)}))));
         b.onclick=()=>typeof insightSheet==="function"&&insightSheet({s:x.s,k:(x.w||0)>=0?"an.wUp":"an.wDn",v:{s:lab(x.s),x:fix(Math.abs(x.w||0),1)},wk:1,mv:(x.w||0)/100});ul.append(b)});
       s.append(ul);box.append(s)}
+    /* 2b) Día a día y cada inversión en la semana (informe.js) */
+    (window.PyInforme?.semanaSecs?.(c)||[]).forEach(x=>box.append(x));
     /* 3) Noticias */
     {const s=sec(t("sem.newsT"),"📰");s.append(E("p",{},fraseNoticias(c)));if(c.nws.length&&typeof storyCard==="function"){const g=E("div",{class:"ins-news sem-news"});c.nws.slice(0,3).forEach(x=>g.append(storyCard(x.n,false)));s.append(g)}
       s.append(E("small",{class:"note"},t("st.maybe")));box.append(s)}
@@ -131,8 +142,6 @@ const PySemana=(()=>{
         const g=E("div",{class:"sem-tiles"});[["sm.bad","dn",0],["sm.mid","",1],["sm.good","up",2]].forEach(([k,cl,i])=>g.append(E("div",{class:"sem-tile "+cl},E("span",{class:"lbl"},t(k)),E("b",{class:"num"},m0(L.sc[i])))));
         s.append(g,E("p",{class:"note"},t("sem.longPut",{v:m0(L.puesto)})+" "+t(L.kind==="hist"?"sem.longSrc":"sem.longModel",{d:L.desde})))}
       box.append(s)}
-    /* 7) Texto con IA (si existe) */
-    const ia=E("div",{});box.append(ia);iaBox().then(x=>{if(x)ia.replaceWith(x)});
     /* 8) Compartir y aviso */
     {const r=E("div",{class:"ss-act sem-act"});if(window.PyMsg){const sf=E("button",{class:"btn pri",type:"button"},"➤ "+t("m.sendFriend"));sf.onclick=()=>enviar(c);r.append(sf)}
       const a=E("a",{class:"btn",href:"#analysis"},t("an.open"));r.append(a);box.append(r)}

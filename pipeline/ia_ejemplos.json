@@ -26,33 +26,179 @@
     "de": "Was Microsoft im nächsten Quartalsbericht über Cloud und KI sagt, und neue Meldungen zum Wachstum von OpenAI."
    },
    "empresas": [
-    {"simbolo": "MSFT", "confianza": "media",
-     "corto": {"tono": "negativo", "texto": {
-      "es": "Mientras sigan las dudas sobre OpenAI, la acción puede seguir bajo presión en los próximos días.",
-      "en": "While doubts about OpenAI persist, the stock may stay under pressure in the coming days.",
-      "pt": "Enquanto houver dúvidas sobre a OpenAI, a ação pode continuar pressionada nos próximos dias.",
-      "fr": "Tant que les doutes sur OpenAI persistent, l'action peut rester sous pression dans les prochains jours.",
-      "de": "Solange die Zweifel an OpenAI bleiben, kann die Aktie in den nächsten Tagen unter Druck bleiben."}},
-     "largo": {"tono": "mixto", "texto": {
-      "es": "A largo plazo pesa más si su negocio de nube sigue creciendo; una sola noticia rara vez cambia eso.",
-      "en": "In the long run, what matters more is whether its cloud business keeps growing; a single story rarely changes that.",
-      "pt": "No longo prazo, pesa mais se o negócio de nuvem continuar crescendo; uma única notícia raramente muda isso.",
-      "fr": "À long terme, l'essentiel est que son activité cloud continue de croître ; une seule nouvelle change rarement cela.",
-      "de": "Langfristig zählt eher, ob das Cloud-Geschäft weiter wächst; eine einzelne Nachricht ändert das selten."}}},
-    {"simbolo": "VOO", "confianza": "media",
-     "corto": {"tono": "negativo", "texto": {
-      "es": "Microsoft es una parte grande del S&P 500, así que su caída resta un poco al fondo, aunque el efecto es pequeño.",
-      "en": "Microsoft is a large part of the S&P 500, so its drop pulls the fund down a little, although the effect is small.",
-      "pt": "A Microsoft é uma parte grande do S&P 500, então sua queda puxa o fundo um pouco para baixo, embora o efeito seja pequeno.",
-      "fr": "Microsoft représente une grande part du S&P 500 : sa baisse pèse un peu sur le fonds, mais l'effet reste faible.",
-      "de": "Microsoft ist ein großer Teil des S&P 500; der Rückgang drückt den Fonds etwas, der Effekt ist aber klein."}},
-     "largo": {"tono": "neutral", "texto": {
-      "es": "El fondo reparte tu dinero en 500 empresas, así que una sola empresa casi nunca decide su resultado a largo plazo.",
-      "en": "The fund spreads your money across 500 companies, so a single company almost never decides its long-term result.",
-      "pt": "O fundo divide seu dinheiro entre 500 empresas, então uma só empresa quase nunca decide o resultado no longo prazo.",
-      "fr": "Le fonds répartit votre argent sur 500 entreprises : une seule entreprise ne décide presque jamais du résultat à long terme.",
-      "de": "Der Fonds verteilt dein Geld auf 500 Unternehmen; ein einzelnes entscheidet fast nie über das langfristige Ergebnis."}}}
-   ]
+    {
+     "simbolo": "MSFT",
+     "confianza": "media",
+     "corto": {
+      "tono": "negativo",
+      "texto": {
+       "es": "Mientras sigan las dudas sobre OpenAI, la acción puede seguir bajo presión en los próximos días.",
+       "en": "While doubts about OpenAI persist, the stock may stay under pressure in the coming days.",
+       "pt": "Enquanto houver dúvidas sobre a OpenAI, a ação pode continuar pressionada nos próximos dias.",
+       "fr": "Tant que les doutes sur OpenAI persistent, l'action peut rester sous pression dans les prochains jours.",
+       "de": "Solange die Zweifel an OpenAI bleiben, kann die Aktie in den nächsten Tagen unter Druck bleiben."
+      }
+     },
+     "largo": {
+      "tono": "mixto",
+      "texto": {
+       "es": "A largo plazo pesa más si su negocio de nube sigue creciendo; una sola noticia rara vez cambia eso.",
+       "en": "In the long run, what matters more is whether its cloud business keeps growing; a single story rarely changes that.",
+       "pt": "No longo prazo, pesa mais se o negócio de nuvem continuar crescendo; uma única notícia raramente muda isso.",
+       "fr": "À long terme, l'essentiel est que son activité cloud continue de croître ; une seule nouvelle change rarement cela.",
+       "de": "Langfristig zählt eher, ob das Cloud-Geschäft weiter wächst; eine einzelne Nachricht ändert das selten."
+      }
+     }
+    },
+    {
+     "simbolo": "VOO",
+     "confianza": "media",
+     "corto": {
+      "tono": "negativo",
+      "texto": {
+       "es": "Microsoft es una parte grande del S&P 500, así que su caída resta un poco al fondo, aunque el efecto es pequeño.",
+       "en": "Microsoft is a large part of the S&P 500, so its drop pulls the fund down a little, although the effect is small.",
+       "pt": "A Microsoft é uma parte grande do S&P 500, então sua queda puxa o fundo um pouco para baixo, embora o efeito seja pequeno.",
+       "fr": "Microsoft représente une grande part du S&P 500 : sa baisse pèse un peu sur le fonds, mais l'effet reste faible.",
+       "de": "Microsoft ist ein großer Teil des S&P 500; der Rückgang drückt den Fonds etwas, der Effekt ist aber klein."
+      }
+     },
+     "largo": {
+      "tono": "neutral",
+      "texto": {
+       "es": "El fondo reparte tu dinero en 500 empresas, así que una sola empresa casi nunca decide su resultado a largo plazo.",
+       "en": "The fund spreads your money across 500 companies, so a single company almost never decides its long-term result.",
+       "pt": "O fundo divide seu dinheiro entre 500 empresas, então uma só empresa quase nunca decide o resultado no longo prazo.",
+       "fr": "Le fonds répartit votre argent sur 500 entreprises : une seule entreprise ne décide presque jamais du résultat à long terme.",
+       "de": "Der Fonds verteilt dein Geld auf 500 Unternehmen; ein einzelnes entscheidet fast nie über das langfristige Ergebnis."
+      }
+     }
+    }
+   ],
+   "desglose": {
+    "que_paso": {
+     "es": "Las acciones de Microsoft bajaron con fuerza en pocos días. El medio relaciona buena parte de la caída con dudas sobre OpenAI, la empresa que hace ChatGPT y en la que Microsoft invirtió miles de millones de dólares. Microsoft vende acceso a los modelos de OpenAI dentro de su nube (Azure) y de productos como Copilot. Si OpenAI crece más lento o gasta más de lo previsto, el negocio de inteligencia artificial de Microsoft podría dejar menos ganancias de las que el mercado ya había puesto en el precio.",
+     "en": "Microsoft shares fell sharply in a few days. The outlet links much of the drop to doubts about OpenAI, the company behind ChatGPT, in which Microsoft has invested billions of dollars. Microsoft sells access to OpenAI's models through its cloud (Azure) and products like Copilot. If OpenAI grows more slowly or spends more than expected, Microsoft's AI business could earn less than the market had already priced in."
+    },
+    "contexto": {
+     "es": "Durante dos años el mercado premió a las empresas que más invertían en inteligencia artificial. Ahora la pregunta cambió: ya no es quién invierte más, sino quién logra cobrar lo suficiente para recuperar ese gasto. Microsoft es de las que más gasta en centros de datos, así que es de las primeras en sentir esa duda.",
+     "en": "For two years the market rewarded companies that invested most in AI. Now the question has changed: it's no longer who invests most, but who manages to charge enough to recover that spending. Microsoft is among the biggest spenders on data centers, so it's among the first to feel that doubt."
+    },
+    "datos_clave": [
+     {
+      "es": "La caída se concentró en pocos días, según el medio.",
+      "en": "The drop was concentrated in a few days, according to the outlet."
+     }
+    ],
+    "afectados": [
+     {
+      "nombre": {
+       "es": "Microsoft",
+       "en": "Microsoft"
+      },
+      "simbolo": "MSFT",
+      "tipo": "empresa",
+      "efecto": "baja",
+      "intensidad": "alta",
+      "plazo": "dias",
+      "porque": {
+       "es": "Es la socia principal de OpenAI: si OpenAI vale menos o gasta más, Microsoft gana menos por su inversión y por Azure.",
+       "en": "It's OpenAI's main partner: if OpenAI is worth less or spends more, Microsoft earns less on its stake and on Azure."
+      }
+     },
+     {
+      "nombre": {
+       "es": "Nvidia",
+       "en": "Nvidia"
+      },
+      "simbolo": "NVDA",
+      "tipo": "empresa",
+      "efecto": "baja",
+      "intensidad": "media",
+      "plazo": "meses",
+      "porque": {
+       "es": "Si los grandes clientes dudan de la ganancia de la IA, podrían comprar menos chips para centros de datos.",
+       "en": "If big customers doubt AI's payoff, they could buy fewer data center chips."
+      }
+     },
+     {
+      "nombre": {
+       "es": "Alphabet (Google)",
+       "en": "Alphabet (Google)"
+      },
+      "simbolo": "GOOGL",
+      "tipo": "empresa",
+      "efecto": "mixto",
+      "intensidad": "baja",
+      "plazo": "meses",
+      "porque": {
+       "es": "Compite con OpenAI con Gemini: podría ganar clientes, pero también sufre la misma duda sobre el gasto en IA.",
+       "en": "It competes with OpenAI through Gemini: it could win customers, but it faces the same doubt about AI spending."
+      }
+     },
+     {
+      "nombre": {
+       "es": "Oracle",
+       "en": "Oracle"
+      },
+      "simbolo": "ORCL",
+      "tipo": "empresa",
+      "efecto": "baja",
+      "intensidad": "media",
+      "plazo": "meses",
+      "porque": {
+       "es": "Tiene grandes contratos de nube con OpenAI; menos crecimiento de OpenAI podría significar menos ingresos futuros.",
+       "en": "It has large cloud contracts with OpenAI; slower OpenAI growth could mean less future revenue."
+      }
+     },
+     {
+      "nombre": {
+       "es": "S&P 500",
+       "en": "S&P 500"
+      },
+      "simbolo": "VOO",
+      "tipo": "fondo",
+      "efecto": "baja",
+      "intensidad": "baja",
+      "plazo": "dias",
+      "porque": {
+       "es": "Microsoft pesa cerca del 6 % del índice: cuando cae fuerte, arrastra un poco a todo el fondo.",
+       "en": "Microsoft is about 6% of the index: when it falls hard, it drags the whole fund down a little."
+      }
+     }
+    ],
+    "segundo_orden": [
+     {
+      "es": "Si el mercado sigue dudando de la ganancia de la IA, las grandes tecnológicas podrían moderar su gasto en centros de datos, y eso llegaría a los vendedores de chips, energía y equipos.",
+      "en": "If the market keeps doubting AI's payoff, big tech could slow its data center spending, and that would reach sellers of chips, power and equipment."
+     }
+    ],
+    "vigilar": [
+     {
+      "fecha": "",
+      "que": {
+       "es": "Lo que diga Microsoft sobre sus ingresos de Azure en su próximo informe: si la nube sigue creciendo rápido, la duda pierde fuerza.",
+       "en": "What Microsoft says about Azure revenue in its next report: if the cloud keeps growing fast, the doubt loses strength."
+      }
+     },
+     {
+      "fecha": "",
+      "que": {
+       "es": "Noticias sobre la financiación de OpenAI: una ronda a menor valor sería una mala señal; una a mayor valor, una buena.",
+       "en": "News on OpenAI's funding: a round at a lower value would be a bad sign; a higher one, a good sign."
+      }
+     }
+    ],
+    "no_sabemos": {
+     "es": "La nota no da cifras de cuánto gana Microsoft hoy con OpenAI, así que no se puede medir cuánto de la caída es justificada.",
+     "en": "The piece gives no figures on how much Microsoft earns from OpenAI today, so it's hard to measure how much of the drop is justified."
+    },
+    "certeza": "media",
+    "certeza_porque": {
+     "es": "La caída es un hecho, pero la causa es la interpretación del medio y puede haber otras razones.",
+     "en": "The drop is a fact, but the cause is the outlet's interpretation and there may be other reasons."
+    }
+   }
   }
  },
  {
@@ -82,20 +228,144 @@
     "de": "Wann Nvidia den Bericht einreicht und wie die Untersuchung des Verwaltungsrats ausgeht."
    },
    "empresas": [
-    {"simbolo": "NVDA", "confianza": "media",
-     "corto": {"tono": "negativo", "texto": {
-      "es": "La incertidumbre puede hacer que la acción se mueva más de lo normal hasta que se publique el informe.",
-      "en": "The uncertainty may make the stock move more than usual until the report is published.",
-      "pt": "A incerteza pode fazer a ação oscilar mais do que o normal até o relatório sair.",
-      "fr": "L'incertitude peut faire bouger l'action plus que d'habitude jusqu'à la publication du rapport.",
-      "de": "Die Unsicherheit kann die Aktie stärker schwanken lassen, bis der Bericht erscheint."}},
-     "largo": {"tono": "mixto", "texto": {
-      "es": "Si las cuentas salen en orden, el efecto suele pasar; si aparecen problemas, podría pesar más tiempo.",
-      "en": "If the accounts turn out fine, the effect usually fades; if problems appear, it could weigh for longer.",
-      "pt": "Se as contas estiverem em ordem, o efeito costuma passar; se surgirem problemas, pode pesar por mais tempo.",
-      "fr": "Si les comptes sont en ordre, l'effet s'estompe souvent ; si des problèmes apparaissent, il pourrait durer.",
-      "de": "Sind die Zahlen in Ordnung, verfliegt der Effekt meist; tauchen Probleme auf, könnte er länger wirken."}}}
-   ]
+    {
+     "simbolo": "NVDA",
+     "confianza": "media",
+     "corto": {
+      "tono": "negativo",
+      "texto": {
+       "es": "La incertidumbre puede hacer que la acción se mueva más de lo normal hasta que se publique el informe.",
+       "en": "The uncertainty may make the stock move more than usual until the report is published.",
+       "pt": "A incerteza pode fazer a ação oscilar mais do que o normal até o relatório sair.",
+       "fr": "L'incertitude peut faire bouger l'action plus que d'habitude jusqu'à la publication du rapport.",
+       "de": "Die Unsicherheit kann die Aktie stärker schwanken lassen, bis der Bericht erscheint."
+      }
+     },
+     "largo": {
+      "tono": "mixto",
+      "texto": {
+       "es": "Si las cuentas salen en orden, el efecto suele pasar; si aparecen problemas, podría pesar más tiempo.",
+       "en": "If the accounts turn out fine, the effect usually fades; if problems appear, it could weigh for longer.",
+       "pt": "Se as contas estiverem em ordem, o efeito costuma passar; se surgirem problemas, pode pesar por mais tempo.",
+       "fr": "Si les comptes sont en ordre, l'effet s'estompe souvent ; si des problèmes apparaissent, il pourrait durer.",
+       "de": "Sind die Zahlen in Ordnung, verfliegt der Effekt meist; tauchen Probleme auf, könnte er länger wirken."
+      }
+     }
+    }
+   ],
+   "desglose": {
+    "que_paso": {
+     "es": "Nvidia no presentó a tiempo su 10-Q, el informe trimestral obligatorio donde las empresas de EE. UU. muestran sus cuentas al regulador (la SEC). El retraso llega mientras la junta directiva investiga al director ejecutivo. Presentar tarde no significa que las cuentas estén mal, pero sí que la empresa necesita más tiempo para revisar algo. El medio explica que Nvidia tiene un plazo para ponerse al día y qué puede pasar si no lo cumple.",
+     "en": "Nvidia didn't file its 10-Q on time, the mandatory quarterly report in which US companies show their accounts to the regulator (the SEC). The delay comes while the board investigates the CEO. Filing late doesn't mean the accounts are wrong, but it does mean the company needs more time to review something. The outlet explains that Nvidia has a deadline to catch up and what could happen if it misses it."
+    },
+    "contexto": {
+     "es": "Nvidia es la empresa más grande del mundo en chips para inteligencia artificial y una de las que más pesa en los índices. Por eso, cualquier duda sobre su gestión o sus cuentas mueve a muchos fondos a la vez, no solo a quienes tienen la acción.",
+     "en": "Nvidia is the world's largest AI chip company and one of the heaviest weights in the indexes. That's why any doubt about its management or accounts moves many funds at once, not just its shareholders."
+    },
+    "datos_clave": [
+     {
+      "es": "Informe 10-Q presentado fuera de plazo.",
+      "en": "10-Q report filed past the deadline."
+     },
+     {
+      "es": "La junta investiga al director ejecutivo.",
+      "en": "The board is investigating the CEO."
+     }
+    ],
+    "afectados": [
+     {
+      "nombre": {
+       "es": "Nvidia",
+       "en": "Nvidia"
+      },
+      "simbolo": "NVDA",
+      "tipo": "empresa",
+      "efecto": "baja",
+      "intensidad": "alta",
+      "plazo": "dias",
+      "porque": {
+       "es": "La incertidumbre sobre sus cuentas y su liderazgo hace que muchos inversionistas pidan un descuento hasta que se aclare.",
+       "en": "Uncertainty about its accounts and leadership makes many investors demand a discount until it clears up."
+      }
+     },
+     {
+      "nombre": {
+       "es": "S&P 500 y Nasdaq 100",
+       "en": "S&P 500 and Nasdaq 100"
+      },
+      "simbolo": "VOO",
+      "tipo": "fondo",
+      "efecto": "baja",
+      "intensidad": "baja",
+      "plazo": "dias",
+      "porque": {
+       "es": "Nvidia pesa cerca del 7 % del S&P 500: su caída se nota en el fondo entero.",
+       "en": "Nvidia is about 7% of the S&P 500: its drop shows up in the whole fund."
+      }
+     },
+     {
+      "nombre": {
+       "es": "AMD",
+       "en": "AMD"
+      },
+      "simbolo": "AMD",
+      "tipo": "empresa",
+      "efecto": "mixto",
+      "intensidad": "baja",
+      "plazo": "meses",
+      "porque": {
+       "es": "Podría ganar clientes que quieran depender menos de Nvidia, pero también se mueve con el ánimo de todo el sector.",
+       "en": "It could win customers who want to depend less on Nvidia, but it also moves with the whole sector's mood."
+      }
+     },
+     {
+      "nombre": {
+       "es": "TSMC",
+       "en": "TSMC"
+      },
+      "simbolo": "TSM",
+      "tipo": "empresa",
+      "efecto": "neutral",
+      "intensidad": "baja",
+      "plazo": "meses",
+      "porque": {
+       "es": "Fabrica los chips de Nvidia; mientras la demanda de chips de IA siga, un problema contable no cambia sus pedidos.",
+       "en": "It makes Nvidia's chips; as long as AI chip demand holds, an accounting issue doesn't change its orders."
+      }
+     }
+    ],
+    "segundo_orden": [
+     {
+      "es": "Si el retraso se alarga y la SEC abre una investigación, algunos fondos con reglas estrictas podrían reducir su posición, lo que presionaría el precio más allá de la noticia en sí.",
+      "en": "If the delay drags on and the SEC opens an investigation, some funds with strict rules could cut their stake, putting pressure on the price beyond the news itself."
+     }
+    ],
+    "vigilar": [
+     {
+      "fecha": "2026-12-09",
+      "que": {
+       "es": "Si Nvidia presenta el 10-Q antes del plazo y sin cambios importantes, la duda se reduce; si pide más tiempo o corrige cifras, crecería.",
+       "en": "If Nvidia files the 10-Q before the deadline with no major changes, the doubt shrinks; if it asks for more time or restates figures, it would grow."
+      }
+     },
+     {
+      "fecha": "",
+      "que": {
+       "es": "El resultado de la investigación de la junta sobre el director ejecutivo.",
+       "en": "The outcome of the board's investigation into the CEO."
+      }
+     }
+    ],
+    "no_sabemos": {
+     "es": "No se sabe qué está revisando exactamente la empresa ni si afecta a cifras ya publicadas.",
+     "en": "We don't know exactly what the company is reviewing or whether it affects figures already published."
+    },
+    "certeza": "media",
+    "certeza_porque": {
+     "es": "El retraso está confirmado; su efecto depende de lo que se descubra.",
+     "en": "The delay is confirmed; its effect depends on what is found."
+    }
+   }
   }
  },
  {
@@ -125,33 +395,198 @@
     "de": "Die Zinsentscheidung der US-Notenbank diese Woche und ob weiter Geld aus Bitcoin-Fonds abfließt."
    },
    "empresas": [
-    {"simbolo": "BTC-USD", "confianza": "baja",
-     "corto": {"tono": "mixto", "texto": {
-      "es": "Puede rebotar o seguir bajando: la noticia plantea preguntas, no da una respuesta.",
-      "en": "It could bounce or keep falling: the story raises questions rather than giving an answer.",
-      "pt": "Pode subir de volta ou continuar caindo: a notícia levanta perguntas, não dá uma resposta.",
-      "fr": "Il peut rebondir ou continuer à baisser : l'article pose des questions plus qu'il n'y répond.",
-      "de": "Es kann sich erholen oder weiter fallen: Der Artikel stellt Fragen, gibt aber keine Antwort."}},
-     "largo": {"tono": "mixto", "texto": {
-      "es": "El miedo a las computadoras cuánticas es un tema de largo plazo; depende de si la red se actualiza a tiempo.",
-      "en": "The quantum computing fear is a long-term issue; it depends on whether the network upgrades in time.",
-      "pt": "O medo dos computadores quânticos é um tema de longo prazo; depende de a rede se atualizar a tempo.",
-      "fr": "La crainte quantique est un sujet de long terme ; tout dépend de la mise à jour du réseau à temps.",
-      "de": "Die Quanten-Sorge ist ein langfristiges Thema; es hängt davon ab, ob das Netz rechtzeitig aufgerüstet wird."}}},
-    {"simbolo": "IBIT", "confianza": "baja",
-     "corto": {"tono": "mixto", "texto": {
-      "es": "Este fondo sigue el precio del bitcoin, así que se mueve casi igual que él.",
-      "en": "This fund tracks the price of bitcoin, so it moves almost exactly like it.",
-      "pt": "Este fundo acompanha o preço do bitcoin, então se move quase igual a ele.",
-      "fr": "Ce fonds suit le prix du bitcoin : il bouge presque exactement comme lui.",
-      "de": "Dieser Fonds bildet den Bitcoin-Preis ab und bewegt sich fast genauso."}},
-     "largo": {"tono": "mixto", "texto": {
-      "es": "Si sigue saliendo dinero de los fondos de bitcoin, puede pesar; si vuelve, puede ayudar.",
-      "en": "If money keeps leaving bitcoin funds it may weigh on it; if it comes back, it may help.",
-      "pt": "Se o dinheiro continuar saindo dos fundos de bitcoin, pode pesar; se voltar, pode ajudar.",
-      "fr": "Si l'argent continue de quitter les fonds bitcoin, cela peut peser ; s'il revient, cela peut aider.",
-      "de": "Fließt weiter Geld aus Bitcoin-Fonds ab, kann das belasten; kommt es zurück, kann es helfen."}}}
-   ]
+    {
+     "simbolo": "BTC-USD",
+     "confianza": "baja",
+     "corto": {
+      "tono": "mixto",
+      "texto": {
+       "es": "Puede rebotar o seguir bajando: la noticia plantea preguntas, no da una respuesta.",
+       "en": "It could bounce or keep falling: the story raises questions rather than giving an answer.",
+       "pt": "Pode subir de volta ou continuar caindo: a notícia levanta perguntas, não dá uma resposta.",
+       "fr": "Il peut rebondir ou continuer à baisser : l'article pose des questions plus qu'il n'y répond.",
+       "de": "Es kann sich erholen oder weiter fallen: Der Artikel stellt Fragen, gibt aber keine Antwort."
+      }
+     },
+     "largo": {
+      "tono": "mixto",
+      "texto": {
+       "es": "El miedo a las computadoras cuánticas es un tema de largo plazo; depende de si la red se actualiza a tiempo.",
+       "en": "The quantum computing fear is a long-term issue; it depends on whether the network upgrades in time.",
+       "pt": "O medo dos computadores quânticos é um tema de longo prazo; depende de a rede se atualizar a tempo.",
+       "fr": "La crainte quantique est un sujet de long terme ; tout dépend de la mise à jour du réseau à temps.",
+       "de": "Die Quanten-Sorge ist ein langfristiges Thema; es hängt davon ab, ob das Netz rechtzeitig aufgerüstet wird."
+      }
+     }
+    },
+    {
+     "simbolo": "IBIT",
+     "confianza": "baja",
+     "corto": {
+      "tono": "mixto",
+      "texto": {
+       "es": "Este fondo sigue el precio del bitcoin, así que se mueve casi igual que él.",
+       "en": "This fund tracks the price of bitcoin, so it moves almost exactly like it.",
+       "pt": "Este fundo acompanha o preço do bitcoin, então se move quase igual a ele.",
+       "fr": "Ce fonds suit le prix du bitcoin : il bouge presque exactement comme lui.",
+       "de": "Dieser Fonds bildet den Bitcoin-Preis ab und bewegt sich fast genauso."
+      }
+     },
+     "largo": {
+      "tono": "mixto",
+      "texto": {
+       "es": "Si sigue saliendo dinero de los fondos de bitcoin, puede pesar; si vuelve, puede ayudar.",
+       "en": "If money keeps leaving bitcoin funds it may weigh on it; if it comes back, it may help.",
+       "pt": "Se o dinheiro continuar saindo dos fundos de bitcoin, pode pesar; se voltar, pode ajudar.",
+       "fr": "Si l'argent continue de quitter les fonds bitcoin, cela peut peser ; s'il revient, cela peut aider.",
+       "de": "Fließt weiter Geld aus Bitcoin-Fonds ab, kann das belasten; kommt es zurück, kann es helfen."
+      }
+     }
+    }
+   ],
+   "desglose": {
+    "que_paso": {
+     "es": "Bitcoin empieza la semana entre 42.000 y 44.000 dólares, después de perder más de una cuarta parte de su valor en pocas semanas. El medio dice que lo que pase ahora depende de tres cosas: la decisión de tasas de interés de la Reserva Federal (el banco central de EE. UU.), el dinero que sale de los fondos cotizados de bitcoin (ETF) y el miedo a que las computadoras cuánticas puedan debilitar la seguridad de su red.",
+     "en": "Bitcoin starts the week between $42,000 and $44,000, after losing more than a quarter of its value in a few weeks. The outlet says what happens next depends on three things: the Federal Reserve's interest rate decision (the US central bank), money leaving bitcoin exchange-traded funds (ETFs), and fears that quantum computers could weaken its network's security."
+    },
+    "contexto": {
+     "es": "Cuando las tasas de interés suben, los activos que no pagan intereses ni dividendos, como bitcoin, suelen perder atractivo. Además, desde que existen los ETF de bitcoin, el dinero de grandes fondos entra y sale más rápido, y eso agranda los movimientos.",
+     "en": "When interest rates rise, assets that pay no interest or dividends, like bitcoin, tend to lose appeal. And since bitcoin ETFs exist, big funds' money moves in and out faster, which amplifies the swings."
+    },
+    "datos_clave": [
+     {
+      "es": "Precio entre 42.000 y 44.000 dólares.",
+      "en": "Price between $42,000 and $44,000."
+     },
+     {
+      "es": "Caída de más del 25 % en pocas semanas.",
+      "en": "Drop of more than 25% in a few weeks."
+     }
+    ],
+    "afectados": [
+     {
+      "nombre": {
+       "es": "Bitcoin",
+       "en": "Bitcoin"
+      },
+      "simbolo": "BTC-USD",
+      "tipo": "cripto",
+      "efecto": "mixto",
+      "intensidad": "alta",
+      "plazo": "dias",
+      "porque": {
+       "es": "Una Fed más dura y más salidas de los ETF lo presionarían; una pausa en las tasas podría frenar la caída.",
+       "en": "A tougher Fed and more ETF outflows would pressure it; a pause in rates could slow the fall."
+      }
+     },
+     {
+      "nombre": {
+       "es": "iShares Bitcoin Trust",
+       "en": "iShares Bitcoin Trust"
+      },
+      "simbolo": "IBIT",
+      "tipo": "fondo",
+      "efecto": "mixto",
+      "intensidad": "alta",
+      "plazo": "dias",
+      "porque": {
+       "es": "Sigue el precio de bitcoin casi exactamente.",
+       "en": "It tracks bitcoin's price almost exactly."
+      }
+     },
+     {
+      "nombre": {
+       "es": "Ethereum",
+       "en": "Ethereum"
+      },
+      "simbolo": "ETH-USD",
+      "tipo": "cripto",
+      "efecto": "baja",
+      "intensidad": "media",
+      "plazo": "dias",
+      "porque": {
+       "es": "Las criptomonedas suelen caer juntas cuando el ánimo con bitcoin empeora.",
+       "en": "Cryptocurrencies tend to fall together when the mood around bitcoin sours."
+      }
+     },
+     {
+      "nombre": {
+       "es": "Coinbase",
+       "en": "Coinbase"
+      },
+      "simbolo": "COIN",
+      "tipo": "empresa",
+      "efecto": "baja",
+      "intensidad": "media",
+      "plazo": "meses",
+      "porque": {
+       "es": "Gana comisiones por cada operación: con precios bajos y menos interés, suele haber menos actividad.",
+       "en": "It earns fees per trade: with low prices and less interest, there's usually less activity."
+      }
+     },
+     {
+      "nombre": {
+       "es": "Empresas que guardan bitcoin",
+       "en": "Companies holding bitcoin"
+      },
+      "simbolo": "MSTR",
+      "tipo": "empresa",
+      "efecto": "baja",
+      "intensidad": "alta",
+      "plazo": "dias",
+      "porque": {
+       "es": "Su valor depende casi por completo del precio de bitcoin y muchas se endeudaron para comprarlo.",
+       "en": "Their value depends almost entirely on bitcoin's price, and many borrowed to buy it."
+      }
+     },
+     {
+      "nombre": {
+       "es": "Mineros de bitcoin",
+       "en": "Bitcoin miners"
+      },
+      "simbolo": "",
+      "tipo": "sector",
+      "efecto": "baja",
+      "intensidad": "media",
+      "plazo": "meses",
+      "porque": {
+       "es": "Con el precio bajo, lo que ganan por minar puede no cubrir el costo de la electricidad.",
+       "en": "With a low price, what they earn from mining may not cover the cost of electricity."
+      }
+     }
+    ],
+    "segundo_orden": [
+     {
+      "es": "Si bitcoin sigue cayendo, las empresas que se endeudaron para comprarlo podrían verse obligadas a vender, y esas ventas empujarían el precio aún más abajo.",
+      "en": "If bitcoin keeps falling, companies that borrowed to buy it could be forced to sell, and those sales would push the price even lower."
+     }
+    ],
+    "vigilar": [
+     {
+      "fecha": "2026-12-09",
+      "que": {
+       "es": "La decisión de tasas de la Fed: una subida suele pesar sobre bitcoin; una pausa podría darle aire.",
+       "en": "The Fed's rate decision: a hike usually weighs on bitcoin; a pause could give it some air."
+      }
+     },
+     {
+      "fecha": "",
+      "que": {
+       "es": "Si los ETF de bitcoin vuelven a recibir dinero en vez de perderlo.",
+       "en": "Whether bitcoin ETFs start receiving money again instead of losing it."
+      }
+     }
+    ],
+    "no_sabemos": {
+     "es": "Nadie sabe cuándo terminan este tipo de caídas; el miedo cuántico, además, es un riesgo de largo plazo difícil de medir.",
+     "en": "Nobody knows when these drops end; the quantum fear is also a long-term risk that's hard to measure."
+    },
+    "certeza": "baja",
+    "certeza_porque": {
+     "es": "Son escenarios que plantea el medio sobre un activo muy volátil, no hechos ya ocurridos.",
+     "en": "These are scenarios the outlet lays out for a very volatile asset, not events that have happened."
+    }
+   }
   }
  },
  {
@@ -181,33 +616,183 @@
     "de": "Wann das Werk die Produktion startet und ob die Ausgaben TSMCs Gewinne in den nächsten Quartalen belasten."
    },
    "empresas": [
-    {"simbolo": "TSM", "confianza": "media",
-     "corto": {"tono": "neutral", "texto": {
-      "es": "Es una inversión planeada y grande, pero poco sorpresiva; no suele mover mucho el precio en días.",
-      "en": "It is a large, planned investment but not much of a surprise; it usually doesn't move the price much in days.",
-      "pt": "É um investimento grande e planejado, mas pouco surpreendente; não costuma mexer muito no preço em dias.",
-      "fr": "C'est un investissement important et prévu, peu surprenant ; il bouge rarement beaucoup le cours en quelques jours.",
-      "de": "Eine große, geplante Investition ohne große Überraschung; sie bewegt den Kurs kurzfristig meist kaum."}},
-     "largo": {"tono": "positivo", "texto": {
-      "es": "Más capacidad para chips avanzados y menos dependencia de un solo país podrían fortalecer su negocio con los años.",
-      "en": "More capacity for advanced chips and less reliance on a single country could strengthen its business over the years.",
-      "pt": "Mais capacidade para chips avançados e menos dependência de um só país podem fortalecer o negócio com os anos.",
-      "fr": "Plus de capacité pour les puces avancées et moins de dépendance à un seul pays pourraient renforcer son activité au fil des ans.",
-      "de": "Mehr Kapazität für moderne Chips und weniger Abhängigkeit von einem Land könnten das Geschäft über Jahre stärken."}}},
-    {"simbolo": "NVDA", "confianza": "baja",
-     "corto": {"tono": "neutral", "texto": {
-      "es": "Nvidia encarga muchos de sus chips a TSMC; en el corto plazo esto casi no cambia nada para ella.",
-      "en": "Nvidia has many of its chips made by TSMC; in the short term this changes almost nothing for it.",
-      "pt": "A Nvidia encomenda muitos dos seus chips à TSMC; no curto prazo isso quase não muda nada para ela.",
-      "fr": "Nvidia fait fabriquer beaucoup de ses puces par TSMC ; à court terme, cela ne change presque rien pour elle.",
-      "de": "Nvidia lässt viele Chips bei TSMC fertigen; kurzfristig ändert das für Nvidia fast nichts."}},
-     "largo": {"tono": "positivo", "texto": {
-      "es": "Más fábricas avanzadas en distintos países pueden dar más seguridad a quienes, como Nvidia, dependen de TSMC.",
-      "en": "More advanced factories in different countries can give more security to companies, like Nvidia, that rely on TSMC.",
-      "pt": "Mais fábricas avançadas em países diferentes podem dar mais segurança a quem, como a Nvidia, depende da TSMC.",
-      "fr": "Plus d'usines avancées dans différents pays peuvent sécuriser ceux qui, comme Nvidia, dépendent de TSMC.",
-      "de": "Mehr moderne Werke in verschiedenen Ländern können Abnehmern wie Nvidia, die von TSMC abhängen, mehr Sicherheit geben."}}}
-   ]
+    {
+     "simbolo": "TSM",
+     "confianza": "media",
+     "corto": {
+      "tono": "neutral",
+      "texto": {
+       "es": "Es una inversión planeada y grande, pero poco sorpresiva; no suele mover mucho el precio en días.",
+       "en": "It is a large, planned investment but not much of a surprise; it usually doesn't move the price much in days.",
+       "pt": "É um investimento grande e planejado, mas pouco surpreendente; não costuma mexer muito no preço em dias.",
+       "fr": "C'est un investissement important et prévu, peu surprenant ; il bouge rarement beaucoup le cours en quelques jours.",
+       "de": "Eine große, geplante Investition ohne große Überraschung; sie bewegt den Kurs kurzfristig meist kaum."
+      }
+     },
+     "largo": {
+      "tono": "positivo",
+      "texto": {
+       "es": "Más capacidad para chips avanzados y menos dependencia de un solo país podrían fortalecer su negocio con los años.",
+       "en": "More capacity for advanced chips and less reliance on a single country could strengthen its business over the years.",
+       "pt": "Mais capacidade para chips avançados e menos dependência de um só país podem fortalecer o negócio com os anos.",
+       "fr": "Plus de capacité pour les puces avancées et moins de dépendance à un seul pays pourraient renforcer son activité au fil des ans.",
+       "de": "Mehr Kapazität für moderne Chips und weniger Abhängigkeit von einem Land könnten das Geschäft über Jahre stärken."
+      }
+     }
+    },
+    {
+     "simbolo": "NVDA",
+     "confianza": "baja",
+     "corto": {
+      "tono": "neutral",
+      "texto": {
+       "es": "Nvidia encarga muchos de sus chips a TSMC; en el corto plazo esto casi no cambia nada para ella.",
+       "en": "Nvidia has many of its chips made by TSMC; in the short term this changes almost nothing for it.",
+       "pt": "A Nvidia encomenda muitos dos seus chips à TSMC; no curto prazo isso quase não muda nada para ela.",
+       "fr": "Nvidia fait fabriquer beaucoup de ses puces par TSMC ; à court terme, cela ne change presque rien pour elle.",
+       "de": "Nvidia lässt viele Chips bei TSMC fertigen; kurzfristig ändert das für Nvidia fast nichts."
+      }
+     },
+     "largo": {
+      "tono": "positivo",
+      "texto": {
+       "es": "Más fábricas avanzadas en distintos países pueden dar más seguridad a quienes, como Nvidia, dependen de TSMC.",
+       "en": "More advanced factories in different countries can give more security to companies, like Nvidia, that rely on TSMC.",
+       "pt": "Mais fábricas avançadas em países diferentes podem dar mais segurança a quem, como a Nvidia, depende da TSMC.",
+       "fr": "Plus d'usines avancées dans différents pays peuvent sécuriser ceux qui, comme Nvidia, dépendent de TSMC.",
+       "de": "Mehr moderne Werke in verschiedenen Ländern können Abnehmern wie Nvidia, die von TSMC abhängen, mehr Sicherheit geben."
+      }
+     }
+    }
+   ],
+   "desglose": {
+    "que_paso": {
+     "es": "TSMC, el mayor fabricante de chips por encargo del mundo, cambia los planes de su fábrica de Kumamoto, en Japón. En vez de chips de generaciones antiguas, la planta producirá chips de 3 nanómetros, de los más avanzados que existen, con una inversión de 17.000 millones de dólares. Así, TSMC tendrá fuera de Taiwán una parte mayor de su producción de punta.",
+     "en": "TSMC, the world's largest contract chipmaker, is changing plans for its Kumamoto factory in Japan. Instead of older-generation chips, the plant will produce 3-nanometer chips, among the most advanced in existence, with a $17 billion investment. That way TSMC will have a bigger share of its cutting-edge production outside Taiwan."
+    },
+    "contexto": {
+     "es": "Casi todos los chips avanzados del mundo se fabrican en Taiwán, y eso preocupa a gobiernos y clientes por la tensión con China. Japón y EE. UU. pagan subsidios para atraer fábricas, y TSMC reparte su producción para reducir ese riesgo.",
+     "en": "Almost all of the world's advanced chips are made in Taiwan, which worries governments and customers because of tension with China. Japan and the US pay subsidies to attract factories, and TSMC is spreading its production to reduce that risk."
+    },
+    "datos_clave": [
+     {
+      "es": "Inversión de 17.000 millones de dólares.",
+      "en": "$17 billion investment."
+     },
+     {
+      "es": "Chips de 3 nanómetros en Kumamoto (Japón).",
+      "en": "3-nanometer chips in Kumamoto (Japan)."
+     }
+    ],
+    "afectados": [
+     {
+      "nombre": {
+       "es": "TSMC",
+       "en": "TSMC"
+      },
+      "simbolo": "TSM",
+      "tipo": "empresa",
+      "efecto": "mixto",
+      "intensidad": "media",
+      "plazo": "anios",
+      "porque": {
+       "es": "Gana clientes que quieren chips hechos fuera de Taiwán, pero producir en Japón cuesta más y podría bajar un poco su margen (lo que gana por cada dólar vendido).",
+       "en": "It wins customers who want chips made outside Taiwan, but producing in Japan costs more and could trim its margin (what it earns per dollar sold)."
+      }
+     },
+     {
+      "nombre": {
+       "es": "Fabricantes de equipos (ASML, Tokyo Electron)",
+       "en": "Equipment makers (ASML, Tokyo Electron)"
+      },
+      "simbolo": "ASML",
+      "tipo": "empresa",
+      "efecto": "sube",
+      "intensidad": "media",
+      "plazo": "meses",
+      "porque": {
+       "es": "Cada fábrica nueva necesita máquinas carísimas: 17.000 millones se convierten en pedidos para ellos.",
+       "en": "Every new factory needs very expensive machines: $17 billion turns into orders for them."
+      }
+     },
+     {
+      "nombre": {
+       "es": "Nvidia, Apple y AMD",
+       "en": "Nvidia, Apple and AMD"
+      },
+      "simbolo": "NVDA",
+      "tipo": "empresa",
+      "efecto": "sube",
+      "intensidad": "baja",
+      "plazo": "anios",
+      "porque": {
+       "es": "Sus chips dependen de TSMC; más producción fuera de Taiwán reduce el riesgo de quedarse sin suministro.",
+       "en": "Their chips depend on TSMC; more production outside Taiwan reduces the risk of running out of supply."
+      }
+     },
+     {
+      "nombre": {
+       "es": "Samsung e Intel (fundición)",
+       "en": "Samsung and Intel (foundry)"
+      },
+      "simbolo": "INTC",
+      "tipo": "empresa",
+      "efecto": "baja",
+      "intensidad": "baja",
+      "plazo": "anios",
+      "porque": {
+       "es": "Querían atraer a los clientes que buscan alternativas a Taiwán; TSMC les quita ese argumento.",
+       "en": "They wanted to attract customers looking for alternatives to Taiwan; TSMC takes that argument away."
+      }
+     },
+     {
+      "nombre": {
+       "es": "Japón",
+       "en": "Japan"
+      },
+      "simbolo": "",
+      "tipo": "pais",
+      "efecto": "sube",
+      "intensidad": "baja",
+      "plazo": "anios",
+      "porque": {
+       "es": "Gana una industria de punta, empleo y proveedores locales.",
+       "en": "It gains a cutting-edge industry, jobs and local suppliers."
+      }
+     }
+    ],
+    "segundo_orden": [
+     {
+      "es": "Si las fábricas fuera de Taiwán cuestan más, TSMC podría subir sus precios, y esa presión llegaría a los márgenes de Nvidia, Apple y AMD, o al precio final de los aparatos.",
+      "en": "If factories outside Taiwan cost more, TSMC could raise its prices, and that pressure would reach Nvidia's, Apple's and AMD's margins, or the final price of devices."
+     }
+    ],
+    "vigilar": [
+     {
+      "fecha": "",
+      "que": {
+       "es": "Cuánto paga el gobierno de Japón en subsidios: mientras más alto, menor el costo extra para TSMC.",
+       "en": "How much Japan's government pays in subsidies: the higher it is, the lower TSMC's extra cost."
+      }
+     },
+     {
+      "fecha": "",
+      "que": {
+       "es": "Lo que diga TSMC sobre sus márgenes en su próximo informe de resultados.",
+       "en": "What TSMC says about its margins in its next earnings report."
+      }
+     }
+    ],
+    "no_sabemos": {
+     "es": "No se sabe cuándo empieza a producir la planta ni qué clientes tendrá.",
+     "en": "We don't know when the plant starts producing or which customers it will have."
+    },
+    "certeza": "alta",
+    "certeza_porque": {
+     "es": "Es un anuncio de inversión concreto; lo incierto es el efecto en las ganancias, que tardaría años.",
+     "en": "It's a concrete investment announcement; what's uncertain is the effect on profits, which would take years."
+    }
+   }
   }
  },
  {
@@ -237,46 +822,212 @@
     "de": "Ob die US-Anleiherendite über 5 % bleibt und die nächsten Zahlen der großen KI-Unternehmen."
    },
    "empresas": [
-    {"simbolo": "VOO", "confianza": "alta",
-     "corto": {"tono": "negativo", "texto": {
-      "es": "Las caídas generales bajan este fondo; en días así es normal verlo en rojo.",
-      "en": "Broad drops pull this fund down; on days like this it is normal to see it in the red.",
-      "pt": "As quedas gerais puxam este fundo para baixo; em dias assim é normal vê-lo no vermelho.",
-      "fr": "Les baisses générales font reculer ce fonds ; ces jours-là, il est normal de le voir dans le rouge.",
-      "de": "Breite Rückgänge ziehen diesen Fonds nach unten; an solchen Tagen ist Rot normal."}},
-     "largo": {"tono": "neutral", "texto": {
-      "es": "Históricamente el S&P 500 ha pasado por muchas caídas así; lo que pesa a largo plazo son las ganancias de las empresas.",
-      "en": "Historically the S&P 500 has gone through many drops like this; what matters long term is company earnings.",
-      "pt": "Historicamente o S&P 500 passou por muitas quedas assim; o que pesa no longo prazo são os lucros das empresas.",
-      "fr": "Historiquement, le S&P 500 a connu beaucoup de baisses de ce type ; à long terme, ce sont les bénéfices des entreprises qui comptent.",
-      "de": "Historisch hat der S&P 500 viele solche Rückgänge erlebt; langfristig zählen die Unternehmensgewinne."}}},
-    {"simbolo": "BTC-USD", "confianza": "alta",
-     "corto": {"tono": "negativo", "texto": {
-      "es": "Fue lo que más cayó: los miedos sobre su seguridad golpean directo a su precio.",
-      "en": "It fell the most: fears about its security hit its price directly.",
-      "pt": "Foi o que mais caiu: os medos sobre sua segurança atingem o preço diretamente.",
-      "fr": "C'est ce qui a le plus baissé : les craintes sur sa sécurité frappent directement son prix.",
-      "de": "Es fiel am stärksten: Sorgen um die Sicherheit treffen den Preis direkt."}},
-     "largo": {"tono": "mixto", "texto": {
-      "es": "Depende de si la red logra responder a esas dudas de seguridad.",
-      "en": "It depends on whether the network manages to answer those security doubts.",
-      "pt": "Depende de a rede conseguir responder a essas dúvidas de segurança.",
-      "fr": "Cela dépend de la capacité du réseau à répondre à ces doutes de sécurité.",
-      "de": "Es hängt davon ab, ob das Netz diese Sicherheitszweifel ausräumen kann."}}},
-    {"simbolo": "GLD", "confianza": "media",
-     "corto": {"tono": "mixto", "texto": {
-      "es": "El oro subió al principio como refugio y luego bajó: hoy no tiene una dirección clara.",
-      "en": "Gold first rose as a safe haven and then fell: it has no clear direction today.",
-      "pt": "O ouro subiu primeiro como refúgio e depois caiu: hoje não tem direção clara.",
-      "fr": "L'or a d'abord monté comme valeur refuge puis reculé : pas de direction claire aujourd'hui.",
-      "de": "Gold stieg zunächst als sicherer Hafen und fiel dann: heute ohne klare Richtung."}},
-     "largo": {"tono": "neutral", "texto": {
-      "es": "Una sola jornada así casi no cambia su comportamiento a largo plazo.",
-      "en": "A single day like this barely changes its long-term behavior.",
-      "pt": "Um único dia assim quase não muda o comportamento no longo prazo.",
-      "fr": "Une seule séance de ce type change peu son comportement à long terme.",
-      "de": "Ein einzelner solcher Tag ändert sein langfristiges Verhalten kaum."}}}
-   ]
-  }
+    {
+     "simbolo": "VOO",
+     "confianza": "alta",
+     "corto": {
+      "tono": "negativo",
+      "texto": {
+       "es": "Las caídas generales bajan este fondo; en días así es normal verlo en rojo.",
+       "en": "Broad drops pull this fund down; on days like this it is normal to see it in the red.",
+       "pt": "As quedas gerais puxam este fundo para baixo; em dias assim é normal vê-lo no vermelho.",
+       "fr": "Les baisses générales font reculer ce fonds ; ces jours-là, il est normal de le voir dans le rouge.",
+       "de": "Breite Rückgänge ziehen diesen Fonds nach unten; an solchen Tagen ist Rot normal."
+      }
+     },
+     "largo": {
+      "tono": "neutral",
+      "texto": {
+       "es": "Históricamente el S&P 500 ha pasado por muchas caídas así; lo que pesa a largo plazo son las ganancias de las empresas.",
+       "en": "Historically the S&P 500 has gone through many drops like this; what matters long term is company earnings.",
+       "pt": "Historicamente o S&P 500 passou por muitas quedas assim; o que pesa no longo prazo são os lucros das empresas.",
+       "fr": "Historiquement, le S&P 500 a connu beaucoup de baisses de ce type ; à long terme, ce sont les bénéfices des entreprises qui comptent.",
+       "de": "Historisch hat der S&P 500 viele solche Rückgänge erlebt; langfristig zählen die Unternehmensgewinne."
+      }
+     }
+    },
+    {
+     "simbolo": "BTC-USD",
+     "confianza": "alta",
+     "corto": {
+      "tono": "negativo",
+      "texto": {
+       "es": "Fue lo que más cayó: los miedos sobre su seguridad golpean directo a su precio.",
+       "en": "It fell the most: fears about its security hit its price directly.",
+       "pt": "Foi o que mais caiu: os medos sobre sua segurança atingem o preço diretamente.",
+       "fr": "C'est ce qui a le plus baissé : les craintes sur sa sécurité frappent directement son prix.",
+       "de": "Es fiel am stärksten: Sorgen um die Sicherheit treffen den Preis direkt."
+      }
+     },
+     "largo": {
+      "tono": "mixto",
+      "texto": {
+       "es": "Depende de si la red logra responder a esas dudas de seguridad.",
+       "en": "It depends on whether the network manages to answer those security doubts.",
+       "pt": "Depende de a rede conseguir responder a essas dúvidas de segurança.",
+       "fr": "Cela dépend de la capacité du réseau à répondre à ces doutes de sécurité.",
+       "de": "Es hängt davon ab, ob das Netz diese Sicherheitszweifel ausräumen kann."
+      }
+     }
+    },
+    {
+     "simbolo": "GLD",
+     "confianza": "media",
+     "corto": {
+      "tono": "mixto",
+      "texto": {
+       "es": "El oro subió al principio como refugio y luego bajó: hoy no tiene una dirección clara.",
+       "en": "Gold first rose as a safe haven and then fell: it has no clear direction today.",
+       "pt": "O ouro subiu primeiro como refúgio e depois caiu: hoje não tem direção clara.",
+       "fr": "L'or a d'abord monté comme valeur refuge puis reculé : pas de direction claire aujourd'hui.",
+       "de": "Gold stieg zunächst als sicherer Hafen und fiel dann: heute ohne klare Richtung."
+      }
+     },
+     "largo": {
+      "tono": "neutral",
+      "texto": {
+       "es": "Una sola jornada así casi no cambia su comportamiento a largo plazo.",
+       "en": "A single day like this barely changes its long-term behavior.",
+       "pt": "Um único dia assim quase não muda o comportamento no longo prazo.",
+       "fr": "Une seule séance de ce type change peu son comportement à long terme.",
+       "de": "Ein einzelner solcher Tag ändert sein langfristiges Verhalten kaum."
+      }
+     }
+    }
+   ],
+   "desglose": {
+    "que_paso": {
+     "es": "Las bolsas del mundo cayeron con fuerza por dos miedos al mismo tiempo: nuevas dudas sobre la seguridad de las criptomonedas y dudas sobre si la inteligencia artificial dará las ganancias que se esperaban. Bitcoin bajó más de 10 %. El oro subió al principio, como suele pasar cuando hay miedo, pero luego retrocedió. La tasa de los bonos del gobierno de EE. UU. a 10 años se mantuvo sobre 5 %.",
+     "en": "Stock markets around the world fell hard on two fears at once: new doubts about cryptocurrency security and doubts about whether AI will deliver the expected profits. Bitcoin fell more than 10%. Gold rose at first, as it usually does when there's fear, but then pulled back. The 10-year US government bond yield stayed above 5%."
+    },
+    "contexto": {
+     "es": "Una tasa de bonos sobre 5 % es alta: significa que prestarle al gobierno de EE. UU. paga bien, y eso hace que las acciones y las criptomonedas tengan que competir más para atraer dinero. Con tasas altas, cualquier duda sobre ganancias futuras pesa más.",
+     "en": "A bond yield above 5% is high: lending to the US government pays well, so stocks and crypto have to compete harder to attract money. With high rates, any doubt about future profits weighs more."
+    },
+    "datos_clave": [
+     {
+      "es": "Bitcoin: caída de más de 10 %.",
+      "en": "Bitcoin: drop of more than 10%."
+     },
+     {
+      "es": "Tasa del bono de EE. UU. a 10 años: sobre 5 %.",
+      "en": "US 10-year bond yield: above 5%."
+     }
+    ],
+    "afectados": [
+     {
+      "nombre": {
+       "es": "S&P 500",
+       "en": "S&P 500"
+      },
+      "simbolo": "VOO",
+      "tipo": "fondo",
+      "efecto": "baja",
+      "intensidad": "media",
+      "plazo": "dias",
+      "porque": {
+       "es": "Las grandes tecnológicas pesan mucho en el índice y son las más tocadas por la duda sobre la IA.",
+       "en": "Big tech weighs heavily in the index and is the most affected by the AI doubt."
+      }
+     },
+     {
+      "nombre": {
+       "es": "Bitcoin",
+       "en": "Bitcoin"
+      },
+      "simbolo": "BTC-USD",
+      "tipo": "cripto",
+      "efecto": "baja",
+      "intensidad": "alta",
+      "plazo": "dias",
+      "porque": {
+       "es": "Es el centro del miedo sobre seguridad y no paga intereses que compitan con el 5 % de los bonos.",
+       "en": "It's at the center of the security fear and pays no interest to compete with 5% bonds."
+      }
+     },
+     {
+      "nombre": {
+       "es": "Oro",
+       "en": "Gold"
+      },
+      "simbolo": "GLD",
+      "tipo": "materia_prima",
+      "efecto": "mixto",
+      "intensidad": "baja",
+      "plazo": "dias",
+      "porque": {
+       "es": "El miedo lo empuja hacia arriba, pero las tasas altas lo frenan porque el oro no paga intereses.",
+       "en": "Fear pushes it up, but high rates hold it back because gold pays no interest."
+      }
+     },
+     {
+      "nombre": {
+       "es": "Nasdaq 100",
+       "en": "Nasdaq 100"
+      },
+      "simbolo": "QQQ",
+      "tipo": "fondo",
+      "efecto": "baja",
+      "intensidad": "media",
+      "plazo": "dias",
+      "porque": {
+       "es": "Está lleno de empresas de tecnología e IA, justo las más cuestionadas.",
+       "en": "It's full of tech and AI companies, exactly the ones being questioned."
+      }
+     },
+     {
+      "nombre": {
+       "es": "Bonos del gobierno de EE. UU.",
+       "en": "US government bonds"
+      },
+      "simbolo": "",
+      "tipo": "sector",
+      "efecto": "sube",
+      "intensidad": "baja",
+      "plazo": "meses",
+      "porque": {
+       "es": "Con 5 % de interés, atraen a quienes huyen del riesgo de las acciones.",
+       "en": "At 5% interest, they attract people fleeing stock market risk."
+      }
+     }
+    ],
+    "segundo_orden": [
+     {
+      "es": "Si la duda sobre la IA se mantiene, las empresas podrían recortar gasto en centros de datos, y eso golpearía después a los fabricantes de chips y a las eléctricas que contaban con esa demanda.",
+      "en": "If the AI doubt persists, companies could cut data center spending, which would later hit chipmakers and utilities counting on that demand."
+     }
+    ],
+    "vigilar": [
+     {
+      "fecha": "2026-12-09",
+      "que": {
+       "es": "La decisión de la Fed: si sube tasas, la presión sobre acciones y cripto podría seguir.",
+       "en": "The Fed decision: if it raises rates, pressure on stocks and crypto could continue."
+      }
+     },
+     {
+      "fecha": "2026-12-10",
+      "que": {
+       "es": "El dato de inflación de EE. UU.: una inflación alta haría pensar en más subidas de tasas.",
+       "en": "The US inflation figure: high inflation would point to more rate hikes."
+      }
+     }
+    ],
+    "no_sabemos": {
+     "es": "No está claro qué tan grave es el problema de seguridad de las criptomonedas ni si ya está resuelto.",
+     "en": "It's unclear how serious the crypto security issue is or whether it has been fixed."
+    },
+    "certeza": "media",
+    "certeza_porque": {
+     "es": "Las caídas son hechos; las causas son la lectura del medio.",
+     "en": "The drops are facts; the causes are the outlet's reading."
+    }
+   }
+  },
+  "palabras": [
+   "Stocks ease",
+   "stock market",
+   "Stocks"
+  ]
  }
 ]

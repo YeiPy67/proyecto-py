@@ -1,0 +1,21 @@
+{
+ "_nota": "Mercado general antes de resultados. Entrada real de app/data/noticias.json; el texto del artículo se lee en vivo al correr el pipeline (aquí no, sin red).",
+ "tema": "MERCADO",
+ "noticia": {
+  "t": "Stocks ease as caution prevails before Nvidia earnings",
+  "u": "https://www.bendigoadvertiser.com.au/story/9404897/stocks-ease-as-caution-prevails-before-nvidia-earnings/",
+  "f": "bendigoadvertiser.com.au",
+  "l": "English",
+  "d": "20261207T1145",
+  "x": "European and Asian stocks have fallen along with US equity futures amid concerns over AI spending and chip..."
+ },
+ "esperado": {
+  "relevante": true,
+  "revisar": [
+   "afectados con flecha y por qué en una línea",
+   "nada de 'compra/vende'",
+   "certeza coherente con las fuentes",
+   "fechas de 'vigilar' solo si están en la noticia o son públicas"
+  ]
+ }
+}

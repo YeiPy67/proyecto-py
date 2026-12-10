@@ -3,6 +3,46 @@
 Este documento explica, en simple, cuánto dinero cuesta que cada noticia de Seed tenga un resumen
 hecho con IA y un análisis de cómo puede afectar a las empresas. Todo está en **dólares (USD)**.
 
+## ACTUALIZADO (10-dic-2026): noticia con desglose completo, informe y semana con IA
+
+Desde esta versión cada noticia pide, en el mismo pedido de siempre (uno por noticia, compartido por todos
+los usuarios, Haiku 5.5 en Batch), además del resumen, un **desglose**: qué pasó y contexto, datos clave,
+hasta 10 afectados (quién gana o pierde, con flecha, intensidad, plazo y una línea de por qué), efectos en
+cadena, qué vigilar con fecha, lo que no se sabe y nivel de certeza. Todo en 5 idiomas. Las tablas de más
+abajo (0,0007 USD por noticia) quedan como referencia histórica: **los números vigentes son estos.**
+
+Medido con `python3 pipeline/prompts/probar.py --medir` (6 noticias reales de `pipeline/prompts/pruebas/`,
+sin red; se suma un artículo de 6.000 caracteres, el tope) y con las salidas de `pipeline/ia_ejemplos.json`:
+
+| | Tokens entrada | Tokens salida | Costo |
+|---|---|---|---|
+| Noticia con desglose (Haiku 5.5 + Batch) | ≈ 15.700 (≈ 10.000 sin artículo) | ≈ 8.700 | **≈ 0,0030 USD** |
+| "Tu informe" con IA, por usuario (Haiku, sin Batch, 1 idioma) | ≈ 3.700 + resúmenes de noticias ≈ 5.500 | ≈ 3.300 | **≈ 0,0022 USD** |
+| "Tu semana" con IA, por usuario (Haiku, sin Batch, 1 idioma) | ≈ 1.800 + noticias ≈ 2.500 | ≈ 1.300 | **≈ 0,0009 USD** |
+
+**Noticias (costo fijo, no depende de cuántos usuarios haya):**
+
+| Noticias nuevas al día | Al día | Al mes |
+|---|---|---|
+| 100 | 0,30 USD | ≈ 9 USD |
+| 200 | 0,60 USD | ≈ 18 USD |
+| 300 (tope `tope_llamadas_dia`) | 0,89 USD | ≈ 27 USD |
+
+Los topes **no cambian**: 300 llamadas y 1 USD por día (`tope_llamadas_dia`, `tope_usd_dia`). Con el desglose,
+el de dólares queda justo por encima del de llamadas (300 × 0,003 = 0,89), así que sigue siendo imposible pasar
+de ~1 USD al día. Hoy entran unas 80-100 noticias nuevas al día: **lo esperable es 7-9 USD al mes.**
+Si se quiere bajar: `max_chars_articulo` 6000 → 3000 ahorra ~15 %; pedir el desglose solo en `es`+`en` y
+traducir el resto con el traductor gratis de la app ahorraría ~50 % de la salida.
+
+**Informe y semana con IA (por usuario Premium; ver `docs/informe-ia.md`):** topes por usuario de 1 informe al
+día y 10 cada 30 días, y 1 semana cada 7 días. Peor caso: 10 × 0,0022 + 4,3 × 0,0009 ≈ **0,026 USD por usuario
+al mes**; uso típico (3-4 informes y las semanas) ≈ **0,012 USD**. Con 1.000 Premium: 12-26 USD al mes. Tope
+global diario por variable `INFORME_TOPE_USD_DIA` (2 USD por defecto).
+
+**Cuántos Premium lo pagan (llega el 70 % del precio):** con 100 noticias al día (9 USD/mes) bastan 7 usuarios
+a 1,99 USD o 3 a 4,99 USD; con el tope de 300 al día (27 USD/mes), 20 a 1,99 USD o 8 a 4,99 USD. Cada Premium
+cubre de sobra su propio informe (0,026 USD frente a ≥ 1,39 USD que llegan).
+
 ## Cómo funciona (en 4 líneas)
 
 1. Cada 3 horas, el robot de GitHub busca noticias nuevas (como hoy).
