@@ -75,7 +75,7 @@ Archivos: `icon.svg` (fondo negro), `seed-semilla.svg` (sola, con la grieta reco
 
 ## 3. Pendiente (fuera de este cambio)
 
-- 🔒 en los bloqueos Premium (`analisis.js`, `semanal.js`): cambiarlo por un ícono lineal cuando se toque ese contenido.
-- Degradados azul→violeta de Comunidad: pasar a azul plano.
-- Textos con raya larga dentro de `i18n*.js` y del contenido de noticias: revisar en la próxima pasada de textos.
+- Hecho (v62): el 🔒 de Premium pasó a un candado lineal propio (`.lk` en marca.css, trazo 2 px y ojo de cerradura en forma de semilla). `dev.js`, `escenarios.js` e `invitado.js` ya usan `.lk`; en `analisis.js`, `semanal.js` e `ia.js` el emoji lo cambia `app/marca.js` al vuelo. Pendiente: que esas tres usen `.lk` directamente y borrar ese arreglo.
+- Hecho (v62): Comunidad sin degradados azul→violeta; `--grad` es azul plano `#1a6fd8`, aros de historias en `--accent`, ánimos y tarjetas para compartir en colores planos.
+- Hecho (v62): rayas largas fuera de los textos de `tour.js` e `ideas.js`. Quedan en archivos de otra persona: `an.*` de `analisis.js` (raya en fr/de), `co.*`/`more.*` de `empresa.js` (de) y `sem.entryS` de `semanal.js` (de). Y el contenido de noticias.
 - Comunidad sigue con textos centrados en la tarjeta "Crea tu perfil"; se dejó así porque es estilo Instagram a propósito.

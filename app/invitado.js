@@ -43,7 +43,7 @@ const PyInvitado=(()=>{
 
   /* Tarjeta con candado (análisis) que lleva a crear cuenta, no a comprar */
   function candado(k){const c=el("section",{class:"card inv-lock",id:k==="an"?"homeAn":"invLock-"+k});
-    const hd=el("div",{class:"inv-lh"});hd.append(el("span",{class:"inv-lk","aria-hidden":"true"},"🔒"),el("div",{class:"stack0"},));hd.lastChild.append(el("h2",{},t("inv.anT")),el("span",{class:"note"},t("inv.anS")));
+    const hd=el("div",{class:"inv-lh"});hd.append(el("span",{class:"inv-lk lk","aria-hidden":"true"}),el("div",{class:"stack0"},));hd.lastChild.append(el("h2",{},t("inv.anT")),el("span",{class:"note"},t("inv.anS")));
     const b=el("button",{class:"btn pri sm",type:"button"},t("inv.anBtn"));b.onclick=crear;c.append(hd,b);return c}
   /* Convierte una tarjeta bloqueada de Premium (p. ej. "Tu semana") en una que pide cuenta */
   function aCuenta(card,k){card.querySelectorAll('a[href="#premium"]').forEach(a=>{a.setAttribute("href","#");a.addEventListener("click",e=>{e.preventDefault();aviso(k)});

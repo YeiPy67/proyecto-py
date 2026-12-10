@@ -146,9 +146,10 @@ def series_ronda(simbolos, pausas, generado, tope):
             break
         try:
             d, quien = precio(s, CONFIG, pausas)
-            (carpeta / archivo_serie(s)).write_text(json.dumps(
-                {"g": generado, "n": d["nombre"], "s": d["serie"], "d12": d.get("div12") or 0},
-                separators=(",", ":")), encoding="utf-8")
+            fila = {"g": generado, "n": d["nombre"], "s": d["serie"], "d12": d.get("div12") or 0}
+            if d.get("divs"):  # fechas ex-dividendo (pipeline/armar.py arma con ellas las fechas de dividendos)
+                fila["dv"] = d["divs"]
+            (carpeta / archivo_serie(s)).write_text(json.dumps(fila, separators=(",", ":")), encoding="utf-8")
             edad[s] = generado
             nombres[s] = d["nombre"]
             usados.add(quien)

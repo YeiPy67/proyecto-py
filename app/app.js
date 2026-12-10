@@ -53,7 +53,15 @@ const INFO={VOO:["Vanguard S&P 500","funds"],QQQ:["Invesco QQQ (Nasdaq 100)","fu
   PBR:["Petrobras","latam"],VALE:["Vale","latam"],ITUB:["Itaú Unibanco","latam"],GGAL:["Grupo Galicia","latam"],YPF:["YPF","latam"],
   "XRP-USD":["XRP","crypto"],"DOGE-USD":["Dogecoin","crypto"],"ADA-USD":["Cardano","crypto"],"BNB-USD":["BNB","crypto"]};
 const LAB={"^VIX":"VIX","BZ=F":"Brent","BTC-USD":"BTC","ETH-USD":"ETH","SOL-USD":"SOL","XRP-USD":"XRP","DOGE-USD":"DOGE","ADA-USD":"ADA","BNB-USD":"BNB","BRK-B":"BRK.B"};
-let D,NEWS,AN,BR,EV,ALL=[],END=0;
+let D,NEWS,AN,BR,EV,ALL=[],END=0,EV_RAW=[];
+/* Fechas de dividendos (pipeline/armar.py): vienen sin textos y para todo el mercado; solo se muestran las de lo que
+   tienes, con el título y la explicación armados en los 5 idiomas. Las que no están confirmadas van como "estimada". */
+function divEv(e){if(!e.div||e.t)return e;const LS=["es","en","pt","fr","de"],L=lab(e.sym),fr=e.div.fr,t0={},d0={};
+  LS.forEach((g,i)=>{const pick=k=>(TXT[k]||[])[i]||(TXT[k]||[])[1]||"",m="US$ "+Number(e.div.m).toLocaleString(LOCALE[g],{minimumFractionDigits:2,maximumFractionDigits:4});
+    t0[g]=pick("dv.t").replace("{s}",L);
+    d0[g]=[pick(e.div.est?"dv.est":"dv.real").replace("{s}",L),pick(e.div.est?"dv.mEst":"dv.m").replace("{m}",m)+(fr?" "+pick("dv.fr."+fr):""),pick("dv.how")].join(" ")});
+  return Object.assign(e,{t:t0,d:d0})}
+function evSync(){if(!Array.isArray(EV_RAW)||!D)return;const own=new Set(ownSyms());EV=EV_RAW.filter(e=>!e.div||own.has(e.sym)).map(divEv)}
 const lab=s=>LAB[s]||s;
 const nm=s=>(INFO[s]||[D?.precios[s]?.nombre||s])[0];
 const unitOf=s=>s==="^VIX"?"pts":"USD";
@@ -636,17 +644,17 @@ function evDates(e){if(e.h){const [h,m]=e.h.split(":").map(Number),s=new Date(T(
 const gLink=e=>{const [a,b]=evDates(e);return"https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent((e.imp?"⭐ ":"")+e.t[LANG])+"&dates="+a+"/"+b+"&details="+encodeURIComponent(e.d[LANG]+"\n\nSeed")};
 function icsOne(e){const [a,b]=evDates(e),esc=x=>x.replace(/[\\;,]/g,m=>"\\"+m),dt=e.h?`DTSTART:${a}\r\nDTEND:${b}`:`DTSTART;VALUE=DATE:${a}\r\nDTEND;VALUE=DATE:${b}`;
   return`BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//proyecto-py//${LANG}\r\nBEGIN:VEVENT\r\nUID:${e.f}-${encodeURIComponent(e.t.en).slice(0,30)}@proyecto-py\r\nDTSTAMP:${zs(new Date())}\r\n${dt}\r\nSUMMARY:${esc(e.t[LANG])}\r\nDESCRIPTION:${esc(e.d[LANG])}\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n`}
-function rDates(){
+function rDates(){evSync();
   const url=new URL(`data/fechas-${LANG}.ics`,location.href).href,wc=url.replace(/^https?:/,"webcal:");$("icsUrl").textContent=url;
   $("gcal").href="https://calendar.google.com/calendar/render?cid="+encodeURIComponent(wc);$("webcal").href=wc;
   const tabs=$("evTabs");tabs.innerHTML="";[["mine","dt.mine"],["all","dt.all"],["co","dt.co"],["mk","dt.mk"]].forEach(([k,l])=>{const b=el("button",{type:"button","aria-pressed":String(k===etab)},t(l));b.addEventListener("click",()=>{etab=k;store.set("etab",k);rDates()});tabs.append(b)});
   const tl=$("tl");tl.innerHTML="";const today=new Date(new Date().toDateString());let nx=false;const pastBox=el("details",{class:"ev-past"}),pastL=el("div",{class:"stack0"});let np=0;
   {const my=new Set(mySyms());var EVf=EV.filter(e=>etab==="all"||(etab==="mine"?(e.tipo!=="co"||my.has(e.sym)):e.tipo===etab))}EVf.forEach(e=>{const dt=new Date(e.f+"T12:00"),n=Math.floor((dt-today)/864e5),isNext=!nx&&n>=0;if(isNext){nx=true;$("nextEv").textContent=t(n<=0?"dt.next0":n===1?"dt.next1":"dt.next",{t:e.t[LANG],n})}
     const r=el("button",{type:"button",class:"evc"+(n<0?" past":"")+(isNext?" next":"")}),d=el("span",{class:"d"});d.append(el("b",{},e.f.slice(8)),document.createTextNode(fT(T(e.f),{month:"short"})));
-    const mid=el("span",{style:"display:grid;min-width:0"}),tg=el("span",{class:"tags"});tg.append(el("span",{class:"tag"},t(e.tipo==="co"?"dt.co":"dt.mk")));if(e.imp)tg.append(el("span",{class:"tag w"},t("dt.imp")));if(e.aprox)tg.append(el("span",{class:"tag soft"},t("dt.approx")));
+    const mid=el("span",{style:"display:grid;min-width:0"}),tg=el("span",{class:"tags"});tg.append(el("span",{class:"tag"},t(e.tipo==="co"?"dt.co":"dt.mk")));if(e.imp)tg.append(el("span",{class:"tag w"},t("dt.imp")));if(e.aprox)tg.append(el("span",{class:"tag soft"},t("dt.approx")));if(e.div)tg.append(el("span",{class:"tag"},t("dv.tag")));if(e.div?.est)tg.append(el("span",{class:"tag soft"},t("dv.estTag")));
     mid.append(tg,el("span",{class:"tt"},e.t[LANG]));r.append(d,mid,el("span",{class:"cd num small muted"},n<0?t("dt.past"):t("dt.d",{n})));r.onclick=()=>eventSheet(e,n);if(n<0){np++;pastL.append(r)}else tl.append(r)});
   if(np){const sm=el("summary",{},t("dt.pastN",{n:np}));pastBox.append(sm,pastL);tl.append(pastBox)}}
-function eventSheet(e,n){sheet(s=>{s.classList.add("ev-sheet");s._ev=e;const tg=el("div",{class:"tags"});tg.append(el("span",{class:"tag"},t(e.tipo==="co"?"dt.co":"dt.mk")));if(e.sym)tg.append(el("span",{class:"tag"},lab(e.sym)));if(e.imp)tg.append(el("span",{class:"tag w"},t("dt.imp")));if(e.aprox)tg.append(el("span",{class:"tag soft"},t("dt.approx")));
+function eventSheet(e,n){sheet(s=>{s.classList.add("ev-sheet");s._ev=e;const tg=el("div",{class:"tags"});tg.append(el("span",{class:"tag"},t(e.tipo==="co"?"dt.co":"dt.mk")));if(e.sym)tg.append(el("span",{class:"tag"},lab(e.sym)));if(e.imp)tg.append(el("span",{class:"tag w"},t("dt.imp")));if(e.aprox)tg.append(el("span",{class:"tag soft"},t("dt.approx")));if(e.div)tg.append(el("span",{class:"tag"},t("dv.tag")));if(e.div?.est)tg.append(el("span",{class:"tag soft"},t("dv.estTag")));
   s.append(tg,el("h2",{"data-glos":""},e.t[LANG]),el("div",{class:"meta"},fD(e.f,{weekday:"long",day:"numeric",month:"long",year:"numeric"})+(e.h?" · "+e.h+" (NY)"+(window.PyDev?.horaLocal?.(e)||""):"")+" · "+(n<0?t("dt.past"):t("dt.d",{n}))),el("p",{"data-glos":""},e.d[LANG]));
   if(n>=0){const r=el("div",{class:"row"}),ics=el("button",{class:"btn",type:"button"},"⬇ .ics");r.append(el("a",{class:"btn pri",href:gLink(e),target:"_blank",rel:"noopener"},"＋ Google Calendar"),ics);
     ics.onclick=()=>{const u=URL.createObjectURL(new Blob([icsOne(e)],{type:"text/calendar"})),a2=el("a",{href:u,download:e.f+".ics"});document.body.append(a2);a2.click();a2.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)};s.append(r)}
@@ -723,7 +731,7 @@ function onboarding(done){
 async function boot(){
   applyI18n();buildNav();
   const get=(f,def)=>fetch("data/"+f,{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{if(def===undefined)throw e;return def});
-  try{[D,NEWS,AN,BR,EV]=await Promise.all([PyMkt.cargar(get),get("noticias.json",{temas:{}}),get("analisis.json",{}),get("resumenes.json",{}),get("eventos.json",[])])}
+  try{[D,NEWS,AN,BR,EV]=await Promise.all([PyMkt.cargar(get),get("noticias.json",{temas:{}}),get("analisis.json",{}),get("resumenes.json",{}),get("eventos.json",[])]);EV_RAW=Array.isArray(EV)?EV:[];evSync()}
   catch(e){const k=$("skel");k.innerHTML="";const b=el("button",{class:"btn pri",type:"button"},t("off.retry"));b.onclick=()=>location.reload();
     k.append(el("span",{class:"logo big"},"Seed"),el("p",{class:"muted",style:"margin:16px 24px;text-align:center"},t("off.msg")),b);return}
   if(CUR!=="USD"&&!D.fx?.[CUR])CUR="USD";document.body.classList.remove("loading");$("skel").remove();ALL=PyMkt.base();END=PyMkt.end();
@@ -743,7 +751,9 @@ async function boot(){
   if(SHOT&&Q.has("glos"))setTimeout(()=>{PyGlos.scan();$("glosBtn")?.click()},120);
   if(SHOT&&Q.has("wide"))setTimeout(()=>{const W=innerWidth,o=[];document.querySelectorAll("body *").forEach(n=>{const r=n.getBoundingClientRect();if(r.width&&r.right>W+1)o.push((n.id?"#"+n.id:n.tagName.toLowerCase()+"."+[...n.classList].join("."))+" r="+Math.round(r.right))});const d=document.createElement("pre");d.style.cssText="position:fixed;top:0;left:0;right:0;z-index:99;background:#000;color:#0f0;font:10px monospace;padding:6px;white-space:pre-wrap;max-height:80vh;overflow:auto";d.textContent="W="+W+" sw="+document.documentElement.scrollWidth+"\n"+o.slice(0,60).join("\n");document.body.append(d)},200);
   if(SHOT&&Q.get("imp")){PyImport.open(Q.get("imp"));if(Q.get("impq"))PyImport.review(Q.get("impq"),Q.get("imp"),"")}
-  let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(render,150)});
+  /* Solo se redibuja si cambia el ancho: abrir el teclado del celular (o que se esconda la barra del navegador) cambia
+     solo el alto, y redibujar ahí borraba lo escrito y cerraba el teclado. */
+  let rt,lastW=innerWidth;addEventListener("resize",()=>{if(Math.abs(innerWidth-lastW)<2)return;clearTimeout(rt);rt=setTimeout(()=>{lastW=innerWidth;render()},150)});
   if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
 }
 boot();

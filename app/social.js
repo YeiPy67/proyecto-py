@@ -320,8 +320,7 @@ const PySocial=(()=>{
     try{if(navigator.canShare?.({files:[f]})){await navigator.share({files:[f],title:"Seed"});return}}catch(e){if(e?.name==="AbortError")return}
     const a=el("a",{href:URL.createObjectURL(blob),download:f.name});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast(t("s2.saved"))}
   async function cardBlob(s){const m=s.mov||{s:s.simbolo,k:"aguanto"},k=MOODS[m.k]?m.k:"aguanto",W=1080,H=1920,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
-    const G={bien:["#1f7aec","#38b6ff","#7ee0ff"],mal:["#ff5f6d","#ff8a5c","#ffc371"],compre:["#5b5bf7","#7b8cff","#38b6ff"],vendi:["#00a6a6","#2fd3b5","#a7f3d0"],aguanto:["#334e9b","#5a78d6","#9db4ff"]}[k];
-    const g=x.createLinearGradient(0,0,W*.6,H);g.addColorStop(0,G[0]);g.addColorStop(.6,G[1]);g.addColorStop(1,G[2]);x.fillStyle=g;x.fillRect(0,0,W,H);
+    x.fillStyle={bien:"#1a6fd8",mal:"#c9303f",compre:"#1557b0",vendi:"#00706f",aguanto:"#2b4a8c"}[k];x.fillRect(0,0,W,H);
     x.fillStyle="rgba(255,255,255,.14)";x.beginPath();x.arc(W-60,180,320,0,7);x.fill();x.textAlign="center";x.fillStyle="#fff";
     const F=getComputedStyle(document.body).fontFamily;x.font=`280px ${F}`;x.fillText(MOODS[k],W/2,680);
     x.font=`800 92px ${F}`;x.fillText(t("s2.m."+k),W/2,860);if(m.s){x.font=`800 200px ${F}`;x.fillText(lab(m.s),W/2,1080);x.font=`500 54px ${F}`;x.globalAlpha=.85;x.fillText(nm(m.s),W/2,1160);x.globalAlpha=1}

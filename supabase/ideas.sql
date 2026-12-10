@@ -89,3 +89,61 @@ create trigger racha_limpiar after delete on public.social_amigos
   for each row execute function private.social_racha_limpiar();
 
 commit;
+
+-- 4) Recordatorio de la racha por notificación push (pipeline/avisos.py).
+--    A mitad de mes, si a alguno de los dos le falta su compra del mes, el bot avisa a cada uno (un aviso por mes como
+--    máximo). Solo a quien tiene las notificaciones activas y unidas a su cuenta (push.user_id) y no apagó este aviso
+--    (push.racha, el interruptor "Racha con un amigo" de Ajustes). Necesita cuentas-push-contacto.sql y bot.sql.
+--    Se puede correr varias veces.
+begin;
+
+do $$ begin
+  if to_regclass('public.push') is null or to_regprocedure('public._bot_ok(text)') is null then
+    raise exception 'Primero hay que correr supabase/cuentas-push-contacto.sql y supabase/bot.sql';
+  end if;
+end $$;
+
+alter table public.push add column if not exists racha boolean not null default true;   -- false = no quiere este aviso
+alter table public.push add column if not exists ultimo_racha text;                     -- 'AAAA-MM' del último aviso
+
+-- Prender o apagar el aviso desde la app (el endpoint funciona como llave, igual que guardar_push).
+create or replace function public.push_racha(p_endpoint text, p_on boolean) returns void
+language sql security definer set search_path = '' as $$
+  update public.push set racha = coalesce(p_on, true), actualizado = now() where endpoint = p_endpoint;
+$$;
+revoke all on function public.push_racha(text, boolean) from public;
+grant execute on function public.push_racha(text, boolean) to anon, authenticated;
+
+-- Para el bot: una fila por suscripción de cada persona con racha aceptada, con lo justo para escribir el aviso
+-- (primer nombre o usuario del amigo y los meses con compra de los dos). Nada de montos ni símbolos.
+create or replace function public.bot_racha_lista(p text)
+returns table (endpoint text, p256dh text, auth text, idioma text, zona text, user_id uuid, ultimo_racha text,
+               amigo text, amigo_usuario text, mis_meses text[], sus_meses text[])
+language plpgsql stable security definer set search_path = '' as $$
+begin
+  if not public._bot_ok(p) then raise exception 'no autorizado'; end if;
+  return query
+    select x.endpoint, x.p256dh, x.auth, x.idioma, x.zona, x.user_id, x.ultimo_racha,
+           coalesce(nullif(split_part(btrim(f.nombre), ' ', 1), ''), f.usuario)::text, f.usuario::text,
+           coalesce(cm.meses, '{}'::text[]), coalesce(cf.meses, '{}'::text[])
+      from public.social_racha r
+      cross join lateral (values (r.de, r.a), (r.a, r.de)) as v(yo, otro)
+      join public.push x on x.user_id = v.yo and x.racha
+      left join public.social_perfiles f on f.user_id = v.otro
+      left join public.social_constancia cm on cm.user_id = v.yo
+      left join public.social_constancia cf on cf.user_id = v.otro
+     where r.aceptada;
+end $$;
+
+-- Para el bot: deja anotado el mes del aviso en todas las suscripciones de esa persona (así es uno por mes).
+create or replace function public.bot_racha_hecho(p text, p_user uuid, p_mes text) returns void
+language plpgsql security definer set search_path = '' as $$
+begin
+  if not public._bot_ok(p) then raise exception 'no autorizado'; end if;
+  if p_mes !~ '^[0-9]{4}-(0[1-9]|1[0-2])$' then raise exception 'mes no válido'; end if;
+  update public.push set ultimo_racha = p_mes where user_id = p_user;
+end $$;
+revoke all on function public.bot_racha_lista(text), public.bot_racha_hecho(text, uuid, text) from public;
+grant execute on function public.bot_racha_lista(text), public.bot_racha_hecho(text, uuid, text) to anon;
+
+commit;

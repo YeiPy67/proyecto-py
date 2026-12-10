@@ -123,7 +123,7 @@ window.PyMsg=(()=>{
   const imgErr=e=>toast(t(e?.big?"m.imgBig":e?.storage?"m.imgNoBase":/tipo/.test(e?.message||"")?"m.imgType":"so.err"));
   /* Tarjeta con mi reparto en % (sin montos), para mandar por chat */
   async function repartoCard(){const s=S().snapshot(),ps=(s.pesos||[]).slice(0,6),W=1080,H=1080,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d"),F=getComputedStyle(document.body).fontFamily;
-    const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,"#1f7aec");g.addColorStop(1,"#7b8cff");x.fillStyle=g;x.fillRect(0,0,W,H);x.fillStyle="#fff";x.textAlign="left";
+    x.fillStyle="#1a6fd8";x.fillRect(0,0,W,H);x.fillStyle="#fff";x.textAlign="left";
     x.font=`800 64px ${F}`;x.fillText(t("m.cardT"),80,140);x.font=`500 36px ${F}`;x.globalAlpha=.85;x.fillText(t("m.cardS"),80,200);x.globalAlpha=1;
     const C=["#ffffff","#bfe3ff","#ffd36b","#9ff0c8","#ffb3c7","#d7c6ff"];let a0=-Math.PI/2;const cx=300,cy=600,R=200;
     if(!ps.length){x.font=`600 40px ${F}`;x.fillText(t("s2.noHold"),80,600)}

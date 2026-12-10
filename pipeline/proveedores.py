@@ -5,7 +5,8 @@ Cada proveedor es una función con la misma forma de entrada y salida. Para usar
 PRECIOS o NOTICIAS y pon su nombre en pipeline/config.json.
 
 Precios -> función(símbolo) devuelve:
-  {"nombre", "precio", "cambio", "max52", "min52", "serie": [[fecha, cierre], ...], "div12": suma de dividendos 12 meses}
+  {"nombre", "precio", "cambio", "max52", "min52", "serie": [[fecha, cierre], ...], "div12": suma de dividendos 12 meses,
+   "divs": [[fecha ex-dividendo, monto por acción], ...] los últimos 12 (opcional; sirve para las fechas de dividendos)}
 Noticias -> función(consulta, clave) devuelve:
   [{"t": título, "u": enlace, "f": fuente, "l": idioma, "d": "AAAAMMDDTHHMM"}, ...]
 """
@@ -58,7 +59,9 @@ def precios_yahoo(s):
     div12 = round(sum(d["amount"] for d in divs.values() if d["date"] >= hace_un_ano), 4)
     out = {"nombre": m.get("longName") or m.get("shortName") or s, "precio": m["regularMarketPrice"],
            "cambio": round(m.get("regularMarketChangePercent") or 0, 2), "max52": m.get("fiftyTwoWeekHigh"),
-           "min52": m.get("fiftyTwoWeekLow"), "serie": sr, "div12": div12}
+           "min52": m.get("fiftyTwoWeekLow"), "serie": sr, "div12": div12,
+           "divs": ultimos_divs((datetime.fromtimestamp(d["date"], timezone.utc).strftime("%Y-%m-%d"), d["amount"])
+                                for d in divs.values() if d.get("amount"))}
     ext = fuera_de_horario(s, m) if EXT else None
     if ext:
         out["ext"] = ext
@@ -96,6 +99,17 @@ def _clave(env):
     return k
 
 
+def ultimos_divs(divs, n=12):
+    """Los últimos n dividendos como [["AAAA-MM-DD", monto], ...] (de más viejo a más nuevo), sin repetidos."""
+    vistos = {}
+    for d, m in divs:
+        try:
+            vistos[str(d)[:10]] = round(float(m), 6)
+        except (TypeError, ValueError):
+            continue
+    return [[d, m] for d, m in sorted(vistos.items()) if m > 0][-n:]
+
+
 def _armar(s, nombre, puntos, divs=()):
     """puntos: [(\"AAAA-MM-DD\", cierre)] en cualquier orden; divs: [(\"AAAA-MM-DD\", monto)]."""
     puntos = sorted((d[:10], float(c)) for d, c in puntos if c not in (None, ""))
@@ -109,7 +123,7 @@ def _armar(s, nombre, puntos, divs=()):
     desde = datetime.fromtimestamp(time.time() - 365 * 86400, timezone.utc).strftime("%Y-%m-%d")
     return {"nombre": nombre or s, "precio": ult, "cambio": round((ult / ant - 1) * 100, 2) if ant else 0,
             "max52": max(anio), "min52": min(anio), "serie": serie,
-            "div12": round(sum(float(m) for d, m in divs if d[:10] >= desde), 4)}
+            "div12": round(sum(float(m) for d, m in divs if d[:10] >= desde), 4), "divs": ultimos_divs(divs)}
 
 
 def _desde(anos=5):
