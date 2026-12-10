@@ -115,9 +115,14 @@ function openContact(){sheet((s,close)=>{s.append(el("h2",{},t("ct.title")),el("
   const tp=el("select",{"aria-label":t("ct.type")});["soporte","privacidad","idea","otro"].forEach(k=>tp.append(el("option",{value:k},t("ct.t."+k))));
   const em=el("input",{type:"email",placeholder:t("ct.mail"),autocomplete:"email",maxlength:"120"});const u=window.PyCuenta?.user?.();if(u?.email)em.value=u.email;
   const tx=el("textarea",{rows:"5",maxlength:"3000",placeholder:t("ct.text")});const go=el("button",{class:"btn pri",type:"button"},t("ct.send")),st=el("p",{class:"small muted"});
+  /* Número de radicado con fecha y hora (art. 50 lit. g de la Ley 1480, modificado por la Ley 2439 de 2024): va al inicio del
+     texto guardado, así se encuentra en la tabla "mensajes", y se le muestra a la persona para que haga seguimiento. */
   go.onclick=async()=>{const txt=tx.value.trim();if(txt.length<3){tx.focus();return}go.disabled=true;const C=window.PY_CONFIG||{};
+    const ah=new Date(),p2=n=>String(n).padStart(2,"0"),rad="S"+ah.getFullYear()+p2(ah.getMonth()+1)+p2(ah.getDate())+"-"+p2(ah.getHours())+p2(ah.getMinutes())+p2(ah.getSeconds())+"-"+Math.random().toString(36).slice(2,6).toUpperCase();
     try{const r=await fetch(C.supabaseUrl+"/rest/v1/mensajes",{method:"POST",headers:{apikey:C.supabaseKey,Authorization:"Bearer "+C.supabaseKey,"Content-Type":"application/json",Prefer:"return=minimal"},
-      body:JSON.stringify({tipo:tp.value,correo:em.value.trim()||null,texto:txt,idioma:LANG})});if(!r.ok)throw 0;close();toast(t("ct.ok"))}
+      body:JSON.stringify({tipo:tp.value,correo:em.value.trim()||null,texto:("["+rad+"] "+txt).slice(0,3000),idioma:LANG})});if(!r.ok)throw 0;
+      f.replaceChildren(el("p",{},t("ct.okRad",{r:rad,f:ah.toLocaleString(loc(),{dateStyle:"medium",timeStyle:"short"})})));
+      const ok=el("button",{class:"btn pri",type:"button"},"OK");ok.onclick=close;f.append(ok);toast(t("ct.ok"))}
     catch(e){st.textContent=t("ct.err");go.disabled=false}};
   const f=el("div",{class:"stack"});f.append(tp,em,tx,go,st,el("p",{class:"note"},t("ct.priv")));s.append(f)})}
 Object.assign(TXT,{
