@@ -78,7 +78,7 @@ const goTo=h=>{document.querySelector(".sheet-wrap .sheet-x, .sheet-wrap [data-c
 /* Tarjeta del Inicio */
 function homeAnalysis(){if(!mySyms().length)return null;const ins=anInsights().slice(0,4);const c=el("section",{class:"card an-home an-v2",id:"homeAn"});
   const hd=el("div",{class:"an-h"}),ht=el("div",{class:"stack0"});ht.append(el("h2",{},t("an.title")),el("span",{class:"note"},t("an.homeSub")));hd.append(ht,el("span",{class:"pill-pr"},"★ Premium"));c.append(hd);
-  if(!ins.length){c.append(el("p",{class:"an-calm"},"😌 "+t("an.calm")));return c}
+  if(!ins.length){c.append(el("p",{class:"an-calm"},t("an.calm")));return c}
   const grid=el("div",{class:"an-tiles"});
   ins.forEach((i,k)=>{const lock=!premium&&k>0,b=el("button",{type:"button",class:"an-tile "+(i.cls||"")+(lock?" locked":""),...(lock?{tabindex:"-1","aria-hidden":"true"}:{})});
     b.append(el("span",{class:"an-tic"},i.ic||"•"),el("span",{class:"an-ttx"},t(i.k,i.v)));if(!lock){b.append(el("span",{class:"an-go","aria-hidden":"true"},"›"));b.onclick=()=>insightSheet(i)}grid.append(b)});

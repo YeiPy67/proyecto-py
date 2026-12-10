@@ -1,9 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <title>Seed</title>
-  <rect width="64" height="64" rx="15" fill="#0a0a0a"/>
-  <!-- Brote: tallo que nace de una semilla roja, con dos hojas -->
-  <path d="M32 44.5C32 38.5 31.8 33.5 32.9 29.4" fill="none" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round"/>
-  <path d="M31.8 36.2C25.4 36.6 19.4 33 17.2 25.4C24.4 24.4 30.4 28.2 31.8 36.2Z" fill="#ffffff"/>
-  <path d="M32.8 28.6C33 20.2 38.6 13.6 47.6 12.4C48.2 21.4 42.2 27.8 32.8 28.6Z" fill="#ffffff"/>
-  <circle cx="32" cy="50.6" r="4.6" fill="#ff2d1f"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><title>Seed</title><rect width="64" height="64" rx="14" fill="#0a0a0a"/><defs><mask id="g" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><rect width="64" height="64" fill="#fff"/><path d="M37.6 18.6C28.6 22.6 27.4 28.8 32 32.3S36.8 42.6 26.6 46.8" transform="translate(32 32) scale(1.0) translate(-32 -32) rotate(16 32 33)" fill="none" stroke="#000" stroke-width="4.6" stroke-linecap="round"/></mask></defs><path d="M30.4 8.4C31.4 7.7 32.6 7.7 33.6 8.4C46 17 49.6 33.2 45.4 44.2C42.4 52.2 37.4 56.5 32 56.5S21.6 52.2 18.6 44.2C14.4 33.2 18 17 30.4 8.4Z" transform="translate(32 32) scale(1.0) translate(-32 -32) rotate(16 32 33)" fill="#e4271b" mask="url(#g)"/></svg>

@@ -371,7 +371,7 @@ const PyLab=(()=>{
     const svg=sv("svg",{viewBox:`0 0 ${W} ${H}`,class:"big",role:"img","aria-label":t("lb.resT")}),tip=E("div",{class:"tip lab-money",hidden:""});box.append(svg,tip);
     const n=R.n,ys=[...R.band.map(b=>b[2]),...R.medP,R.put];if(R.cr)ys.push(...R.cr.path);const y1=Math.max(...ys)*1.06||1;
     const X=mm=>m.l+(W-m.l-m.r)*mm/n,Y=v=>m.t+(H-m.t-m.b)*(1-Math.max(0,v)/y1);
-    for(let k=0;k<=4;k++){const v=y1*k/4,y=Y(v);svg.append(sv("line",{x1:m.l,x2:W-m.r,y1:y,y2:y,stroke:"var(--line)","stroke-dasharray":k?"2 4":"none"}));if(AX)svg.append(svt({x:W-m.r+6,y:y+4,"font-size":"11",fill:"var(--faint)",class:"lab-money","font-family":"IBM Plex Mono, monospace"},short(v)))}
+    for(let k=0;k<=4;k++){const v=y1*k/4,y=Y(v);svg.append(sv("line",{x1:m.l,x2:W-m.r,y1:y,y2:y,stroke:"var(--line)","stroke-dasharray":k?"2 4":"none"}));if(AX)svg.append(svt({x:W-m.r+6,y:y+4,"font-size":"11",fill:"var(--faint)",class:"lab-money","font-family":"Seed Grotesca, system-ui, sans-serif"},short(v)))}
     const yrs=R.c.y,mxL=W<520?3:5,stepY=[1,2,5,10,20].find(s=>yrs/s<=mxL)||20;for(let yv=0;yv<=yrs;yv+=stepY){if(yv&&yrs-yv<stepY*.6&&yv!==yrs)continue;if(!AX&&yv&&yv!==yrs)continue;const x=X(yv*12);svg.append(svt({x,y:H-6,"text-anchor":yv===0?"start":yv===yrs?"end":"middle","font-size":"11",fill:"var(--faint)"},yv?t("lb.year",{n:yv}):t("lb.today")))}if(yrs%stepY)svg.append(svt({x:X(n),y:H-6,"text-anchor":"end","font-size":"11",fill:"var(--faint)"},t("lb.year",{n:yrs})));
     const up=R.ms.map((mm,k)=>[X(mm),Y(R.band[k][2])]),dn=R.ms.map((mm,k)=>[X(mm),Y(R.band[k][0])]).reverse();
     svg.append(sv("path",{d:"M"+[...up,...dn].map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join("L")+"Z",fill:"var(--accent)","fill-opacity":".14",stroke:"none"}));
@@ -387,7 +387,7 @@ const PyLab=(()=>{
     svg.onpointerleave=()=>{g.setAttribute("opacity","0");tip.hidden=true}}
   /* ---------- Tarjeta para compartir (Canvas 2D, sin librerías) ---------- */
   function card(R){const Wc=1080,Hc=1350,cv=document.createElement("canvas");cv.width=Wc;cv.height=Hc;const x=cv.getContext("2d"),c=R.c,H=hid();
-    const F=(w,s,f)=>`${w} ${s}px ${f||'"Inter Tight", Inter, system-ui, sans-serif'}`;
+    const F=(w,s,f)=>`${w} ${s}px ${f||'"Seed Grotesca", system-ui, sans-serif'}`;
     const bg=x.createLinearGradient(0,0,0,Hc);bg.addColorStop(0,"#121418");bg.addColorStop(1,"#08090b");x.fillStyle=bg;x.fillRect(0,0,Wc,Hc);
     const RED="#ff4d4f",GRN="#3ddc84",WHT="#f5f5f2",MUT="#9aa0a8",FNT="#5d636b";
     // marca
@@ -421,7 +421,7 @@ const PyLab=(()=>{
     x.fillStyle=FNT;x.font=F(500,22);wrapText(x,t("lb.cardFoot",{k:R.K.toLocaleString(loc()),d:mon(R.from)})+" "+t("lb.disc"),gx,Math.max(fy+4,Hc-92),gw,30,2);
     return cv}
   function rr(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()}
-  function fit(x,txt,w,s){let z=s;x.font=`800 ${z}px "Inter Tight", Inter, sans-serif`;while(z>22&&x.measureText(txt).width>w){z-=2;x.font=`800 ${z}px "Inter Tight", Inter, sans-serif`}return z}
+  function fit(x,txt,w,s){let z=s;x.font=`800 ${z}px "Seed Grotesca", sans-serif`;while(z>22&&x.measureText(txt).width>w){z-=2;x.font=`800 ${z}px "Seed Grotesca", sans-serif`}return z}
   function wrapText(x,txt,a,b,w,lh,max){const words=String(txt).split(" ");let line="",n=0,y=b;for(const wd of words){const tt=line?line+" "+wd:wd;if(x.measureText(tt).width>w&&line){x.fillText(line,a,y);y+=lh;n++;line=wd}else line=tt}if(line){x.fillText(line,a,y)}return y+lh}
   /* ---------- Compartir ---------- */
   function attOf(R){const c=R.c,H=hid(),r=v=>R.put>0?Math.round(v/R.put*100)/100:1;

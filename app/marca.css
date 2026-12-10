@@ -1,0 +1,59 @@
+/* Seed: marca propia. Va al final de todo para ganar a las capas anteriores.
+   Fuentes autoalojadas (OFL, ver fuentes/OFL.txt), el nombre con la semilla, etiquetas en frase normal,
+   el rojo como subrayado a mano y estados vacíos con un dibujo propio. Ver docs/marca.md. */
+
+@font-face{font-family:"Seed Grotesca";src:url(fuentes/BricolageGrotesque-latin.woff2) format("woff2");font-weight:400 800;font-style:normal;font-display:swap}
+@font-face{font-family:"Seed Voz";src:url(fuentes/InstrumentSerif-Italic-latin.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+
+:root{
+  --display:"Seed Grotesca",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --body:"Seed Grotesca",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:var(--body); --head:var(--display);
+  --voz:"Seed Voz",Georgia,"Times New Roman",serif;
+  --math:"Seed Voz","Cambria Math","STIX Two Math",Georgia,serif;
+  --hand:var(--voz);
+  /* Subrayado rojo hecho a mano (el gesto de la marca) y dibujo de los estados vacíos */
+  --subr:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12' preserveAspectRatio='none'%3E%3Cpath d='M3 8.6C28 5 62 3.6 86 4.6c11 .5 21 1.5 31 3' fill='none' stroke='%23e4271b' stroke-width='4.2' stroke-linecap='round'/%3E%3C/svg%3E");
+  --vacio:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 64'%3E%3Cg fill='none' stroke='%23a3a3a3' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 55.5h72'/%3E%3Cpath d='M18 59.5h9M64 59.5h14' stroke-dasharray='1 5'/%3E%3Cpath d='M48 47.5c-.4-6.5-1.6-11.6-3.8-16'/%3E%3Cpath d='M44.2 31.5c-7.6.2-12.6-4.6-13.6-11.6 7.6-.4 12.4 4.4 13.6 11.6z'/%3E%3Cpath d='M47.4 39.6c.2-7.8 4.6-12.8 12-13.6.4 7.6-4.4 12.8-12 13.6z'/%3E%3C/g%3E%3Cpath d='M39.5 55.5c.6-5.2 4.2-8.4 8.5-8.4s7.9 3.2 8.5 8.4z' fill='%23e4271b'/%3E%3C/svg%3E");
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --subr:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12' preserveAspectRatio='none'%3E%3Cpath d='M3 8.6C28 5 62 3.6 86 4.6c11 .5 21 1.5 31 3' fill='none' stroke='%23ff3b30' stroke-width='4.2' stroke-linecap='round'/%3E%3C/svg%3E");
+  --vacio:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 64'%3E%3Cg fill='none' stroke='%235e5e5e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 55.5h72'/%3E%3Cpath d='M18 59.5h9M64 59.5h14' stroke-dasharray='1 5'/%3E%3Cpath d='M48 47.5c-.4-6.5-1.6-11.6-3.8-16'/%3E%3Cpath d='M44.2 31.5c-7.6.2-12.6-4.6-13.6-11.6 7.6-.4 12.4 4.4 13.6 11.6z'/%3E%3Cpath d='M47.4 39.6c.2-7.8 4.6-12.8 12-13.6.4 7.6-4.4 12.8-12 13.6z'/%3E%3C/g%3E%3Cpath d='M39.5 55.5c.6-5.2 4.2-8.4 8.5-8.4s7.9 3.2 8.5 8.4z' fill='%23ff3b30'/%3E%3C/svg%3E")}}
+:root[data-theme="dark"]{
+  --subr:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12' preserveAspectRatio='none'%3E%3Cpath d='M3 8.6C28 5 62 3.6 86 4.6c11 .5 21 1.5 31 3' fill='none' stroke='%23ff3b30' stroke-width='4.2' stroke-linecap='round'/%3E%3C/svg%3E");
+  --vacio:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 64'%3E%3Cg fill='none' stroke='%235e5e5e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 55.5h72'/%3E%3Cpath d='M18 59.5h9M64 59.5h14' stroke-dasharray='1 5'/%3E%3Cpath d='M48 47.5c-.4-6.5-1.6-11.6-3.8-16'/%3E%3Cpath d='M44.2 31.5c-7.6.2-12.6-4.6-13.6-11.6 7.6-.4 12.4 4.4 13.6 11.6z'/%3E%3Cpath d='M47.4 39.6c.2-7.8 4.6-12.8 12-13.6.4 7.6-4.4 12.8-12 13.6z'/%3E%3C/g%3E%3Cpath d='M39.5 55.5c.6-5.2 4.2-8.4 8.5-8.4s7.9 3.2 8.5 8.4z' fill='%23ff3b30'/%3E%3C/svg%3E")}
+
+/* ---------- Texto: una sola familia con contraste real de peso y tamaño ---------- */
+body{font-family:var(--body);font-variant-numeric:tabular-nums;font-optical-sizing:auto;letter-spacing:0}
+/* Las gráficas traían su propia fuente en el atributo; el CSS gana */
+svg text{font-family:var(--body);font-variant-numeric:tabular-nums}
+html:not(.soc-mode) .view h1:not(.so-logo){font-weight:800!important;letter-spacing:-.03em!important;font-size:clamp(1.7rem,6vw,2.05rem)!important;line-height:1.08!important}
+.view h2,.sheet h2{letter-spacing:-.02em!important}
+/* Montos grandes: grotesca pesada con cifras alineadas */
+.big-n,.px,.kpi .v,.price,.an-c b,.hw-d b,.sem-big,.sem-mid,.lv-num,.lab-kpi b{font-family:var(--display)!important;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+
+/* ---------- Etiquetas: en frase normal, no en MAYÚSCULAS espaciadas (la señal más "plantilla") ---------- */
+.lbl,.ss-lbl,.side-h,.sem-k,.fact-card .lbl,.tip-card .lbl,.mg-h,.imp-card h3,.hc h3,#v-settings h2.set-h,.set-h,th,.hw-d small{
+  text-transform:none!important;letter-spacing:0!important}
+.lbl,.ss-lbl,.fact-card .lbl,.tip-card .lbl,.sem-k{font-size:.84rem!important;font-weight:600!important}
+.hw-d small{display:block}.hw-d small::first-letter{text-transform:uppercase}
+#v-settings h2.set-h,.set-h{font-size:.84rem!important;font-weight:650!important}
+.side-h{font-size:.8rem!important;font-weight:600!important}
+
+/* ---------- Nombre: "Seed" con la semilla roja (inclinada como en el ícono) en vez del punto redondo ---------- */
+.wm-seed{font-family:var(--display);font-weight:800;letter-spacing:-.035em}
+.wm-seed::after{width:.2em!important;height:.28em!important;margin-left:.07em!important;border-radius:50% 50% 50% 50%/62% 62% 38% 38%!important;transform:rotate(16deg);vertical-align:-.01em!important;background:var(--red,#e4271b)!important}
+.side .brand .wm-seed{font-size:1.2rem}
+.brand small{font-family:var(--voz);font-style:italic;font-size:.86rem!important;letter-spacing:0}
+
+/* ---------- Gesto de marca: subrayado rojo a mano bajo el título de cada pantalla de Tu dinero ---------- */
+html:not(.soc-mode) .view h1:not(.so-logo){background:var(--subr) left bottom/min(2.6em,70%) .3em no-repeat;padding-bottom:.24em}
+/* Fecha del saludo: la "voz" de la marca, una itálica con serifa */
+#helloDate{font:italic 1.08rem var(--voz)!important;color:var(--muted);letter-spacing:0}
+
+/* ---------- Estados vacíos: dibujo lineal propio (semilla bajo tierra con dos hojas) ---------- */
+html:not(.soc-mode) .empty::before{content:"";display:block;width:96px;height:64px;margin:0 0 10px -6px;background:var(--vacio) center/contain no-repeat}
+html:not(.soc-mode) .empty{font-size:.95rem;line-height:1.45;text-align:left}
+
+/* ---------- Íconos de Tu semana: la semilla en vez del destello genérico de "IA" ---------- */
+.sem-eic{font-size:0!important;color:transparent!important;background:var(--sunk) url(seed-semilla.svg) center/60% no-repeat!important}
