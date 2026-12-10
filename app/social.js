@@ -220,8 +220,9 @@ const PySocial=(()=>{
     for(const k in seen)if(Date.now()-seen[k]>2*DAY)delete seen[k];store.set("socSeen",seen);badge();return ss}
   const unseenStories=()=>Object.entries(storyBy).some(([u,l])=>u!==api?.uid&&l.some(s=>!seen[s.id]));
   function badge(){const n=rel.entrantes.size;
-    document.querySelectorAll('a[data-v="friends"],#modeBtn').forEach(a=>{a.querySelector(".so-badge")?.remove();if(n&&!(a.id==="modeBtn"&&document.documentElement.classList.contains("soc-mode")))a.append(el("span",{class:"so-badge","aria-label":t("so.reqN",{n})},String(n)))});
-    const mb=document.getElementById("modeBtn");if(mb)mb.classList.toggle("dot",!document.documentElement.classList.contains("soc-mode")&&!n&&!!api&&(unseenStories()||(window.PyMsg?.unread?.()||0)>0));window.PyMsg?.paint?.()}
+    /* Solicitudes en la pestaña "Personas" de Comunidad; la pestaña Comunidad de la barra suma solicitudes y mensajes (navBadge) */
+    document.querySelectorAll('#subnav a[data-v="friends"]').forEach(a=>{a.querySelector(".so-badge")?.remove();if(n)a.append(el("span",{class:"so-badge","aria-label":t("so.reqN",{n})},String(n)))});
+    window.PyMsg?.paint?.();window.navBadge?.()}
   /* Mi cartera compartida se actualiza sola (si tengo perfil), con calma para no escribir en cada clic */
   let pubT=null;function changed(){if(!api||api.demo||!me)return;clearTimeout(pubT);pubT=setTimeout(()=>api.publish(snapshot()).catch(()=>{}),4000)}
 

@@ -99,3 +99,55 @@ button.set-row:hover,a.set-row:hover,label.set-row:hover{background:var(--sunk)}
 /* Contraste de la franja "Esta semana" y enlaces legales más fáciles de tocar */
 .wk-d small,.wk-d span,.wk-go{color:var(--fg)!important;opacity:.78}
 .legal-links a,.acct-wall a,.set-legal a,.pv a{display:inline-block;padding:11px 2px;min-height:44px;box-sizing:border-box}
+
+/* ---------- v68: navegación de 5 destinos + pestañas por sección ---------- */
+/* Pestañas de la sección (Noticias · Fechas, Análisis · Simular, Feed · Mensajes · Personas · Perfil; Top sigue en la copa del feed) */
+.subnav{display:flex;align-items:flex-end;gap:12px;margin:0 0 18px;border-bottom:1px solid var(--line)}
+.subnav[hidden]{display:none}
+.sn-row{display:flex;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.sn-row::-webkit-scrollbar{display:none}
+.sn-row a{position:relative;flex:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;color:var(--muted);font:600 .94rem/1 var(--body);text-decoration:none;white-space:nowrap;transition:color .2s}
+.sn-row a:first-child{padding-left:0}
+.sn-row a:hover{color:var(--fg)}
+.sn-row a[aria-current="page"]{color:var(--fg)}
+.sn-row a[aria-current="page"]::after{content:"";position:absolute;left:12px;right:12px;bottom:-1px;height:2px;border-radius:2px;background:var(--red)}
+.sn-row a:first-child[aria-current="page"]::after{left:0}
+.soc-mode .sn-row a[aria-current="page"]::after{background:var(--accent)}
+.sn-row a:focus-visible{outline:2px solid var(--fg);outline-offset:-6px;border-radius:10px}
+.sn-row .so-badge{position:static;margin-left:2px}
+.sn-new{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:36px;margin-bottom:5px;padding:0 14px 0 10px;border:0;border-radius:99px;background:var(--accent,var(--fg));color:#fff;font:600 .88rem/1 var(--body);cursor:pointer;transition:transform .2s var(--ease,ease),background-color .2s}
+.sn-new:hover{background:color-mix(in srgb,var(--accent,var(--fg)) 88%,#000)}
+.sn-new:active{transform:scale(.97)}
+.sn-new:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+.sn-new .ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+@media (max-width:420px){.sn-row a{padding:0 10px;font-size:.9rem}.sn-row a[aria-current="page"]::after{left:10px;right:10px}}
+/* En el celular, "Crear" es un botón redondo sobre la barra de abajo (donde el pulgar llega) */
+@media (max-width:900px){
+  .sn-new{position:fixed;z-index:30;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(var(--tabs-h,64px) + 16px);width:56px;height:56px;margin:0;padding:0;justify-content:center;
+    box-shadow:0 6px 18px rgba(10,40,90,.28)}
+  .sn-new span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .sn-new .ico{width:24px;height:24px}
+}
+/* El feed ya está bajo la pestaña Comunidad: su título se deja solo para lectores de pantalla */
+.subnav:not([hidden])~#v-social .so-feedtop>.so-logo{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.subnav{margin-top:-8px}
+.subnav:not([hidden])~#v-social .so-feedtop{margin-top:-10px}
+.subnav:not([hidden])~#v-social .so-feedtop .so-topb{margin-left:auto}
+/* Siglas de las noticias (BTC, NVDA, GOOGL): 11 px como mínimo; la caja crece un poco para que quepan */
+.st-tile{width:44px;height:40px;font-size:.6875rem;letter-spacing:-.04em;overflow:hidden}
+
+/* Globos: 11 px como mínimo para que se lean */
+.so-badge{min-width:18px;height:18px;line-height:18px;font-size:.6875rem}
+
+/* Premium visible también en el celular (la estrella de arriba), pero discreta */
+@media (max-width:400px){#topPremium{display:grid}}
+
+/* Tu análisis en el Inicio sin Premium: el primer punto completo y una sola línea con el resto */
+.an-gate.an-gate-mini{display:flex;align-items:center;gap:10px;margin-top:10px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:none;color:var(--fg);text-decoration:none;font-size:.9rem}
+.an-gate-mini .pill-pr{flex:none;padding:2px 7px}
+.an-gate-mini .agm-t{flex:1;min-width:0;font-weight:600}
+.an-gate-mini .agm-go{flex:none;font-weight:600;white-space:nowrap}
+.an-gate-mini:hover .agm-go{text-decoration:underline;text-underline-offset:3px}
+
+/* Inicio para quien llega nuevo: enlace a su lista de pasos */
+.start-card .start-steps{display:inline-block;margin-top:4px;padding:10px 0;font-weight:600}

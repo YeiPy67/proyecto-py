@@ -63,8 +63,8 @@ window.PyMsg=(()=>{
       if(!A)A=demo(sa.uid);A.listen(onNew);A.onTyping(onTyping);refreshUnread();return A})();return starting}
   async function refreshUnread(){try{unread=await A.unread()}catch(e){unread=0}paintBadges()}
   /* Contador en la pestaña Mensajes (abajo y en el menú lateral) */
-  function paintBadges(){document.querySelectorAll('.so-dm,#tabs a[data-v="msgs"],#sidenav a[data-v="msgs"]').forEach(b=>{b.querySelector(".m-badge")?.remove();if(unread)b.append(E("span",{class:"so-badge m-badge","aria-label":t("m.unreadN",{n:unread})},String(Math.min(unread,99))))});
-    const mb=document.getElementById("modeBtn");if(mb&&unread&&!document.documentElement.classList.contains("soc-mode"))mb.classList.add("dot")}
+  function paintBadges(){document.querySelectorAll('.so-dm,#subnav a[data-v="msgs"]').forEach(b=>{b.querySelector(".m-badge")?.remove();if(unread)b.append(E("span",{class:"so-badge m-badge","aria-label":t("m.unreadN",{n:unread})},String(Math.min(unread,99))))});
+    window.navBadge?.()}
   /* Perfil de una persona o grupo */
   async function prof(ids){const a=A,gs=a.groups.filter(g=>ids.includes(g.id)),rest=ids.filter(x=>!isG(x));return[...gs,...(rest.length?await S()._api().profiles(rest).catch(()=>[]):[])]}
   async function onNew(m){const key=isG(m.a)?m.a:m.de;delete typing[key];
