@@ -124,7 +124,7 @@ const PyDev=(()=>{
   const PH="███████ ██ ████ ███ ██████ ████";
   /* Vista borrosa con candado para quien no es Premium (no se pone el contenido real, solo relleno) */
   function candado(c,kick){c.classList.add("m-lockd");const bl=E("span",{class:"m-blur","aria-hidden":"true"},E("b",{},PH),E("span",{class:"note"},"▲ ██ % · ▼ ██ % · ██ %"));
-    const ov=E("span",{class:"m-lock"},E("b",{},"🔒 "+t("dv.lockT")),E("span",{class:"btn pri sm"},t("ia.lockB")));
+    const ov=E("span",{class:"m-lock"},E("b",{class:"lk"},t("dv.lockT")),E("span",{class:"btn pri sm"},t("ia.lockB")));
     c.append(E("span",{class:"m-att-k"},kick),bl,ov);c.setAttribute("aria-label",t("dv.lockT")+" · "+t("ia.lockB"));c.onclick=()=>{location.hash="#premium"};return c}
   function attDate(a,c){c.classList.add("date");const e=evDe(a),nm0=e?(e.t[LANG]||e.t.en):(a.n||a.k||"");
     c.append(E("span",{class:"m-att-k"},"📅 "+t("dv.kDate")),E("b",{class:"m-att-h"},nm0),E("span",{class:"note"},cuando(a)),E("span",{class:"m-att-go"},t("dv.dateGo")+" ›"));

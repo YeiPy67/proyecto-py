@@ -436,7 +436,7 @@ const PyLab=(()=>{
       if(premium){const o=E("button",{type:"button",class:"btn"},"↗ "+t("lb.shOut"));o.onclick=async()=>{const b=await blobP,f=new File([b],"seed-simulacion.png",{type:"image/png"});
           try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:"Seed",text:txt});return}}catch(e){if(e&&e.name==="AbortError")return}
           const a=E("a",{href:url,download:"seed-simulacion.png"});document.body.append(a);a.click();a.remove();toast(t("lb.dl"))};acts.append(o)}
-      else{const o=E("button",{type:"button",class:"btn lab-lock","aria-disabled":"true"},"🔒 "+t("lb.shOut"));o.onclick=()=>{close();setTimeout(()=>location.hash="#premium",220)};acts.append(o)}
+      else{const o=E("button",{type:"button",class:"btn lab-lock lk","aria-disabled":"true"},t("lb.shOut"));o.onclick=()=>{close();setTimeout(()=>location.hash="#premium",220)};acts.append(o)}
       sh.append(acts);if(!premium)sh.append(E("p",{class:"note lab-lockS"},"★ "+t("lb.shLock")))})}
   /* Adjunto "sim" en el chat: se muestra como tarjeta y abre el escenario */
   window.PyAtt=Object.assign(window.PyAtt||{},{sim(a,c){c.classList.add("sim");const mx=a.m==="mine"?t("lb.mine"):a.m==="VOO"?"S&P 500":(D.precios[a.m]?nm(a.m):a.m);

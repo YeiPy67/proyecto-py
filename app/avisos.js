@@ -4,7 +4,8 @@
    - iPhone/iPad: solo con la app instalada en la pantalla de inicio (iOS 16.4 o más).
    La suscripción (sin datos personales: un enlace del navegador + idioma + empresas seguidas + alertas de precio)
    se guarda en la tabla "push" de Supabase con la función guardar_push. El bot (pipeline/avisos.py) envía:
-   alertas de precio y un resumen diario de tus empresas. */
+   alertas de precio, un resumen diario de tus empresas y, con cuenta, el recordatorio de la racha con un amigo
+   (supabase/ideas.sql: se apaga aparte con push_racha). */
 const PyAvisos=(()=>{
   const CFG=window.PY_CONFIG||{},KEY=CFG.vapidPublic||"";
   const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
@@ -20,7 +21,10 @@ const PyAvisos=(()=>{
   async function enviar(s){s=s||await sub();if(!s)return;const j=s.toJSON(),al={};
     Object.entries(typeof alerts!=="undefined"?alerts:{}).forEach(([k,v])=>{if(v&&D?.precios?.[k])al[k]={precio:+v,desde:D.precios[k].precio}});
     await rpc("guardar_push",{p_endpoint:j.endpoint,p_p256dh:j.keys.p256dh,p_auth:j.keys.auth,p_idioma:LANG,p_zona:Intl.DateTimeFormat().resolvedOptions().timeZone||"",
-      p_alertas:al,p_resumen:st().resumen!==false,p_seguidas:mySyms().slice(0,40)})}
+      p_alertas:al,p_resumen:st().resumen!==false,p_seguidas:mySyms().slice(0,40)});
+    if(st().racha===false)await rpc("push_racha",{p_endpoint:j.endpoint,p_on:false}).catch(()=>{})}
+  /* Recordatorio de la racha: el interruptor se guarda en la suscripción (la fila nueva viene prendida) */
+  async function racha(on){store.set("push",Object.assign(st(),{racha:on}));try{const s=await sub();if(s)await rpc("push_racha",{p_endpoint:s.endpoint,p_on:on})}catch(e){}}
   async function activar(){const fallo=(c,d)=>{PyMedir.ev("avisos_err",(c+" "+(d||"")).slice(0,60));return c};
     try{if(ios&&!inst())return fallo("ios");if(!soporta())return fallo("no",["sw"in navigator,"PushManager"in window,"Notification"in window].join("/"));
       const p=await Notification.requestPermission();if(p!=="granted")return fallo("denied",p);
@@ -45,7 +49,10 @@ const PyAvisos=(()=>{
     b.onclick=async()=>{b.disabled=true;if(on)await desactivar();else msg(await activar());b.disabled=false;draw()};
     c.append(b);
     if(on){const l=el("label",{class:"pv-row"}),i=el("input",{type:"checkbox"});i.checked=s.resumen!==false;i.onchange=()=>{store.set("push",Object.assign(st(),{resumen:i.checked}));cambio()};
-      const tx=el("span",{});tx.append(el("b",{},t("push.daily")),el("small",{class:"muted"},t("push.dailyS")));l.append(i,tx);c.append(l,el("p",{class:"note"},t("push.alertsHint")))}}
+      const tx=el("span",{});tx.append(el("b",{},t("push.daily")),el("small",{class:"muted"},t("push.dailyS")));l.append(i,tx);c.append(l);
+      if(window.PyCuenta?.hay?.()){const l2=el("label",{class:"pv-row"}),i2=el("input",{type:"checkbox"});i2.checked=s.racha!==false;i2.onchange=()=>racha(i2.checked);
+        const t2=el("span",{});t2.append(el("b",{},t("push.racha")),el("small",{class:"muted"},t("push.rachaS")));l2.append(i2,t2);c.append(l2)}
+      c.append(el("p",{class:"note"},t("push.alertsHint")))}}
   /* Al guardar una alerta de precio: ofrecer activar */
   function trasAlerta(){if(st().on)cambio();else if(soporta())setTimeout(()=>toast(t("push.offer")),900)}
   /* Una vez al día, con sesión y avisos activos: volver a guardar la suscripción para unirla a la cuenta */
@@ -67,6 +74,8 @@ Object.assign(TXT,{
 "push.lost":["Las notificaciones se desactivaron en el navegador. Vuelve a activarlas.","Notifications were turned off in the browser. Turn them on again.","As notificações foram desativadas no navegador. Ative de novo.","Les notifications ont été désactivées dans le navigateur. Réactivez-les.","Benachrichtigungen wurden im Browser deaktiviert. Bitte erneut aktivieren."],
 "push.daily":["Resumen diario","Daily summary","Resumo diário","Résumé quotidien","Tägliche Übersicht"],
 "push.dailyS":["Una vez al día, después del cierre: cómo les fue a tus empresas.","Once a day, after the close: how your companies did.","Uma vez por dia, após o fechamento: como foram suas empresas.","Une fois par jour, après la clôture : comment vont vos entreprises.","Einmal täglich nach Börsenschluss: wie es deinen Unternehmen ging."],
+"push.racha":["Racha con un amigo","Streak with a friend","Sequência com um amigo","Série avec un ami","Serie mit einem Freund"],
+"push.rachaS":["A mitad de mes, si a alguno de los dos le falta la compra del mes. Una vez al mes como máximo.","Mid-month, if either of you hasn't logged this month's buy. At most once a month.","No meio do mês, se faltar a compra do mês a um de vocês. No máximo uma vez por mês.","En milieu de mois, s’il manque l’achat du mois à l’un de vous deux. Une fois par mois au plus.","Zur Monatsmitte, wenn einem von euch der Kauf des Monats fehlt. Höchstens einmal im Monat."],
 "push.alertsHint":["Las alertas de precio se ponen en la página de cada empresa.","Price alerts are set on each company's page.","Os alertas de preço ficam na página de cada empresa.","Les alertes de prix se règlent sur la page de chaque entreprise.","Kursalarme stellst du auf der Seite jedes Unternehmens ein."],
 "push.offer":["Para que la alerta te llegue con la app cerrada, activa las notificaciones en Ajustes.","To get the alert with the app closed, turn on notifications in Settings.","Para receber o alerta com o app fechado, ative as notificações em Ajustes.","Pour recevoir l'alerte app fermée, activez les notifications dans Réglages.","Damit der Alarm auch bei geschlossener App kommt, aktiviere Benachrichtigungen in den Einstellungen."]
 });

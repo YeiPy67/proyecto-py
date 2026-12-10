@@ -2,6 +2,18 @@
 /* Seed — navegación simplificada, Ajustes en grupos y la franja "Esta semana" del Inicio.
    Textos en 5 idiomas: es, en, pt, fr, de. */
 Object.assign(TXT,{
+"dv.t":["{s}: fecha ex-dividendo","{s}: ex-dividend date","{s}: data ex-dividendo","{s} : date de détachement du dividende","{s}: Ex-Dividenden-Tag"],
+"dv.tag":["Dividendo","Dividend","Dividendo","Dividende","Dividende"],
+"dv.estTag":["Estimada","Estimated","Estimada","Estimée","Geschätzt"],
+"dv.real":["Es el día en que {s} separa el dividendo del precio de la acción.","This is the day {s} separates the dividend from the share price.","É o dia em que {s} separa o dividendo do preço da ação.","C’est le jour où {s} détache le dividende du cours de l’action.","An diesem Tag trennt {s} die Dividende vom Aktienkurs."],
+"dv.est":["Fecha estimada según los pagos anteriores de {s}: todavía no está confirmada.","Estimated from {s}’s past payments: not confirmed yet.","Data estimada pelos pagamentos anteriores de {s}: ainda não confirmada.","Date estimée d’après les versements passés de {s} : pas encore confirmée.","Geschätzt nach den bisherigen Zahlungen von {s}: noch nicht bestätigt."],
+"dv.m":["Pago: {m} por acción.","Payment: {m} per share.","Pagamento: {m} por ação.","Versement : {m} par action.","Zahlung: {m} je Aktie."],
+"dv.mEst":["El último pago normal fue de {m} por acción.","The last regular payment was {m} per share.","O último pagamento normal foi de {m} por ação.","Le dernier versement habituel était de {m} par action.","Die letzte reguläre Zahlung war {m} je Aktie."],
+"dv.fr.m":["Paga cada mes.","It pays monthly.","Paga todo mês.","Versé chaque mois.","Zahlt monatlich."],
+"dv.fr.q":["Paga cada tres meses.","It pays every three months.","Paga a cada três meses.","Versé tous les trois mois.","Zahlt alle drei Monate."],
+"dv.fr.s":["Paga dos veces al año.","It pays twice a year.","Paga duas vezes por ano.","Versé deux fois par an.","Zahlt zweimal im Jahr."],
+"dv.fr.a":["Paga una vez al año.","It pays once a year.","Paga uma vez por ano.","Versé une fois par an.","Zahlt einmal im Jahr."],
+"dv.how":["Lo recibe quien ya tenía la acción el día anterior; el dinero llega unos días o semanas después.","You get it if you already held the share the day before; the money arrives days or weeks later.","Recebe quem já tinha a ação no dia anterior; o dinheiro chega dias ou semanas depois.","Il revient à qui détenait l’action la veille ; l’argent arrive quelques jours ou semaines plus tard.","Sie bekommt, wer die Aktie schon am Vortag hatte; das Geld kommt Tage oder Wochen später."],
 "set.gAccount":["Cuenta","Account","Conta","Compte","Konto"],
 "set.gLook":["Apariencia","Appearance","Aparência","Apparence","Darstellung"],
 "set.gMoney":["Moneda e idioma","Currency and language","Moeda e idioma","Devise et langue","Währung und Sprache"],
@@ -33,7 +45,7 @@ Object.assign(TXT,{
 
 /* Franja "Esta semana" del Inicio: fechas que importan (Fed, resultados, dividendos, festivos) de los próximos 7 días.
    Si no hay nada esta semana, muestra lo próximo (máx. 3). Cada fecha abre su ventana con "agregar al calendario". */
-function homeWeek(){if(!Array.isArray(EV)||!EV.length)return null;
+function homeWeek(){if(typeof evSync==="function")evSync();if(!Array.isArray(EV)||!EV.length)return null;
   const today=new Date(new Date().toDateString()),my=new Set(mySyms());
   const up=EV.map(e=>({e,n:Math.floor((new Date(e.f+"T12:00")-today)/864e5)})).filter(x=>x.n>=0&&(x.e.tipo!=="co"||!x.e.sym||my.has(x.e.sym)));
   if(!up.length)return null;
@@ -44,7 +56,7 @@ function homeWeek(){if(!Array.isArray(EV)||!EV.length)return null;
   list.forEach(({e,n})=>{const b=el("button",{type:"button",class:"hw-i"+(e.imp?" imp":"")}),d=el("span",{class:"hw-d"});
     d.append(el("small",{},n===0?t("wk.today"):n===1?t("wk.tomorrow"):fD(e.f,{weekday:"short"}).replace(".","")),el("b",{},String(+e.f.slice(8))));
     const tx=el("span",{class:"hw-t"});tx.append(el("span",{class:"hw-tt"},e.t[LANG]||e.t.en));
-    const meta=[e.h?e.h+" NY":"",e.sym&&my.has(e.sym)?lab(e.sym)+" · "+t("wk.mine"):"",e.imp?t("dt.imp"):""].filter(Boolean).join(" · ");if(meta)tx.append(el("span",{class:"hw-m"},meta));
+    const meta=[e.h?e.h+" NY":"",e.sym&&my.has(e.sym)?lab(e.sym)+" · "+t("wk.mine"):"",e.div?.est?t("dv.estTag"):"",e.imp?t("dt.imp"):""].filter(Boolean).join(" · ");if(meta)tx.append(el("span",{class:"hw-m"},meta));
     b.append(d,tx,el("span",{class:"hw-chev","aria-hidden":"true"},"›"));b.onclick=()=>eventSheet(e,n);
     /* "Enviar a un amigo" al lado de cada fecha (adjunto "date" del chat, ver dev.js) */
     if(window.PyMsg&&window.PyDev){const row=el("div",{class:"hw-row"}),sf=el("button",{type:"button",class:"hw-send","aria-label":t("m.sendFriend")+": "+(e.t[LANG]||e.t.en),title:t("m.sendFriend")});

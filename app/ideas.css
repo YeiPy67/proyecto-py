@@ -47,7 +47,7 @@
 /* En Comunidad: mismas piezas Lego que el resto del feed */
 .soc-mode .id-feedc{display:grid;gap:var(--lg-gap,12px);margin:12px 0}
 .soc-mode .id-racha,.soc-mode .id-inv,.soc-mode .id-wk{background:var(--surface);border:0;border-radius:var(--lg-r,24px);padding:var(--lg-pad,16px);box-shadow:var(--lg-sh)}
-.soc-mode .id-wk{background:linear-gradient(135deg,var(--accent-soft),var(--surface) 70%)}
+.soc-mode .id-wk{background:var(--accent-soft)}
 .id-wk .id-wk-x{position:static;flex:none;width:44px;height:44px;margin:-8px -8px -8px 0}
 .id-wk .lbl{font-size:.74rem}
 

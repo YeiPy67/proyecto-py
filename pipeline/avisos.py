@@ -7,6 +7,9 @@
   por la huella SHA-256 de su correo, la misma de app/dev.js). Una vez por semana: el lunes desde las 8:00 de su
   hora (o en la primera ejecución después, si ese día no corrió). Necesita supabase/cuenta.sql. A nadie más le
   cambia la frecuencia. Para mandarlo ya mismo: avisos.py --semanal-ahora
+- Racha con un amigo (supabase/ideas.sql): desde el día 15, si a alguno de los dos le falta su compra del mes, un
+  aviso a cada uno (entre las 10:00 y las 21:00 de su hora), uno por mes como máximo y solo a quien no lo apagó en
+  Ajustes. Sin montos. Para probarlo sin esperar al 15: avisos.py --racha-ahora
 
 Lee precios de app/data/cotizaciones.json y las suscripciones de la tabla "push" de Supabase.
 Habla con Supabase por la API (funciones bot_* de supabase/bot.sql), igual que la app.
@@ -57,6 +60,20 @@ TXT = {
                  "de": "Deine Werte: im Schnitt {x} in 7 Tagen (S&P 500: {m}). {top}Tippe für das Warum und das Kommende."},
     "semana_top": {"es": "Lo que más se movió: {s}. ", "en": "Biggest mover: {s}. ", "pt": "O que mais se moveu: {s}. ",
                    "fr": "Plus forte variation : {s}. ", "de": "Stärkste Bewegung: {s}. "},
+    "racha_t": {"es": "Tu racha con {n}", "en": "Your streak with {n}", "pt": "Sua sequência com {n}",
+                "fr": "Votre série avec {n}", "de": "Deine Serie mit {n}"},
+    "racha_yo": {"es": "Quedan {d} días del mes. Anota tu compra, aunque sea pequeña, y siguen juntos.",
+                 "en": "{d} days left this month. Log your buy, even a small one, and keep going together.",
+                 "pt": "Faltam {d} dias no mês. Anote sua compra, mesmo pequena, e sigam juntos.",
+                 "fr": "Il reste {d} jours ce mois-ci. Notez votre achat, même petit, et continuez ensemble.",
+                 "de": "Noch {d} Tage diesen Monat. Trag deinen Kauf ein, auch einen kleinen, und macht zusammen weiter."},
+    "racha_el": {"es": "A {n} le falta anotar la compra de este mes. ¿Le mandas un saludo?",
+                 "en": "{n} hasn't logged this month's buy yet. Send a hello?",
+                 "pt": "{n} ainda não anotou a compra deste mês. Manda um oi?",
+                 "fr": "{n} n'a pas encore noté l'achat de ce mois. Un petit coucou ?",
+                 "de": "{n} hat den Kauf für diesen Monat noch nicht eingetragen. Hallo sagen?"},
+    "racha_n": {"es": "Llevan {k} meses seguidos. ", "en": "You're on {k} months in a row. ", "pt": "Já são {k} meses seguidos. ",
+                "fr": "Déjà {k} mois d'affilée. ", "de": "Schon {k} Monate am Stück. "},
     "resumen_t": {"es": "Tus empresas hoy", "en": "Your companies today", "pt": "Suas empresas hoje",
                   "fr": "Vos entreprises aujourd'hui", "de": "Deine Unternehmen heute"},
 }
@@ -135,6 +152,40 @@ def pct(x, lang):
 
 def etiqueta(s):
     return s.replace("-USD", "").replace("^", "")
+
+
+def mes(fecha, atras=0):
+    """'AAAA-MM' del mes de `fecha` menos `atras` meses (como ym() de app/ideas.js)."""
+    a, m = fecha.year, fecha.month - atras
+    while m < 1:
+        a, m = a - 1, m + 12
+    return f"{a}-{m:02d}"
+
+
+def racha_juntos(mios, suyos, hoy):
+    """Meses seguidos en que los dos anotaron una compra (igual que joint() de app/ideas.js)."""
+    k = 0 if mes(hoy) in mios and mes(hoy) in suyos else 1
+    n = 0
+    while n < 600 and mes(hoy, k) in mios and mes(hoy, k) in suyos:
+        n, k = n + 1, k + 1
+    return n
+
+
+def texto_racha(fila, local, lang):
+    """Título, texto y enlace del recordatorio, o None si los dos ya anotaron su compra del mes."""
+    mios, suyos, ahora_mes = set(fila.get("mis_meses") or []), set(fila.get("sus_meses") or []), mes(local)
+    if ahora_mes in mios and ahora_mes in suyos:
+        return None
+    nombre = (fila.get("amigo") or "").strip()[:30] or "?"
+    k = racha_juntos(mios, suyos, local)
+    previo = TXT["racha_n"][lang].format(k=k) if k >= 2 else ""
+    if ahora_mes not in mios:
+        fin = (local.replace(day=28) + timedelta(days=4)).replace(day=1) - timedelta(days=1)
+        cuerpo, url = TXT["racha_yo"][lang].format(d=(fin.date() - local.date()).days), APP_URL + "#portfolio"
+    else:
+        u = fila.get("amigo_usuario") or ""
+        cuerpo, url = TXT["racha_el"][lang].format(n=nombre), APP_URL + ("#chat?" + u if u else "#social")
+    return TXT["racha_t"][lang].format(n=nombre), previo + cuerpo, url
 
 
 def main():
@@ -238,6 +289,40 @@ def main():
                     rpc("bot_push_semanal_hecho", p=clave, p_endpoint=endpoint)
         if quitar or mandado_resumen:
             rpc("bot_push_hecho", p=clave, p_endpoint=endpoint, p_quitar=quitar, p_resumen=mandado_resumen)
+
+    # 4) Racha con un amigo: un aviso por persona y por mes, a todas sus suscripciones. Si falta supabase/ideas.sql, se sigue.
+    try:
+        rachas = rpc("bot_racha_lista", p=clave) or []
+    except Exception as e:  # noqa: BLE001
+        rachas = []
+        print("avisos: sin recordatorio de racha (¿falta correr supabase/ideas.sql?):", type(e).__name__, flush=True)
+    por_persona = {}
+    for f in rachas:
+        por_persona.setdefault(f["user_id"], []).append(f)
+    for uid, subs in por_persona.items():
+        try:
+            local = ahora.astimezone(ZoneInfo(subs[0].get("zona") or "America/New_York"))
+        except Exception:  # noqa: BLE001
+            local = ny
+        este_mes = mes(local)
+        if any(f.get("ultimo_racha") == este_mes for f in subs):
+            continue
+        if "--racha-ahora" not in sys.argv and (local.day < 15 or not 10 <= local.hour <= 21):
+            continue
+        # Si tiene racha con más de un amigo, primero la que le toca a él (le falta su compra); si no, la primera.
+        textos = {}
+        for f in subs:
+            lang = f.get("idioma") if f.get("idioma") in ("es", "en", "pt", "fr", "de") else "en"
+            tx = texto_racha(f, local, lang)
+            if tx and (f["endpoint"] not in textos or este_mes not in (f.get("mis_meses") or [])):
+                textos[f["endpoint"]] = (f, tx)
+        alguno = False
+        for f, (titulo, cuerpo, url) in textos.values():
+            if mandar((f["endpoint"], f["p256dh"], f["auth"]), {"title": titulo, "body": cuerpo, "url": url, "tag": "racha"}):
+                enviados += 1
+                alguno = True
+        if alguno:
+            rpc("bot_racha_hecho", p=clave, p_user=uid, p_mes=este_mes)
     print(f"avisos: {len(filas)} suscripciones, {enviados} enviados, {borrados} vencidas borradas", flush=True)
 
 
