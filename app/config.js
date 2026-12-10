@@ -10,7 +10,9 @@ window.PY_CONFIG = {
   /* true = hay que crear cuenta para usar la app (después de la bienvenida). Ver explicación en el informe. */
   cuentaObligatoria: true,
   vivo: false,  /* poner true después de pegar supabase/vivo.sql (noticias casi al minuto) */
-  legal: { responsable: "", cedula: "", ciudad: "", correo: "", dominio: "" },  /* vacío = sale [NOMBRE COMPLETO], [CÉDULA], [CIUDAD], [CORREO DE CONTACTO], [DOMINIO] */
+  /* vacío = sale [NOMBRE COMPLETO], [CÉDULA], [NIT / RUT], [DIRECCIÓN…], [TELÉFONO], [CIUDAD], [CORREO DE CONTACTO], [DOMINIO], [REPRESENTANTE EN LA UE…].
+     direccion y telefono los exigen el art. 50 de la Ley 1480 y el art. 13 del Decreto 1377. nit: si el RUT usa la cédula, se puede dejar vacío. */
+  legal: { responsable: "", cedula: "", nit: "", direccion: "", telefono: "", ciudad: "", correo: "", dominio: "", representanteUE: "" },
   /* Anuncios reales: vacío = promos propias de Py en el mismo espacio. Ej.: client "ca-pub-123...", slots {normal:"111", noticias:"222", lateral:"333"} */
   /* Enlaces de afiliado/referido por bróker: "" = web oficial sin comisión. Ej.: hapi: "https://…tu-enlace…",
      o { url: "…", patrocinado: true } si te pagan por aparecer. */
