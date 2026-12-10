@@ -18,9 +18,9 @@
 
 /* ---------- Selector de emojis ---------- */
 .emo-pan{position:fixed;left:0;right:0;bottom:0;z-index:140;height:min(46vh,360px);display:grid;grid-template-rows:auto auto minmax(0,1fr);background:var(--surface);color:var(--fg);
-  border-radius:20px 20px 0 0;box-shadow:0 -10px 40px rgba(11,26,51,.25);padding:8px 8px env(safe-area-inset-bottom,0px);transform:translateY(105%);transition:transform .22s var(--ease,ease)}
+  border-radius:20px 20px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.25);padding:8px 8px env(safe-area-inset-bottom,0px);transform:translateY(105%);transition:transform .22s var(--ease,ease)}
 .emo-pan.open{transform:none}
-.emo-pan.float{right:auto;bottom:auto;border-radius:18px;transform:translateY(6px) scale(.98);opacity:0;transition:transform .16s ease,opacity .16s ease;box-shadow:0 12px 40px rgba(11,26,51,.28);padding-bottom:8px}
+.emo-pan.float{right:auto;bottom:auto;border-radius:18px;transform:translateY(6px) scale(.98);opacity:0;transition:transform .16s ease,opacity .16s ease;box-shadow:0 12px 40px rgba(0,0,0,.28);padding-bottom:8px}
 .emo-pan.float.open{transform:none;opacity:1}
 .emo-hd{display:flex;gap:6px;align-items:center;padding:0 2px 6px}
 .emo-q{flex:1;min-width:0;height:44px;border:1px solid var(--line);border-radius:99px;padding:0 14px;background:var(--sunk);color:var(--fg);font:inherit;font-size:.9rem}
@@ -52,7 +52,7 @@ html.emo-open .m-thread{padding-bottom:calc(var(--emo-h,0px) + 70px)}
 /* ---------- Mensajes: lista estilo WhatsApp ---------- */
 .m-lhd{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .m-lhd .so-logo{margin:0}
-.m-lhd .m-icon{color:var(--fg);background:var(--surface);box-shadow:0 1px 3px rgba(11,26,51,.1)}
+.m-lhd .m-icon{color:var(--fg);background:var(--surface);box-shadow:0 1px 3px rgba(0,0,0,.1)}
 .m-lq{height:44px;border-radius:99px!important;margin:10px 0 6px!important;background:var(--surface)}
 .m-chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0 8px}
 .m-chips::-webkit-scrollbar{display:none}
@@ -89,13 +89,14 @@ html.emo-open .m-thread{padding-bottom:calc(var(--emo-h,0px) + 70px)}
 .m-img img{display:block;width:100%;height:100%;object-fit:cover}
 .m-img.gone{display:grid;place-items:center;min-height:90px;cursor:default;color:var(--muted)}
 .m-typing{flex-direction:row;display:flex!important;gap:4px;padding:12px 14px!important;align-items:center}
+/* impeccable-disable-next-line pulsing-dot: indicador de "está escribiendo", estado real del chat */
 .m-typing i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:mDot 1.1s infinite ease-in-out}
 .m-typing i:nth-child(2){animation-delay:.15s}.m-typing i:nth-child(3){animation-delay:.3s}
 @keyframes mDot{0%,80%,100%{opacity:.3;transform:none}40%{opacity:1;transform:translateY(-3px)}}
 @media (prefers-reduced-motion:reduce){.m-typing i{animation:none;opacity:.6}}
 .m-form{gap:4px;align-items:flex-end;padding-top:6px;padding-bottom:6px;background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 .m-form textarea{min-width:0}
-.m-form .m-icon{background:var(--surface);box-shadow:0 2px 8px rgba(11,26,51,.1)}
+.m-form .m-icon{background:var(--surface);box-shadow:0 2px 8px rgba(0,0,0,.1)}
 .m-prevbox{display:grid;place-items:center;margin:6px 0 10px;border-radius:16px;overflow:hidden;background:var(--sunk);max-height:46vh}
 .m-prevbox img{max-width:100%;max-height:46vh;object-fit:contain;display:block}
 .m-prevbox.sm{max-height:180px}.m-prevbox.sm img{max-height:180px}

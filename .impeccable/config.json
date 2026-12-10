@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "pulsing-dot",
+        "value": "*",
+        "files": [
+          "app/index.html"
+        ],
+        "createdAt": "2026-12-10T15:59:38.056Z",
+        "reason": "Agente: los 3 puntos que quedan muestran estado real (precio en vivo .live, noticias en tiempo real .nv-live, 'está escribiendo' .m-typing); el decorativo .mode-sw.dot ya no pulsa"
+      }
+    ]
+  }
+}

@@ -274,7 +274,7 @@ const PyInforme=(()=>{
     if(VIEW!=="informe")return;box.innerHTML="";
     $("infSub").textContent=fD(c.hoy,{day:"numeric",month:"long",year:"numeric"});
     /* Portada */
-    {const h=E("section",{class:"card pad inf-hero"});h.append(E("span",{class:"inf-kick"},"✦ "+t("inf.kick")+(iaEj?" · "+t("inf.iaEjS"):"")),E("h2",{class:"inf-tit"},ia?.titulo||t(c.ganTot!=null&&c.ganTot<0?"inf.titDn":"inf.titUp",{n:c.pos.length})));
+    {const h=E("section",{class:"card pad inf-hero"});h.append(E("h2",{class:"inf-tit"},ia?.titulo||t(c.ganTot!=null&&c.ganTot<0?"inf.titDn":"inf.titUp",{n:c.pos.length})));if(iaEj)h.append(E("span",{class:"tag soft"},t("inf.iaEjS")));
       const k=E("div",{class:"inf-kpis"});k.append(kpi(t("inf.k.tot"),M(c.tot)));
       if(c.ganTot!=null)k.append(kpi(t("inf.k.gan"),(c.ganTot>=0?"+":"−")+M(Math.abs(c.ganTot)),c.ganTot>=0?"up":"dn",pctf(c.ganTot/c.costoTot*100)));
       if(c.H)k.append(kpi(t("inf.k.anio"),pctf(c.H.anio),c.H.anio>=0?"up":"dn","S&P 500 "+pctf(c.H.anioV)));

@@ -9,7 +9,7 @@ const lessonsDone=()=>store.get("lecciones",{});
 /* ---------- Bienvenida ---------- */
 function welcome(done,startAt=0){
   {const old=document.querySelector(".wel");if(old){(old._inert||[]).forEach(x=>x.inert=false);old.remove()}}
-  const w=el("div",{class:"wel",role:"dialog","aria-modal":"true","aria-label":"Seed",tabindex:"-1"});w.append(el("div",{class:"aurora a1"}),el("div",{class:"aurora a2"}),el("div",{class:"aurora a3"}));
+  const w=el("div",{class:"wel",role:"dialog","aria-modal":"true","aria-label":"Seed",tabindex:"-1"});
   const stage=el("div",{class:"wel-stage"}),foot=el("div",{class:"wel-foot"}),back=el("button",{class:"wel-back",type:"button","aria-label":t("onb.back")},"←");
   w.append(back,stage,foot);document.body.append(w);
   /* Mientras la bienvenida está abierta, el resto de la app no se puede leer ni tocar (lectores de pantalla y teclado) */

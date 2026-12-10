@@ -138,7 +138,7 @@
           <button class="btn" type="button" data-imp="connect"><svg viewBox="0 0 24 24" class="ico"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/></svg> <span data-t="imp.connect"></span></button>
         </div>
         <div class="card">
-          <div class="pad sh"><h3 data-t="port.invest"></h3><span class="note" id="investTot"></span></div>
+          <div class="pad sh"><h2 class="h3" data-t="port.invest"></h2><span class="note" id="investTot"></span></div>
           <div class="tablebox"><table class="t-buys"><thead><tr><th data-t="port.asset"></th><th data-t="port.where"></th><th class="r" data-t="port.units"></th><th class="r" data-t="port.cost"></th><th class="r" data-t="port.now"></th><th class="r" data-t="port.gain"></th><th class="r" id="thLocal"></th><th></th></tr></thead><tbody id="buys"></tbody></table></div>
           <details class="manual"><summary data-t="imp.manual"></summary>
             <div class="form-row">
@@ -152,7 +152,7 @@
           </details>
         </div>
         <div class="card">
-          <div class="pad stack"><div class="sh"><h3 data-t="cash.title"></h3><span class="note" data-t="cash.sub"></span></div></div>
+          <div class="pad stack"><div class="sh"><h2 class="h3" data-t="cash.title"></h2><span class="note" data-t="cash.sub"></span></div></div>
           <div id="cashList"></div>
           <details class="manual"><summary data-t="cash.add"></summary><div class="form-row">
             <div class="field"><label for="cNameIn" data-t="cash.name"></label><input type="text" id="cNameIn" data-tp="cash.namePh"></div>
@@ -162,10 +162,10 @@
             <button class="btn tall" id="cAdd" type="button" data-t="cash.add"></button>
           </div></details>
         </div>
-        <div class="card pad stack"><div class="sh"><h3 data-t="div.title"></h3><span class="note" data-t="div.sub"></span></div><div id="divBody"></div></div>
+        <div class="card pad stack"><div class="sh"><h2 class="h3" data-t="div.title"></h2><span class="note" data-t="div.sub"></span></div><div id="divBody"></div></div>
         <div class="grid2">
-          <div class="card pad stack locked-card" id="alertsCard"><div class="sh"><h3 data-t="port.alerts"></h3><span class="pill-pr">★ Premium</span></div><p class="small muted" data-t="port.alertsSub"></p><div id="alertsBody"></div></div>
-          <div class="card pad stack"><h3 data-t="port.broker"></h3><p class="small muted" data-t="port.brokerSub"></p><button class="btn pri" type="button" data-ph="aff" data-t="port.brokerBtn"></button></div>
+          <div class="card pad stack locked-card" id="alertsCard"><div class="sh"><h2 class="h3" data-t="port.alerts"></h2><span class="pill-pr">★ Premium</span></div><p class="small muted" data-t="port.alertsSub"></p><div id="alertsBody"></div></div>
+          <div class="card pad stack"><h2 class="h3" data-t="port.broker"></h2><p class="small muted" data-t="port.brokerSub"></p><button class="btn pri" type="button" data-ph="aff" data-t="port.brokerBtn"></button></div>
         </div>
       </section>
 
@@ -220,7 +220,7 @@
           </div>
         </div>
         <div class="card pad stack">
-          <div class="sh"><h3 data-t="sim.tm"></h3><span class="note" data-t="sim.tmSub"></span></div>
+          <div class="sh"><h2 class="h3" data-t="sim.tm"></h2><span class="note" data-t="sim.tmSub"></span></div>
           <div class="fields">
             <div class="field"><label for="tmSym" data-t="sim.tmWhat"></label><select id="tmSym"></select></div>
             <div class="field"><label for="tmMode" data-t="sim.tmHow"></label><select id="tmMode"><option value="once" data-t="sim.once"></option><option value="dca" data-t="sim.monthly"></option></select></div>
@@ -266,7 +266,7 @@
         <div class="seg" id="evTabs" role="group"></div>
         <div class="card" id="tl"></div>
         <div class="card pad stack">
-          <h3 data-t="dt.sub"></h3><p class="small muted" data-t="dt.subTxt"></p>
+          <h2 class="h3" data-t="dt.sub"></h2><p class="small muted" data-t="dt.subTxt"></p>
           <div class="row"><a class="btn pri" id="gcal" target="_blank" rel="noopener" data-t="dt.google"></a><a class="btn" id="webcal" data-t="dt.apple"></a><button class="btn" id="copyIcs" type="button" data-t="dt.copy"></button></div>
           <details class="an-det"><summary data-t="dt.other"></summary><code id="icsUrl"></code><p class="note" data-t="dt.notion"></p></details>
         </div>
@@ -288,7 +288,7 @@
           <div class="card pad plan-c hi"><span class="lbl" data-t="pr.monthly"></span><div class="price" id="prM"></div><ul class="feat"><li data-t="pr.f1"></li><li data-t="pr.f2"></li><li data-t="pr.f3"></li><li data-t="pr.f4"></li></ul><button class="btn pri" type="button" data-ph="pay" data-t="pr.cta"></button></div>
           <div class="card pad plan-c"><span class="lbl" data-t="pr.yearly"></span><div class="price" id="prY"></div><ul class="feat"><li data-t="pr.f1"></li><li data-t="pr.f2"></li><li data-t="pr.f3"></li><li data-t="pr.f4"></li></ul><button class="btn" type="button" data-ph="pay" data-t="pr.cta"></button></div>
         </div>
-        <div class="card pad pr-soc"><h3 data-t="s2.prSocT"></h3><ul class="feat"><li data-t="s2.prS1"></li><li data-t="s2.prS2"></li><li data-t="s2.prS3"></li><li data-t="s2.prS4"></li><li data-t="s2.prS5"></li></ul></div>
+        <div class="card pad pr-soc"><h2 class="h3" data-t="s2.prSocT"></h2><ul class="feat"><li data-t="s2.prS1"></li><li data-t="s2.prS2"></li><li data-t="s2.prS3"></li><li data-t="s2.prS4"></li><li data-t="s2.prS5"></li></ul></div>
         <p class="note center" id="prState"></p>
       </section>
 

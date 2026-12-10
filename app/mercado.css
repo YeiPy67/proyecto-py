@@ -6,12 +6,16 @@
 .srch-hint{margin:0 0 10px}
 /* De cuándo es el precio: "Cerrado · Cierre oficial de ayer 4:00 p. m." / "Abierto 24 h · Precio de hace 3 min" */
 .px-when{display:block;margin-top:4px;color:var(--muted,#888)}
-.px-when.viejo,.upd.viejo{color:#e0a33a}
+.px-when.viejo,.upd.viejo{color:var(--viejo)}
+:root{--viejo:#94600a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--viejo:#e0a33a}}
+:root[data-theme="dark"]{--viejo:#e0a33a}
 .px-ext[data-ext=night]::before{background:#7a8cff}
 /* Noticias recién llegadas (noticias-vivo.js) */
 .nv-isla{display:grid;gap:2px;padding:6px 14px 10px}
 .nv-isla .st-hd h2{margin:0;font-size:1.05rem}
 .nv-live{font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#e5484d}
+/* impeccable-disable-next-line pulsing-dot: la isla muestra noticias que llegan en tiempo real (Supabase realtime) */
 .nv-live::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;margin-right:6px;vertical-align:1px;animation:nvpulse 1.6s ease-in-out infinite}
 @keyframes nvpulse{50%{opacity:.25}}
 @media (prefers-reduced-motion:reduce){.nv-live::before{animation:none}}

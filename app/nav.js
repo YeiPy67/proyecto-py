@@ -51,7 +51,7 @@ function homeWeek(){if(typeof evSync==="function")evSync();if(!Array.isArray(EV)
   if(!up.length)return null;
   const week=up.filter(x=>x.n<=7),list=(week.length?week:up).slice(0,3);
   const c=el("section",{class:"card hw",id:"homeWeek"}),hd=el("div",{class:"hw-h"});
-  hd.append(el("h3",{},t(week.length?"wk.title":"wk.next")),el("a",{class:"more-link",href:"#dates"},t("wk.all")+" ›"));c.append(hd);
+  hd.append(el("h2",{class:"h3"},t(week.length?"wk.title":"wk.next")),el("a",{class:"more-link",href:"#dates"},t("wk.all")+" ›"));c.append(hd);
   const ul=el("div",{class:"hw-list"});
   list.forEach(({e,n})=>{const b=el("button",{type:"button",class:"hw-i"+(e.imp?" imp":"")}),d=el("span",{class:"hw-d"});
     d.append(el("small",{},n===0?t("wk.today"):n===1?t("wk.tomorrow"):fD(e.f,{weekday:"short"}).replace(".","")),el("b",{},String(+e.f.slice(8))));

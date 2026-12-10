@@ -18,7 +18,7 @@
 .ia-whos .ia-mine{color:var(--accent);font-weight:700}
 .ia-afs{display:grid;gap:8px;margin-bottom:8px}
 .ia-af{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start;padding:10px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
-.ia-af.mine{border-color:var(--accent);box-shadow:inset 3px 0 0 var(--accent)}
+.ia-af.mine{border-color:var(--accent);background:var(--accent-soft)}
 .ia-arw{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:10px;font:800 1.05rem/1 var(--body);flex:none}
 .ia-arw.up{background:var(--up-soft,rgba(0,160,90,.12));color:var(--up)}
 .ia-arw.dn{background:var(--down-soft,rgba(220,40,40,.12));color:var(--down)}
@@ -56,19 +56,21 @@ button.ia-co-chip:hover{border-color:var(--fg)}
 .inf-entry{display:flex;align-items:center;gap:12px;padding:14px 16px;margin-bottom:14px;text-decoration:none;color:inherit;min-height:44px}
 .inf-entry .stack0{flex:1;min-width:0}
 .inf-hero{display:grid;gap:12px}
-.inf-kick{font:700 .72rem var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.inf-hero>.tag{justify-self:start}
 .inf-tit{margin:0;font:800 1.45rem/1.2 var(--display,inherit);text-wrap:balance}
 .inf-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
-.inf-k{display:grid;gap:2px;padding:10px 12px;border-radius:14px;background:var(--sunk);min-width:0}
+.inf-k{display:grid;gap:2px;align-content:start;padding:10px 12px;border-radius:14px;background:var(--sunk);min-width:0}
 .inf-k b{font:800 1.15rem/1.2 var(--display,inherit);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.inf-k b.up{color:var(--up)}.inf-k b.dn{color:var(--down)}
+.inf-k b.up{color:var(--up)}.inf-k b.dn{color:var(--down-ink,var(--down))}
 .inf-idx{display:flex;flex-wrap:wrap;gap:6px}
 .inf-idx .chip{min-height:36px}
+/* Índice en el teléfono: una fila que se desliza (como los chips del simulador) en vez de siete renglones */
+@media (max-width:600px){.inf-idx{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px;scroll-padding-inline:16px;mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}.inf-idx::-webkit-scrollbar{display:none}.inf-idx .chip{flex:none}}
 .inf-iab{justify-self:start}
 .inf-sec{display:grid;gap:10px;scroll-margin-top:calc(var(--top-h,60px) + 10px)}
 .inf-h2{display:flex;align-items:center;gap:10px;margin:0;font:800 1.2rem/1.25 var(--display,inherit)}
 .inf-ic{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:var(--accent-soft);color:var(--accent);font-size:1rem;flex:none}
-.inf-p,.inf-ia p,.inf-base p,.inf-act p{margin:0;font-size:1rem;line-height:1.62;max-width:68ch}
+.inf-p,.inf-ia p,.inf-base p,.inf-act p{margin:0;font-size:1rem;line-height:1.62;max-width:31em}
 .inf-ia{display:grid;gap:10px;padding:12px 14px;border-radius:14px;background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 25%,transparent)}
 .inf-iak{font:700 .7rem var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
 .inf-base{border-top:1px dashed var(--line);padding-top:6px}
@@ -100,7 +102,7 @@ button.ia-co-chip:hover{border-color:var(--fg)}
 .inf-fechas{display:grid;gap:8px}
 .inf-fc{display:grid;grid-template-columns:54px 1fr;gap:12px;align-items:start;text-align:left;padding:12px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:inherit;cursor:pointer;font:inherit}
 .inf-fc.imp{border-color:var(--fg)}
-.inf-fc.mia{box-shadow:inset 4px 0 0 var(--accent)}
+.inf-fc.mia{background:var(--accent-soft)}
 .inf-fd{display:grid;place-items:center;padding:6px 0;border-radius:12px;background:var(--fg);color:var(--bg);line-height:1.1}
 .inf-fd b{font:800 1.3rem var(--display,inherit)}
 .inf-fd small{font-size:.7rem;text-transform:uppercase;letter-spacing:.04em}
@@ -149,4 +151,4 @@ button.ia-co-chip:hover{border-color:var(--fg)}
 .inf-hz{display:grid;gap:6px;padding-top:12px;border-top:1px solid var(--line,rgba(127,127,127,.2))}
 .inf-hz:first-of-type{border-top:0;padding-top:0}
 .inf-hz .lbl{font-weight:700}
-.inf-hzl{margin:0;padding-left:20px;display:grid;gap:4px;line-height:1.5;max-width:68ch}
+.inf-hzl{margin:0;padding-left:20px;display:grid;gap:4px;line-height:1.5;max-width:31em}
