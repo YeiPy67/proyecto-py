@@ -1394,7 +1394,7 @@ button,a,.chip{-webkit-tap-highlight-color:transparent}
 .ni.isla{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:10px;padding:14px 16px;border-radius:18px;background:var(--surface);border:1px solid var(--line);width:100%;transition:transform .2s var(--spring),box-shadow .2s}
 .ni.isla:active{transform:scale(.985)}.ni.isla:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
 .st-top{display:flex;align-items:center;gap:10px;min-width:0}
-.st-tile{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--sunk);border:1px solid var(--line);font:700 .62rem var(--mono);letter-spacing:-.02em}
+.st-tile{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--sunk);border:1px solid var(--line);font:700 .69rem var(--mono);letter-spacing:-.06em;overflow:hidden}
 .st-tile.up{color:var(--up)}.st-tile.dn{color:var(--down-ink,var(--down))}
 .st-who{flex:1;min-width:0;font-weight:600;font-size:.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .st-chg{flex:none;font:700 .86rem var(--mono);padding:4px 9px;border-radius:999px}
