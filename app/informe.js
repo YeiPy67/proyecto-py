@@ -360,15 +360,17 @@ const PyInforme=(()=>{
     const hoy=[todayISO(),voo.at(-1)[0]].sort().at(-1),ini=haceDias(hoy,7);
     let k=voo.length-1;while(k>0&&voo[k][0]>ini)k--;const ref=voo.slice(k).map(x=>x[0]);
     const syms=[...new Set(holdings.filter(h=>Pp[h.s]).map(h=>h.s))];if(ref.length<2||!syms.length)return null;
-    const qEn=(s,d)=>holdings.reduce((a,h)=>a+(h.s===s&&(!h.d||h.d<=d)?h.q:0),0);
-    const px=(s,d,ult)=>ult?Pp[s].precio:precioEn(s,d);
+    /* Igual que "Tu dinero hoy" (diaCartera): lo anotado un día cuenta desde el cierre anterior a ese día, y el último
+       tramo es el cambio del día de PyMkt (cierre oficial anterior → precio de ahora), así el último día cuadra con Inicio. */
+    const qEn=(s,d1,ult)=>holdings.reduce((a,h)=>a+(h.s===s&&(ult||!h.d||h.d<=d1)?h.q:0),0);
+    const pen=ref.length-2,px=(s,d,i)=>i===ref.length-1?Pp[s].precio:i===pen?(Pp[s].prev||Pp[s].precio):precioEn(s,d);
     let W=1,usd=0,v0=null;const dias=[],ap={},sem={};syms.forEach(s=>ap[s]=0);
     for(let i=1;i<ref.length;i++){const d0=ref[i-1],d1=ref[i],ult=i===ref.length-1;
-      const movs=syms.map(s=>{const q=qEn(s,d0),x0=px(s,d0,false),x1=px(s,d1,ult);return{s,q,x0,c:q&&x0&&x1?q*(x1-x0):0,p:x0&&x1?(x1/x0-1)*100:0}});
+      const movs=syms.map(s=>{const q=qEn(s,d1,ult),x0=px(s,d0,i-1),x1=px(s,d1,i);return{s,q,x0,c:q&&x0&&x1?q*(x1-x0):0,p:x0&&x1?(x1/x0-1)*100:0}});
       const V0=movs.reduce((a,m)=>a+(m.q&&m.x0?m.q*m.x0:0),0);if(v0==null&&V0)v0=V0;
       movs.forEach(m=>{m.pp=V0?m.c/V0*100:0;ap[m.s]+=W*m.pp});
       const cambio=movs.reduce((a,m)=>a+m.c,0),r=V0?cambio/V0:0;W*=1+r;usd+=cambio;
-      const vo0=px("VOO",d0,false),vo1=px("VOO",d1,ult);
+      const vo0=px("VOO",d0,i-1),vo1=px("VOO",d1,i);
       const ns=[];syms.forEach(s=>(typeof newsOf==="function"?newsOf(s):[]).forEach(n=>{if(n.d&&n.d.slice(0,8)===d1.replace(/-/g,""))ns.push(n)}));
       const orden=[...movs].filter(m=>m.q).sort((x,y)=>Math.abs(y.c)-Math.abs(x.c));
       dias.push({f:d1,pct:r*100,cambio,sp:vo0&&vo1?(vo1/vo0-1)*100:null,top:orden[0],movs:orden,ns:ns.slice(0,2)})}

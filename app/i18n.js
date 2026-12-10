@@ -111,6 +111,7 @@ window.TXT = {
 "port.now":["Vale hoy","Worth today","Vale hoje","Vaut aujourd’hui","Heutiger Wert"],
 "port.gain":["Ganancia","Gain","Ganho","Gain","Gewinn"],
 "port.local":["En {c}","In {c}","Em {c}","En {c}","In {c}"],
+"port.today":["Hoy: {x}","Today: {x}","Hoje: {x}","Aujourd’hui : {x}","Heute: {x}"],
 "port.youGain":["Ganas {x}","You’re up {x}","Você ganha {x}","Vous gagnez {x}","Du liegst {x} vorn"],
 "port.youLose":["Pierdes {x}","You’re down {x}","Você perde {x}","Vous perdez {x}","Du liegst {x} hinten"],
 "port.split":["Cómo está repartida","How it’s split","Como está distribuída","Répartition","Aufteilung"],

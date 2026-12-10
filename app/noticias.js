@@ -27,7 +27,7 @@ function homeStories(){const own=ownSyms(),mine=[...new Set([...own,...mySyms()]
 
 /* "Cómo te afecta": lo que tienes, lo de hoy, cuánto pesa y una semana muy buena / muy mala. */
 function youBox(s,o){o=o||{};const p=D.precios[s],fx=fxNow(),c=el("div",{class:"ss-box you"});c.append(el("span",{class:"ss-lbl"},t("st.you")));const q=ownQty(s);
-  if(q>0){const v=q*p.precio,day=v*p.cambio/(100+p.cambio),tot=totals().totalUSD,sh2=tot?v/tot*100:0;
+  if(q>0){const v=q*p.precio,day=diaDe(s,q),tot=totals().totalUSD,sh2=tot?v/tot*100:0;
     const g=el("div",{class:"ss-kpis"});const k=(l,val,cls)=>{const d=el("div");d.append(el("span",{class:"lbl"},l),el("b",{class:cls||""},val));g.append(d)};
     if(!o.scenOnly){k(t("st.youHave"),money(v*fx));k(t("st.youToday"),(day>=0?"+":"−")+money(Math.abs(day)*fx),day>=0?"up":"dn");k(t("st.youShare"),fix(sh2,0)+" %");c.append(g);}else c.querySelector(".ss-lbl").textContent=t("ns.ifCont");
     const wm=weekMoves(s);if(wm){const r=el("div",{class:"ss-scen"});[[wm[1],"st.ifGood","up"],[wm[0],"st.ifBad","dn"]].forEach(([m,l,cls])=>{const d=el("div",{class:"ss-sc "+cls});
@@ -58,7 +58,7 @@ function newsSheet(n){PyMedir.ev("noticia",n.k+" "+(n.f||""));const s=nKey(n),p=
     sh.append(hd,el("h2",{class:"ss-h"},nT(n)));
     // Lo importante en una franja: cuánto se movió y cuánto te toca a ti
     if(p){const im=el("div",{class:"ns-imp"}),a=el("div",{class:"ns-k"});a.append(el("span",{class:"lbl"},t("ns.today",{s:n.k==="MERCADO"?"S&P 500":lab(s)})),el("b",{class:"num "+(p.cambio>=0?"up":"dn")},pctf(p.cambio)));im.append(a);
-      const q=ownQty(s);if(q>0){const v=q*p.precio,day=v*p.cambio/(100+p.cambio),tot=totals().totalUSD,k=el("div",{class:"ns-k"});
+      const q=ownQty(s);if(q>0){const v=q*p.precio,day=diaDe(s,q),tot=totals().totalUSD,k=el("div",{class:"ns-k"});
         k.append(el("span",{class:"lbl"},t("ns.yours")),el("b",{class:"num "+(day>=0?"up":"dn")},(day>=0?"+":"−")+money(Math.abs(day)*fx)),el("span",{class:"note"},t("ns.share",{x:fix(tot?v/tot*100:0,0)+" %"})));im.append(k)}
       sh.append(im)}
     // Tres acciones claras
