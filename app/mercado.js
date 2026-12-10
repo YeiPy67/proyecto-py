@@ -82,7 +82,9 @@ const PyMkt=(()=>{
   const etiqueta=k=>t("mk.st."+k);
 
   /* ---------- Precio y cambio del día (único) ---------- */
-  const pct=(a,b)=>b?+((a/b-1)*100).toFixed(2):0;
+  /* Sin redondear: cada pantalla redondea al mostrar (pctf/fix), así el % de un símbolo y el de una cartera que solo
+     tiene ese símbolo dan la misma cifra (redondear dos veces podía mover el último decimal). */
+  const pct=(a,b)=>b?(a/b-1)*100:0;
   /* ¿El cambio del día es de hoy o de la última sesión (fin de semana, antes de abrir)? */
   function esHoy(s){const p=D.precios[s];if(!p?.d)return true;if(kind(s)==="24h")return true;return p.d===us().ymd}
   /* Precio fuera de horario: solo si coincide con el estado del mercado de ahora (así nunca hay dos etiquetas distintas). */
