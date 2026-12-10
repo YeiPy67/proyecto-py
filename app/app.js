@@ -16,7 +16,9 @@ const store={get(k,d=null){try{const v=localStorage.getItem("py."+k);return v==n
 const LCODES=LANGS.map(l=>l[0]);
 const LOCALE={es:"es",en:"en",pt:"pt-BR",fr:"fr",de:"de"};
 const GDELT_LANG={es:"Spanish",en:"English",pt:"Portuguese",fr:"French",de:"German"};
-let LANG=store.get("lang")||(LCODES.includes(navigator.language.slice(0,2))?navigator.language.slice(0,2):"en");
+/* ?lang=xx (los enlaces de conoce/ y conoce/en/) solo elige el idioma si la persona aún no escogió uno */
+const QLANG=(new URLSearchParams(location.search).get("lang")||"").slice(0,2);
+let LANG=store.get("lang")||(LCODES.includes(QLANG)?QLANG:null)||(LCODES.includes(navigator.language.slice(0,2))?navigator.language.slice(0,2):"en");
 const t=(k,v={})=>{const row=TXT[k];let s=row?row[LCODES.indexOf(LANG)]||row[1]:k;for(const x in v)s=s.replace("{"+x+"}",v[x]);return s};
 function applyI18n(){document.documentElement.lang=LANG;if(typeof PyGlos!=="undefined")PyGlos.label();
   document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));

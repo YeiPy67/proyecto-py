@@ -6,6 +6,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Términos y privacidad · Seed</title>
 <meta name="robots" content="index,follow">
+<meta name="description" content="Términos de uso, política de privacidad y cookies de Seed, el copiloto financiero gratis. Seed no es un bróker ni da consejos de inversión.">
+<link rel="canonical" href="https://yeipy67.github.io/proyecto-py/legal.html">
 <link rel="icon" href="icon.svg">
 <style>
 :root{--bg:#fff;--fg:#0b0b0b;--muted:#5f5f5f;--line:#e6e6e6;--accent:#e5202e;--soft:#f6f6f6}
@@ -17,6 +19,7 @@ header{position:sticky;top:0;background:color-mix(in srgb,var(--bg) 88%,transpar
 .bar{max-width:760px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .bar a.back{color:var(--fg);text-decoration:none;font-weight:600}
 .bar .sp{flex:1}
+.bar a.what{color:var(--muted);font-size:.9rem;padding:10px 4px;text-underline-offset:3px}.bar a.what:hover{color:var(--fg)}
 .bar select{font:inherit;font-size:.85rem;padding:4px 8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
 nav.toc{max-width:760px;margin:0 auto;padding:0 16px 10px;display:flex;gap:8px;flex-wrap:wrap}
 nav.toc a{font-size:.82rem;padding:5px 11px;border:1px solid var(--line);border-radius:999px;color:var(--fg);text-decoration:none}
@@ -39,7 +42,7 @@ a{color:var(--fg)}
 </head>
 <body>
 <header>
-  <div class="bar"><a class="back" href="./#settings" id="back">← Seed<span style="color:#ff2d1f">.</span></a><span class="sp"></span>
+  <div class="bar"><a class="back" href="./#settings" id="back">← Seed<span style="color:#ff2d1f">.</span></a><span class="sp"></span><a class="what" id="what" href="conoce/">Qué es Seed</a>
     <select id="lang" aria-label="Idioma / Language"><option value="es">Español</option><option value="en">English</option><option value="pt">Português</option><option value="fr">Français</option><option value="de">Deutsch</option></select></div>
   <nav class="toc" id="toc"></nav>
 </header>
@@ -327,11 +330,13 @@ const q=new URLSearchParams(location.search).get("lang");if(q)lang=q;
 if(!lang)lang=(navigator.language||"en").slice(0,2);
 if(!DOC[lang])lang="en";
 try{const th=JSON.parse(localStorage.getItem("py.theme")||"null");if(th==="light"||th==="dark")document.documentElement.dataset.theme=th}catch(e){}
+const WHAT={es:"Qué es Seed",en:"What is Seed",pt:"O que é o Seed",fr:"Qu’est-ce que Seed",de:"Was ist Seed"};
 const BACK={es:"Volver a Seed",en:"Back to Seed",pt:"Voltar ao Seed",fr:"Retour à Seed",de:"Zurück zu Seed"};
 function draw(){const d=DOC[lang];GH=`<a href="./#settings?contacto">${CTF[d.aviso?"en":lang]}</a>`;MAIL=L.correo?`<a href="mailto:${L.correo}">${L.correo}</a>`:"[CORREO DE CONTACTO]";CONT=`${MAIL} · ${GH}`;document.documentElement.lang=lang;
   document.getElementById("doc").innerHTML=d.html(d);
   document.getElementById("toc").innerHTML=["terminos","privacidad","cookies","responsable"].map((id,i)=>`<a href="#${id}">${d.toc[i]}</a>`).join("");
   document.title=d.toc[0]+" · Seed";document.getElementById("lang").value=lang;document.getElementById("back").setAttribute("aria-label",BACK[lang]);
+  {const w=document.getElementById("what");w.textContent=WHAT[lang]||WHAT.en;w.href=lang==="es"?"conoce/":"conoce/en/";w.hreflang=lang==="es"?"es":"en"}
   if(location.hash){const t=document.getElementById(location.hash.slice(1));if(t)setTimeout(()=>t.scrollIntoView(),0)}}
 document.getElementById("lang").onchange=e=>{lang=e.target.value;try{localStorage.setItem("py.lang",JSON.stringify(lang))}catch(x){}draw()};
 draw();

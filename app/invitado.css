@@ -55,3 +55,5 @@
 
 /* Botón para ocultar el reparto: área de toque de 44 px */
 #homePie .hp-x{min-width:44px;min-height:44px;margin:-8px -10px -8px 0}
+.acct-wall .aw-what{justify-self:center;min-height:44px;display:inline-flex;align-items:center;padding:0 8px;font-size:.85rem;color:var(--muted);text-underline-offset:3px}
+.acct-wall .aw-what:hover{color:var(--fg)}

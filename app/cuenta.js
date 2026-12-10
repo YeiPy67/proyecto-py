@@ -87,12 +87,15 @@ const PyCuenta=(()=>{
     if(window.PyInvitado){if(inv||forzar){o.dataset.inv="1";const no=el("button",{class:"btn ghost inv-later",type:"button"},t("inv.later"));const cerrar=()=>{removeEventListener("keydown",esc);o.remove();window.PyInvitado.banda()};
         const esc=e=>{if(e.key==="Escape")cerrar()};addEventListener("keydown",esc);no.onclick=cerrar;b.append(no);if(inv)b.querySelector("h2").after(el("p",{class:"inv-keep small"},t("inv.keep")))}
       else{const tr=el("button",{class:"btn ghost inv-try",type:"button"},t("inv.try"));tr.onclick=()=>PyInvitado.explicar(b,()=>{o.remove();PyInvitado.entrar()});b.append(tr)}}
+    /* Quien llega sin saber qué es Seed puede leer la presentación pública (conoce/) antes de crear la cuenta */
+    b.append(el("a",{class:"aw-what",href:LANG==="es"?"conoce/":"conoce/en/"},t("aw.what")));
     o.append(b);document.body.append(o);if(forzar)setTimeout(()=>b.querySelector("button")?.focus(),60)}
   addEventListener("hashchange",()=>{if(ready)muro()});
   return{init,draw,changed,muro,push,hay:()=>!!(sb&&user),cliente:()=>({sb,user}),ready:()=>ready,user:()=>user};
 })();
 window.PyCuenta=PyCuenta;
 Object.assign(TXT,{
+"aw.what":["¿Qué es Seed? Míralo antes de entrar","What is Seed? Take a look before you sign in","O que é o Seed? Veja antes de entrar","Qu’est-ce que Seed ? Jetez un œil avant d’entrer","Was ist Seed? Schau es dir vorher an"],
 "acc.delBtn":["Eliminar mi cuenta","Delete my account","Excluir minha conta","Supprimer mon compte","Mein Konto löschen"],
 "acc.delS":["Borra tu cuenta y todo lo tuyo, en el servidor y en este aparato. No se puede deshacer.","Deletes your account and everything in it, on the server and on this device. It can't be undone.","Apaga sua conta e tudo o que é seu, no servidor e neste aparelho. Não dá para desfazer.","Supprime votre compte et tout son contenu, sur le serveur et sur cet appareil. C’est définitif.","Löscht dein Konto und alles darin, auf dem Server und auf diesem Gerät. Nicht rückgängig zu machen."],
 "acc.delT":["¿Eliminar tu cuenta para siempre?","Delete your account for good?","Excluir sua conta para sempre?","Supprimer votre compte définitivement ?","Konto endgültig löschen?"],
