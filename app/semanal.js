@@ -38,8 +38,13 @@ const PySemana=(()=>{
       const o=by[h.s]||(by[h.s]={s:h.s,a:0,b:0});o.a+=a;o.b+=b});
     const cos=Object.values(by).map(o=>{const p0=precioHace(o.s,ini),w=p0?(P[o.s].precio/p0-1)*100:null;return{s:o.s,c:(o.b-o.a)*fx,w,peso:end?o.b/end*100:0}})
       .sort((x,y)=>Math.abs(y.c)-Math.abs(x.c));
-    const cambio=end-base,pct=base>0?cambio/base*100:0;
-    const v0=precioHace("VOO",ini),sp=v0&&P.VOO?(P.VOO.precio/v0-1)*100:null;
+    let cambio=(end-base)*fx,pct=base>0?(end-base)/base*100:0;
+    const v0=precioHace("VOO",ini);let sp=v0&&P.VOO?(P.VOO.precio/v0-1)*100:null;
+    /* Con historia diaria: la semana encadenada día a día (PyInforme.semanaCadena), para que los días, el total y lo que
+       aportó cada posición cuadren entre sí. Las compras de la semana no cuentan como subida. */
+    const z=window.PyInforme?.semanaCadena?.();
+    if(z&&z.dias.length){pct=z.total;cambio=z.cambio*fx;if(z.sp!=null)sp=z.sp;
+      cos.forEach(o=>{if(z.sem[o.s]!=null)o.w=z.sem[o.s];o.ap=z.aportes[o.s]||0;o.c=o.ap/100*z.v0*fx});cos.sort((x,y)=>Math.abs(y.c)-Math.abs(x.c))}
     /* noticias de la semana de lo que más pesó en el cambio */
     const syms=cos.slice(0,3).map(c=>c.s),nws=[];let pos=0,neg=0;
     syms.forEach(s=>{(typeof newsOf==="function"?newsOf(s):[]).filter(n=>Date.now()-nDate(n)<7*DIA).forEach(n=>{const k=toneOf(n.t);if(k>0)pos++;else if(k<0)neg++;nws.push({n,s,k})})});
@@ -50,7 +55,8 @@ const PySemana=(()=>{
       .filter(x=>x.n>=0&&x.n<=7&&(x.e.tipo!=="co"||!x.e.sym||my.has(x.e.sym))).slice(0,6);
     /* constancia: meses seguidos con compras, lo puesto este mes y el plan */
     const mes=hoy.slice(0,7),esteMes=holdings.filter(h=>String(h.d||"").startsWith(mes)).reduce((a,h)=>a+h.q*(h.px||precioHace(h.s,T(h.d))||0),0)*fx;
-    return{ini,fin,base:base*fx,end:end*fx,cambio:cambio*fx,pct,sp,cos,nuevo:nuevo*fx,nws,pos,neg,evs,racha:racha(),esteMes,
+    const zz=z&&z.dias.length;
+    return{ini:zz?T(z.desde):ini,fin:zz?T(z.dias.at(-1).f):fin,base:base*fx,end:end*fx,cambio,pct,sp,cos,nuevo:nuevo*fx,nws,pos,neg,evs,racha:racha(),esteMes,
       plan:typeof anPlan==="function"?anPlan():null,planMes:typeof planMonthly==="function"?planMonthly():0,total:totals().totalUSD*fx}}
   /* Rango a 10 años (percentiles 10/50/90 de periodos reales del S&P 500) con lo que tienes + tu aporte mensual */
   function largo(c){if(typeof histRange!=="function"||typeof grow2!=="function")return null;const h=120,rg=histRange("VOO",h);if(!rg)return null;

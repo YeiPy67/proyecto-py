@@ -15,6 +15,7 @@ import Anthropic from "npm:@anthropic-ai/sdk";
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { PROMPTS } from "./prompts.ts";
 import { ESQUEMAS } from "./esquemas.ts";
+import { armarNoticias } from "./noticias.ts";
 
 const MODELO = Deno.env.get("INFORME_MODELO") ?? "claude-haiku-5-5";
 const TOPE_USD_DIA = Number(Deno.env.get("INFORME_TOPE_USD_DIA") ?? "2");
@@ -60,19 +61,9 @@ async function analisisPublicos(): Promise<Record<string, any>> {
   return IA_CACHE.n;
 }
 
-// Cambia cada {s,url} por el resumen ya analizado (en el idioma pedido) o lo descarta.
+// Cambia cada {s,url,f,medio} por el análisis ya hecho, solo si ese análisis trata del activo (ver noticias.ts).
 async function conNoticias(datos: any, idioma: string) {
-  const n = await analisisPublicos();
-  const pick = (o: any) => (o && typeof o === "object" ? (o[idioma] ?? o.en ?? o.es ?? "") : "");
-  const lista = Array.isArray(datos?.noticias) ? datos.noticias.slice(0, 10) : [];
-  datos.noticias = lista.map((x: any) => {
-    const a = n[String(x?.url ?? "")];
-    if (!a) return null;
-    const em = (a.e ?? []).find((z: any) => z.s === x.s); // tono corto plazo: p / n / m / 0
-    return { s: x.s, resumen: pick(a.r).slice(0, 500), por_que: pick(a.p).slice(0, 400),
-             efecto_corto: em?.c?.[0] ?? null, certeza: a.d?.ct ?? null };
-  }).filter(Boolean);
-  return datos;
+  return armarNoticias(datos, idioma, await analisisPublicos());
 }
 
 Deno.serve(async (req) => {

@@ -21,6 +21,12 @@ const PyInforme=(()=>{
   /* ---------- Qué es cada cosa (grupo, país) ---------- */
   const TEC_FONDO={VOO:.34,SPY:.34,IVV:.34,VTI:.31,QQQ:.58,QQQM:.58,VT:.26,ACWI:.26,DIA:.2,IWM:.14,VEA:.1,VWO:.2,EEM:.2,SCHD:.08,ARKK:.5,VUG:.5,XLK:1,SMH:1,SOXX:1};
   const ORO=new Set(["GLD","IAU","GLDM","SGOL","PHYS"]);
+  /* Peso aproximado (%) de las empresas más grandes dentro de cada fondo amplio (fin de 2026, redondeado). Sirve para
+     ver el solapamiento: un fondo que ya contiene acciones que la persona también tiene sueltas. Es aproximado. */
+  const SP5={NVDA:7.5,AAPL:6.5,MSFT:6,AMZN:3.9,GOOGL:2.2,GOOG:1.8,META:2.8,AVGO:2.6,TSLA:2.1,"BRK-B":1.6,JPM:1.5,LLY:1.4,V:1,NFLX:.8,XOM:.8,COST:.8,WMT:.8,ORCL:.8,AMD:.6,PLTR:.7};
+  const NDQ={NVDA:9.5,AAPL:8.5,MSFT:8,AMZN:5.5,AVGO:5,META:3.6,GOOGL:3,GOOG:2.8,TSLA:3.2,NFLX:2,COST:2.2,AMD:1.6,PLTR:1.8,CSCO:1.3,ASML:1};
+  const escala=(o,k)=>Object.fromEntries(Object.entries(o).map(([s,v])=>[s,Math.round(v*k*10)/10]));
+  const FONDO_TOP={VOO:SP5,SPY:SP5,IVV:SP5,SPLG:SP5,VTI:escala(SP5,.86),ITOT:escala(SP5,.86),QQQ:NDQ,QQQM:NDQ,VT:escala(SP5,.55),ACWI:escala(SP5,.58),VUG:escala(NDQ,1.2),SCHG:escala(NDQ,1.2)};
   const PAIS_X={TSM:"asia",BABA:"asia",SONY:"asia",TM:"asia",PDD:"asia",JD:"asia",BIDU:"asia",ASML:"eu",SAP:"eu",NVO:"eu",SHOP:"na",VT:"mundo",ACWI:"mundo",VEA:"mundo",VWO:"mundo",EEM:"mundo",EFA:"mundo"};
   function grupo(s){if(ORO.has(s))return"oro";const c=INFO[s]?.[1]||"";if(c==="crypto"||/-USD$/.test(s))return"cripto";if(c==="ai"||c==="tech")return"tec";
     if(c==="funds")return TEC_FONDO[s]!=null?"amplio":"fondos";return c||"otros"}
@@ -62,8 +68,11 @@ const PyInforme=(()=>{
       const sd=a=>Math.sqrt(cov(a,a));const vp=cov(rp,rp)||1e-12;
       const sem=[];for(let i=0;i+5<val.length;i++)sem.push(val[i+5]/val[i]-1);
       const mx=Math.max(...val),k21=Math.max(0,val.length-22);
+      /* aporte al riesgo: peso (dentro de lo que tiene historia) × covarianza con la cartera, repartido para que sume 100 % */
+      const invH=ss.reduce((a,s)=>a+by[s],0)||1;
       const filas=ss.map(s=>({s,vol:sd(R[s])*Math.sqrt(252)*100,beta:cov(R[s],rv)/(cov(rv,rv)||1e-12),cp:corr(R[s],rp),
-        rc:(by[s]/inv)*cov(R[s],rp)/vp}));
+        rc:(by[s]/invH)*cov(R[s],rp)/vp}));
+      {const tot=filas.reduce((a,f)=>a+f.rc,0);if(tot>0)filas.forEach(f=>f.rc/=tot)}
       const pares=[];for(let i=0;i<ss.length;i++)for(let j=i+1;j<ss.length;j++)pares.push({a:ss[i],b:ss[j],c:corr(R[ss[i]],R[ss[j]]),w:by[ss[i]]*by[ss[j]]});
       const wsum=pares.reduce((a,x)=>a+x.w,0);
       H={dias:n,desde:ref[i0],vol:sd(rp)*Math.sqrt(252)*100,volV:sd(rv)*Math.sqrt(252)*100,semMala:pctl(sem,.05)*100*inv/tot,semBuena:pctl(sem,.95)*100*inv/tot,
@@ -92,14 +101,49 @@ const PyInforme=(()=>{
       else if(/closed/i.test(en)&&n<=14){k="inf.ev.closed"}
       if(k)evs.push({e,n,k,v,imp,s})});
     const divs=pos.filter(p=>p.a.dy>=.3).map(p=>({s:p.s,x:p.a.dy}));
-    return{hoy,pos,inv,cashU,tot,costoTot,ganTot:costoTot?inv-costoTot:null,grupos,tecDir,tecTot,paises,usd,fx30,fx365,H,fuera,efectivas,esc,crisis,evs:evs.slice(0,8),divs}}
+    const c={hoy,pos,inv,cashU,tot,costoTot,ganTot:costoTot?inv-costoTot:null,grupos,tecDir,tecTot,paises,usd,fx30,fx365,H,fuera,efectivas,esc,crisis,evs:evs.slice(0,8),divs};
+    c.hall=hallazgos(c);return c}
+
+  /* ---------- Hallazgos que la pantalla no muestra (cálculos en el teléfono, sin IA) ----------
+     1) peso frente a aporte al riesgo; 2) fondo que ya contiene tus acciones sueltas (solapamiento);
+     3) cuánto debe subir una posición en pérdida para volver a su precio de compra; 4) cada crisis real frente al S&P 500,
+     marcando qué parte de la cartera no está modelada. Devuelve datos; el texto lo arma hallazgosTexto(). */
+  function hallazgos(c){const pos=c.pos,w=s=>pos.find(p=>p.s===s)?.w||0,out={riesgo:[],solap:[],recup:[],crisis:[]};
+    if(c.H&&c.H.filas.length>=2){c.H.filas.forEach(f=>{const p=w(f.s),r=f.rc*100;
+        if(r-p>=4&&r>p*1.3)out.riesgo.push({s:f.s,peso:p,rc:r,k:"mas"});else if(p-r>=5&&r<p*.65)out.riesgo.push({s:f.s,peso:p,rc:r,k:"menos"})});
+      out.riesgo.sort((a,b)=>Math.abs(b.rc-b.peso)-Math.abs(a.rc-a.peso))}
+    pos.filter(p=>FONDO_TOP[p.s]).forEach(f=>{const tp=FONDO_TOP[f.s];pos.forEach(p=>{if(p.s===f.s||!tp[p.s])return;const dentro=f.w*tp[p.s]/100;
+      const ya=out.solap.find(x=>x.s===p.s);if(ya){ya.dentro+=dentro;ya.fondos.push(f.s)}else out.solap.push({s:p.s,directa:p.w,dentro,fondos:[f.s]})})});
+    out.solap.forEach(x=>x.total=x.directa+x.dentro);out.solap.sort((a,b)=>b.total-a.total);
+    pos.filter(p=>p.g!=null&&p.g<=-10).sort((a,b)=>a.g-b.g).forEach(p=>out.recup.push({s:p.s,g:p.g,sube:(1/(1+p.g/100)-1)*100,peso:p.w}));
+    c.crisis.forEach(r=>{if(r.voo==null)return;const sin=r.miss.reduce((a,s)=>a+w(s),0);
+      out.crisis.push({key:r.key,y:r.d0.slice(0,4),dd:r.dd*100,sp:r.voo*100,dif:(r.dd-r.voo)*100,miss:r.miss,sin,parcial:r.miss.length>0})});
+    return out}
+  function hallazgosTexto(c){const h=c.hall,a=[];if(!h)return a;
+    if(h.riesgo.length){const mas=h.riesgo.filter(x=>x.k==="mas").slice(0,2),menos=h.riesgo.filter(x=>x.k==="menos").slice(0,1);let x="";
+      if(mas.length)x=t("inf.h.rcMas",{l:lista(mas.map(m=>t("inf.h.rcI",{s:nm(m.s),w:pc1(m.peso),r:pc1(m.rc)})))});
+      if(menos.length)x+=(x?" ":"")+t("inf.h.rcMenos",{s:nm(menos[0].s),w:pc1(menos[0].peso),r:pc1(menos[0].rc)});
+      if(x)a.push({k:"rc",x:x+" "+t("inf.h.rcN")})}
+    if(h.solap.length){const fs=[...new Set(h.solap.flatMap(x=>x.fondos))].map(lab);
+      a.push({k:"solap",x:t("inf.h.solap",{f:lista(fs),l:lista(h.solap.slice(0,4).map(x=>nm(x.s))),x:lista(h.solap.slice(0,4).map(x=>t("inf.h.solapI",{s:nm(x.s),t:pc1(x.total),d:pc1(x.directa),i:pc1(x.dentro)})))})})}
+    if(h.recup.length)a.push({k:"recup",x:t("inf.h.recup",{l:lista(h.recup.slice(0,3).map(x=>t("inf.h.recupI",{s:nm(x.s),g:pctf(x.g),x:pc1(x.sube)})))})});
+    if(h.crisis.length){const items=h.crisis.map(r=>t("inf.h.crI",{c:t(r.key),x:pc1(r.dd),m:pc1(r.sp)})+(r.parcial?" "+t("inf.h.crP",{p:pc(100-r.sin),s:lista(r.miss.map(lab))}):""));
+      const comp=h.crisis.filter(r=>!r.parcial),peor=comp.filter(r=>r.dif<=-3);let fin="";
+      if(comp.length)fin=peor.length?t("inf.h.crMas",{n:peor.length,k:comp.length,c:lista(peor.map(r=>r.y)),d:fix(Math.abs(Math.min(...peor.map(r=>r.dif))),1)}):t("inf.h.crMenos",{k:comp.length});
+      if(h.crisis.some(r=>r.parcial))fin+=(fin?" ":"")+t("inf.h.crPN");a.push({k:"cr",x:t("inf.h.cr"),items,fin})}
+    return a}
+  /* Un hallazgo como bloque con título corto, su texto y (en crisis) una lista */
+  function hallazgoBloque(h){const d=E("div",{class:"inf-hz"});d.append(E("span",{class:"lbl"},t("inf.hk."+h.k)),E("p",{class:"inf-p"},h.x));
+    if(h.items?.length){const ul=E("ul",{class:"inf-hzl"});h.items.forEach(x=>ul.append(E("li",{},x)));d.append(ul)}
+    if(h.fin)d.append(E("p",{class:"inf-p"},h.fin));return d}
 
   /* ---------- Noticias analizadas de cada posición (data/ia.json) ---------- */
   function noticiasDe(s,dias){const A=window.PyIA?.datos?.()?.n||{},herm=window.PyIA?.hermanos?PyIA.hermanos(s):[s],out=[],vistas=new Set(),lim=Date.now()-(dias||10)*DIA;
     Object.entries(NEWS?.temas||{}).forEach(([k,v])=>v.forEach(n=>{const a=A[n.u];if(!a||!a.rel||vistas.has(n.u))return;
-      const e=(a.e||[]).find(x=>herm.includes(x.s)),af=(a.d?.af||[]).find(x=>herm.includes(x.s));if(!e&&!af)return;if(nDate(n)<lim&&!a.ej)return;
+      const e=(a.e||[]).find(x=>herm.includes(x.s)&&!(x.c?.[0]==="0"&&(x.q||1)<2)),af=(a.d?.af||[]).find(x=>herm.includes(x.s)&&(x.i||1)>=2&&x.x!=="0");if(!e&&!af)return;if(nDate(n)<lim&&!a.ej)return;
       vistas.add(n.u);out.push({n:{...n,k},a,e,af})}));
     return out.sort((x,y)=>nDate(y.n)-nDate(x.n)).slice(0,4)}
+  const fechaN=n=>{const d=nDate(n);return d&&isFinite(d)?new Date(d).toISOString().slice(0,10):null};
   const tonoDe=x=>x.e?x.e.c[0]:{u:"p",d:"n",m:"m","0":"0"}[x.af?.x]||"0";
   const porqueDe=x=>{const L=window.PyIA?.L||(o=>o?.[LANG]||o?.en||"");return x.e?L(x.e.c[1]):x.af?L(x.af.y):""};
   const ARW={p:["up","↑"],n:["dn","↓"],m:["mx","↔"],"0":["ne","•"]};
@@ -145,7 +189,7 @@ const PyInforme=(()=>{
       if(c.fuera.length)a.push(t("inf.p.fuera",{s:lista(c.fuera.map(lab))}));P.riesgos=a}
     // Escenarios
     {const a=[];const cr=c.crisis.filter(r=>r.dd<-.02).sort((x,y)=>x.dd-y.dd)[0];
-      if(cr)a.push(t("inf.p.cr",{c:t(cr.key),x:pc(cr.dd*100),m:cr.voo!=null?pc(cr.voo*100):"—"})+" "+(cr.months?t("inf.p.crBack",{n:cr.months}):t("inf.p.crNo"))+(cr.miss.length?" "+t("inf.p.crMiss",{s:lista(cr.miss.map(lab))}):""));
+      if(cr)a.push(t("inf.p.cr",{c:t(cr.key),x:pc(cr.dd*100),m:cr.voo!=null?pc(cr.voo*100):"—"})+" "+(cr.months?t("inf.p.crBack",{n:cr.months}):t("inf.p.crNo"))+(cr.miss.length?" "+t("inf.p.crMiss",{s:lista(cr.miss.map(lab)),x:pc(cr.miss.reduce((a,s)=>a+(pos.find(p=>p.s===s)?.w||0),0))}):""));
       const peor=[...c.esc].sort((x,y)=>x.d-y.d)[0];if(peor)a.push(t("inf.p.esc",{e:t(peor.k,peor.v||{}),x:pc1(peor.d),v:M(Math.abs(peor.d)/100*c.tot)}));
       a.push(t("inf.p.escNota"));P.escenarios=a}
     // Cierre y qué vigilar
@@ -168,20 +212,32 @@ const PyInforme=(()=>{
     return{out,ns}}
 
   /* ---------- Entrada para la IA (solo porcentajes, nunca montos ni nombres) ---------- */
+  /* Redondea a 1 decimal manteniendo la suma (resto mayor): así los aportes al riesgo suman exactamente 100,0 */
+  function redondeoSuma(vals,total){const k=vals.map(v=>Math.floor(v*10)),falta=Math.round(total*10)-k.reduce((a,b)=>a+b,0);
+    vals.map((v,i)=>[v*10-k[i],i]).sort((a,b)=>b[0]-a[0]).slice(0,Math.max(0,falta)).forEach(([,i])=>k[i]++);return k.map(x=>x/10)}
   function entrada(c){c=c||calc();if(!c)return null;const H=c.H;
-    const fila=s=>H?.filas.find(f=>f.s===s);
+    const rcR=H?redondeoSuma(H.filas.map(f=>f.rc*100),100):[],rcDe=s=>{const i=H?H.filas.findIndex(f=>f.s===s):-1;return i<0?null:rcR[i]};
+    const fila=s=>H?.filas.find(f=>f.s===s),pesoDe=s=>c.pos.find(p=>p.s===s)?.w||0,unAnio=haceDias(c.hoy,365),h=c.hall||{};
     return{idioma:LANG,fecha:c.hoy,moneda_usuario:CUR,plan:anPlan()||null,
       cartera:{posiciones:c.pos.map(p=>({s:p.s,nombre:nm(p.s),grupo:p.gr,pais:p.pa,peso:r1(p.w),ganancia_pct:r1(p.g),dia:r1(p.a.day),semana:r1(p.a.w),mes:r1(p.a.m),anio:r1(p.a.y),
-        vol_anual:r1(p.a.vol),rango_52s:p.a.rng!=null?Math.round(p.a.rng*100):null,dividendo_pct:r1(p.a.dy),beta:r1(fila(p.s)?.beta),aporte_riesgo_pct:fila(p.s)?r1(fila(p.s).rc*100):null,desde:p.desde})),
+        vol_anual:r1(p.a.vol),rango_52s:p.a.rng!=null?Math.round(p.a.rng*100):null,dividendo_pct:r1(p.a.dy),beta:r1(fila(p.s)?.beta),aporte_riesgo_pct:rcDe(p.s),desde:p.desde})),
         efectivo_pct:r1(c.cashU/c.tot*100)},
       metricas:{mayor:{s:c.pos[0].s,peso:r1(c.pos[0].w)},grupos:Object.fromEntries(Object.entries(c.grupos).map(([k,v])=>[k,r1(v)])),tecnologia_directa:r1(c.tecDir),tecnologia_con_fondos:r1(c.tecTot),
         paises:Object.fromEntries(Object.entries(c.paises).map(([k,v])=>[k,r1(v)])),en_dolares_pct:r1(c.usd),dolar_vs_tu_moneda_30d:r1(c.fx30),dolar_vs_tu_moneda_1a:r1(c.fx365),
         apuestas_efectivas:r1(c.efectivas),ganancia_total_pct:c.costoTot?r1(c.ganTot/c.costoTot*100):null,
         ...(H?{vol_anual:r1(H.vol),vol_sp500:r1(H.volV),semana_mala_pct:r1(H.semMala),semana_buena_pct:r1(H.semBuena),bajo_maximo_anio_pct:r1(H.bajoMax),
-          anio_pct:r1(H.anio),anio_sp500:r1(H.anioV),mes_pct:r1(H.mes),mes_sp500:r1(H.mesV),correlacion_media:r1(H.corrMedia*100)/100,
+          anio_pct:r1(H.anio),anio_sp500:r1(H.anioV),anio_es_con_la_cartera_de_hoy:true,
+          compradas_dentro_del_anio:c.pos.filter(p=>p.desde&&p.desde>unAnio).map(p=>p.s),
+          aporte_riesgo_suma_100:true,mes_pct:r1(H.mes),mes_sp500:r1(H.mesV),correlacion_media:r1(H.corrMedia*100)/100,
           pares_mas_correlacionados:H.pares.slice(0,3).map(x=>[x.a,x.b,Math.round(x.c*100)/100])}:{})},
-      escenarios:[...c.esc.map(e=>({nombre:t(e.k,e.v||{}),efecto_pct:r1(e.d)})),...c.crisis.map(r=>({nombre:t(r.key)+" — "+t("inf.sc.real"),caida_pct:r1(r.dd*100),sp500_pct:r.voo!=null?r1(r.voo*100):null,meses_para_volver:r.months,sin_datos:r.miss}))],
-      noticias:c.pos.flatMap(p=>noticiasDe(p.s).slice(0,2).map(x=>({s:p.s,url:x.n.u}))).slice(0,10),
+      escenarios:[...c.esc.map(e=>({nombre:t(e.k,e.v||{}),efecto_pct:r1(e.d)})),...c.crisis.map(r=>{const sin=r.miss.reduce((a,s)=>a+pesoDe(s),0);return{nombre:t(r.key)+" — "+t("inf.sc.real"),caida_pct:r1(r.dd*100),sp500_pct:r.voo!=null?r1(r.voo*100):null,
+        meses_para_volver:r.months,sin_datos:r.miss,cifra_parcial:r.miss.length>0,modelado_pct:r1(100-sin),peso_sin_datos_pct:r1(sin)}})],
+      hallazgos:{
+        riesgo_vs_peso:(h.riesgo||[]).map(x=>({s:x.s,peso:r1(x.peso),aporte_riesgo_pct:rcDe(x.s),lado:x.k==="mas"?"riesgo_mayor_que_peso":"riesgo_menor_que_peso"})),
+        solapamiento:(h.solap||[]).slice(0,5).map(x=>({s:x.s,fondos:x.fondos,suelta_pct:r1(x.directa),dentro_de_fondos_pct:r1(x.dentro),total_pct:r1(x.total)})),
+        para_volver_al_precio_de_compra:(h.recup||[]).map(x=>({s:x.s,ganancia_pct:r1(x.g),debe_subir_pct:r1(x.sube)})),
+        crisis_vs_sp500:(h.crisis||[]).map(x=>({crisis:x.y,tu_caida_pct:r1(x.dd),sp500_pct:r1(x.sp),diferencia_pp:r1(x.dif),cifra_parcial:x.parcial,peso_sin_datos_pct:r1(x.sin)}))},
+      noticias:c.pos.flatMap(p=>noticiasDe(p.s).slice(0,2).map(x=>({s:p.s,url:x.n.u,f:fechaN(x.n),medio:String(x.n.f||"").slice(0,40)}))).slice(0,10),
       fechas:c.evs.map(e=>({f:e.e.f,que:Lx(e.e.t),detalle:Lx(e.e.d),tipo:e.k.replace("inf.ev.",""),s:e.s})),
       dividendos:c.divs.map(d=>({s:d.s,pct_anual:r1(d.x)}))}}
 
@@ -223,13 +279,17 @@ const PyInforme=(()=>{
       if(c.ganTot!=null)k.append(kpi(t("inf.k.gan"),(c.ganTot>=0?"+":"−")+M(Math.abs(c.ganTot)),c.ganTot>=0?"up":"dn",pctf(c.ganTot/c.costoTot*100)));
       if(c.H)k.append(kpi(t("inf.k.anio"),pctf(c.H.anio),c.H.anio>=0?"up":"dn","S&P 500 "+pctf(c.H.anioV)));
       k.append(kpi(t("inf.k.top"),pc(c.pos[0].w),"",lab(c.pos[0].s)));h.append(k);
-      const nav=E("nav",{class:"inf-idx","aria-label":t("inf.idx")});[["estado","inf.s.estado"],["noticias","inf.s.noticias"],["riesgos","inf.s.riesgos"],["escenarios","inf.s.esc"],["fechas","inf.s.fechas"],["activos","inf.s.activos"]].forEach(([id,k2])=>{
+      const nav=E("nav",{class:"inf-idx","aria-label":t("inf.idx")});[["estado","inf.s.estado"],["claves","inf.s.claves"],["noticias","inf.s.noticias"],["riesgos","inf.s.riesgos"],["escenarios","inf.s.esc"],["fechas","inf.s.fechas"],["activos","inf.s.activos"]].forEach(([id,k2])=>{
         const a=E("button",{type:"button",class:"chip"},t(k2));a.onclick=()=>$("inf-"+id)?.scrollIntoView({behavior:"smooth",block:"start"});nav.append(a)});h.append(nav);
       const bt=botonIA("informe",entrada(c),()=>page());if(bt)h.append(bt);box.append(h)}
     /* 1) Estado general */
     {const s=sec("estado","◎",t("inf.s.estado"));textos(s,premium?ia?.estado_general:null,premium?P.estado:P.estado.slice(0,1),iaEj);
       if(c.H)s.append(barra([{l:t("inf.k.you"),v:c.H.anio,t:pctf(c.H.anio),c:c.H.anio>=0?"up":"dn"},{l:"S&P 500",v:c.H.anioV,t:pctf(c.H.anioV),c:c.H.anioV>=0?"up":"dn"}],"inf-vs"),E("small",{class:"note"},t("inf.vsNote")));
       box.append(s)}
+    /* 1b) Lo que la pantalla no muestra (sin IA; con IA de ejemplo o real, el texto de la IA va primero y esto queda en "base") */
+    {const hz=hallazgosTexto(c);if(hz.length){const s=sec("claves","✶",t("inf.s.claves"));
+      if(premium)hz.forEach(h=>s.append(hallazgoBloque(h)));else{s.append(hallazgoBloque(hz[0]));if(hz.length>1)s.append(E("p",{class:"note"},t("inf.h.mas",{n:hz.length-1})))}
+      s.append(E("small",{class:"note"},t("inf.h.nota")));box.append(s)}}
     if(!premium){box.append(E("a",{class:"card pad an-gate inf-gate",href:"#premium"},E("b",{},"🔒 "+t("inf.lockT")),E("span",{class:"note"},t("inf.lockS")),E("span",{class:"btn pri sm"},t("an.gateBtn"))));return}
     /* 2) Noticias */
     {const s=sec("noticias","📰",t("inf.s.noticias"));textos(s,ia?.noticias,P.noticias,iaEj);
@@ -249,7 +309,7 @@ const PyInforme=(()=>{
     /* 4) Escenarios */
     {const s=sec("escenarios","⛅",t("inf.s.esc"));textos(s,ia?.escenarios,P.escenarios,iaEj);
       const tb=E("div",{class:"inf-esc"});c.esc.sort((x,y)=>x.d-y.d).forEach(e=>tb.append(E("div",{class:"inf-er"},E("span",{},t(e.k,e.v||{})),E("b",{class:"num dn"},"−"+pc1(e.d)),E("small",{class:"note num"},"−"+M(Math.abs(e.d)/100*c.tot)))));
-      c.crisis.forEach(r=>tb.append(E("div",{class:"inf-er real"},E("span",{},t(r.key)+" · "+t("inf.sc.real")),E("b",{class:"num dn"},r.dd<0?"−"+pc(r.dd*100):"0 %"),E("small",{class:"note"},r.months?t("inf.sc.back",{n:r.months}):r.dd<-.02?t("inf.sc.noBack"):"—"))));
+      c.crisis.forEach(r=>tb.append(E("div",{class:"inf-er real"},E("span",{},t(r.key)+" · "+t("inf.sc.real")),E("b",{class:"num dn"},r.dd<0?"−"+pc(r.dd*100):"0 %"),E("small",{class:"note"},(r.months?t("inf.sc.back",{n:r.months}):r.dd<-.02?t("inf.sc.noBack"):"—")+(r.miss.length?" · "+t("inf.sc.parcial",{p:pc(100-r.miss.reduce((a,s)=>a+(c.pos.find(p=>p.s===s)?.w||0),0))}):"")))));
       s.append(tb);const sim=E("a",{class:"btn sm",href:"#sim"},t("inf.simular")+" ›");s.append(E("div",{class:"row"},sim));box.append(s)}
     /* 5) Fechas importantes para ti */
     {const s=sec("fechas","◷",t("inf.s.fechas"));const iaF=new Map((ia?.fechas||[]).map(x=>[x.f,x.texto]));
@@ -285,13 +345,30 @@ const PyInforme=(()=>{
     a.append(E("span",{class:"sem-eic","aria-hidden":"true"},"✦"),E("span",{class:"stack0"},E("b",{},t("inf.title")),E("span",{class:"note"},t("inf.entryS"))),E("span",{class:"pill-pr"},"★ Premium"),E("span",{class:"chev","aria-hidden":"true"},"›"));return a}
 
   /* ---------- "Tu semana": día a día y cada inversión en la semana ---------- */
-  function semanaDias(){const Pp=D.precios,ref=dailyOf("VOO").slice(-6).map(x=>x[0]),q={};holdings.forEach(h=>{if(Pp[h.s])q[h.s]=(q[h.s]||0)+h.q});
-    const ss=Object.keys(q);if(ref.length<2||!ss.length)return[];
-    const v=d=>ss.reduce((a,s)=>{const x=precioEn(s,d);return a+(x?q[s]*x:0)},0),out=[];
-    for(let i=1;i<ref.length;i++){const d0=ref[i-1],d1=ref[i],a=v(d0),b=v(d1),vo0=precioEn("VOO",d0),vo1=precioEn("VOO",d1);
-      const movs=ss.map(s=>{const x0=precioEn(s,d0),x1=precioEn(s,d1);return{s,c:x0&&x1?q[s]*(x1-x0):0,p:x0&&x1?(x1/x0-1)*100:0}}).sort((x,y)=>Math.abs(y.c)-Math.abs(x.c));
-      const ns=[];ss.forEach(s=>(typeof newsOf==="function"?newsOf(s):[]).forEach(n=>{if(n.d&&n.d.slice(0,8)===d1.replace(/-/g,""))ns.push(n)}));
-      out.push({f:d1,pct:a?(b/a-1)*100:0,cambio:b-a,sp:vo0&&vo1?(vo1/vo0-1)*100:null,top:movs[0],ns:ns.slice(0,2)})}return out}
+  /* La semana encadenada día a día. Cada día usa las cantidades que tenías al empezar ese día (una compra no cuenta
+     como subida) y el último punto es el precio de ahora. Así: (1) el cambio de la semana es el producto de los días;
+     (2) cada día trae el cambio de CADA posición y su aporte en puntos; (3) los aportes de la semana (en puntos del
+     valor inicial) suman exactamente el cambio total. */
+  function semanaCadena(){const Pp=D.precios,voo=dailyOf("VOO");if(!voo.length||!Pp.VOO)return null;
+    const hoy=[todayISO(),voo.at(-1)[0]].sort().at(-1),ini=haceDias(hoy,7);
+    let k=voo.length-1;while(k>0&&voo[k][0]>ini)k--;const ref=voo.slice(k).map(x=>x[0]);
+    const syms=[...new Set(holdings.filter(h=>Pp[h.s]).map(h=>h.s))];if(ref.length<2||!syms.length)return null;
+    const qEn=(s,d)=>holdings.reduce((a,h)=>a+(h.s===s&&(!h.d||h.d<=d)?h.q:0),0);
+    const px=(s,d,ult)=>ult?Pp[s].precio:precioEn(s,d);
+    let W=1,usd=0,v0=null;const dias=[],ap={},sem={};syms.forEach(s=>ap[s]=0);
+    for(let i=1;i<ref.length;i++){const d0=ref[i-1],d1=ref[i],ult=i===ref.length-1;
+      const movs=syms.map(s=>{const q=qEn(s,d0),x0=px(s,d0,false),x1=px(s,d1,ult);return{s,q,x0,c:q&&x0&&x1?q*(x1-x0):0,p:x0&&x1?(x1/x0-1)*100:0}});
+      const V0=movs.reduce((a,m)=>a+(m.q&&m.x0?m.q*m.x0:0),0);if(v0==null&&V0)v0=V0;
+      movs.forEach(m=>{m.pp=V0?m.c/V0*100:0;ap[m.s]+=W*m.pp});
+      const cambio=movs.reduce((a,m)=>a+m.c,0),r=V0?cambio/V0:0;W*=1+r;usd+=cambio;
+      const vo0=px("VOO",d0,false),vo1=px("VOO",d1,ult);
+      const ns=[];syms.forEach(s=>(typeof newsOf==="function"?newsOf(s):[]).forEach(n=>{if(n.d&&n.d.slice(0,8)===d1.replace(/-/g,""))ns.push(n)}));
+      const orden=[...movs].filter(m=>m.q).sort((x,y)=>Math.abs(y.c)-Math.abs(x.c));
+      dias.push({f:d1,pct:r*100,cambio,sp:vo0&&vo1?(vo1/vo0-1)*100:null,top:orden[0],movs:orden,ns:ns.slice(0,2)})}
+    syms.forEach(s=>{const a=precioEn(s,ref[0]);sem[s]=a?(Pp[s].precio/a-1)*100:null});
+    const vA=precioEn("VOO",ref[0]);
+    return{desde:ref[0],dias,total:(W-1)*100,aportes:ap,sem,cambio:usd,v0:v0||0,sp:vA?(Pp.VOO.precio/vA-1)*100:null}}
+  function semanaDias(){return semanaCadena()?.dias||[]}
   function semanaSecs(c){if(!premium)return[];const out=[],fx=fxNow(),dias=semanaDias();
     if(dias.length){const s=E("section",{class:"card pad sem-sec inf-semd"});s.append(E("h3",{},"📅 "+t("inf.sd.t")));
       dias.forEach(d=>{const r=E("div",{class:"inf-sd"});const mismo=d.sp!=null&&Math.sign(d.pct)===Math.sign(d.sp)&&Math.abs(d.sp)>=Math.abs(d.pct)*.45;
@@ -306,14 +383,18 @@ const PyInforme=(()=>{
         s.append(r)});out.push(s)}
     return out}
   /* Entrada de "Tu semana" para la IA (solo porcentajes) */
-  function semanaEntrada(c){const k=calc();return{idioma:LANG,semana_hasta:todayISO(),cambio_pct:r1(c.pct),sp500_pct:r1(c.sp),plan:anPlan()||null,racha_meses:c.racha,
-    dias:semanaDias().map(d=>({f:d.f,cartera_pct:r1(d.pct),sp500_pct:r1(d.sp),mas_movio:d.top?.s,su_cambio_pct:r1(d.top?.p),titulares:d.ns.map(n=>n.u)})),
-    posiciones:c.cos.map(x=>({s:x.s,semana_pct:r1(x.w),peso:r1(x.peso),aporte_pp:c.base?r1(x.c/c.base*100):null})),
-    noticias:c.cos.flatMap(x=>noticiasDe(x.s,7).slice(0,2).map(y=>({s:x.s,url:y.n.u}))).slice(0,8),
+  function semanaEntrada(c){const k=calc(),z=semanaCadena(),r2=v=>v==null||!isFinite(v)?null:Math.round(v*100)/100;
+    const cos=c.cos||[],tot=z?z.total:c.pct,apR=redondeoSuma(cos.map(x=>z?z.aportes[x.s]||0:(c.base?x.c/c.base*100:0)),r1(tot));
+    return{idioma:LANG,semana_desde:z?.desde||null,semana_hasta:z?.dias.at(-1)?.f||todayISO(),cambio_pct:r1(tot),sp500_pct:r1(z?.sp??c.sp),plan:anPlan()||null,racha_meses:c.racha,
+    cambio_es:"dias_encadenados",
+    dias:(z?.dias||[]).map(d=>({f:d.f,cartera_pct:r2(d.pct),sp500_pct:r2(d.sp),
+      posiciones:d.movs.map(m=>({s:m.s,cambio_pct:r1(m.p),aporte_pp:r2(m.pp)})),titulares:d.ns.map(n=>n.u)})),
+    posiciones:cos.map((x,i)=>({s:x.s,semana_pct:r1(x.w),peso:r1(x.peso),aporte_pp:apR[i]})),
+    noticias:cos.flatMap(x=>noticiasDe(x.s,7).slice(0,2).map(y=>({s:x.s,url:y.n.u,f:fechaN(y.n),medio:String(y.n.f||"").slice(0,40)}))).slice(0,8),
     proxima_semana:c.evs.map(({e,n})=>({f:e.f,que:Lx(e.t),detalle:Lx(e.d),s:e.sym||null})),
     contexto:k?{mayor:{s:k.pos[0].s,peso:r1(k.pos[0].w)},tecnologia_con_fondos:r1(k.tecTot)}:null}}
 
-  return{page,entry,calc,entrada,semanaSecs,semanaEntrada,semanaDias,iaTexto,botonIA,noticiasDe}})();
+  return{page,entry,calc,entrada,semanaSecs,semanaEntrada,semanaDias,semanaCadena,hallazgos:c=>(c||calc())?.hall||null,iaTexto,botonIA,noticiasDe}})();
 window.PyInforme=PyInforme;
 
 Object.assign(TXT,{
@@ -330,6 +411,28 @@ Object.assign(TXT,{
 "inf.k.anio":["Último año","Last year","Último ano","Dernière année","Letztes Jahr"],
 "inf.k.top":["Mayor posición","Largest position","Maior posição","Plus grosse ligne","Größte Position"],
 "inf.k.you":["Tu mezcla","Your mix","Sua mistura","Votre mélange","Deine Mischung"],
+"inf.s.claves":["Lo que la pantalla no muestra","What the screen doesn't show","O que a tela não mostra","Ce que l’écran ne montre pas","Was der Bildschirm nicht zeigt"],
+"inf.h.rcI":["{s} ({w} de tu dinero, {r} del riesgo)","{s} ({w} of your money, {r} of the risk)","{s} ({w} do dinheiro, {r} do risco)","{s} ({w} de votre argent, {r} du risque)","{s} ({w} deines Geldes, {r} des Risikos)"],
+"inf.h.rcMas":["Peso no es lo mismo que riesgo: {l} mueven tu cartera mucho más de lo que pesan.","Weight isn't the same as risk: {l} move your portfolio far more than their weight.","Peso não é o mesmo que risco: {l} movem a carteira muito mais do que pesam.","Poids et risque ne sont pas la même chose : {l} font bouger le portefeuille bien plus que leur poids.","Gewicht ist nicht gleich Risiko: {l} bewegen dein Depot viel stärker, als ihr Anteil vermuten lässt."],
+"inf.h.rcMenos":["Al revés, {s} es {w} de tu dinero y solo explica {r} de los sube y baja: amortigua.","The other way round, {s} is {w} of your money and explains only {r} of the ups and downs: it cushions.","Ao contrário, {s} é {w} do dinheiro e explica só {r} dos sobe e desce: amortece.","À l’inverse, {s} pèse {w} de votre argent et n’explique que {r} des variations : il amortit.","Umgekehrt ist {s} {w} deines Geldes und erklärt nur {r} der Schwankungen: es dämpft."],
+"inf.h.rcN":["(El riesgo se reparte entre tus inversiones y suma 100 %: cuenta cuánto se mueve cada una y si se mueve junto con las demás.)","(Risk is split across your investments and adds up to 100%: it counts how much each one moves and whether it moves with the rest.)","(O risco é dividido entre seus investimentos e soma 100 %: conta quanto cada um se move e se se move junto com os outros.)","(Le risque est réparti entre vos placements et totalise 100 % : il tient compte de l’ampleur des variations de chacun et de leur lien avec les autres.)","(Das Risiko verteilt sich auf deine Anlagen und ergibt 100 %: Es zählt, wie stark sich jede bewegt und ob sie sich mit den anderen bewegt.)"],
+"inf.h.solap":["{f} ya contiene a {l}, que también tienes sueltas. Sumando las dos cosas, tu exposición real es: {x}. Es decir, tienes más de esas empresas de lo que parece.","{f} already holds {l}, which you also own directly. Adding both, your real exposure is: {x}. In other words, you own more of those companies than it looks.","{f} já contém {l}, que você também tem soltas. Somando as duas coisas, sua exposição real é: {x}. Ou seja, você tem mais dessas empresas do que parece.","{f} contient déjà {l}, que vous détenez aussi en direct. En additionnant les deux, votre exposition réelle est : {x}. Vous en avez donc plus qu’il n’y paraît.","{f} enthält bereits {l}, die du auch einzeln hältst. Zusammengerechnet ist dein echtes Engagement: {x}. Du hast also mehr davon, als es scheint."],
+"inf.h.solapI":["{s} {t} ({d} suelta y {i} por el fondo)","{s} {t} ({d} direct and {i} through the fund)","{s} {t} ({d} solta e {i} pelo fundo)","{s} {t} ({d} en direct et {i} via le fonds)","{s} {t} ({d} direkt und {i} über den Fonds)"],
+"inf.h.recupI":["{s}, que va {g}, tendría que subir {x}","{s}, now {g}, would have to rise {x}","{s}, que está {g}, teria que subir {x}","{s}, à {g}, devrait monter de {x}","{s}, derzeit {g}, müsste um {x} steigen"],
+"inf.h.recup":["Para volver a tu precio de compra hace falta subir más de lo que se cayó: {l}. Pasa con cualquier caída: quien pierde 50 % necesita +100 % para quedar igual.","Getting back to your purchase price takes a bigger rise than the fall: {l}. It's true of any drop: losing 50% needs +100% to break even.","Para voltar ao preço de compra é preciso subir mais do que caiu: {l}. Vale para qualquer queda: quem perde 50 % precisa de +100 % para empatar.","Pour revenir à votre prix d’achat, il faut monter plus que la baisse : {l}. C’est vrai de toute baisse : perdre 50 % demande +100 % pour revenir à zéro.","Um wieder auf deinen Kaufpreis zu kommen, muss es stärker steigen, als es gefallen ist: {l}. Das gilt für jeden Rückgang: Wer 50 % verliert, braucht +100 %."],
+"inf.h.crI":["{c}: −{x} (S&P 500 −{m})","{c}: −{x} (S&P 500 −{m})","{c}: −{x} (S&P 500 −{m})","{c} : −{x} (S&P 500 −{m})","{c}: −{x} (S&P 500 −{m})"],
+"inf.h.crP":["· parcial: solo cuenta {p} de tu cartera (faltan {s})","· partial: covers only {p} of your portfolio (missing {s})","· parcial: só conta {p} da carteira (faltam {s})","· partiel : ne couvre que {p} du portefeuille (manquent {s})","· Teilwert: nur {p} deines Depots (es fehlen {s})"],
+"inf.h.cr":["Lo que tienes hoy en cada crisis real, en su peor momento, frente al S&P 500:","What you own today in each real crisis, at its worst point, versus the S&P 500:","O que você tem hoje em cada crise real, no pior momento, frente ao S&P 500:","Vos placements actuels dans chaque crise réelle, au pire moment, face au S&P 500 :","Dein heutiges Depot in jeder echten Krise, im Tiefpunkt, verglichen mit dem S&P 500:"],
+"inf.hk.rc":["Peso frente a riesgo","Weight versus risk","Peso versus risco","Poids face au risque","Gewicht und Risiko"],
+"inf.hk.solap":["Empresas que tienes dos veces","Companies you own twice","Empresas que você tem duas vezes","Entreprises détenues deux fois","Firmen, die du doppelt hast"],
+"inf.hk.recup":["Cuánto falta para volver","How far to get back","Quanto falta para voltar","Ce qu’il faut pour revenir","Was bis zum Kaufpreis fehlt"],
+"inf.hk.cr":["Crisis reales frente al S&P 500","Real crises versus the S&P 500","Crises reais frente ao S&P 500","Crises réelles face au S&P 500","Echte Krisen und der S&P 500"],
+"inf.h.crMas":["Entre las crisis con todos tus datos, caes bastante más que el S&P 500 en {n} de {k} ({c}), hasta {d} puntos más.","Among the crises with all your data, you fall clearly more than the S&P 500 in {n} of {k} ({c}), up to {d} points more.","Entre as crises com todos os dados, você cai bem mais que o S&P 500 em {n} de {k} ({c}), até {d} pontos a mais.","Parmi les crises avec toutes vos données, vous baissez nettement plus que le S&P 500 dans {n} sur {k} ({c}), jusqu’à {d} points de plus.","Bei den Krisen mit allen Daten fällst du in {n} von {k} ({c}) deutlich stärker als der S&P 500, bis zu {d} Punkte mehr."],
+"inf.h.crMenos":["En las {k} crisis con todos tus datos no caes bastante más que el S&P 500.","In the {k} crises with all your data you don't fall clearly more than the S&P 500.","Nas {k} crises com todos os dados você não cai bem mais que o S&P 500.","Dans les {k} crises avec toutes vos données, vous ne baissez pas nettement plus que le S&P 500.","In den {k} Krisen mit allen Daten fällst du nicht deutlich stärker als der S&P 500."],
+"inf.h.crPN":["Las parciales no son la cifra de toda tu cartera: lo que no existía entonces queda fuera.","Partial ones aren't the figure for your whole portfolio: what didn't exist then is left out.","As parciais não são o número da carteira toda: o que não existia fica de fora.","Les partiels ne valent pas pour tout le portefeuille : ce qui n’existait pas est exclu.","Teilwerte gelten nicht für dein ganzes Depot: Was es damals nicht gab, fehlt."],
+"inf.h.mas":["Hay {n} hallazgos más en Premium.","There are {n} more findings in Premium.","Há mais {n} descobertas no Premium.","{n} autres constats avec Premium.","{n} weitere Erkenntnisse mit Premium."],
+"inf.h.nota":["Cálculos aproximados con tus datos y el peso de cada empresa en los fondos; no son predicciones ni consejos.","Approximate calculations with your data and each company's weight in the funds; not predictions or advice.","Cálculos aproximados com seus dados e o peso de cada empresa nos fundos; não são previsões nem conselhos.","Calculs approximatifs avec vos données et le poids de chaque entreprise dans les fonds ; ni prévisions ni conseils.","Ungefähre Rechnungen mit deinen Daten und dem Gewicht jeder Firma in den Fonds; keine Prognosen oder Ratschläge."],
+"inf.sc.parcial":["parcial: {p} de tu cartera","partial: {p} of your portfolio","parcial: {p} da carteira","partiel : {p} du portefeuille","Teilwert: {p} des Depots"],
 "inf.s.estado":["Estado general","Overall picture","Visão geral","Vue d’ensemble","Gesamtbild"],
 "inf.s.noticias":["Cómo te tocaron las noticias","How the news affected you","Como as notícias te afetaram","Ce que l’actualité a changé pour vous","Wie dich die Nachrichten betroffen haben"],
 "inf.s.riesgos":["Concentración y riesgos","Concentration and risks","Concentração e riscos","Concentration et risques","Konzentration und Risiken"],
@@ -424,7 +527,7 @@ Object.assign(TXT,{
 "inf.p.cr":["Si lo que tienes hoy hubiera pasado por la {c}, habría caído {x} en su peor momento (el S&P 500 cayó {m}).","If what you own today had gone through the {c}, it would have fallen {x} at its worst point (the S&P 500 fell {m}).","Se o que você tem hoje tivesse passado pela {c}, teria caído {x} no pior momento (o S&P 500 caiu {m}).","Si vos placements actuels avaient traversé la {c}, ils auraient chuté de {x} au pire (S&P 500 : {m}).","Hätte dein heutiges Depot die {c} erlebt, wäre es im Tief um {x} gefallen (S&P 500: {m})."],
 "inf.p.crBack":["Habría tardado unos {n} meses en volver al punto de partida.","It would have taken about {n} months to get back to where it started.","Teria levado uns {n} meses para voltar ao ponto de partida.","Il aurait fallu environ {n} mois pour revenir au départ.","Die Erholung hätte etwa {n} Monate gedauert."],
 "inf.p.crNo":["En el periodo medido no alcanzó a volver al punto de partida.","Within the measured period it didn't get back to where it started.","No período medido não voltou ao ponto de partida.","Sur la période mesurée, il n’est pas revenu au départ.","Im Messzeitraum erholte es sich nicht vollständig."],
-"inf.p.crMiss":["{s} no existía entonces y queda fuera de la cuenta.","{s} didn't exist back then and is left out.","{s} não existia e fica fora da conta.","{s} n’existait pas encore et est exclu.","{s} gab es damals nicht und bleibt außen vor."],
+"inf.p.crMiss":["Ojo: es una cifra parcial. {s} ({x} de tu cartera) no existía entonces y queda fuera; la caída de todo junto podría ser otra.","Note: this is a partial figure. {s} ({x} of your portfolio) didn't exist then and is left out; the drop for everything together could be different.","Atenção: é um número parcial. {s} ({x} da carteira) não existia e fica de fora; a queda de tudo junto poderia ser outra.","Attention : chiffre partiel. {s} ({x} du portefeuille) n’existait pas et est exclu ; la baisse de l’ensemble pourrait être différente.","Achtung: Teilwert. {s} ({x} deines Depots) gab es damals nicht und fehlt; der Rückgang des Ganzen könnte anders sein."],
 "inf.p.esc":["De los golpes hipotéticos, el que más te dolería es «{e}»: tu total bajaría cerca de {x} (unos {v}).","Of the hypothetical shocks, the one that would hurt you most is “{e}”: your total would drop about {x} (around {v}).","Dos golpes hipotéticos, o que mais doeria é «{e}»: seu total cairia cerca de {x} (uns {v}).","Parmi les chocs hypothétiques, le plus douloureux serait « {e} » : votre total baisserait d’environ {x} (environ {v}).","Von den hypothetischen Schocks träfe dich „{e}“ am meisten: minus etwa {x} (rund {v})."],
 "inf.p.escNota":["Son cuentas simples para entender tu riesgo, no predicciones: el futuro puede ser mejor o peor.","These are simple calculations to understand your risk, not predictions: the future can be better or worse.","São contas simples para entender seu risco, não previsões.","Ce sont des calculs simples pour comprendre votre risque, pas des prévisions.","Einfache Rechnungen zum Verständnis deines Risikos, keine Prognosen."],
 "inf.v.ev":["{e} ({d}).","{e} ({d}).","{e} ({d}).","{e} ({d}).","{e} ({d})."],

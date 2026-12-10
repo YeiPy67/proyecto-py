@@ -145,3 +145,8 @@ button.ia-co-chip:hover{border-color:var(--fg)}
   .inf-fc{grid-template-columns:46px 1fr;gap:10px}
   .ia-af{grid-template-columns:30px 1fr;gap:8px;padding:9px}
 }
+/* Lo que la pantalla no muestra: un bloque por hallazgo, con título corto */
+.inf-hz{display:grid;gap:6px;padding-top:12px;border-top:1px solid var(--line,rgba(127,127,127,.2))}
+.inf-hz:first-of-type{border-top:0;padding-top:0}
+.inf-hz .lbl{font-weight:700}
+.inf-hzl{margin:0;padding-left:20px;display:grid;gap:4px;line-height:1.5;max-width:68ch}

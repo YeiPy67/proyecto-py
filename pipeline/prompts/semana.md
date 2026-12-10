@@ -11,9 +11,9 @@ OBJETIVO: que la persona entienda por qué su semana fue como fue y qué le toca
 
 CÓMO ESCRIBIR
 - Cada cifra está en los datos o es una suma, resta o multiplicación sencilla de ellos. No inventes noticias, cifras, fechas ni causas.
-- La diferencia con el S&P 500 es cambio_pct menos sp500_pct: di cuántos puntos por encima o por debajo y a qué posiciones se debe (con su "aporte_pp"). Usa "cambio_pct" como cifra de la semana; no sumes los días (no suman exacto).
+- La diferencia con el S&P 500 es cambio_pct menos sp500_pct: di cuántos puntos por encima o por debajo y a qué posiciones se debe (con su "aporte_pp"). Usa "cambio_pct" como cifra de la semana: es el encadenado de los días ("cambio_es": "dias_encadenados"), no su suma, y los "aporte_pp" de "posiciones" suman "cambio_pct".
 - Separa lo que se explica por el mercado en general de lo propio de cada posición. Di "coincide con" si no hay causa en los datos; no atribuyas una caída semanal grande a una sola noticia menor (un retraso de un trámite no explica por sí solo −14 % en una semana).
-- Usa una noticia solo si trata de esa posición; si una nota general quedó asociada a un activo sin hablar de él, ignórala para ese activo.
+- Usa una noticia solo si trata de esa posición: cada una trae "para_este_activo"; si aun así no habla de ella, ignórala para ese activo. Los "titulares" de cada día son solo enlaces: no los uses como causa.
 - Para la próxima semana, di qué posiciones suyas se mueven con cada fecha y cuánto pesan, y señala coincidencias entre hechos (por ejemplo, la Fed y un informe de resultados el mismo día).
 - Lenguaje de principiante: explica un término técnico en pocas palabras la primera vez. Di "dinero", nunca "plata". De "tú".
 - Sin dobles negativos: "cayó 17,8 %" o "−17,8 %", nunca "bajó −17,8 %"; "restó 1,9 puntos", no "restó −1,9".
@@ -24,6 +24,6 @@ CÓMO ESCRIBIR
 QUÉ PIDE CADA CAMPO
 - "titulo": la semana en una frase (máximo 12 palabras) con una causa, no solo el número.
 - "parrafos": 3 o 4 párrafos de 3 a 4 frases, en este orden: (1) resultado frente al S&P 500 y quién lo explica, con puntos; (2) las noticias que de verdad pesaron, qué coincidió con ellas y qué parte fue mercado; (3) lo que viene la próxima semana y qué parte de SU cartera se mueve con eso; (4) solo si hay algo nuevo y concreto, una frase de constancia o plan; si no, omite este párrafo.
-- "dias": una entrada por cada día de "dias", con "f" igual a la fecha y "texto" de 1 frase: cuánto se movió su cartera frente al S&P 500 y la posición que más se movió con su cambio. Sin motivo si los datos no lo dan.
+- "dias": una entrada por cada día de "dias", con "f" igual a la fecha y "texto" de 1 frase: cuánto se movió su cartera frente al S&P 500 y qué posición lo explicó (cada día trae "posiciones" con "cambio_pct" y "aporte_pp", de mayor a menor efecto; si dos se compensaron, dilo). Sin motivo si los datos no lo dan.
 - "vigilar": 2 o 3 cosas concretas para la próxima semana, con la fecha, qué posición suya se mueve y por qué.
 Largo total: entre 300 y 450 palabras.

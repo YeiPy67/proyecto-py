@@ -1,9 +1,9 @@
 {
- "_nota": "Entrada real del tipo 'informe' para la Edge Function (generada en la app con PyInforme.entrada() y la cartera NVDA, META, VOO, GLD, BTC-USD, AAPL). Solo porcentajes: nunca montos.",
+ "_nota": "Entrada del tipo 'informe' tal como la recibe la IA: generada en la app con PyInforme.entrada() y la cartera NVDA, META, VOO, GLD, BTC-USD, AAPL (?shot=1, sin red), pasada por limpiar() y armarNoticias() de supabase/functions/informe con los análisis de app/data/ia-ejemplo.json. Solo porcentajes: nunca montos.",
  "tipo": "informe",
  "datos": {
   "idioma": "es",
-  "fecha": "2026-12-07",
+  "fecha": "2026-12-08",
   "moneda_usuario": "COP",
   "plan": "more",
   "cartera": {
@@ -13,17 +13,17 @@
      "nombre": "Vanguard S&P 500",
      "grupo": "amplio",
      "pais": "us",
-     "peso": 24.7,
-     "ganancia_pct": 12.4,
-     "dia": -1,
-     "semana": -1.5,
-     "mes": -1.9,
-     "anio": 5.1,
-     "vol_anual": 20,
-     "rango_52s": 60,
+     "peso": 24.6,
+     "ganancia_pct": 12.9,
+     "dia": 0,
+     "semana": -1.9,
+     "mes": -3.7,
+     "anio": 6,
+     "vol_anual": 19.9,
+     "rango_52s": 63,
      "dividendo_pct": 1.1,
      "beta": 1,
-     "aporte_riesgo_pct": 14.7,
+     "aporte_riesgo_pct": 15.6,
      "desde": "2025-12-15"
     },
     {
@@ -32,53 +32,53 @@
      "grupo": "tec",
      "pais": "us",
      "peso": 21.7,
-     "ganancia_pct": 34.4,
-     "dia": 1,
-     "semana": -1.3,
-     "mes": 2.1,
-     "anio": 25.4,
-     "vol_anual": 20.2,
-     "rango_52s": 90,
+     "ganancia_pct": 35.5,
+     "dia": -0.5,
+     "semana": 0.4,
+     "mes": 0.5,
+     "anio": 27.1,
+     "vol_anual": 20.4,
+     "rango_52s": 93,
      "dividendo_pct": 0.3,
      "beta": 0.6,
-     "aporte_riesgo_pct": 9.8,
+     "aporte_riesgo_pct": 10.9,
      "desde": "2025-11-20"
-    },
-    {
-     "s": "META",
-     "nombre": "Meta Platforms",
-     "grupo": "tec",
-     "pais": "us",
-     "peso": 16.2,
-     "ganancia_pct": 8.4,
-     "dia": 4,
-     "semana": 2.7,
-     "mes": 6.6,
-     "anio": -3.4,
-     "vol_anual": 47.5,
-     "rango_52s": 50,
-     "dividendo_pct": 0.3,
-     "beta": 1.4,
-     "aporte_riesgo_pct": 20.7,
-     "desde": "2026-02-02"
     },
     {
      "s": "GLD",
      "nombre": "SPDR Gold",
      "grupo": "oro",
      "pais": "ninguno",
-     "peso": 16.1,
-     "ganancia_pct": -8.8,
-     "dia": -0.1,
-     "semana": 4.3,
-     "mes": -7,
-     "anio": -10.4,
-     "vol_anual": 25.9,
-     "rango_52s": 17,
+     "peso": 16.3,
+     "ganancia_pct": -7.2,
+     "dia": 2.4,
+     "semana": 5.2,
+     "mes": -7.1,
+     "anio": -9,
+     "vol_anual": 26.2,
+     "rango_52s": 20,
      "dividendo_pct": 0,
      "beta": 0.8,
-     "aporte_riesgo_pct": 13.4,
+     "aporte_riesgo_pct": 14.3,
      "desde": "2026-05-04"
+    },
+    {
+     "s": "META",
+     "nombre": "Meta Platforms",
+     "grupo": "tec",
+     "pais": "us",
+     "peso": 16,
+     "ganancia_pct": 8.5,
+     "dia": -1.4,
+     "semana": 0.8,
+     "mes": 1.5,
+     "anio": -0.9,
+     "vol_anual": 47.3,
+     "rango_52s": 50,
+     "dividendo_pct": 0.3,
+     "beta": 1.4,
+     "aporte_riesgo_pct": 23.2,
+     "desde": "2026-02-02"
     },
     {
      "s": "NVDA",
@@ -86,16 +86,16 @@
      "grupo": "tec",
      "pais": "us",
      "peso": 12.2,
-     "ganancia_pct": -27.3,
-     "dia": -5.7,
-     "semana": -14.2,
-     "mes": -29.9,
-     "anio": -28.3,
-     "vol_anual": 79.7,
-     "rango_52s": 5,
+     "ganancia_pct": -26.2,
+     "dia": 2.3,
+     "semana": -12.5,
+     "mes": -25.7,
+     "anio": -28.2,
+     "vol_anual": 79.6,
+     "rango_52s": 7,
      "dividendo_pct": 0.6,
      "beta": 2.5,
-     "aporte_riesgo_pct": 23.2,
+     "aporte_riesgo_pct": 25.2,
      "desde": "2026-03-10"
     },
     {
@@ -103,17 +103,17 @@
      "nombre": "Bitcoin",
      "grupo": "cripto",
      "pais": "ninguno",
-     "peso": 9.1,
-     "ganancia_pct": -44.4,
-     "dia": 3.2,
-     "semana": -17.9,
-     "mes": -34.4,
-     "anio": -45.9,
-     "vol_anual": 54.6,
-     "rango_52s": 14,
+     "peso": 9.3,
+     "ganancia_pct": -42.9,
+     "dia": 6.3,
+     "semana": -14.6,
+     "mes": -33.2,
+     "anio": -44.5,
+     "vol_anual": 54.9,
+     "rango_52s": 16,
      "dividendo_pct": 0,
-     "beta": 1.1,
-     "aporte_riesgo_pct": 12.5,
+     "beta": 0.8,
+     "aporte_riesgo_pct": 10.8,
      "desde": "2026-01-12"
     }
    ],
@@ -122,35 +122,44 @@
   "metricas": {
    "mayor": {
     "s": "VOO",
-    "peso": 24.7
+    "peso": 24.6
    },
    "grupos": {
-    "amplio": 24.7,
-    "tec": 50.1,
-    "oro": 16.1,
-    "cripto": 9.1
+    "amplio": 24.6,
+    "tec": 49.9,
+    "oro": 16.3,
+    "cripto": 9.3
    },
-   "tecnologia_directa": 50.1,
-   "tecnologia_con_fondos": 58.5,
+   "tecnologia_directa": 49.9,
+   "tecnologia_con_fondos": 58.3,
    "paises": {
-    "us": 74.8,
-    "ninguno": 25.2
+    "us": 74.5,
+    "ninguno": 25.5
    },
    "en_dolares_pct": 100,
-   "dolar_vs_tu_moneda_30d": 8,
-   "dolar_vs_tu_moneda_1a": -5.3,
+   "dolar_vs_tu_moneda_30d": 7.7,
+   "dolar_vs_tu_moneda_1a": -8.4,
    "apuestas_efectivas": 5.5,
-   "ganancia_total_pct": -3.7,
-   "vol_anual": 21.1,
-   "vol_sp500": 15.1,
-   "semana_mala_pct": -4.5,
+   "ganancia_total_pct": -2.8,
+   "vol_anual": 20.1,
+   "vol_sp500": 14.9,
+   "semana_mala_pct": -4.4,
    "semana_buena_pct": 4.8,
-   "bajo_maximo_anio_pct": -18.6,
-   "anio_pct": -8.2,
-   "anio_sp500": 5.7,
-   "mes_pct": -9.8,
-   "mes_sp500": -1.6,
-   "correlacion_media": 0.299,
+   "bajo_maximo_anio_pct": -17.2,
+   "anio_pct": -7.6,
+   "anio_sp500": 6,
+   "anio_es_con_la_cartera_de_hoy": true,
+   "compradas_dentro_del_anio": [
+    "VOO",
+    "GLD",
+    "META",
+    "NVDA",
+    "BTC-USD"
+   ],
+   "aporte_riesgo_suma_100": true,
+   "mes_pct": -9.6,
+   "mes_sp500": -3.7,
+   "correlacion_media": 0.29,
    "pares_mas_correlacionados": [
     [
      "VOO",
@@ -172,7 +181,7 @@
   "escenarios": [
    {
     "nombre": "La bolsa de EE. UU. cae 15 %",
-    "efecto_pct": -16.8
+    "efecto_pct": -16.3
    },
    {
     "nombre": "La tecnología cae 20 %",
@@ -196,14 +205,17 @@
    },
    {
     "nombre": "Burbuja de internet (2000) — con lo que tienes hoy",
-    "caida_pct": -57.4,
+    "caida_pct": -57.5,
     "sp500_pct": -38.6,
     "meses_para_volver": 28,
     "sin_datos": [
      "META",
      "GLD",
      "BTC-USD"
-    ]
+    ],
+    "cifra_parcial": true,
+    "modelado_pct": 58.5,
+    "peso_sin_datos_pct": 41.5
    },
    {
     "nombre": "Crisis financiera (2008) — con lo que tienes hoy",
@@ -213,51 +225,195 @@
     "sin_datos": [
      "META",
      "BTC-USD"
-    ]
+    ],
+    "cifra_parcial": true,
+    "modelado_pct": 74.7,
+    "peso_sin_datos_pct": 25.3
    },
    {
     "nombre": "Covid (2020) — con lo que tienes hoy",
     "caida_pct": -11,
     "sp500_pct": -18.9,
     "meses_para_volver": 1,
-    "sin_datos": []
+    "sin_datos": [],
+    "cifra_parcial": false,
+    "modelado_pct": 100,
+    "peso_sin_datos_pct": 0
    },
    {
     "nombre": "Inflación y tasas altas (2022) — con lo que tienes hoy",
-    "caida_pct": -29.6,
+    "caida_pct": -29.5,
     "sp500_pct": -17.6,
     "meses_para_volver": 7,
-    "sin_datos": []
+    "sin_datos": [],
+    "cifra_parcial": false,
+    "modelado_pct": 100,
+    "peso_sin_datos_pct": 0
    }
   ],
+  "hallazgos": {
+   "riesgo_vs_peso": [
+    {
+     "s": "NVDA",
+     "peso": 12.2,
+     "aporte_riesgo_pct": 25.2,
+     "lado": "riesgo_mayor_que_peso"
+    },
+    {
+     "s": "AAPL",
+     "peso": 21.7,
+     "aporte_riesgo_pct": 10.9,
+     "lado": "riesgo_menor_que_peso"
+    },
+    {
+     "s": "VOO",
+     "peso": 24.6,
+     "aporte_riesgo_pct": 15.6,
+     "lado": "riesgo_menor_que_peso"
+    },
+    {
+     "s": "META",
+     "peso": 16,
+     "aporte_riesgo_pct": 23.2,
+     "lado": "riesgo_mayor_que_peso"
+    }
+   ],
+   "solapamiento": [
+    {
+     "s": "AAPL",
+     "fondos": [
+      "VOO"
+     ],
+     "suelta_pct": 21.7,
+     "dentro_de_fondos_pct": 1.6,
+     "total_pct": 23.2
+    },
+    {
+     "s": "META",
+     "fondos": [
+      "VOO"
+     ],
+     "suelta_pct": 16,
+     "dentro_de_fondos_pct": 0.7,
+     "total_pct": 16.7
+    },
+    {
+     "s": "NVDA",
+     "fondos": [
+      "VOO"
+     ],
+     "suelta_pct": 12.2,
+     "dentro_de_fondos_pct": 1.8,
+     "total_pct": 14.1
+    }
+   ],
+   "para_volver_al_precio_de_compra": [
+    {
+     "s": "BTC-USD",
+     "ganancia_pct": -42.9,
+     "debe_subir_pct": 75.1
+    },
+    {
+     "s": "NVDA",
+     "ganancia_pct": -26.2,
+     "debe_subir_pct": 35.5
+    }
+   ],
+   "crisis_vs_sp500": [
+    {
+     "crisis": "2000",
+     "tu_caida_pct": -57.5,
+     "sp500_pct": -38.6,
+     "diferencia_pp": -18.8,
+     "cifra_parcial": true,
+     "peso_sin_datos_pct": 41.5
+    },
+    {
+     "crisis": "2007",
+     "tu_caida_pct": -40.9,
+     "sp500_pct": -49,
+     "diferencia_pp": 8.2,
+     "cifra_parcial": true,
+     "peso_sin_datos_pct": 25.3
+    },
+    {
+     "crisis": "2020",
+     "tu_caida_pct": -11,
+     "sp500_pct": -18.9,
+     "diferencia_pp": 8,
+     "cifra_parcial": false,
+     "peso_sin_datos_pct": 0
+    },
+    {
+     "crisis": "2022",
+     "tu_caida_pct": -29.5,
+     "sp500_pct": -17.6,
+     "diferencia_pp": -12,
+     "cifra_parcial": false,
+     "peso_sin_datos_pct": 0
+    }
+   ]
+  },
   "noticias": [
    {
     "s": "VOO",
-    "url": "https://www.bendigoadvertiser.com.au/story/9404897/stocks-ease-as-caution-prevails-before-nvidia-earnings/"
+    "fecha": "2026-12-07",
+    "medio": "bendigoadvertiser.com.au",
+    "resumen": "Los mercados del mundo cayeron con fuerza por dos miedos: nuevas dudas sobre la seguridad de las criptomonedas y dudas sobre si la inteligencia artificial dará las ganancias esperadas. Bitcoin bajó más de 10 %. El oro subió al principio y luego retrocedió, y la tasa de los bonos de EE. UU. a 10 años se mantuvo sobre 5 %.",
+    "para_este_activo": "Las caídas generales bajan este fondo; en días así es normal verlo en rojo.",
+    "efecto_corto": "n",
+    "solo_titulo": true,
+    "certeza": 2
    },
    {
     "s": "VOO",
-    "url": "https://www.aol.com/articles/microsoft-stock-getting-crushed-openais-105251000.html"
+    "fecha": "2026-12-07",
+    "medio": "aol.com",
+    "resumen": "Las acciones de Microsoft han bajado con fuerza en los últimos días. Según el medio, buena parte de la caída se debe a dudas sobre OpenAI, la empresa de inteligencia artificial en la que Microsoft invirtió mucho dinero. Si OpenAI crece más lento, Microsoft podría ganar menos de lo que el mercado esperaba con la inteligencia artificial.",
+    "para_este_activo": "Microsoft es una parte grande del S&P 500, así que su caída resta un poco al fondo, aunque el efecto es pequeño.",
+    "efecto_corto": "n",
+    "solo_titulo": true,
+    "certeza": 2
    },
    {
     "s": "GLD",
-    "url": "https://www.bendigoadvertiser.com.au/story/9404897/stocks-ease-as-caution-prevails-before-nvidia-earnings/"
+    "fecha": "2026-12-07",
+    "medio": "bendigoadvertiser.com.au",
+    "resumen": "Los mercados del mundo cayeron con fuerza por dos miedos: nuevas dudas sobre la seguridad de las criptomonedas y dudas sobre si la inteligencia artificial dará las ganancias esperadas. Bitcoin bajó más de 10 %. El oro subió al principio y luego retrocedió, y la tasa de los bonos de EE. UU. a 10 años se mantuvo sobre 5 %.",
+    "para_este_activo": "El oro subió al principio como refugio y luego bajó: hoy no tiene una dirección clara.",
+    "efecto_corto": "m",
+    "solo_titulo": true,
+    "certeza": 2
    },
    {
     "s": "NVDA",
-    "url": "https://www.aol.com/articles/microsoft-stock-getting-crushed-openais-105251000.html"
-   },
-   {
-    "s": "NVDA",
-    "url": "https://www.fool.com/investing/2026/12/06/nvidia-s-q-10-report-is-late-here-s-what-you-need-to-know/"
+    "fecha": "2026-12-07",
+    "medio": "aol.com",
+    "resumen": "Las acciones de Microsoft han bajado con fuerza en los últimos días. Según el medio, buena parte de la caída se debe a dudas sobre OpenAI, la empresa de inteligencia artificial en la que Microsoft invirtió mucho dinero. Si OpenAI crece más lento, Microsoft podría ganar menos de lo que el mercado esperaba con la inteligencia artificial.",
+    "para_este_activo": "Si los grandes clientes dudan de la ganancia de la IA, podrían comprar menos chips para centros de datos.",
+    "efecto_corto": "n",
+    "solo_titulo": true,
+    "certeza": 2
    },
    {
     "s": "BTC-USD",
-    "url": "https://www.bendigoadvertiser.com.au/story/9404897/stocks-ease-as-caution-prevails-before-nvidia-earnings/"
+    "fecha": "2026-12-07",
+    "medio": "bendigoadvertiser.com.au",
+    "resumen": "Los mercados del mundo cayeron con fuerza por dos miedos: nuevas dudas sobre la seguridad de las criptomonedas y dudas sobre si la inteligencia artificial dará las ganancias esperadas. Bitcoin bajó más de 10 %. El oro subió al principio y luego retrocedió, y la tasa de los bonos de EE. UU. a 10 años se mantuvo sobre 5 %.",
+    "para_este_activo": "Fue lo que más cayó: los miedos sobre su seguridad golpean directo a su precio.",
+    "efecto_corto": "n",
+    "solo_titulo": true,
+    "certeza": 2
    },
    {
     "s": "BTC-USD",
-    "url": "https://www.ibtimes.com.au/bitcoin-price-outlook-fed-etf-outflows-quantum-fears-1879857"
+    "fecha": "2026-12-06",
+    "medio": "ibtimes.com.au",
+    "resumen": "Bitcoin empieza la semana entre 42.000 y 44.000 dólares, después de perder más de una cuarta parte de su valor. El medio dice que lo que pase depende de tres cosas: la decisión de tasas de interés de la Reserva Federal de EE. UU., el dinero que sale de los fondos de bitcoin (ETF) y el miedo a que las computadoras cuánticas debiliten su seguridad.",
+    "para_este_activo": "Puede rebotar o seguir bajando: la noticia plantea preguntas, no da una respuesta.",
+    "efecto_corto": "m",
+    "solo_titulo": true,
+    "certeza": 1
    }
   ],
   "fechas": [
@@ -274,6 +430,20 @@
     "detalle": "Mueve las expectativas de tasas para 2027.",
     "tipo": "cpi",
     "s": null
+   },
+   {
+    "f": "2026-12-21",
+    "que": "META: fecha ex-dividendo",
+    "detalle": "Fecha estimada según los pagos anteriores de META: todavía no está confirmada. El último pago normal fue de US$ 0,525 por acción. Paga cada tres meses. Lo recib",
+    "tipo": "co",
+    "s": "META"
+   },
+   {
+    "f": "2026-12-28",
+    "que": "VOO: fecha ex-dividendo",
+    "detalle": "Fecha estimada según los pagos anteriores de VOO: todavía no está confirmada. El último pago normal fue de US$ 1,872 por acción. Paga cada tres meses. Lo recibe",
+    "tipo": "co",
+    "s": "VOO"
    },
    {
     "f": "2027-01-06",
@@ -295,6 +465,13 @@
     "detalle": "Ojo con cuánto dice que gastará en IA.",
     "tipo": "co",
     "s": "META"
+   },
+   {
+    "f": "2027-02-11",
+    "que": "AAPL: fecha ex-dividendo",
+    "detalle": "Fecha estimada según los pagos anteriores de AAPL: todavía no está confirmada. El último pago normal fue de US$ 0,27 por acción. Paga cada tres meses. Lo recibe",
+    "tipo": "co",
+    "s": "AAPL"
    }
   ],
   "dividendos": [
