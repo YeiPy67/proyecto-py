@@ -96,9 +96,9 @@ button.set-row:hover,a.set-row:hover,label.set-row:hover{background:var(--sunk)}
 /* En Privacidad los enlaces legales ya están en "Ayuda y legal" */
 #privCard>.row.small{display:none}
 @media (max-width:420px){.set-row{gap:10px;padding:10px 12px}.set-sel{font-size:.84rem;padding-right:26px;background-position:right 9px center}}
-/* Contraste de la franja "Esta semana" y enlaces legales más fáciles de tocar */
+/* Contraste de la franja "Esta semana" y enlaces legales más fáciles de tocar (los del texto legal del muro de cuenta van en línea: un salto de 44 px por enlace partía el párrafo) */
 .wk-d small,.wk-d span,.wk-go{color:var(--fg)!important;opacity:.78}
-.legal-links a,.acct-wall a,.set-legal a,.pv a{display:inline-block;padding:11px 2px;min-height:44px;box-sizing:border-box}
+.legal-links a,.set-legal a,.pv a{display:inline-block;padding:11px 2px;min-height:44px;box-sizing:border-box}
 
 /* ---------- v68: navegación de 5 destinos + pestañas por sección ---------- */
 /* Pestañas de la sección (Noticias · Fechas, Análisis · Simular, Feed · Mensajes · Personas · Perfil; Top sigue en la copa del feed) */
