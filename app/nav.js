@@ -56,14 +56,19 @@ function homeWeek(){if(typeof evSync==="function")evSync();if(!Array.isArray(EV)
   const today=new Date(new Date().toDateString()),my=new Set(mySyms());
   const up=EV.map(e=>({e,n:Math.floor((new Date(e.f+"T12:00")-today)/864e5)})).filter(x=>x.n>=0&&(x.e.tipo!=="co"||!x.e.sym||my.has(x.e.sym)));
   if(!up.length)return null;
-  const week=up.filter(x=>x.n<=7),list=(week.length?week:up).slice(0,3);
+  /* Qué toca tu dinero (fechas.js): con más de 3 fechas en la semana, van primero las que tocan más de lo tuyo */
+  up.forEach(x=>{x.fl=window.PyFechas?.linea(x.e)||null});
+  const week=up.filter(x=>x.n<=7),pool=week.length?week:up,score=x=>(x.fl?x.fl.im.tw:0)+(x.e.imp?30:0)-(pool===up?x.n:0);
+  const list=(pool.length>3?[...pool].sort((a,b)=>score(b)-score(a)).slice(0,3).sort((a,b)=>a.n-b.n):pool.slice(0,3));
   const c=el("section",{class:"card hw",id:"homeWeek"}),hd=el("div",{class:"hw-h"});
   hd.append(el("h2",{class:"h3"},t(week.length?"wk.title":"wk.next")),el("a",{class:"more-link",href:"#dates"},t("wk.all")+" ›"));c.append(hd);
   const ul=el("div",{class:"hw-list"});
-  list.forEach(({e,n})=>{const b=el("button",{type:"button",class:"hw-i"+(e.imp?" imp":"")}),d=el("span",{class:"hw-d"});
+  list.forEach(x=>{const {e,n}=x;const b=el("button",{type:"button",class:"hw-i"+(e.imp?" imp":"")}),d=el("span",{class:"hw-d"});
     d.append(el("small",{},n===0?t("wk.today"):n===1?t("wk.tomorrow"):fD(e.f,{weekday:"short"}).replace(".","")),el("b",{},String(+e.f.slice(8))));
     const tx=el("span",{class:"hw-t"});tx.append(el("span",{class:"hw-tt"},e.t[LANG]||e.t.en));
     const meta=[e.h?e.h+" NY":"",e.sym&&my.has(e.sym)?lab(e.sym)+" · "+t("wk.mine"):"",e.div?.est?t("dv.estTag"):"",e.imp?t("dt.imp"):""].filter(Boolean).join(" · ");if(meta)tx.append(el("span",{class:"hw-m"},meta));
+    /* A quién afecta y cuánto de tu dinero (gratis: es un dato tuyo); el porqué corto, con Premium */
+    if(x.fl){tx.append(el("span",{class:"hw-fx"},x.fl.txt));if(premium)tx.append(el("span",{class:"hw-why"},x.fl.im.corto))}
     b.append(d,tx,el("span",{class:"hw-chev","aria-hidden":"true"},"›"));b.onclick=()=>eventSheet(e,n);
     /* "Enviar a un amigo" al lado de cada fecha (adjunto "date" del chat, ver dev.js) */
     if(window.PyMsg&&window.PyDev){const row=el("div",{class:"hw-row"}),sf=el("button",{type:"button",class:"hw-send","aria-label":t("m.sendFriend")+": "+(e.t[LANG]||e.t.en),title:t("m.sendFriend")});
