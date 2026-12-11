@@ -1,7 +1,7 @@
 "use strict";
 /* Seed — pantalla #premium y tarjeta de avisos del Inicio.
    Reglas: solo se promete lo que el código hace hoy (ver .agents/product-marketing.md). Los precios salen de
-   PRICES en app.js (fillPrices). Todavía no hay pasarela: el botón abre el aviso "ph.pay" y deja un evento
+   PRICES en app.js (fillPrices). Todavía no hay pasarela: el botón abre «Avísame cuando abra» y deja un evento
    anónimo (premium_cta) para medir interés. Nada de testimonios, cifras de usuarios ni urgencia falsa. */
 const PyPremium=(()=>{
   const E=(tag,at,...k)=>{const x=el(tag,at||{});k.forEach(y=>{if(y!=null&&y!=="")x.append(y)});return x};
@@ -23,7 +23,7 @@ const PyPremium=(()=>{
     const bd=E("tbody",{});FILAS.forEach(([k,a,b])=>{const r=E("tr",{});r.append(E("th",{scope:"row"},t(k)),celda(a),celda(b));r.lastChild.classList.add("pm-pcol");bd.append(r)});tb.append(bd);return tb}
 
   function plan(id,lbl,hi){const c=E("div",{class:"pm-plan"+(hi?" hi":"")});
-    const b=E("button",{class:"btn "+(hi?"pri":""),type:"button","data-ph":"pay","data-plan":id},t("pm.cta"));
+    const b=E("button",{class:"btn "+(hi?"pri":""),type:"button","data-plan":id,"aria-haspopup":"dialog"},t("pm.cta"));b.onclick=()=>avisame(id);
     c.append(E("span",{class:"lbl"},t(lbl)),E("div",{class:"price",id:id==="m"?"prM":"prY"}),b);return c}
 
   function page(){const box=$("prBody");if(!box)return;box.innerHTML="";
@@ -53,6 +53,23 @@ const PyPremium=(()=>{
 
     {const s=E("section",{class:"card pad pr-soc"});s.append(E("h2",{class:"h3"},t("s2.prSocT")));const ul=E("ul",{class:"feat"});["s2.prS1","s2.prS2","s2.prS3","s2.prS4","s2.prS5"].forEach(k=>ul.append(E("li",{},t(k))));s.append(ul);box.append(s)}
     box.append(E("p",{class:"note center pm-disc"},t("pm.disc")))}
+
+  /* «Quiero Premium» todavía no cobra: en vez de un «Pronto» sin salida, se ofrece «Avísame cuando abra».
+     Se guarda en este dispositivo (py.premAviso, viaja con la cuenta si la hay) y, con sesión, en la tabla
+     premium_interes (supabase/premium-interes.sql). Si la tabla aún no existe, queda lo local y el evento anónimo. */
+  const aviso=()=>store.get("premAviso",null);
+  async function nube(on,plan){const c=window.PyCuenta?.cliente?.();if(!c?.sb||!c?.user)return false;
+    try{const q=c.sb.from("premium_interes");const {error}=on?await q.upsert({user_id:c.user.id,plan,idioma:LANG,moneda:CUR}):await q.delete().eq("user_id",c.user.id);return !error}catch(e){return false}}
+  function avisame(plan){sheet((S,close)=>{S.classList.add("pm-av");const s=E("div",{class:"stack pm-av-in","aria-live":"polite"});S.append(s);
+    const pinta=()=>{s.innerHTML="";const ya=aviso();
+      s.append(E("h2",{},t(ya?"pm.avOkT":"pm.avT")));if(!ya)s.append(E("p",{},t("pm.avP")));
+      if(ya){s.append(E("p",{class:"note",role:"status"},t(window.PyCuenta?.hay?.()?"pm.avOkCta":"pm.avOkLoc")));
+        const r=E("div",{class:"row pm-av-acts"}),ok=E("button",{class:"btn pri",type:"button"},t("ad.close")),no=E("button",{class:"btn ghost",type:"button"},t("pm.avNo"));
+        ok.onclick=close;no.onclick=async()=>{store.del("premAviso");nube(false);try{PyMedir.ev("premium_avisame","no")}catch(e){}pinta()};r.append(ok,no);s.append(r);setTimeout(()=>ok.focus(),60)}
+      else{const r=E("div",{class:"row pm-av-acts"}),go=E("button",{class:"btn pri",type:"button"},t("pm.avBtn")),no=E("button",{class:"btn ghost",type:"button"},t("pm.avLater"));
+        go.onclick=async()=>{go.disabled=true;store.set("premAviso",{plan,fecha:new Date().toISOString().slice(0,10)});try{PyMedir.ev("premium_avisame",plan)}catch(e){}await nube(true,plan);pinta()};
+        no.onclick=close;r.append(go,no);s.append(r,E("p",{class:"note"},t(window.PyCuenta?.hay?.()?"pm.avCta":"pm.avLoc")))}};
+    pinta()})}
 
   /* Interés en pagar (anónimo, sin datos personales): se mide aunque todavía no haya pasarela */
   document.addEventListener("click",e=>{const b=e.target.closest?.("[data-plan]");if(b)try{PyMedir.ev("premium_cta",b.dataset.plan)}catch(x){}},true);
@@ -107,6 +124,16 @@ Object.assign(TXT,{
 "pm.v.ads0":["Sí","Yes","Sim","Oui","Ja"],"pm.v.ads1":["Ninguno","None","Nenhum","Aucune","Keine"],
 "pm.planT":["Precio","Price","Preço","Prix","Preis"],
 "pm.cta":["Quiero Premium","I want Premium","Quero o Premium","Je veux Premium","Ich will Premium"],
+"pm.avT":["Todavía no se puede pagar","You can’t pay yet","Ainda não dá para pagar","Le paiement n’est pas encore ouvert","Bezahlen geht noch nicht"],
+"pm.avOkT":["Listo, te avisamos","Done, we’ll let you know","Pronto, vamos te avisar","C’est noté, on vous préviendra","Erledigt, wir sagen dir Bescheid"],
+"pm.avP":["Seed Premium aún no se cobra: hoy no te pedimos tarjeta ni dinero. Si quieres, te avisamos cuando se abran los pagos, con el precio en tu moneda.","Seed Premium isn’t charged yet: we won’t ask for a card or money today. If you like, we’ll tell you when payments open, with the price in your currency.","O Seed Premium ainda não é cobrado: hoje não pedimos cartão nem dinheiro. Se quiser, avisamos quando os pagamentos abrirem, com o preço na sua moeda.","Seed Premium n’est pas encore facturé : aucune carte ni argent demandé aujourd’hui. Si vous voulez, on vous prévient à l’ouverture des paiements, avec le prix dans votre devise.","Seed Premium kostet noch nichts: Heute fragen wir weder nach Karte noch nach Geld. Wenn du willst, sagen wir dir Bescheid, sobald Bezahlen möglich ist, mit dem Preis in deiner Währung."],
+"pm.avBtn":["Avísame cuando abra","Tell me when it opens","Me avise quando abrir","Prévenez-moi à l’ouverture","Sag mir Bescheid"],
+"pm.avLater":["Ahora no","Not now","Agora não","Pas maintenant","Jetzt nicht"],
+"pm.avNo":["Ya no quiero el aviso","Cancel the alert","Não quero mais o aviso","Annuler l’alerte","Hinweis abbestellen"],
+"pm.avCta":["Queda guardado en tu cuenta. Te escribimos al correo con el que entraste, una sola vez, cuando abra.","It’s saved to your account. We’ll email the address you signed in with, once, when it opens.","Fica salvo na sua conta. Escrevemos para o e-mail com que você entrou, uma só vez, quando abrir.","C’est enregistré dans votre compte. On écrira une seule fois à l’adresse de connexion, à l’ouverture.","Es wird in deinem Konto gespeichert. Wir schreiben dir einmal an deine Login-Adresse, sobald es so weit ist."],
+"pm.avLoc":["Sin cuenta se guarda solo en este dispositivo: lo verás aquí, en Seed, cuando abra.","Without an account it’s saved only on this device: you’ll see it here in Seed when it opens.","Sem conta fica salvo só neste dispositivo: você verá aqui, no Seed, quando abrir.","Sans compte, c’est enregistré uniquement sur cet appareil : vous le verrez ici, dans Seed, à l’ouverture.","Ohne Konto wird es nur auf diesem Gerät gespeichert: Du siehst es hier in Seed, sobald es so weit ist."],
+"pm.avOkCta":["Te escribiremos una sola vez al correo de tu cuenta cuando se abran los pagos. No se cobra nada hasta que tú decidas pagar.","We’ll email your account address once when payments open. Nothing is charged until you decide to pay.","Vamos escrever uma única vez para o e-mail da sua conta quando os pagamentos abrirem. Nada é cobrado até você decidir pagar.","On écrira une seule fois à l’adresse de votre compte à l’ouverture des paiements. Rien n’est facturé tant que vous ne décidez pas de payer.","Wir schreiben dir einmal an deine Konto-Adresse, sobald Bezahlen möglich ist. Es wird nichts berechnet, bis du dich dafür entscheidest."],
+"pm.avOkLoc":["Quedó guardado en este dispositivo. Cuando se abran los pagos lo verás aquí. No se cobra nada hasta que tú decidas pagar.","Saved on this device. When payments open you’ll see it here. Nothing is charged until you decide to pay.","Ficou salvo neste dispositivo. Quando os pagamentos abrirem você verá aqui. Nada é cobrado até você decidir pagar.","Enregistré sur cet appareil. À l’ouverture des paiements, vous le verrez ici. Rien n’est facturé tant que vous ne décidez pas de payer.","Auf diesem Gerät gespeichert. Sobald Bezahlen möglich ist, siehst du es hier. Es wird nichts berechnet, bis du dich dafür entscheidest."],
 "pm.payNote":["Todavía no se puede pagar: los pagos se abren en el lanzamiento. Hasta entonces no se cobra nada.","You can’t pay yet: payments open at launch. Until then nothing is charged.","Ainda não dá para pagar: os pagamentos abrem no lançamento. Até lá nada é cobrado.","Le paiement n’est pas encore ouvert : il ouvrira au lancement. D’ici là, rien n’est facturé.","Bezahlen geht noch nicht: Zahlungen starten zum Launch. Bis dahin wird nichts berechnet."],
 "pm.keepFree":["Seguir con lo gratis","Keep using the free version","Continuar no grátis","Continuer en gratuit","Gratis weiternutzen"],
 "pm.faqT":["Preguntas","Questions","Perguntas","Questions","Fragen"],
