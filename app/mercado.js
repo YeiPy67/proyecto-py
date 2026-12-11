@@ -30,7 +30,7 @@ Object.assign(TXT,{
 "px.stale":["Sin datos nuevos desde {t}","No new data since {t}","Sem dados novos desde {t}","Pas de nouvelles données depuis {t}","Keine neuen Daten seit {t}"],
 "px.live2":["en vivo","live","ao vivo","en direct","live"],
 "px.prices":["Precios","Prices","Preços","Prix","Kurse"],
-"upd.ago":["Precios de {t}","Prices from {t}","Preços de {t}","Prix de {t}","Kurse von {t}"],
+"upd.ago":["Revisado {t}","Checked {t}","Verificado {t}","Vérifié {t}","Geprüft {t}"],
 "t.today":["hoy {h}","today {h}","hoje {h}","aujourd'hui {h}","heute {h}"],
 "t.yday":["ayer {h}","yesterday {h}","ontem {h}","hier {h}","gestern {h}"],
 "mk.pre":["Antes de abrir · abre en {t}","Pre-market · opens in {t}","Pré-mercado · abre em {t}","Pré-ouverture · ouvre dans {t}","Vorbörslich · öffnet in {t}"],
@@ -95,7 +95,8 @@ const PyMkt=(()=>{
   /* ---------- Hora del dato (nunca un precio viejo como si fuera de ahora) ---------- */
   /* "hace 3 min" · "hoy 4:00 p. m." · "ayer 4:00 p. m." · "5 dic." */
   function hora(ms,now){now=now||Date.now();const d=now-ms;if(!(ms>0))return"";
-    if(d<36e5){const rt=new Intl.RelativeTimeFormat(loc(),{numeric:"auto",style:"short"});return d<6e4?rt.format(0,"minute"):rt.format(-Math.round(d/6e4),"minute")}
+    /* Hasta 12 h: relativo («hace 5 h»), sin hora que dependa de la zona horaria; después, día y hora locales */
+    if(d<12*36e5){const rt=new Intl.RelativeTimeFormat(loc(),{numeric:"auto",style:"short"});return d<6e4?rt.format(0,"minute"):d<36e5?rt.format(-Math.round(d/6e4),"minute"):rt.format(-Math.round(d/36e5),"hour")}
     const h=new Date(ms).toLocaleTimeString(loc(),{hour:"numeric",minute:"2-digit"}),day=x=>new Date(x).toDateString();
     if(day(ms)===day(now))return t("t.today",{h});if(day(ms)===day(now-DAY))return t("t.yday",{h});
     return new Date(ms).toLocaleDateString(loc(),{weekday:"short",day:"numeric",month:"short"})+" "+h}

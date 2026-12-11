@@ -41,8 +41,13 @@ function holdSheet(s,mode){const p=D.precios[s],fx=fxNow(),today=todayISO();
       const ac=el("select",{});const list=accts();const def=holdings.find(h=>h.s===s)?.acct||list[0]||"";
       [...new Set([def,...list])].filter(x=>x!=null).forEach(a=>ac.append(el("option",{value:a},a||"—")));ac.append(el("option",{value:"__new"},t("hold.newAcct")));ac.value=def;
       const f3=el("label",{class:"field"});f3.append(el("span",{},t("hold.acct")),ac);
+      /* «Otra app…»: un campo dentro de la ventana, no el prompt() del navegador (prueba con 5 personas) */
+      const nw=el("input",{type:"text",class:"hold-newacct",maxlength:"30",autocomplete:"off",placeholder:t("hold.newAcctPh"),"aria-label":t("hold.newAcct")});nw.hidden=true;f3.append(nw);
+      const fija=()=>{const n=nw.value.trim();if(!n){if(ac.value==="__new"){ac.value=def;syncCash()}nw.hidden=true;return}
+        if(![...ac.options].some(o=>o.value===n))ac.insertBefore(el("option",{value:n},n),ac.querySelector('option[value="__new"]'));ac.value=n;nw.value="";nw.hidden=true;syncCash()};
+      nw.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();fija()}else if(e.key==="Escape"){e.stopPropagation();nw.value="";fija()}};nw.onblur=fija;
       const useCash=el("input",{type:"checkbox"}),lc=el("label",{class:"check"});lc.append(useCash,el("span",{},t(m==="buy"?"hold.fromCash":"hold.toCash")));
-      const syncCash=()=>{const c=cashOf(ac.value);lc.hidden=m!=="sell"&&!c;useCash.checked=m==="sell"||!!c};ac.onchange=()=>{if(ac.value==="__new"){const n=prompt(t("hold.newAcct"));if(n){ac.append(el("option",{value:n},n));ac.value=n}else ac.value=def}syncCash()};syncCash();
+      const syncCash=()=>{const c=cashOf(ac.value);lc.hidden=m!=="sell"&&!c;useCash.checked=m==="sell"||!!c};ac.onchange=()=>{if(ac.value==="__new"){nw.hidden=false;setTimeout(()=>nw.focus(),30);return}nw.hidden=true;syncCash()};syncCash();
       const all=el("button",{type:"button",class:"btn sm"},t("hold.all"));all.onclick=()=>{amt.value=Math.round(ownQty(s)*p.precio*fx*100)/100};
       const info=el("p",{class:"note"}),go=el("button",{class:"btn pri",type:"button"},t(m==="buy"?"hold.saveBuy":"hold.saveSell"));
       const num=v=>PyParse?.num?PyParse.num(v):+String(v).replace(/[^\d.,-]/g,"").replace(",",".");
@@ -87,6 +92,7 @@ Object.assign(TXT,{
 "hold.pxUSD":["Precio de compra (US$)","Purchase price (US$)","Preço de compra (US$)","Prix d'achat ($US)","Kaufpreis (US$)"],
 "hold.acct":["¿En qué app o bróker?","Which app or broker?","Em qual app ou corretora?","Quelle app ou quel courtier ?","Welche App / welcher Broker?"],
 "hold.newAcct":["Otra app…","Other app…","Outro app…","Autre app…","Andere App…"],
+"hold.newAcctPh":["Ej.: Nu, Bancolombia","E.g. Revolut, Fidelity","Ex.: Nubank, XP","Ex. : Boursorama, Trade Republic","z. B. Trade Republic, Scalable"],
 "hold.fromCash":["Descontarlo de mi efectivo en esa app","Take it from my cash in that app","Descontar do meu saldo nesse app","Le déduire de mes liquidités dans cette app","Von meinem Guthaben in der App abziehen"],
 "hold.toCash":["Sumarlo a mi efectivo en esa app","Add it to my cash in that app","Somar ao meu saldo nesse app","L'ajouter à mes liquidités dans cette app","Zu meinem Guthaben in der App hinzufügen"],
 "hold.all":["Vendí todo","I sold everything","Vendi tudo","Tout vendu","Alles verkauft"],
