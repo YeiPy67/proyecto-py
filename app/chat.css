@@ -122,3 +122,4 @@ html:has(#v-chat:not([hidden])) .sn-new{display:none}
 /* En oscuro el rojo de marca se aclara para que los nombres pequeños se lean bien */
 :root[data-theme="dark"] .m-rwho,:root[data-theme="dark"] .m-quote:not([style]) .m-qwho,:root[data-theme="dark"] .m-snap .m-snap-ic{color:#ff6b5f}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .m-rwho,:root:not([data-theme="light"]) .m-quote:not([style]) .m-qwho,:root:not([data-theme="light"]) .m-snap .m-snap-ic{color:#ff6b5f}}
+#v-chat .m-b.mine .m-qwho{color:var(--bg)!important}
