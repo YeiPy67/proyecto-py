@@ -1854,6 +1854,10 @@ svg.donut .dc-p{font-size:28px;font-weight:800;fill:var(--text,currentColor);fon
 .wel-cta{position:sticky;bottom:calc(-28px - env(safe-area-inset-bottom,0px));z-index:2;width:100%;display:flex;justify-content:center;padding:12px 0 calc(16px + env(safe-area-inset-bottom,0px));background:#000;border-top:1px solid #1f1f1f}
 .wel-cta .wel-btn{min-width:min(200px,100%)}
 .wel-back{background:#000}
+/* Volver siempre visible y encima (con zoom 125 % el texto pasaba por encima de la flecha al desplazar): franja fija arriba */
+.wel>.wel-back{z-index:4}
+.wel:has(>.wel-back:not([hidden]))::after{content:"";display:block;position:absolute;inset:0 0 auto 0;height:calc(70px + env(safe-area-inset-top,0px));background:#000;border-bottom:1px solid #1f1f1f;z-index:3;pointer-events:none}
+@media (min-width:421px){.wel-grid.wel-grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .wel-step.tappable{min-height:0}
 .tour-pop{overflow:auto;box-sizing:border-box}
 .overlay>.imp{max-height:100%}

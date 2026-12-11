@@ -181,7 +181,8 @@ const ICON={
  keys:'<svg viewBox="0 0 24 24" class="ico"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h1M11 10h1M15 10h1M7 14h10"/></svg>',
  link:'<svg viewBox="0 0 24 24" class="ico"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/></svg>',
  bulb:'<svg viewBox="0 0 24 24" class="ico"><path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0012 3z"/></svg>',
- bell:'<svg viewBox="0 0 24 24" class="ico"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 01-3.4 0"/></svg>'};
+ bell:'<svg viewBox="0 0 24 24" class="ico"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 01-3.4 0"/></svg>',
+ table:'<svg viewBox="0 0 24 24" class="ico"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M9 4v16"/></svg>'};
 const icoEl=(n,txt)=>{const s=el("span",{class:"ico-wrap"});s.innerHTML=ICON[n];if(txt)s.append(document.createTextNode(" "+txt));return s};
 /* Ojo para ocultar montos (para abrir la app en público) */
 const EYE_ON='<svg viewBox="0 0 24 24" class="ico"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
@@ -813,7 +814,7 @@ async function boot(){
   header();
   setTimeout(()=>{if(IS_SHOT||window.PyCuenta?.cliente?.()?.user)PySocial.start().catch(()=>{})},4000);
   PyImport.init();PyCuenta.init();PyVivo.init();route();if(SHOT&&Q.has("an"))openAnalysis();if(SHOT&&Q.has("brokers"))openBrokers();if(SHOT&&Q.get("plan")){store.set("plan",Q.get("plan"));route()}if(SHOT&&Q.get("hold"))holdSheet(Q.get("hold"),Q.get("hm")||"buy");
-  const start=(action)=>{applyI18n();buildNav();header();{route();if(action&&action.startsWith("imp:"))setTimeout(()=>PyImport.open(action.slice(4)),400)}};
+  const start=(action)=>{applyI18n();buildNav();header();{route();if(action&&action.startsWith("imp:"))setTimeout(()=>PyImport.open(action.slice(4),{first:true}),400)}};
   if((SHOT&&Q.has("onb"))||(!SHOT&&!store.get("onboarded")))welcome(start,+(Q.get("welstep")||0));else if(SHOT&&Q.has("ad"))interstitial();else if(!SHOT)store.set("visits",store.get("visits",0)+1);
   if(SHOT){if(!Q.has("anim"))document.documentElement.classList.add("noanim");const sh=Q.get("sheet");
     if(sh==="asset")assetSheet(Q.get("s")||"NVDA");if(sh==="news")newsSheet({...NEWS.temas.NVDA[0],k:"NVDA"});if(sh==="event")eventSheet(EV[2],19);if(Q.get("les"))openLesson(Q.get("les"),+(Q.get("lesk")||0))}
