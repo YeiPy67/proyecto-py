@@ -4,7 +4,7 @@ const PyVentanas=(()=>{const DESK=matchMedia("(min-width: 901px)");
   const E=(tag,attrs,...kids)=>el(tag,attrs||{},...kids);
   /* Qué va arriba (cabecera) y qué va a la columna derecha, según el tipo de hoja */
   const KINDS=[
-    {is:s=>s.classList.contains("ns2"),kind:"news",head:[".ss-hd","h2.ss-h"],side:[".ns-imp",".ns-acts",".ns-more",".ss-more"]},
+    {is:s=>s.classList.contains("ns2"),kind:"news",head:[".ss-hd","h2.ss-h"],side:[".ns-imp",".ns-sim",".ns-acts",".ns-more",".ss-more"]},
     {is:s=>s.classList.contains("ins-sheet"),kind:"ins",head:[".ss-hd","h2.ss-h",".an-chips"],side:[".ss-box.you",".ss-act"]},
     {is:s=>s.classList.contains("sim-sheet"),kind:"sim",head:[".ss-hd"],side:[".sx-res",".ss-act",".sm-disc"]},
     {is:s=>s.classList.contains("ev-sheet"),kind:"ev",head:[".tags","h2",".meta"],side:[]},
