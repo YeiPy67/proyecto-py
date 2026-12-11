@@ -1852,3 +1852,7 @@ svg.donut .dc-p{font-size:28px;font-weight:800;fill:var(--text,currentColor);fon
 .wel-step.tappable{min-height:0}
 .tour-pop{overflow:auto;box-sizing:border-box}
 .overlay>.imp{max-height:100%}
+.an-co.card{position:relative}
+.an-co-hit{position:absolute;inset:0;z-index:0;border:0;margin:0;padding:0;background:none;border-radius:inherit;cursor:pointer}
+.an-co-hit:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+.an-co.card>:not(.an-co-hit){pointer-events:none}.an-co.card .gw{pointer-events:auto;position:relative;z-index:1}

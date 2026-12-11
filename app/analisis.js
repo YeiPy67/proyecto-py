@@ -152,13 +152,14 @@ function anPage(){const box=$("anLive");if(!box)return;box.innerHTML="";const re
   // 4) Empresa por empresa
   {const sec=el("section",{class:"an-sec"});sec.append(el("h2",{class:"an-h2"},t("an.each")));const g=el("div",{class:"an-cos"});
     mySyms().map(anSym).filter(Boolean).sort((a,b)=>(b.own-a.own)||Math.abs(b.day)-Math.abs(a.day)).forEach(a=>{
-      const row=el("button",{type:"button",class:"an-co card"});const top=el("span",{class:"an-co-top"});
+      /* Toda la tarjeta se toca (botón que la cubre), pero la jerga de abajo abre el glosario: dentro de un <button> no se podía */
+      const row=el("div",{class:"an-co card"}),hit=el("button",{type:"button",class:"an-co-hit","aria-label":nm(a.s)});row.append(hit);const top=el("span",{class:"an-co-top"});
       top.append(el("span",{class:"st-tile "+(a.day>=0?"up":"dn")},lab(a.s).slice(0,5)),el("b",{},nm(a.s)),el("span",{class:"chg "+(a.day>=0?"up":"dn")},pctf(a.day)));row.append(top);
       const chips=el("span",{class:"an-chips"});const chip=(txt,cls)=>chips.append(el("span",{class:"an-chip "+(cls||"")},txt));
       if(a.w!=null)chip(t("an.f.w",{x:pctf(a.w)}),a.w>=0?"up":"dn");if(a.m!=null)chip(t("an.f.m",{x:pctf(a.m)}),a.m>=0?"up":"dn");if(a.y!=null)chip(t("an.f.y",{x:pctf(a.y)}),a.y>=0?"up":"dn");if(a.vol)chip(t(a.vol>60?"an.f.vHi":a.vol>30?"an.f.vMid":"an.f.vLo"));row.append(chips);
       const facts=[];if(a.rng!=null)facts.push(t("an.f.rng",{x:fix(a.rng*100,0)}));if(a.trend!=null)facts.push(t(a.trend>3?"an.f.tUp":a.trend<-3?"an.f.tDn":"an.f.tFlat"));if(a.news)facts.push(t("an.f.news",{n:a.news,p:a.pos,q:a.neg}));if(a.dy>=.5)facts.push(t("an.f.div",{x:fix(a.dy,1)}));
       if(facts.length)row.append(el("span",{class:"note an-co-f"},facts.join(" · ")));
-      row.onclick=()=>insightSheet({s:a.s,k:"in.co",v:{s:nm(a.s)},mv:a.day/100});g.append(row)});
+      hit.onclick=()=>insightSheet({s:a.s,k:"in.co",v:{s:nm(a.s)},mv:a.day/100});g.append(row)});
     sec.append(g);box.append(sec)}}
 
 Object.assign(TXT,{

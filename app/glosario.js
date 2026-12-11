@@ -104,6 +104,25 @@ window.GLOS = [
     "Colocar o mesmo valor todo mês, aconteça o que acontecer. Você compra mais barato quando cai e não precisa adivinhar o melhor momento.",
     "Verser la même somme chaque mois, quoi qu’il arrive. Vous achetez plus quand ça baisse, sans deviner le meilleur moment.",
     "Jeden Monat denselben Betrag anlegen, egal was passiert. Fällt der Kurs, kaufst du mehr, ohne den besten Moment raten zu müssen."]},
+  /* Jerga del análisis y de las fechas (prueba con 5 personas: «faixa do ano», «média de 50 dias», «ex-dividendo») */
+  {id:"rango",re:"rango del a[ñn]o|(1-year|yearly) range|faixa do ano|fourchette annuelle|jahresspanne",t:["Rango del año","1-year range","Faixa do ano","Fourchette annuelle","Jahresspanne"],d:[
+    "Entre el precio más bajo y el más alto de los últimos 12 meses. «En el 10 % de su rango» quiere decir que está cerca del mínimo del año; «en el 90 %», cerca del máximo. No dice si va a subir o bajar.",
+    "Between the lowest and highest price of the last 12 months. “At 10% of its range” means it’s near the year’s low; “at 90%”, near the high. It doesn’t say whether it will go up or down.",
+    "Entre o preço mais baixo e o mais alto dos últimos 12 meses. “Em 10 % da faixa” quer dizer perto da mínima do ano; “em 90 %”, perto da máxima. Não diz se vai subir ou cair.",
+    "Entre le prix le plus bas et le plus haut des 12 derniers mois. « À 10 % de sa fourchette » : près du plus bas de l’année ; « à 90 % » : près du plus haut. Cela ne dit pas si ça va monter ou baisser.",
+    "Zwischen dem tiefsten und dem höchsten Kurs der letzten 12 Monate. „Bei 10 % der Spanne“ heißt nahe am Jahrestief, „bei 90 %“ nahe am Hoch. Es sagt nicht, ob es steigt oder fällt."]},
+  {id:"media50",re:"promedio de 50 d[ií]as|50-day average|m[eé]dia de 50 dias|moyenne 50 jours|50-tage-schnitt",t:["Promedio de 50 días","50-day average","Média de 50 dias","Moyenne 50 jours","50-Tage-Schnitt"],d:[
+    "El precio promedio de los últimos 50 días de bolsa. Si hoy está por encima, viene subiendo en las últimas semanas; si está por debajo, viene bajando. Es una foto del pasado, no una predicción.",
+    "The average price over the last 50 trading days. Above it means it’s been rising in recent weeks; below it, falling. It’s a picture of the past, not a prediction.",
+    "O preço médio dos últimos 50 dias de pregão. Acima dela, vem subindo nas últimas semanas; abaixo, vem caindo. É uma foto do passado, não uma previsão.",
+    "Le prix moyen des 50 dernières séances. Au-dessus, il a monté ces dernières semaines ; en dessous, il a baissé. C’est une photo du passé, pas une prévision.",
+    "Der Durchschnittskurs der letzten 50 Handelstage. Darüber heißt: in den letzten Wochen gestiegen; darunter: gefallen. Ein Blick zurück, keine Prognose."]},
+  {id:"exdiv",re:"ex-?dividend(o|e|en-tag)?\\b|d[ée]tachement du dividende",t:["Fecha ex-dividendo","Ex-dividend date","Data ex-dividendo","Date de détachement","Ex-Dividenden-Tag"],d:[
+    "El primer día en que comprar la acción ya NO da derecho al próximo dividendo. Para recibirlo hay que tenerla desde antes de esa fecha. Ese día el precio suele bajar más o menos lo que vale el dividendo.",
+    "The first day when buying the stock NO longer gets you the next dividend. To receive it you must own it before that date. That day the price usually drops by about the dividend amount.",
+    "O primeiro dia em que comprar a ação NÃO dá mais direito ao próximo dividendo. Para recebê-lo, é preciso tê-la antes dessa data. Nesse dia o preço costuma cair mais ou menos o valor do dividendo.",
+    "Le premier jour où acheter l’action ne donne PLUS droit au prochain dividende. Pour le toucher, il faut la détenir avant cette date. Ce jour-là, le cours baisse souvent d’environ le montant du dividende.",
+    "Der erste Tag, an dem ein Kauf KEINEN Anspruch mehr auf die nächste Dividende gibt. Dafür musst du die Aktie vorher besitzen. An diesem Tag fällt der Kurs meist ungefähr um die Dividende."]},
   {id:"lplazo",re:"largo plazo|long term|long-term|longo prazo|long terme|langfristig",t:["Largo plazo","Long term","Longo prazo","Long terme","Langfristig"],d:[
     "Pensar en años, no en días. En un día cualquier cosa puede bajar; en 10 o 20 años, el mercado completo casi siempre ha terminado más arriba.",
     "Thinking in years, not days. Anything can drop in a day; over 10 or 20 years the whole market has almost always ended higher.",
@@ -137,10 +156,10 @@ const PyGlos=(()=>{const SHOTQ=/[?&]shot=/.test(location.search);
       fresh.clear();show()});
     const w=[...document.querySelectorAll(".sheet-wrap")].at(-1);if(w)w.classList.add("over-wel")}
   // En la bienvenida y en las lecciones, las palabras clave quedan subrayadas: al tocarlas se explica al momento.
-  const KEY=["sp500","accion","indice","nasdaq","L0","L1","L2","L4","L6","L7","infl","cripto","vol","bigtech","bono","dca","tasa","fondo","rent","riesgo"];
+  const KEY=["sp500","accion","indice","nasdaq","rango","media50","exdiv","L0","L1","L2","L4","L6","L7","infl","cripto","vol","bigtech","bono","dca","tasa","fondo","rent","riesgo"];
   function one(w){sheet((s,close)=>{s.classList.add("glos-sheet");s.append(el("h2",{},L(w.t)),el("p",{style:"font-size:1.05rem;line-height:1.6"},L(w.d)))});const x=[...document.querySelectorAll(".sheet-wrap")].at(-1);if(x)x.classList.add("over-wel")}
   function mark(root){const done=new Set([...root.querySelectorAll(".gw")].map(b=>b.dataset.g));
-    const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest("button,a,input,textarea,select,summary,.gw,h1,.wel-greet")?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}),nodes=[];
+    const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest("button,a,input,textarea,select,summary,.gw,h1,.wel-greet,.an-co-top,.an-chips")?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}),nodes=[];
     while(tw.nextNode())nodes.push(tw.currentNode);
     nodes.forEach(n=>{KEY.forEach(id=>{if(done.has(id)||!n.parentNode)return;const w=ALLW.find(x=>x.id===id),m=w&&n.data.match(w.re);if(!m)return;
       const i=m.index,b=el("button",{type:"button",class:"gw","data-g":id},m[0]);b.onclick=e=>{e.stopPropagation();one(w)};
