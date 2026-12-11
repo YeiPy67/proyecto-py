@@ -22,6 +22,12 @@ const PyMedir=(()=>{
     const e={anon:aid(),sesion,tipo:String(tipo).slice(0,40),vista:(vista??(typeof VIEW!=="undefined"?VIEW:"")).slice(0,40),dato:String(dato||"").slice(0,60),
       idioma:typeof LANG!=="undefined"?LANG:"",disp:disp(),instalada:instalada(),zona:(Intl.DateTimeFormat().resolvedOptions().timeZone||"").slice(0,40),version:VER,creado:new Date().toISOString()};
     cola.push(e);reciente.unshift(e);reciente=reciente.slice(0,30);clearTimeout(timer);timer=setTimeout(flush,cola.length>=20?0:8000)}
+  /* Un conteo suelto para acciones que la persona pide a propósito (p. ej. «Avísame cuando abra Premium»).
+     Con estadísticas aceptadas va por ev(). Sin ellas se manda UNA fila sin identificador: anon y sesión son
+     aleatorios y no se guardan, sin zona horaria ni aparato instalado. No se puede unir con nada más. */
+  function contar(tipo,dato=""){if(on())return ev(tipo,dato);if(!CFG.supabaseUrl||SHOT_SAFE())return;
+    const e={anon:uuid(),sesion:uuid(),tipo:String(tipo).slice(0,40),vista:(typeof VIEW!=="undefined"?VIEW:"").slice(0,40),dato:String(dato||"").slice(0,60),idioma:typeof LANG!=="undefined"?LANG:"",version:VER};
+    fetch(CFG.supabaseUrl+"/rest/v1/eventos",{method:"POST",keepalive:true,headers:{apikey:CFG.supabaseKey,Authorization:"Bearer "+CFG.supabaseKey,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify([e])}).catch(()=>{})}
   function flush(keep){if(!cola.length||!on())return;const lote=cola.splice(0,50);
     fetch(CFG.supabaseUrl+"/rest/v1/eventos",{method:"POST",keepalive:!!keep,headers:{apikey:CFG.supabaseKey,Authorization:"Bearer "+CFG.supabaseKey,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify(lote.map(({creado,...x})=>x))})
       .catch(()=>{})}
@@ -48,14 +54,17 @@ const PyMedir=(()=>{
   function quizas(){if(consent()||esperando)return;const fz=new URLSearchParams(location.search).has("consent");if(SHOT_SAFE()&&!fz)return;if(!store.get("onboarded")&&!fz)return;if(fz){aviso();$("consent").classList.add("on");return}
     if(!listo())return;
     esperando=true;let n=0;const t0=setInterval(()=>{if(++n>120){clearInterval(t0);esperando=false;return}if(ocupado())return;clearInterval(t0);esperando=false;if(!consent())aviso()},1000)}
-  function aviso(){if($("consent"))return;const b=el("div",{class:"consent",id:"consent",role:"dialog","aria-labelledby":"consentT"});
-    const conAds=!!CFG.adsense?.client;b.append(el("b",{id:"consentT"},t("pv.askT")),el("p",{class:"small"},t(gpc?"pv.askGpc":conAds?"pv.askAds":"pv.ask")));
-    const r=el("div",{class:"row"}),si=el("button",{class:"btn sm eq",type:"button"},t("pv.yes")),no=el("button",{class:"btn sm eq",type:"button"},t("pv.no")),el2=el("button",{class:"btn sm",type:"button"},t("pv.choose"));
-    const cerrar=()=>{b.classList.add("bye");setTimeout(()=>b.remove(),300)};
+  /* Franja discreta abajo (prueba de usabilidad 2: la tarjeta flotante tapaba la cifra de «Tu dinero hoy»).
+     No es modal: ocupa su propio espacio al final de la pantalla y el contenido se corre hacia arriba. */
+  function aviso(){if($("consent"))return;const b=el("div",{class:"consent",id:"consent",role:"region","aria-labelledby":"consentT"});
+    const conAds=!!CFG.adsense?.client,tx=el("p",{class:"consent-tx"});tx.append(el("b",{id:"consentT"},t("pv.askT"))," ",t(gpc?"pv.askGpc":conAds?"pv.askAds":"pv.askShort")," ",el("a",{href:"legal.html#privacidad"},t("pv.policy")));
+    const r=el("div",{class:"consent-acts"}),si=el("button",{class:"btn sm",type:"button"},t("pv.yes")),no=el("button",{class:"btn sm",type:"button"},t("pv.no")),el2=el("button",{class:"btn sm ghost",type:"button"},t("pv.choose"));
+    const alto=()=>document.documentElement.style.setProperty("--consentH",b.offsetHeight+"px");
+    const cerrar=()=>{b.classList.add("bye");document.documentElement.classList.remove("consent-on");removeEventListener("resize",alto);setTimeout(()=>b.remove(),300)};
     si.onclick=()=>{guardar({stats:true,ads:conAds});cerrar();toast(t("pv.thanks"))};
     no.onclick=()=>{guardar({stats:false,ads:false});cerrar()};
     el2.onclick=()=>{cerrar();location.hash="#settings";setTimeout(()=>$("privCard")?.scrollIntoView({behavior:"smooth",block:"center"}),350)};
-    r.append(si,no,el2);b.append(r,el("a",{class:"small",href:"legal.html#privacidad"},t("pv.policy")));document.body.append(b);requestAnimationFrame(()=>b.classList.add("on"))}
+    r.append(si,no,el2);b.append(tx,r);document.body.append(b);alto();addEventListener("resize",alto);document.documentElement.classList.add("consent-on");requestAnimationFrame(()=>b.classList.add("on"))}
 
   /* ---- Tarjeta en Ajustes ---- */
   function draw(){const c=$("privCard");if(!c)return;c.innerHTML="";const cs=consent()||{stats:false,ads:false};
@@ -71,7 +80,7 @@ const PyMedir=(()=>{
     bor.onclick=async()=>{bor.disabled=true;const ok=await borrar();bor.disabled=false;toast(ok?t("pv.deleted"):t("pv.delErr"))};
     r.append(ver,bor);c.append(r);
     const lk=el("div",{class:"row small"});lk.append(el("a",{href:"legal.html#privacidad"},t("pv.policy")),el("a",{href:"legal.html#terminos"},t("pv.terms")),el("a",{href:"legal.html#cookies"},t("pv.cookiesL")));c.append(lk)}
-  return{ev,vista,quizas,draw,flush,consent,borrar};
+  return{ev,contar,vista,quizas,draw,flush,consent,borrar};
 })();
 
 Object.assign(TXT,{
@@ -80,6 +89,7 @@ Object.assign(TXT,{
 "pv.ask":["Si aceptas, contamos de forma anónima qué pantallas y funciones se usan. Nunca tus montos, tus inversiones, tu correo ni tu nombre. Puedes cambiarlo cuando quieras en Ajustes.","If you agree, we anonymously count which screens and features are used. Never your amounts, investments, email or name. You can change it anytime in Settings.","Se aceitar, contamos de forma anônima quais telas e funções são usadas. Nunca seus valores, investimentos, e-mail ou nome. Pode mudar quando quiser em Ajustes.","Si vous acceptez, nous comptons anonymement les écrans et fonctions utilisés. Jamais vos montants, placements, e-mail ou nom. Modifiable à tout moment dans Réglages.","Wenn du zustimmst, zählen wir anonym, welche Ansichten und Funktionen genutzt werden. Nie Beträge, Anlagen, E-Mail oder Name. Jederzeit in den Einstellungen änderbar."],
 "pv.askAds":["Si aceptas, contamos de forma anónima qué pantallas se usan y los anuncios que ves (que mantienen Seed gratis) se eligen según tus intereses. Nunca tus montos, inversiones, correo ni nombre. Si rechazas, igual ves anuncios, pero genéricos. Cámbialo cuando quieras en Ajustes.","If you agree, we anonymously count which screens are used and the ads you see (which keep Seed free) are chosen by your interests. Never your amounts, investments, email or name. If you decline, you still see ads, but generic ones. Change it anytime in Settings.","Se aceitar, contamos de forma anônima as telas usadas e os anúncios que você vê (que mantêm o Seed grátis) são escolhidos pelos seus interesses. Nunca seus valores, investimentos, e-mail ou nome. Se recusar, ainda verá anúncios, mas genéricos. Mude quando quiser em Ajustes.","Si vous acceptez, nous comptons anonymement les écrans utilisés et les publicités (qui gardent Seed gratuit) sont choisies selon vos intérêts. Jamais vos montants, placements, e-mail ou nom. Si vous refusez, vous verrez des publicités génériques. Modifiable dans Réglages.","Wenn du zustimmst, zählen wir anonym die genutzten Ansichten und die Werbung (die Seed kostenlos hält) wird nach deinen Interessen gewählt. Nie Beträge, Anlagen, E-Mail oder Name. Lehnst du ab, siehst du allgemeine Werbung. Jederzeit in den Einstellungen änderbar."],
 "pv.askGpc":["Tu navegador pide no compartir datos (GPC), así que todo está apagado. Si igual quieres ayudar, puedes aceptar: contamos de forma anónima qué pantallas se usan, nunca tus montos ni tus datos.","Your browser asks not to share data (GPC), so everything is off. If you still want to help, you can agree: we anonymously count which screens are used, never your amounts or details.","Seu navegador pede para não compartilhar dados (GPC), então tudo está desligado. Se ainda quiser ajudar, pode aceitar: contamos de forma anônima as telas usadas, nunca seus valores.","Votre navigateur demande de ne pas partager de données (GPC) : tout est désactivé. Vous pouvez quand même accepter : comptage anonyme des écrans, jamais vos montants.","Dein Browser bittet, keine Daten zu teilen (GPC), daher ist alles aus. Du kannst trotzdem zustimmen: anonyme Zählung der Ansichten, nie deine Beträge."],
+"pv.askShort":["Contamos de forma anónima qué pantallas se usan, nunca tu dinero, tu correo ni tu nombre.","We anonymously count which screens are used, never your money, email or name.","Contamos de forma anônima quais telas são usadas, nunca seu dinheiro, e-mail ou nome.","Nous comptons anonymement les écrans utilisés, jamais votre argent, votre e-mail ni votre nom.","Wir zählen anonym, welche Bildschirme genutzt werden, nie dein Geld, deine E-Mail oder deinen Namen."],
 "pv.yes":["Aceptar","Accept","Aceitar","Accepter","Akzeptieren"],
 "pv.no":["Rechazar","Decline","Recusar","Refuser","Ablehnen"],
 "pv.choose":["Elegir","Choose","Escolher","Choisir","Auswählen"],
@@ -137,7 +147,7 @@ Object.assign(TXT,{
 "acc.mktS":["Funciones nuevas, resúmenes y ofertas de Seed. Puedes darte de baja cuando quieras.","New features, summaries and Seed offers. Unsubscribe anytime.","Novas funções, resumos e ofertas do Seed. Cancele quando quiser.","Nouvelles fonctions, résumés et offres de Seed. Désinscription à tout moment.","Neue Funktionen, Zusammenfassungen und Angebote von Seed. Jederzeit abbestellbar."],
 "acc.orMail":["o con tu correo","or with your email","ou com seu e-mail","ou avec votre e-mail","oder mit deiner E-Mail"],
 "aw.title":["Crea tu cuenta gratis","Create your free account","Crie sua conta grátis","Créez votre compte gratuit","Erstelle dein kostenloses Konto"],
-"aw.sub":["Así no pierdes nada si cambias de celular y ves lo mismo en el computador. Entra con Google en un toque, sin contraseña.","So you never lose anything if you change phones, and you see the same on your computer. Sign in with Google in one tap, no password.","Assim você não perde nada ao trocar de celular e vê o mesmo no computador. Entre com o Google em um toque, sem senha.","Vous ne perdez rien en changeant de téléphone et retrouvez tout sur ordinateur. Connexion avec Google en un geste, sans mot de passe.","So verlierst du nichts beim Handywechsel und siehst alles auch am Computer. Mit Google in einem Tipp anmelden, ohne Passwort."],
+"aw.sub":["Así no pierdes nada si cambias de dispositivo y ves lo mismo en todos. Entra con Google en un toque, sin contraseña.","So you never lose anything if you switch devices, and you see the same on all of them. Sign in with Google in one tap, no password.","Assim você não perde nada ao trocar de dispositivo e vê o mesmo em todos. Entre com o Google em um toque, sem senha.","Vous ne perdez rien en changeant d’appareil et retrouvez tout partout. Connexion avec Google en un geste, sans mot de passe.","So verlierst du nichts beim Gerätewechsel und siehst überall dasselbe. Mit Google in einem Tipp, ohne Passwort."],
 "ct.title":["Escríbenos","Contact us","Fale conosco","Nous écrire","Schreib uns"],
 "ct.sub":["Dudas, ideas, problemas o solicitudes sobre tus datos. Te respondemos al correo que pongas.","Questions, ideas, problems or requests about your data. We reply to the email you enter.","Dúvidas, ideias, problemas ou pedidos sobre seus dados. Respondemos no e-mail informado.","Questions, idées, problèmes ou demandes sur vos données. Réponse à l'e-mail indiqué.","Fragen, Ideen, Probleme oder Anfragen zu deinen Daten. Wir antworten an die angegebene E-Mail."],
 "ct.type":["Tipo","Type","Tipo","Type","Art"],

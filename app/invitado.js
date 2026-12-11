@@ -10,7 +10,13 @@
    - En ?shot=1, &guest=1 simula el modo invitado sin guardar nada. */
 const PyInvitado=(()=>{
   const QG=/[?&]guest=/.test(location.search);
-  function es(){if(window.PyCuenta?.user?.())return false;return !!store.get("invitado",false)||(typeof IS_SHOT!=="undefined"&&IS_SHOT&&QG)}
+  /* Primera sesión sin muro (prueba de usabilidad 2: el muro salía ~3 s después de Guardar, encima del primer resultado).
+     Quien llega por primera vez usa Seed como invitado durante toda esa sesión, sin que nada se lo pregunte. El muro
+     solo sale si toca algo que pide cuenta (pedir()/aviso()) o en la 2.ª visita, cuando sessionStorage ya se borró. */
+  const S1="py.s1",CF=window.PY_CONFIG||{};
+  try{if(!/[?&]shot=/.test(location.search)&&CF.cuentaObligatoria&&CF.supabaseUrl&&localStorage.getItem("py.onboarded")==null&&localStorage.getItem("py.invitado")==null)sessionStorage.setItem(S1,"1")}catch(e){}
+  const primera=()=>{try{return sessionStorage.getItem(S1)==="1"}catch(e){return false}};
+  function es(){if(window.PyCuenta?.user?.())return false;return !!store.get("invitado",false)||primera()||(typeof IS_SHOT!=="undefined"&&IS_SHOT&&QG)}
   const MOT={grupos:"inv.r.grp",comunidad:"inv.r.com",mensajes:"inv.r.msg",premium:"inv.r.prem",an:"inv.r.an",sem:"inv.r.sem",avisos:"inv.r.av",nube:"inv.r.nube"};
   const crear=()=>window.PyCuenta?.muro(true);
 
@@ -26,7 +32,7 @@ const PyInvitado=(()=>{
   /* "Probar sin cuenta" entra directo: lo que se pierde sin cuenta va en una línea debajo del botón, en el mismo muro
      (antes era otra pantalla, "¿Entrar sin cuenta?", y sumaba una interrupción más antes de ver el primer valor). */
   function entrar(){PyMedir.ev("invitado","entrar");store.set("invitado",true);banda();if(typeof route==="function")route()}
-  function salir(){if(store.get("invitado",false))store.del("invitado");document.querySelector(".inv-band")?.remove()}
+  function salir(){if(store.get("invitado",false))store.del("invitado");try{sessionStorage.removeItem(S1)}catch(e){}document.querySelector(".inv-band")?.remove()}
 
   /* Banda discreta arriba de las pantallas */
   function banda(){document.documentElement.classList.toggle("sin-cuenta",es());const old=document.querySelector(".inv-band");if(!es()){old?.remove();return}if(old){old.querySelector("span").textContent=t("inv.band");old.querySelector("button").textContent=t("inv.bandBtn");return}
@@ -42,11 +48,12 @@ const PyInvitado=(()=>{
     const b=a.querySelector(".btn");if(b)b.textContent=t("inv.bandBtn")});card.querySelectorAll(".pill-pr").forEach(p=>p.remove())}
 
   /* Pantallas que no existen sin cuenta: se vuelve atrás y sale el aviso */
-  const VISTAS={premium:"premium",analysis:"an",semana:"sem"};
+  /* #premium ya no está aquí: sin cuenta se ve la página (que explica qué es) y la cuenta se pide al tocar «Avísame» */
+  const VISTAS={analysis:"an",semana:"sem"};
   function guardia(view,last){if(!VISTAS[view]||!es())return false;const back=last&&!VISTAS[String(last).split("?")[0]]?last:"home";
     history.replaceState(history.state,"","#"+back);route();setTimeout(()=>aviso(VISTAS[view]),60);return true}
   /* Enlaces a esas pantallas: se ataja el toque antes de navegar */
-  document.addEventListener("click",e=>{if(!es())return;const a=e.target.closest?.('a[href^="#premium"],a[href^="#analysis"],a[href^="#semana"]');if(!a)return;
+  document.addEventListener("click",e=>{if(!es())return;const a=e.target.closest?.('a[href^="#analysis"],a[href^="#semana"]');if(!a)return;
     const v=a.getAttribute("href").slice(1).split("?")[0];if(!VISTAS[v])return;e.preventDefault();e.stopPropagation();aviso(VISTAS[v])},true);
 
   /* Mensajes: estado vacío con invitación */
@@ -77,7 +84,7 @@ const PyInvitado=(()=>{
 
   /* Lo que se conserva al crear la cuenta: la cartera y lo que sigues de este dispositivo */
   const KEEP=["py.holdings","py.cash","py.watch","py.moves"];
-  function local(){if(!store.get("invitado",false))return null;const o={};KEEP.forEach(k=>{const v=localStorage.getItem(k);if(v!=null)o[k]=v});return Object.keys(o).length?o:null}
+  function local(){if(!store.get("invitado",false)&&!primera())return null;const o={};KEEP.forEach(k=>{const v=localStorage.getItem(k);if(v!=null)o[k]=v});return Object.keys(o).length?o:null}
   function mezclar(o){const J=x=>{try{return JSON.parse(x)}catch(e){return null}};
     KEEP.forEach(k=>{if(o[k]==null)return;const a=J(localStorage.getItem(k)),b=J(o[k]);
       if(!Array.isArray(b)){return}if(!Array.isArray(a)){localStorage.setItem(k,o[k]);return}
