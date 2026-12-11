@@ -335,9 +335,16 @@ const PySocial=(()=>{
     const bar=document.querySelector("#v-social .st-bar");if(bar&&!storyBy[api.uid]){const a=bar.querySelector(".st-item .so-ava");if(a&&!a.querySelector(".st-plus"))a.append(el("b",{class:"st-plus","aria-hidden":"true"},"+"))}badge()}
 
   /* Crear: historia de un movimiento o publicación */
-  function create(after){start().then(()=>{if(needMe())return;sheet((s,close)=>{s.append(el("h2",{},t("s2.create")));const box=el("div",{class:"cr-opts"});
-    const o=(ic,k,d,fn)=>{const b=el("button",{class:"cr-opt",type:"button"},el("span",{class:"cr-ic","aria-hidden":"true"},ic),el("span",{class:"stack0"},el("b",{},t(k)),el("span",{class:"note"},t(d))));b.onclick=()=>{close();setTimeout(fn,300)};box.append(b)};
-    o("⚡","s2.cStory","s2.cStoryD",()=>storyComposer(after));o("✍️","s2.cPost","s2.cPostD",()=>compose(after));s.append(box)})}).catch(()=>toast(t("so.err")))}
+  /* «Crear» también ofrece «Nuevo grupo» (prueba de usabilidad 2, Ana). Sin cuenta se ven las 3 opciones y cada una
+     explica que pide cuenta, en vez de cortar con el aviso antes de saber qué se podía crear. */
+  function create(after){const inv=!!window.PyInvitado?.es();
+    const abrir=()=>sheet((s,close)=>{s.append(el("h2",{},t("s2.create")));const box=el("div",{class:"cr-opts"});
+      const o=(ic,k,d,fn)=>{const b=el("button",{class:"cr-opt",type:"button"},el("span",{class:"cr-ic","aria-hidden":"true"},ic),el("span",{class:"stack0"},el("b",{},t(k)),el("span",{class:"note"},t(d))));b.onclick=()=>{close();setTimeout(fn,300)};box.append(b)};
+      const pide=m=>()=>window.PyInvitado.aviso(m);
+      o("⚡","s2.cStory","s2.cStoryD",inv?pide("comunidad"):()=>storyComposer(after));o("✍️","s2.cPost","s2.cPostD",inv?pide("comunidad"):()=>compose(after));
+      o("👥","g.new","g.newD",inv?pide("grupos"):()=>window.PyMsg?.nuevoGrupo?.());s.append(box)});
+    if(inv)return abrir();
+    start().then(()=>{if(needMe())return;abrir()}).catch(()=>toast(t("so.err")))}
   function storyComposer(after){if(needMe())return;start().then(()=>{const syms=[...new Set(holdings.map(h=>h.s))].filter(x=>D.precios[x]);
     sheet((s,close)=>{s.append(el("h2",{},t("s2.cStory")));if(!syms.length){s.append(el("p",{class:"muted"},t("s2.noHold")),el("a",{class:"btn pri",href:"#portfolio"},t("so.nav.money")));return}
       let sym=syms.length===1?syms[0]:null,k=null;const pv=el("div",{class:"st-prev"});

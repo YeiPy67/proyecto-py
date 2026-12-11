@@ -240,4 +240,6 @@ window.PyMsg=(()=>{
   /* Botón de mensajes (se puede poner en cualquier cabecera) */
   function dmButton(){const b=E("a",{class:"so-bell so-dm",href:"#msgs","aria-label":t("m.title"),title:t("m.title")});b.innerHTML='<svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M21 3 10 14"/><path d="M21 3 14.5 21l-4.5-7-7-4.5z"/></svg>';
     start().then(()=>paintBadges()).catch(()=>{});return b}
-  return{rList,rChat,share,dmButton,start,refresh:refreshUnread,paint:paintBadges,unread:()=>unread,sendImage,repartoCard,_prep:prepImg,LIM:{IMG_IN,IMG_MAX,IMG_SIDE}}})();
+  /* «Crear › Nuevo grupo» desde Comunidad: con las tablas de grupos abre el formulario; si no, lleva a Mensajes */
+  async function nuevoGrupo(){if(S().needMe())return;await start().catch(()=>{});if(A&&!A.demo&&A.G&&window.PyGrupos)PyGrupos.create(A);else location.hash="#msgs"}
+  return{rList,rChat,share,dmButton,start,nuevoGrupo,refresh:refreshUnread,paint:paintBadges,unread:()=>unread,sendImage,repartoCard,_prep:prepImg,LIM:{IMG_IN,IMG_MAX,IMG_SIDE}}})();
