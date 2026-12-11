@@ -151,6 +151,8 @@ def pagina(L):
     nv = "".join(f"<li><h3>{a}</h3><p>{b}</p></li>" for a, b in s["nv"])
     cl = "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in s["cl"])
     esc = html.escape
+    # las guías de aprende/ están solo en español
+    guias = f'<a href="{s["up"]}aprende/">Guías</a>\n        ' if L == "es" else f'<a href="{s["up"]}aprende/" hreflang="es">Guides (in Spanish)</a>\n        '
     redir = ("if(/[?&]lang=en\\b/.test(location.search))location.replace('en/');" if L == "es"
              else "if(/[?&]lang=es\\b/.test(location.search))location.replace('../');")
     return f"""<!DOCTYPE html>
@@ -332,7 +334,7 @@ def pagina(L):
         <a href="{s["app"]}">{s["open"]}</a>
         <a href="#pantallas">{s["what"]}</a>
         <a href="#abrir">{s["where"]}</a>
-        <a href="{s["up"]}legal.html">{s["legal"]}</a>
+        {guias}<a href="{s["up"]}legal.html">{s["legal"]}</a>
         <a href="{s["other"]}" hreflang="{s["other_lang"]}" lang="{s["other_lang"]}">{s["other_name"]}</a>
       </nav>
       <small>{s["small"]}</small>
