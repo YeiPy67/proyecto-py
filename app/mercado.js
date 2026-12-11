@@ -169,10 +169,10 @@ const PyMkt=(()=>{
     [["colombia","colombiana","colombianas","colcap","bvc"],["ICOLCAP.CL","ECOPETROL.CL","PFCIBEST.CL","CIB","EC"]],
     [["brasil","brazil","bovespa"],["EWZ","PBR","VALE","ITUB","NU"]],
     [["europa","europe","eurozona"],["VGK","EZU","VWCE.DE","IWDA.AS"]],
-    [["mundo","world","mundial","monde","welt","global","allworld"],["VWCE.DE","IWDA.AS","VT","ACWI","VWRL.L"]],
+    [["mundo","world","mundial","monde","welt","global","allworld"],["VWCE.DE","IWDA.AS","VT","ACWI","VWRL.L","SWDA.L","EUNL.DE","XDWD.DE","IUSQ.DE","SPPW.DE"]],
     [["sp500","s&p500","s&p"],["VOO","SPY","IVV","CSPX.L","SXR8.DE","VUAA.DE"]],
     [["nasdaq"],["QQQ","QQQM","SXRV.DE"]],
-    [["ucits"],["VWCE.DE","CSPX.L","IWDA.AS","EUNL.DE","SXR8.DE","VUAA.DE"]],
+    [["ucits"],["VWCE.DE","CSPX.L","IWDA.AS","SWDA.L","EUNL.DE","SXR8.DE","VUAA.DE","VUSA.L","XDWD.DE","IUSQ.DE","EIMI.L","IS3N.DE"]],
     [["walmex"],["WALMEX.MX"]],[["naftrac"],["NAFTRAC.MX"]],[["bancolombia","cibest"],["CIB","PFCIBEST.CL","CIBEST.CL"]],
     [["santander"],["SAN.MC"]],[["inditex","zara"],["ITX.MC"]]];
   const sin=qq=>{const out=[];if(qq.length<2)return out;SIN.forEach(([ws,ss])=>{if(ws.some(w=>{const n=N(w);return n===qq||qq.length>=3&&n.startsWith(qq)}))ss.forEach(s=>{if(!out.includes(s))out.push(s)})});return out};
