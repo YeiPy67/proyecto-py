@@ -138,15 +138,15 @@ const PySocial=(()=>{
     if(!st.g2){st.g2=1;G.amigos.forEach(r=>{if(!st.blocks.includes(r[0])&&!st.blocks.includes(r[1])&&!st.amigos.some(x=>x[0]===r[0]&&x[1]===r[1]))st.amigos.push([...r])});G.sol.forEach(r=>{if(!st.blocks.includes(r[0])&&!st.amigos.some(x=>x[0]===r[0]&&x[1]===r[1])&&!st.sol.some(x=>x[0]===r[0]&&x[1]===r[1]))st.sol.push([...r])})}
     st.likes=st.likes.map(l=>l.length===2?[l[0],l[1],"util"]:l);
     const save=()=>{st.stories=st.stories.filter(x=>Date.now()-new Date(x.creado)<DAY);st.views=st.views.slice(-200);st.comments=st.comments.slice(-300);st.posts=st.posts.slice(0,200);store.set("socDemo",st)};
-    const base=G.posts.map(({h,...p})=>({...p,creado:H(h)}));
-    const baseSt=G.stories.map(({h,...p})=>({...p,creado:H(h)}));
-    const baseC=G.comments.map(({h,...c})=>({...c,creado:H(h)}));
+    const ES=()=>LANG==="es",base0=G.posts.map(({h,...p})=>({...p,creado:H(h)})),baseT={},base=()=>ES()?base0:(baseT[LANG]??=(G.postsFor?.(LANG)||[]).map(({h,...p})=>({...p,creado:H(h)})));
+    const baseSt0=G.stories.map(({h,...p})=>({...p,creado:H(h)})),baseSt=()=>ES()?baseSt0:[];
+    const baseC0=G.comments.map(({h,...c})=>({...c,creado:H(h)})),baseC=()=>ES()?baseC0:[];
     const baseL=G.likes;
     const blocked=id=>st.blocks.includes(id);
     const nivel=id=>id===uid?"yo":blocked(id)?null:(st.amigos.find(r=>r[0]===id&&r[1]===uid)?.[2])||(P.find(p=>p.user_id===id)?.publico?"publico":null);
     const w=x=>new Promise(r=>setTimeout(()=>r(x),120));
-    const allPosts=()=>[...st.posts,...base].filter(p=>p.user_id===uid||nivel(p.user_id));
-    const allSt=()=>[...baseSt,...st.stories].filter(p=>(p.user_id===uid||nivel(p.user_id))&&Date.now()-new Date(p.creado)<DAY);
+    const allPosts=()=>[...st.posts,...base()].filter(p=>p.user_id===uid||nivel(p.user_id));
+    const allSt=()=>[...baseSt(),...st.stories].filter(p=>(p.user_id===uid||nivel(p.user_id))&&Date.now()-new Date(p.creado)<DAY);
     const gainOf=id=>{const ps=(C[id]||[]).filter(x=>x[2]!=null),sw=ps.reduce((a,x)=>a+x[1],0);return sw?+(ps.reduce((a,x)=>a+x[1]*x[2],0)/sw).toFixed(1):null};
     return{demo:true,uid,v2:true,check:async()=>{},
       me:async()=>w(store.get("socMe",null)),saveMe:async p=>{if(P.some(x=>x.usuario===p.usuario))throw{code:"23505"};const m={...p,user_id:uid};store.set("socMe",m);return w(m)},
@@ -175,8 +175,8 @@ const PySocial=(()=>{
       post:async(texto,simbolo)=>{const p={id:"m"+Date.now(),user_id:uid,texto,simbolo:simbolo||null,mov:null,creado:new Date().toISOString()};st.posts.unshift(p);save();return w(p)},
       story:async(texto,mov)=>{const p={id:"s"+Date.now(),user_id:uid,texto,simbolo:mov.s,mov,creado:new Date().toISOString()};st.stories.push(p);save();return w(p)},
       delPost:async id=>{st.posts=st.posts.filter(p=>p.id!==id);st.stories=st.stories.filter(p=>p.id!==id);save();return w()},
-      cCounts:async pids=>{const o={};[...baseC,...st.comments].filter(c=>pids.includes(c.post_id)&&!blocked(c.user_id)).forEach(c=>o[c.post_id]=(o[c.post_id]||0)+1);return w(o)},
-      comments:async pid=>w([...baseC,...st.comments].filter(c=>c.post_id===pid&&!blocked(c.user_id)).sort((a,b)=>a.creado.localeCompare(b.creado))),
+      cCounts:async pids=>{const o={};[...baseC(),...st.comments].filter(c=>pids.includes(c.post_id)&&!blocked(c.user_id)).forEach(c=>o[c.post_id]=(o[c.post_id]||0)+1);return w(o)},
+      comments:async pid=>w([...baseC(),...st.comments].filter(c=>c.post_id===pid&&!blocked(c.user_id)).sort((a,b)=>a.creado.localeCompare(b.creado))),
       comment:async(pid,texto)=>{const c={id:"k"+Date.now(),post_id:pid,user_id:uid,texto,creado:new Date().toISOString()};st.comments.push(c);save();return w(c)},
       delComment:async id=>{st.comments=st.comments.filter(c=>c.id!==id);save();return w()},
       carteras:async ids=>w(ids.map(id=>({user_id:id,pesos:(C[id]||[]).map(([s,p])=>({s,p}))}))),
@@ -189,7 +189,7 @@ const PySocial=(()=>{
         const comments=mine.slice(0,1).map(p=>({id:"ka",post_id:p.id,user_id:"u1",texto:"¡Qué bien! Gracias por compartirlo.",creado:plus(p.creado,15)})).filter(c=>Date.now()>new Date(c.creado)&&!blocked(c.user_id));
         const me0=store.get("socMe",null),mentions=me0&&!blocked("u5")?[{id:"km",post_id:"d3",user_id:"u5",texto:"@"+me0.usuario+" tú que lees informes, ¿qué opinas?",creado:H(30)}]:[];
         return w({mine,likes:[...likes,...st.likes.filter(()=>false)],comments:[...comments,...st.comments.filter(c=>ids.includes(c.post_id)&&c.user_id!==uid)],mentions})},
-      commenters:async pids=>w([...baseC,...st.comments].filter(c=>pids.includes(c.post_id)&&!blocked(c.user_id)).map(({user_id,post_id})=>({user_id,post_id}))),
+      commenters:async pids=>w([...baseC(),...st.comments].filter(c=>pids.includes(c.post_id)&&!blocked(c.user_id)).map(({user_id,post_id})=>({user_id,post_id}))),
       /* Constancia de ejemplo: los meses salen de la racha de cada persona; quienes están en G.mes ya anotaron este mes */
       ideas:true,
       constancia:async ids=>{const ym=k=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-k);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")};
