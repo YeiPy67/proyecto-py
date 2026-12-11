@@ -67,6 +67,8 @@ jobs:
       - name: Precios frescos (para no publicar unos de hace 30 min encima de los de cada 5 min)
         continue-on-error: true
         run: python3 pipeline/cotizaciones.py
+      - name: Estilos en un solo archivo (app/seed.css)
+        run: python3 tools/unir_css.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
