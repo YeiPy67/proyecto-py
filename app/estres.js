@@ -20,7 +20,7 @@ const PyEstres=(()=>{
     for(const d of ref){if(d>bEnd)break;const v=val(d);if(v<lo){lo=v;loD=d}}
     if(lo<V0*.995)for(const d of ref){if(d>loD&&val(d)>=V0){back=d;break}}
     const voo=at("VOO",d0)?(()=>{let l=1;for(const d of ref){if(d>bEnd)break;const v=at("VOO",d)/at("VOO",d0);if(v<l)l=v}return l-1})():null;
-    const months=back?Math.max(1,Math.round((T(back)-T(loD))/(30.44*864e5))):null;
+    const months=back?Math.max(1,Math.round((T(back)-T(d0))/(30.44*864e5))):null;/* desde que empezó la caída hasta volver a lo que valía (no desde el fondo) */
     return{key,d0,dd:lo/V0-1,low:lo,V0,months,back,miss,voo,part:have.reduce((a,s)=>a+by[s],0)/(V0-cashU||1)}}
   /* ¿Qué parte de los movimientos viene de cada inversión? (peso × cuánto se mueve, último año) */
   function drivers(by){const tot=Object.values(by).reduce((a,b)=>a+b,0);if(!tot)return[];
@@ -71,11 +71,14 @@ Object.assign(TXT,{
 "es.c.cov":["Covid (2020)","Covid (2020)","Covid (2020)","Covid (2020)","Covid (2020)"],
 "es.c.22":["Inflación y tasas altas (2022)","Inflation and high rates (2022)","Inflação e juros altos (2022)","Inflation et taux élevés (2022)","Inflation und hohe Zinsen (2022)"],
 "es.fromTo":["Tus {a} habrían bajado hasta {b}.","Your {a} would have fallen to {b}.","Seus {a} teriam caído até {b}.","Vos {a} seraient tombés à {b}.","Deine {a} wären auf {b} gefallen."],
-"es.back":["Se recuperó en {d}.","It recovered in {d}.","Recuperou-se em {d}.","Retour au niveau en {d}.","Erholt in {d}."],
+"es.back":["Tardó {d} en volver a lo que valía antes de la caída.", "It took {d} to get back to its pre-crisis value.", "Levou {d} para voltar ao valor de antes da queda.", "Il a fallu {d} pour retrouver la valeur d’avant la chute.", "Es dauerte {d}, bis der Wert von vor dem Einbruch wieder erreicht war."],
+
 "es.notBack":["En esos años no alcanzó a volver.","It didn’t recover within those years.","Não voltou nesses anos.","Pas de retour sur la période.","In diesen Jahren keine Erholung."],
 "es.voo":["Solo el S&P 500 cayó {x}.","The S&P 500 alone fell {x}.","Só o S&P 500 caiu {x}.","Le S&P 500 seul a chuté de {x}.","Der S&P 500 allein fiel {x}."],
-"es.miss":["{s} aún no existía: no se cuenta.","{s} didn’t exist yet: not counted.","{s} ainda não existia: não conta.","{s} n’existait pas : non compté.","{s} gab es noch nicht: nicht gezählt."],
-"es.lesson":["Lo que enseña: en la {c} hubo que esperar {d}. Si vas a necesitar el dinero antes, ese dinero no debería estar aquí.","The lesson: in the {c} it took {d} to recover. Money you need sooner shouldn’t be here.","A lição: na {c} levou {d}. Dinheiro que você vai precisar antes não deveria estar aqui.","La leçon : lors de la {c} il a fallu {d}. L’argent nécessaire avant ne devrait pas être ici.","Die Lehre: bei der {c} dauerte es {d}. Geld, das du früher brauchst, gehört nicht hierher."],
+"es.miss":["No hay datos de {s} para esa época: no se cuenta.", "No data for {s} back then: not counted.", "Não há dados de {s} para essa época: não conta.", "Pas de données pour {s} à cette époque : non compté.", "Keine Daten zu {s} für diese Zeit: nicht gezählt."],
+
+"es.lesson":["En la {c}, volver a lo que valía tomó {d}. Si vas a necesitar ese dinero antes de {d}, tenlo en cuenta.", "In the {c}, getting back to the earlier value took {d}. If you’ll need that money within {d}, keep it in mind.", "Na {c}, voltar ao valor anterior levou {d}. Se você vai precisar desse dinheiro antes de {d}, leve isso em conta.", "Lors de la {c}, retrouver la valeur d’avant a pris {d}. Si vous avez besoin de cet argent avant {d}, gardez-le en tête.", "In der {c} dauerte es {d}, bis der frühere Wert wieder erreicht war. Wenn du das Geld vor Ablauf von {d} brauchst, behalte das im Hinterkopf."],
+
 "es.and":["y","and","e","et","und"],
 "es.worst":["En la peor: {c}","In the worst one: {c}","Na pior: {c}","Dans la pire : {c}","In der schlimmsten: {c}"],
 "es.lv2":["Ver cada crisis","See each crisis","Ver cada crise","Voir chaque crise","Jede Krise ansehen"],

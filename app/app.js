@@ -646,7 +646,10 @@ function drawProj(){if(VIEW!=="sim")return;
 let HIST=null,histP=null;const loadHist=()=>histP||(histP=fetch("data/historia.json",{cache:"no-cache"}).then(r=>r.json()).then(h=>{HIST=h.series;HIST._g=h.generado.slice(0,10);return HIST}).catch(()=>null));
 const CRISES=[["1973-10-15","cr.oil"],["1987-10-19","cr.87"],["2000-03-24","cr.com"],["2008-09-15","cr.08"],["2020-03-16","cr.cov"],["2022-06-16","cr.inf"]];
 function tmSerie(s){const sr=serie(s),h=HIST&&HIST[s];if(!h||h.length<13)return{sr,k:1,long:false};
-  const g=HIST._g,k=h.at(-1)[1]/valAt(sr,g),old=h.map(p=>[p[0]+"-01",p[1]]).filter(p=>p[0]<g);return{sr:[...old,...sr.filter(p=>p[0]>=g).map(p=>[p[0],p[1]*k])],k,long:true}}
+  /* El valor mensual de historia.json es el CIERRE de ese mes (Yahoo, interval=1mo): va con fecha de fin de mes.
+     Antes iba con fecha "-01" y todo quedaba un mes corrido (el pico de una crisis salía más bajo). */
+  const finMes=m=>{const[y,mo]=m.split("-").map(Number);return new Date(Date.UTC(y,mo,0)).toISOString().slice(0,10)};
+  const g=HIST._g,k=h.at(-1)[1]/valAt(sr,g),old=h.map(p=>[finMes(p[0]),p[1]]).filter(p=>p[0]<g);return{sr:[...old,...sr.filter(p=>p[0]>=g).map(p=>[p[0],p[1]*k])],k,long:true}}
 function rTM(){const S=$("tmSym");if(!S.options.length){ALL.filter(s=>s!=="^VIX"&&s!=="BZ=F").forEach(s=>S.append(el("option",{value:s},s==="VOO"?`S&P 500 (VOO)`:`${lab(s)} · ${nm(s)}`)));const tm=store.get("tm2",{});S.value=tm.s||"VOO";$("tmMode").value=tm.mode||"dca";$("tmAmt").value=tm.amt||+(100*fxNow()).toPrecision(2);$("tmYrs").value=tm.m||360;moneyInput("tmAmt")}
   [...$("tmMode").options].forEach(o=>o.textContent=t(o.dataset.t));drawTM();if(!HIST)loadHist().then(h=>h&&drawTM())}
 function drawTM(){if(VIEW!=="sim")return;const s=$("tmSym").value,mode=$("tmMode").value,amt=Math.max(0,numVal("tmAmt")||0),months=+$("tmYrs").value;store.set("tm2",{s,mode,amt,m:months});
