@@ -38,6 +38,8 @@ Object.assign(TXT,{
 "set.gStart":["Para empezar","Getting started","Para começar","Pour commencer","Erste Schritte"],
 "set.what":["Qué es Seed","What is Seed","O que é o Seed","Qu’est-ce que Seed","Was ist Seed"],
 "set.whatS":["Lo que hace, en una página","What it does, on one page","O que ele faz, em uma página","Ce qu’il fait, en une page","Was es kann, auf einer Seite"],
+"set.guides":["Guías para invertir","Investing guides (in Spanish)","Guias de investimento (em espanhol)","Guides pour investir (en espagnol)","Anleitungen zum Investieren (auf Spanisch)"],
+"set.guidesS":["ETF, S&P 500, CDT o acciones y más","What an ETF is, the S&P 500 and more","O que é um ETF, o S&P 500 e mais","Ce qu’est un ETF, le S&P 500 et plus","Was ein ETF ist, der S&P 500 und mehr"],
 "wk.title":["Esta semana","This week","Esta semana","Cette semaine","Diese Woche"],
 "wk.next":["Lo próximo","Coming up","Em breve","À venir","Demnächst"],
 "wk.all":["Todas las fechas","All dates","Todas as datas","Toutes les dates","Alle Termine"],
