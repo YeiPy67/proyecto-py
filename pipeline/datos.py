@@ -56,7 +56,11 @@ FILTRO = {
 BASURA = re.compile(r"\bfor sale\b|\ben venta\b|\(\d+\s*(pieces|pcs|piezas|unidades)\)|\bunlocked\b|\bdesbloquead|\bbrand new\b|"
                     r"\bfree shipping\b|\benv[ií]o gratis\b|\bcoupon\b|\bcup[oó]n\b|\bpromo code\b|\bdiscount code\b|"
                     r"\bbest deals?\b|\bdeal alert\b|\b\d{2,4}\s?gb\b.*\$\s?\d|\$\s?\d[\d,.]*\s?(cad|aud|usd)\b|"
-                    r"\bgiveaway\b|\bsorteo\b|\bwholesale\b|\bal por mayor\b|\bbuy now\b|\bcompra ya\b", re.I)
+                    r"\bgiveaway\b|\bsorteo\b|\bwholesale\b|\bal por mayor\b|\bbuy now\b|\bcompra ya\b|"
+                    # Horóscopos, astrología y loterías: pseudociencia o azar, nunca son noticias de una empresa
+                    # (p. ej. "Gemini" del horóscopo se confundía con Gemini de Google).
+                    r"hor[oó]scop|astrolog|zodiac|zod[ií]aco|\btarot\b|numerolog|\blottery\b|\bloter[ií]a\b|\bpowerball\b|"
+                    r"/astrology/|/horoscope", re.I)
 
 
 def es_basura(titulo):
@@ -86,7 +90,7 @@ def filtrar(clave, lista):
     patron = FILTRO.get(clave)
     for n in lista:
         n["t"] = limpiar_titulo(n.get("t", ""), n.get("f", ""))
-    return [n for n in lista if not es_basura(n["t"]) and (not patron or re.search(patron, n["t"], re.I))][:15]
+    return [n for n in lista if not es_basura(n["t"]) and not es_basura(n.get("u", "")) and (not patron or re.search(patron, n["t"], re.I))][:15]
 
 
 # Categorías de la app (cat.* en app/i18n.js y app/mercado.js) según el sector GICS de Wikipedia.
