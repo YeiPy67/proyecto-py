@@ -17,7 +17,7 @@ const PyVivo=(()=>{
     const cambiaPct=ks.some(s=>r1(pctDe(s))!==r1(D.precios[s].cambio));
     if(cambiaPct&&Date.now()-lastFull<120000)return;/* como mucho un redibujo cada 2 min (cada 20 s se sentía como si la página se recargara); mientras tanto sigue la foto anterior */
     let n=0;ks.forEach(s=>{if(PyMkt.vivo(s,pend[s]))n++;delete pend[s]});if(!n)return;
-    if(cambiaPct&&typeof render==="function"){lastFull=Date.now();window.LIVE_TICK=true;const y=scrollY;document.documentElement.classList.add("live-tick");try{render()}finally{scrollTo(0,y);setTimeout(()=>{window.LIVE_TICK=false;document.documentElement.classList.remove("live-tick")},400)}return}
+    if(cambiaPct&&typeof render==="function"){lastFull=Date.now();renderQuieto();return}
     // Solo se actualizan los números que cambian, sin volver a dibujar la pantalla (eso causaba el parpadeo)
     document.querySelectorAll("[data-live]").forEach(n=>{const sym=n.dataset.live,p=D.precios[sym];if(!p)return;
       const k=n.dataset.kind,txt=k==="chg"?pctf(p.cambio):k==="arrow"?(p.cambio>=0?"▲ ":"▼ ")+fix(Math.abs(p.cambio),1)+" %":k==="usd"?usd(p.precio):fmtPx(sym,p.precio);

@@ -30,15 +30,15 @@ const PyDev=(()=>{
   if(!IS_SHOT&&!owner)premium=regalo;
   const listo=()=>typeof D!=="undefined"&&D&&D.precios;
   function aplicar(){if(!IS_SHOT)premium=owner?!!store.get("premium",false):regalo;if(!listo())return;header();
-    if(VIEW==="settings")rSettings();else render()}
+    if(VIEW==="settings")rSettings();else renderQuieto()}
 
   /* ---------- ¿Es la sesión del dueño? ---------- */
   async function sha(x){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(x));return[...new Uint8Array(b)].map(v=>v.toString(16).padStart(2,"0")).join("")}
   function ponerDueno(v){const was=on();owner=v;if(v){porDefecto();window.PyIA?.recargar?.()}s1("owner",v);sync();if(was!==on()||(v&&!IS_SHOT&&premium!==!!store.get("premium",false)))aplicar();else if(VIEW==="settings")draw()}
   async function revisar(){const c=window.PyCuenta?.cliente?.()||{},em=c.user?.email?String(c.user.email).trim().toLowerCase():"";
     if(em===lastEmail)return;
-    if(!em){if(c.sb||!window.PyCuenta?.ready?.()){lastEmail=em;if(regalo){regalo=false;s1("regalo",false);aplicar()}if(owner)ponerDueno(false)}return}
-    lastEmail=em;let ok=false,h="";try{h=crypto?.subtle?await sha(em):"";ok=h===HUELLA}catch(e){}
+    if(!em){if((revisar.v=(revisar.v||0)+1)<2&&lastEmail)return;if(c.sb||!window.PyCuenta?.ready?.()){lastEmail=em;if(regalo){regalo=false;s1("regalo",false);aplicar()}if(owner)ponerDueno(false)}return}
+    revisar.v=0;lastEmail=em;let ok=false,h="";try{h=crypto?.subtle?await sha(em):"";ok=h===HUELLA}catch(e){}
     const rg=!!h&&REGALO.includes(h);if(rg!==regalo){regalo=rg;s1("regalo",rg);if(!ok)aplicar()}ponerDueno(ok)}
   setTimeout(revisar,0);setInterval(revisar,2000);
 

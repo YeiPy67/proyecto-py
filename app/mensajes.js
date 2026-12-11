@@ -8,6 +8,13 @@
    Sin cuenta o sin la tabla: chats de ejemplo guardados en el teléfono (localStorage "py.socMsgs"), con respuestas y "escribiendo…". */
 window.PyMsg=(()=>{
   const E=(tag,attrs,...kids)=>{const x=el(tag,attrs||{});kids.forEach(k=>{if(k!=null&&k!=="")x.append(k)});return x};
+  /* Una vez al día borra tus instantáneas viejas: 1 a 1 que nadie abrió en 7 días y de grupos con más de 2 días (supabase/limpiar-instantaneas.sql) */
+  async function limpiarSnaps(sb,uid){try{if(Date.now()-(store.get("snapLimpio",0)||0)<864e5)return;store.set("snapLimpio",Date.now());
+    const B=sb.storage.from("chat-imagenes"),viejo=(f,d)=>f.created_at&&Date.now()-Date.parse(f.created_at)>d*864e5,fuera=[];
+    const ls=async pre=>{const r=await B.list(pre,{limit:1000});return r.error?[]:r.data||[]};
+    for(const a of await ls(`snap/${uid}`))for(const f of await ls(`snap/${uid}/${a.name}`))if(viejo(f,7))fuera.push(`snap/${uid}/${a.name}/${f.name}`);
+    for(const g of await ls("snapg"))for(const f of await ls(`snapg/${g.name}/${uid}`))if(viejo(f,2))fuera.push(`snapg/${g.name}/${uid}/${f.name}`);
+    for(let i=0;i<fuera.length;i+=100)await B.remove(fuera.slice(i,i+100))}catch(e){}}
   const S=()=>PySocial,MLIM=1000,BUCKET="chat-imagenes",IMG_IN=15*1024*1024,IMG_MAX=900*1024,IMG_SIDE=1280;
   let A=null,starting=null,unread=0,openPeer=null,typing={},filt="all";
   /* Computador (mouse): Enter envía. Celular: Enter hace salto de línea y se envía con el botón */
@@ -22,7 +29,7 @@ window.PyMsg=(()=>{
       check:async()=>{const r=await T().select("id").limit(1);if(r.error)throw r.error;if(G)await G.load().catch(e=>{console.warn("grupos: falta grupos.sql",e?.message);G=null})
         /* comunidad2.sql: responder, instantáneas y comunidades (si falta, se esconden) */
         const[a,b]=await Promise.all([T().select("reply_to").limit(1),SNAP_T().select("path").limit(1)]);rp=!a.error;sn=!b.error;
-        if(window.PyComunidades&&G){const c=PyComunidades.api(sb,uid,()=>G);try{await c.check();C=c}catch(e){console.warn("comunidades: falta comunidad2.sql",e?.message)}}},
+        limpiarSnaps(sb,uid);if(window.PyComunidades&&G){const c=PyComunidades.api(sb,uid,()=>G);try{await c.check();C=c}catch(e){console.warn("comunidades: falta comunidad2.sql",e?.message)}}},
       list:async()=>{const dm=ok(await T().select("*").or(`de.eq.${uid},a.eq.${uid}`).order("creado",{ascending:false}).limit(400));if(!G)return dm;
         await G.load().catch(()=>{});const gm=await G.msgs().catch(()=>[]);return[...dm,...gm].sort((x,y)=>String(y.creado).localeCompare(String(x.creado)))},
       thread:async p=>gg(p)?G.thread(p):ok(await T().select("*").or(`and(de.eq.${uid},a.eq.${p}),and(de.eq.${p},a.eq.${uid})`).order("creado",{ascending:true}).limit(300)),
@@ -33,7 +40,9 @@ window.PyMsg=(()=>{
         return ok(await T().insert({de:uid,a:p,texto:once?"":texto||"",adjunto:{t:once?"snap":"img",path,w:img.w,h:img.h},...(rp&&reply?{reply_to:rid(reply)}:{})}).select().single())},
       /* Instantánea: enlace firmado de 60 s (solo mientras no la abriste) y luego se marca como vista */
       snapUrl:async a=>{const r=await sb.storage.from(BUCKET).createSignedUrl(a.path,60);if(r.error)throw r.error;return r.data.signedUrl},
-      snapMark:async m=>{const r=await sb.rpc("instantanea_vista",{p_path:m.adjunto.path});if(r.error)throw r.error},
+      snapMark:async m=>{const pa=m.adjunto.path;/* 1 a 1: el archivo se borra al verla (ya está en pantalla), así no queda guardado ni se puede volver a pedir */
+        if(pa.startsWith("snap/"))await sb.storage.from(BUCKET).remove([pa]).catch(()=>{});
+        const r=await sb.rpc("instantanea_vista",{p_path:pa});if(r.error)throw r.error},
       snapSeen:async paths=>{if(!sn||!paths.length)return[];const r=await SNAP_T().select("path,user_id").in("path",paths);return r.error?[]:r.data},
       imgUrl:async a=>{if(!a.path)return null;if(urls[a.path])return urls[a.path];const r=await sb.storage.from(BUCKET).createSignedUrl(a.path,3600);if(r.error)throw r.error;return urls[a.path]=r.data.signedUrl},
       read:async p=>{if(gg(p))return G.read(p);await T().update({leido:new Date().toISOString()}).eq("de",p).eq("a",uid).is("leido",null)},

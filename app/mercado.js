@@ -127,7 +127,7 @@ const PyMkt=(()=>{
       let n=0;Object.entries(C.q).forEach(([s,f])=>{const p=D.precios[s];if(!p||!Array.isArray(f)||!(f[0]>0))return;if(p.live&&kind(s)==="24h")return;/* el canal en vivo manda */
         if(f[2]<(p.t||0))return;p.precio=f[0];p.prev=f[1]||f[0];p.t=f[2];p.d=f[3];p.cambio=pct(p.precio,p.prev);p.ext=f[7]>0?{p:f[7],t:f[8],k:f[9]}:null;
         if(p.serie?.length){if(p.sinSerie)p.serie=synth(p);else p.serie=patch(p,p.serie)}n++});
-      metales();ultimaG=C.g;D.generado=C.g;Q0=C;if(n){window.LIVE_TICK=true;const y=scrollY,H=document.documentElement;H.classList.add("live-tick");rerender();scrollTo(0,y);setTimeout(()=>{window.LIVE_TICK=false;H.classList.remove("live-tick")},400)}if(typeof header==="function")header();return true}
+      metales();ultimaG=C.g;D.generado=C.g;Q0=C;if(n)rerender();if(typeof header==="function")header();return true}
     catch(e){return false}finally{pidiendo=false}}
   setInterval(()=>refrescar(),5*6e4);
   document.addEventListener("visibilitychange",()=>{if(!document.hidden&&D&&Date.now()-Date.parse(ultimaG||D.generado)>4*6e4)refrescar()});
@@ -149,7 +149,7 @@ const PyMkt=(()=>{
   let rt=null;
   function rerender(){clearTimeout(rt);rt=setTimeout(()=>{const a=document.activeElement;
     if(document.querySelector(".sheet-wrap")||!$("impModal")?.hidden||(a&&/INPUT|SELECT|TEXTAREA/.test(a.tagName)))return rerender();
-    if(typeof render==="function")render()},120)}
+    if(typeof renderQuieto==="function")renderQuieto()},120)}
   /* serie(s) nunca falla: si no está bajada, devuelve la de 2 puntos (ayer→hoy) y la pide; al llegar, se vuelve a dibujar. */
   function serie(s){const p=D.precios[s];if(!p)return[];if(p.sinSerie&&p.hs&&!LOADED.has(s)&&!WANT.has(s)){WANT.add(s);load(s).then(ok=>{WANT.delete(s);if(ok)rerender()})}return p.serie}
 

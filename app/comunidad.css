@@ -453,3 +453,7 @@ body,.top,.tabs,.side{transition:background-color .35s ease,color .35s ease}
 .so-bell{color:var(--fg)}
 @media (max-width:420px){.mode-sw .lb{display:inline}.mode-sw{width:auto}.mode-sw .ms-opt .ico{display:none}.mode-sw .ms-opt{padding:0 8px;font-size:.74rem}}
 @media (max-width:350px){.mode-sw .lb{display:none}.mode-sw .ms-opt .ico{display:block}}
+
+/* Modo oscuro: los botones principales son claros, así que la letra va oscura (antes quedaba blanco sobre blanco) */
+:root.soc-mode[data-theme="dark"] :is(.btn.pri,.sn-new,.chip[aria-pressed="true"]){color:#0a0a0a!important}
+@media (prefers-color-scheme: dark){:root.soc-mode:not([data-theme="light"]) :is(.btn.pri,.sn-new,.chip[aria-pressed="true"]){color:#0a0a0a!important}}

@@ -28,7 +28,7 @@ const PyNotiVivo=(()=>{
   /* Vuelve a dibujar Inicio o Noticias sin molestar (no si hay una ventana abierta o estás escribiendo). */
   function repintar(){clearTimeout(rt);rt=setTimeout(()=>{const a=document.activeElement;
     if(document.querySelector(".sheet-wrap")||(a&&/INPUT|SELECT|TEXTAREA/.test(a.tagName)))return repintar();
-    if((VIEW==="home"||VIEW==="news")&&typeof render==="function"){window.LIVE_TICK=true;render();setTimeout(()=>window.LIVE_TICK=false,400)}},800)}
+    if((VIEW==="home"||VIEW==="news")&&typeof renderQuieto==="function")renderQuieto()},800)}
   function llega(r){const n=agregar(r);if(!n)return;avisar(n);repintar()}
   /* Isla "Recién llegadas": primero lo tuyo y lo que sigues, después el mercado. donde: "home" | "news"; tab: pestaña de Noticias. */
   function isla(donde,tab){const lim=Date.now()-HORAS*36e5,mine=sigo();let xs=L.filter(n=>n.creado>lim);

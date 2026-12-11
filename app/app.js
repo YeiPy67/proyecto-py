@@ -206,7 +206,7 @@ function sheet(build){const w=el("div",{class:"sheet-wrap"}),s=el("div",{class:"
   s.addEventListener("touchend",e=>{if(y0==null)return;const dy=e.changedTouches[0].clientY-y0;s.style.transition="";s.style.transform="";y0=null;if(dy>110)close()});
   setTimeout(()=>x.focus(),60);return close}
 /* El dinero aparece pasando de símbolos matemáticos a la cifra real (solo la primera vez y al entrar a una vista) */
-const SYMS="0123456789",noAnim=()=>RM.matches||document.documentElement.classList.contains("noanim");let ROUTE_T=0;
+const SYMS="0123456789",noAnim=()=>RM.matches||window.LIVE_TICK||document.documentElement.classList.contains("noanim");let ROUTE_T=0;
 function scramble(node,final,d=950){if(noAnim()){node.textContent=final;return}const ch=[...final],dg=ch.map((c,i)=>/\d/.test(c)?i:-1).filter(i=>i>=0),n=dg.length||1,t0=performance.now(),tok=node._scr=Symbol();
   const cur=ch.map(c=>/\d/.test(c)?SYMS[Math.random()*SYMS.length|0]:c);let sw=0;node.classList.add("scr");
   const step=now=>{if(node._scr!==tok)return;const e=now-t0,swap=now-sw>70;if(swap)sw=now;node.textContent="";
@@ -341,6 +341,10 @@ function moveInd(){const tb=$("tabs"),a=tb.querySelector("a.on"),ind=tb.querySel
 addEventListener("resize",()=>moveInd());
 addEventListener("hashchange",route);
 addEventListener("hashchange",()=>setTimeout(()=>{const sh=document.querySelector(".shell");if(sh?.inert&&!document.querySelector(".sheet-wrap.open,.st-ov,.wel:not(.bye)"))sh.inert=false},500));{const tb=document.querySelector(".tabs");if(tb&&window.ResizeObserver)new ResizeObserver(()=>document.documentElement.style.setProperty("--tabs-h",(getComputedStyle(tb).display==="none"?0:tb.getBoundingClientRect().height)+"px")).observe(tb)}{const tp=document.querySelector(".top");if(tp&&window.ResizeObserver)new ResizeObserver(()=>document.documentElement.style.setProperty("--top-h",tp.offsetHeight+"px")).observe(tp)}
+/* Redibujo silencioso (precios en vivo, noticias nuevas, cambios de cuenta): sin animaciones de entrada y sin mover el scroll,
+   para que no parezca que la página se recargó. */
+function renderQuieto(){const H=document.documentElement,y=scrollY;window.LIVE_TICK=true;H.classList.add("live-tick");
+  try{render()}finally{scrollTo(0,y);clearTimeout(renderQuieto.t);renderQuieto.t=setTimeout(()=>{window.LIVE_TICK=false;H.classList.remove("live-tick")},500)}}
 function render(){({home:rHome,market:rMarket,search:rSearch,what:rWhat,portfolio:rPortfolio,news:rNews,sim:rSim,analysis:rAnalysis,semana:()=>window.PySemana?.page(),informe:()=>window.PyInforme?.page(),learn:rLearn,dates:rDates,steps:rSteps,premium:rPremium,settings:rSettings,social:PySocial.rFeed,friends:PySocial.rFriends,me:()=>PySocial.rProfile(),top:PySocial.rTop,msgs:PyMsg.rList,tema:PySocial.rTema,chat:PyMsg.rChat,u:()=>PySocial.rProfile(safeDec(ROUTE_ARG))})[VIEW]?.();fillAds()}
 
 
