@@ -11,7 +11,7 @@ const PySocial=(()=>{
   const MOODS={bien:"🚀",mal:"🤦",compre:"🛒",vendi:"👋",aguanto:"🧘"},REACT={util:"💡",fuego:"🔥",aplauso:"👏",cerebro:"🧠",ups:"😬",abrazo:"🫂"};
   /* Reacción: una de las 6 de siempre (clave) o cualquier emoji del selector completo */
   const RE=k=>REACT[k]||k,RNAME=k=>REACT[k]?t("s2.r."+k):(window.PyEmoji?.name(k)||k),QUICK=["fuego","aplauso","cerebro","abrazo","❤️","😂"];
-  let api=null,me=null,rel={amigos:{},dan:{},entrantes:new Set(),salientes:new Set()},feedTab=store.get("socTab","friends"),profTab=store.get("socProfTab","port");
+  let api=null,me=null,rel={amigos:{},dan:{},entrantes:new Set(),salientes:new Set(),sigo:{},meSiguen:new Set(),folReq:new Set()},feedTab=store.get("socTab","friends"),profTab=store.get("socProfTab","port");
   let storyBy={},seen=store.get("socSeen",{});
   const ini=n=>(String(n||"?").trim().split(/\s+/).slice(0,2).map(w=>w[0]).join("")||"?").toUpperCase();
   const hue=s=>{let h=0;for(const c of String(s||""))h=(h*31+c.charCodeAt(0))%360;return h};
@@ -74,7 +74,7 @@ const PySocial=(()=>{
   const myGain=s=>{const P=D.precios[s];if(!P)return null;let c=0,v=0;holdings.filter(h=>h.s===s&&h.px>0).forEach(h=>{c+=h.q*h.px;v+=h.q*P.precio});return c>0?+((v/c-1)*100).toFixed(1):null};
 
   /* ---------- Acceso a datos: Supabase real ---------- */
-  function realApi(sb,uid){const T=n=>sb.from(n),ok=r=>{if(r.error)throw r.error;return r.data};let v2=true,v3=true,ideas=true;
+  function realApi(sb,uid){const T=n=>sb.from(n),ok=r=>{if(r.error)throw r.error;return r.data};let v2=true,v3=true,ideas=true,seg=true;
     const since=()=>new Date(Date.now()-DAY).toISOString();
     return{demo:false,uid,get v2(){return v2},
       check:async()=>{const r=await T("social_posts").select("tipo").limit(1);if(r.error?.code==="42703"){v2=false;return}const q=await T("social_vistas").select("post_id").limit(1),c=await T("social_cartera").select("racha").limit(1);if((q.error&&/42P01|PGRST205/.test(q.error.code||""))||c.error?.code==="42703")v3=false},
@@ -126,7 +126,15 @@ const PySocial=(()=>{
       parejas:async()=>{if(!ideas)return[];const r=await T("social_racha").select("de,a,aceptada,creado").or(`de.eq.${uid},a.eq.${uid}`);if(r.error){if(/42P01|PGRST205/.test(r.error.code||""))ideas=false;return[]}return r.data},
       parInvite:async id=>{ok(await T("social_racha").insert({de:uid,a:id}))},
       parAccept:async id=>{ok(await T("social_racha").update({aceptada:true}).eq("de",id).eq("a",uid))},
-      parDrop:async(de,a)=>{ok(await T("social_racha").delete().eq("de",de).eq("a",a))}}}
+      parDrop:async(de,a)=>{ok(await T("social_racha").delete().eq("de",de).eq("a",a))},
+      /* supabase/comunidad2.sql: seguir (solo publicaciones, nunca cartera ni montos). Sin la tabla no aparece el botón. */
+      get seg(){return seg},
+      follows:async()=>{if(!seg)return[];const r=await T("social_seguidores").select("seguidor,seguido,aceptado").or(`seguidor.eq.${uid},seguido.eq.${uid}`).limit(2000);if(r.error){seg=false;return[]}return r.data},
+      follow:async id=>ok(await T("social_seguidores").insert({seguidor:uid,seguido:id}).select("aceptado").single()).aceptado,
+      unfollow:async id=>{ok(await T("social_seguidores").delete().eq("seguidor",uid).eq("seguido",id))},
+      folAccept:async id=>{ok(await T("social_seguidores").update({aceptado:true}).eq("seguidor",id).eq("seguido",uid))},
+      folDrop:async id=>{ok(await T("social_seguidores").delete().eq("seguidor",id).eq("seguido",uid))},
+      folN:async id=>{if(!seg)return null;const r=await sb.rpc("social_seguidores_n",{p_user:id});return r.error?null:(r.data?.[0]||null)}}}
 
   /* ---------- Acceso a datos: personas de EJEMPLO (sin base o para probar) ---------- */
   function demoApi(){const uid="yo",H=d=>new Date(Date.now()-d*36e5).toISOString(),G=window.PyGente;
@@ -137,6 +145,9 @@ const PySocial=(()=>{
     /* quien ya tenía el ejemplo viejo recibe a los amigos nuevos (sin revivir bloqueos) */
     if(!st.g2){st.g2=1;G.amigos.forEach(r=>{if(!st.blocks.includes(r[0])&&!st.blocks.includes(r[1])&&!st.amigos.some(x=>x[0]===r[0]&&x[1]===r[1]))st.amigos.push([...r])});G.sol.forEach(r=>{if(!st.blocks.includes(r[0])&&!st.amigos.some(x=>x[0]===r[0]&&x[1]===r[1])&&!st.sol.some(x=>x[0]===r[0]&&x[1]===r[1]))st.sol.push([...r])})}
     st.likes=st.likes.map(l=>l.length===2?[l[0],l[1],"util"]:l);
+    /* Seguir (ejemplo): a quién sigues [id, aceptado] y quién te sigue o pidió seguirte */
+    st.fol??=[];st.folMe??=[...(G.fol?.meSiguen||[]).map(u=>[u,true]),...(G.fol?.piden||[]).map(u=>[u,false])];
+    const sigoOK=id=>st.fol.some(r=>r[0]===id&&r[1])&&!st.blocks.includes(id),hashN=s=>{let h=7;for(const c of String(s))h=(h*31+c.charCodeAt(0))%100003;return h};
     const save=()=>{st.stories=st.stories.filter(x=>Date.now()-new Date(x.creado)<DAY);st.views=st.views.slice(-200);st.comments=st.comments.slice(-300);st.posts=st.posts.slice(0,200);store.set("socDemo",st)};
     const ES=()=>LANG==="es",base0=G.posts.map(({h,...p})=>({...p,creado:H(h)})),baseT={},base=()=>ES()?base0:(baseT[LANG]??=(G.postsFor?.(LANG)||[]).map(({h,...p})=>({...p,creado:H(h)})));
     const baseSt0=G.stories.map(({h,...p})=>({...p,creado:H(h)})),baseSt=()=>ES()?baseSt0:[];
@@ -145,7 +156,7 @@ const PySocial=(()=>{
     const blocked=id=>st.blocks.includes(id);
     const nivel=id=>id===uid?"yo":blocked(id)?null:(st.amigos.find(r=>r[0]===id&&r[1]===uid)?.[2])||(P.find(p=>p.user_id===id)?.publico?"publico":null);
     const w=x=>new Promise(r=>setTimeout(()=>r(x),120));
-    const allPosts=()=>[...st.posts,...base()].filter(p=>p.user_id===uid||nivel(p.user_id));
+    const allPosts=()=>[...st.posts,...base()].filter(p=>p.user_id===uid||nivel(p.user_id)||sigoOK(p.user_id));
     const allSt=()=>[...baseSt(),...st.stories].filter(p=>(p.user_id===uid||nivel(p.user_id))&&Date.now()-new Date(p.creado)<DAY);
     const gainOf=id=>{const ps=(C[id]||[]).filter(x=>x[2]!=null),sw=ps.reduce((a,x)=>a+x[1],0);return sw?+(ps.reduce((a,x)=>a+x[1]*x[2],0)/sw).toFixed(1):null};
     return{demo:true,uid,v2:true,check:async()=>{},
@@ -159,7 +170,7 @@ const PySocial=(()=>{
       dropReq:async(de,a)=>{st.sol=st.sol.filter(s=>!(s[0]===de&&s[1]===a));save();return w()},
       setLevel:async(id,nv)=>{const r=st.amigos.find(r=>r[0]===uid&&r[1]===id);if(r)r[2]=nv;save();return w()},
       unfriend:async id=>{st.amigos=st.amigos.filter(r=>!((r[0]===uid&&r[1]===id)||(r[0]===id&&r[1]===uid)));save();return w()},
-      block:async id=>{st.amigos=st.amigos.filter(r=>!(r.includes(id)));st.sol=st.sol.filter(s=>!s.includes(id));st.blocks.push(id);save();return w()},
+      block:async id=>{st.fol=st.fol.filter(r=>r[0]!==id);st.folMe=st.folMe.filter(r=>r[0]!==id);st.amigos=st.amigos.filter(r=>!(r.includes(id)));st.sol=st.sol.filter(s=>!s.includes(id));st.blocks.push(id);save();return w()},
       blocks:async()=>w(st.blocks),unblock:async id=>{st.blocks=st.blocks.filter(x=>x!==id);save();return w()},
       report:async()=>w(),
       cartera:async id=>{if(id===uid){const s=snapshot();return w({pesos:s.pesos,ganancia:s.ganancia,racha:s.racha})}if(!nivel(id))return w(null);
@@ -199,6 +210,14 @@ const PySocial=(()=>{
       parInvite:async id=>{st.par=st.par.filter(r=>!(r.de===uid&&r.a===id));st.par.push({de:uid,a:id,aceptada:true,creado:new Date().toISOString()});save();return w()},
       parAccept:async id=>{const r=st.par.find(r=>r.de===id&&r.a===uid);if(r)r.aceptada=true;save();return w()},
       parDrop:async(de,a)=>{st.par=st.par.filter(r=>!(r.de===de&&r.a===a));save();return w()},
+      seg:true,
+      follows:async()=>w([...st.fol.map(([id,a])=>({seguidor:uid,seguido:id,aceptado:a})),...st.folMe.filter(([u])=>!blocked(u)).map(([u,a])=>({seguidor:u,seguido:uid,aceptado:a}))]),
+      follow:async id=>{const pub=!!P.find(p=>p.user_id===id)?.publico;st.fol=st.fol.filter(r=>r[0]!==id);st.fol.push([id,pub]);save();return w(pub)},
+      unfollow:async id=>{st.fol=st.fol.filter(r=>r[0]!==id);save();return w()},
+      folAccept:async id=>{const r=st.folMe.find(r=>r[0]===id);if(r)r[1]=true;save();return w()},
+      folDrop:async id=>{st.folMe=st.folMe.filter(r=>r[0]!==id);save();return w()},
+      folN:async id=>{if(id===uid)return w({seguidores:st.folMe.filter(r=>r[1]).length,siguiendo:st.fol.filter(r=>r[1]).length});if(blocked(id))return w({seguidores:0,siguiendo:0});
+        const h=hashN(id);return w({seguidores:12+h%420+(sigoOK(id)?1:0)+(st.folMe.some(r=>r[0]===id)?0:0),siguiendo:5+(h>>3)%180})},
       _nivel:nivel}}
 
   /* ---------- Arranque perezoso: solo cuando la persona entra a Comunidad ---------- */
@@ -212,7 +231,8 @@ const PySocial=(()=>{
       if(!api){api=demoApi();me=await api.me()}if(!api.demo){if(!me)autoMe().catch(e=>console.warn(e));else syncGoogle()}await loadRel();loadStories().catch(()=>{});setTimeout(()=>window.PyMsg?.start().catch(()=>{}),0);
       if(!api.demo&&me&&Date.now()-store.get("socPubAt",0)>36e5){store.set("socPubAt",Date.now());api.publish(snapshot()).catch(()=>{})}return api})();
     return starting}
-  async function loadRel(){const r=await api.rel(),uid=api.uid;rel={amigos:{},dan:{},entrantes:new Set(),salientes:new Set()};
+  async function loadRel(){const[r,f]=await Promise.all([api.rel(),api.follows?api.follows().catch(()=>[]):[]]),uid=api.uid;rel={amigos:{},dan:{},entrantes:new Set(),salientes:new Set(),sigo:{},meSiguen:new Set(),folReq:new Set()};
+    f.forEach(x=>{if(x.seguidor===uid)rel.sigo[x.seguido]=!!x.aceptado;else if(x.aceptado)rel.meSiguen.add(x.seguidor);else rel.folReq.add(x.seguidor)});
     r.amigos.forEach(x=>{if(x.de===uid)rel.amigos[x.a]=x.nivel;else rel.dan[x.de]=x.nivel});r.sol.forEach(x=>{if(x.a===uid)rel.entrantes.add(x.de);else rel.salientes.add(x.a)});badge()}
   const friendIds=()=>Object.keys(rel.amigos);
   /* Historias de las últimas 24 h, agrupadas por persona (mías y de quienes puedo ver) */
@@ -242,6 +262,15 @@ const PySocial=(()=>{
         try{await api.request(id);rel.salientes.add(id);toast(t("so.reqSent"))}catch(e){toast(t("so.err"))}set()}}};
     set();return b}
   const pop=n=>{n.classList.remove("pop");void n.offsetWidth;n.classList.add("pop")};
+  /* Seguir: distinto de ser amigos. Solo muestra sus publicaciones; perfil privado → queda «Solicitado» hasta que acepte. */
+  const followedIds=()=>Object.keys(rel.sigo).filter(k=>rel.sigo[k]);
+  function followBtn(p,onChange){if(!api?.seg)return null;const id=p.user_id,b=el("button",{class:"btn sm so-fol",type:"button"}),nm0=p.nombre||"@"+p.usuario;
+    const set=()=>{const s=rel.sigo[id];b.disabled=false;b.classList.toggle("pri",s===undefined);b.classList.toggle("on",s!==undefined);b.setAttribute("aria-pressed",String(s===true));
+      b.textContent=t(s===true?"so.followingB":s===false?"so.followReq":"so.follow");b.title=t(s===false?"so.followPend":"so.followNote")};
+    b.onclick=async()=>{if(needMe())return;const s=rel.sigo[id];b.disabled=true;
+      try{if(s===undefined){const okk=await api.follow(id);rel.sigo[id]=!!okk;toast(okk?t("so.followedT",{n:nm0}):t("so.followAsk"));pop(b)}
+        else{await api.unfollow(id);delete rel.sigo[id];if(s)toast(t("so.unfollowed",{n:nm0}))}}catch(e){console.warn(e);toast(t("so.err"))}set();onChange?.()};
+    set();return b}
   function friendMenu(p,after){const id=p.user_id;sheet((s,close)=>{s.append(el("h2",{},p.nombre||"@"+p.usuario),el("p",{class:"small muted"},t("so.lvAsk")));
     const seg=el("div",{class:"so-levels"});[["amigo","so.lv.friendS","so.lv.friendD"],["cercano","so.lv.closeS","so.lv.closeD"]].forEach(([k,l,d])=>{
       const o=el("button",{type:"button",class:"so-level","aria-pressed":String(rel.amigos[id]===k)});o.append(el("b",{},t(l)),el("span",{class:"note"},t(d)));
@@ -459,17 +488,19 @@ const PySocial=(()=>{
     const sid=isMe?api.uid:p.user_id;if(storyBy[sid]){av.classList.add("tap");av.onclick=()=>{stProfs[sid]=p;openStories([sid],0)}}
     const nums=el("div",{class:"so-stats"});stats.forEach(([v,k,cls])=>nums.append(el("div",{},el("b",{class:"num "+(cls||"")},v),el("span",{},t(k)))));
     h.append(av,nums);const tx=el("div",{class:"so-hname"});tx.append(el("h1",{},p.nombre||"@"+p.usuario),el("span",{class:"note"},"@"+p.usuario+" · "+t(p.publico?"so.public":"so.privateP")));
+    if(p._fol)tx.append(el("span",{class:"so-folline"},t("so.folLine",{a:Number(p._fol.seguidores||0).toLocaleString(loc()),b:Number(p._fol.siguiendo||0).toLocaleString(loc())})));
     if(isMe&&premium)tx.append(el("span",{class:"pill-pr so-prb"},"★ Premium"));if(p.mostrar?.bot===true){const tb=el("button",{class:"so-testb",type:"button"},"🤖 "+t("so.botTag"));tb.onclick=()=>toast(t("so.botD"));tx.append(tb)}if(p._racha>0)tx.append(el("span",{class:"so-streak"},"🔥 "+t(p._racha===1?"s2.streak1":"s2.streak",{n:p._racha})));if(p.bio)tx.append(el("p",{class:"so-bio"},p.bio));h.append(tx);
     const act=el("div",{class:"so-hact"});
     if(isMe){const ed=el("button",{class:"btn sm",type:"button"},t("so.edit"));ed.onclick=()=>editMe(after);const pv=el("button",{class:"btn sm ghost",type:"button","aria-label":t("s2.privT")},"🔒");pv.onclick=privacySheet;const cr=el("button",{class:"btn sm pri",type:"button"},"+ "+t("s2.nav.create"));cr.onclick=()=>create(after);act.append(ed,cr,pv)}
-    else{act.append(relBtn(p,after));if(rel.amigos[p.user_id]){const dm=el("a",{class:"btn sm",href:"#chat?"+encodeURIComponent(p.usuario)},"💬 "+t("m.msg"));act.append(dm)}const mo=el("button",{class:"btn sm ghost",type:"button","aria-label":t("so.opts")},"···");mo.onclick=()=>moreSheet(p);act.append(mo)}
+    else{act.append(relBtn(p,after));const fb=followBtn(p,after);if(fb)act.append(fb);if(rel.amigos[p.user_id]){const dm=el("a",{class:"btn sm",href:"#chat?"+encodeURIComponent(p.usuario)},"💬 "+t("m.msg"));act.append(dm)}const mo=el("button",{class:"btn sm ghost",type:"button","aria-label":t("so.opts")},"···");mo.onclick=()=>moreSheet(p);act.append(mo)}
     h.append(act);if(!isMe&&rel.amigos[p.user_id])h.append(el("p",{class:"note so-rel"},t("so.youShowL",{l:t(rel.amigos[p.user_id]==="cercano"?"so.lvShowClose":"so.lvShowFriend")})));
     return h}
 
   /* ---------- Vistas ---------- */
   function tabsUnder(items,cur,on){const tb=el("div",{class:"so-tabs",role:"tablist"});items.forEach(([k,l])=>{const b=el("button",{type:"button",role:"tab","aria-selected":String(cur===k)},t(l));b.onclick=()=>on(k);tb.append(b)});return tb}
   async function rFeed(quiet){const v=shell("social");
-    const top=el("div",{class:"so-feedtop"});top.append(el("h1",{class:"so-logo"},t("so.nav.comm")),tabsUnder([["friends","so.tabFriends"],["discover","so.tabDiscover"]],feedTab,k=>{feedTab=k;store.set("socTab",k);rFeed(true)}));
+    if(feedTab==="following"&&api&&!api.seg)feedTab="friends";
+    const top=el("div",{class:"so-feedtop"});top.append(el("h1",{class:"so-logo"},t("so.nav.comm")),tabsUnder([["friends","so.tabFriends"],...(api?.seg===false?[]:[["following","so.tabFollowing"]]),["discover","so.tabDiscover"]],feedTab,k=>{feedTab=k;store.set("socTab",k);rFeed(true)}));
     const bell=el("button",{class:"so-bell",type:"button","aria-label":t("s2.act")},el("span",{"aria-hidden":"true"}));bell.firstChild.innerHTML='<svg viewBox="0 0 24 24" class="so-ic"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>';bell.title=t("s2.act");bell.onclick=()=>activitySheet(bell);top.insertBefore(bell,top.children[1]);{const tp=el("a",{class:"so-bell so-topb",href:"#top","aria-label":t("s2.topT"),title:t("s2.topT")});tp.innerHTML='<svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M7.5 4h9v5a4.5 4.5 0 0 1-9 0z"/><path d="M7.5 6H4.5a3 3 0 0 0 3 4M16.5 6h3a3 3 0 0 1-3 4M12 13.5V17M8.5 20.5h7M10 17h4"/></svg>';top.insertBefore(tp,bell)}v.append(top);
     const sk=quiet?null:loading(v);
     try{await start();await loadStories()}catch(e){sk?.remove();errBox(v,e);return}if(!live(v))return;sk?.remove();demoNote(v);
@@ -482,7 +513,7 @@ const PySocial=(()=>{
       api.discover().then(ps=>{ps.filter(p=>!rel.amigos[p.user_id]).slice(0,10).forEach(p=>ppl.append(personCard(p)));if(!ppl.children.length){hh.remove();ppl.remove()}}).catch(()=>{})}
     const as=el("aside",{class:"so-aside"});v.append(as);if(matchMedia("(min-width:1100px)").matches)fillAside(as);
     const box=el("div",{class:"so-feed"});v.append(box);
-    await postList(box,feedTab==="friends"?[api.uid,...friendIds()]:null,feedTab==="friends"?"so.emptyFriends":"so.emptyAll",true,true);if(!live(v))return;window.PyIdeas?.feed(v,box).catch(e=>console.warn(e));
+    await postList(box,feedTab==="friends"?[api.uid,...friendIds()]:feedTab==="following"?followedIds():null,feedTab==="friends"?"so.emptyFriends":feedTab==="following"?"so.emptyFollowing":"so.emptyAll",true,true);if(!live(v))return;window.PyIdeas?.feed(v,box).catch(e=>console.warn(e));
     if(!store.get("socDblTip",false)&&box.querySelector(".so-post")){if(dblF)removeEventListener("scroll",dblF);const f=dblF=()=>{if(scrollY<300)return;removeEventListener("scroll",f);if(VIEW!=="social"||store.get("socDblTip",false))return;store.set("socDblTip",true);toast(t("s2.dbl"))};addEventListener("scroll",f,{passive:true})}}
   /* Columna derecha (computador): quizá conozcas + top de constancia */
   async function fillAside(as){try{const [ps,top]=await Promise.all([api.discover(),api.top()]);const sug=ps.filter(p=>!rel.amigos[p.user_id]&&!rel.salientes.has(p.user_id)).slice(0,4);
@@ -503,8 +534,11 @@ const PySocial=(()=>{
     q.oninput=()=>{clearTimeout(qt);qt=setTimeout(async()=>{res.innerHTML="";if(cleanQ(q.value).length<2)return;const ps=await api.search(q.value).catch(()=>[]);
       if(!ps.length){res.append(el("p",{class:"muted small"},t("so.noFound")));return}ps.forEach(p=>res.append(personRow(p,[relBtn(p,rFriends)])))},300)};
     v.append(q,res);
-    const ids=[...rel.entrantes,...rel.salientes,...friendIds()],profs=await api.profiles(ids).catch(()=>[]),by=Object.fromEntries(profs.map(p=>[p.user_id,p]));if(!live(v))return;
+    const ids=[...rel.entrantes,...rel.salientes,...friendIds(),...rel.folReq],profs=await api.profiles(ids).catch(()=>[]),by=Object.fromEntries(profs.map(p=>[p.user_id,p]));if(!live(v))return;
     const sec=(k,list,mk)=>{if(!list.length)return;const c=el("section",{class:"so-sec"});c.append(el("h2",{class:"h3"},t(k,{n:list.length})));list.forEach(id=>by[id]&&c.append(mk(by[id])));v.append(c)};
+    sec("so.followReqs",[...rel.folReq],p=>{const y=el("button",{class:"btn sm pri",type:"button"},t("so.accept")),no=el("button",{class:"btn sm ghost",type:"button"},t("so.reject"));
+      y.onclick=async()=>{y.disabled=true;try{await api.folAccept(p.user_id);await loadRel();toast(t("so.followAccepted",{n:p.nombre||"@"+p.usuario}))}catch(e){toast(t("so.err"))}rFriends()};
+      no.onclick=async()=>{no.disabled=true;try{await api.folDrop(p.user_id);await loadRel()}catch(e){toast(t("so.err"))}rFriends()};return personRow(p,[y,no])});
     sec("so.incoming",[...rel.entrantes],p=>{const no=el("button",{class:"btn sm ghost",type:"button"},t("so.reject"));no.onclick=async()=>{await api.dropReq(p.user_id,api.uid);await loadRel();toast(t("so.rejected"));rFriends()};return personRow(p,[relBtn(p,rFriends),no])});
     {const ppl=el("div",{class:"so-people","data-noswipe":""}),hh=el("h2",{class:"h3 so-h"},t("so.people"));v.append(hh,ppl);
       api.discover().then(ps=>{ps.filter(p=>!rel.amigos[p.user_id]&&!rel.salientes.has(p.user_id)&&!rel.entrantes.has(p.user_id)).slice(0,10).forEach(p=>ppl.append(personCard(p)));if(!ppl.children.length){hh.remove();ppl.remove()}}).catch(()=>{})}
@@ -552,9 +586,11 @@ const PySocial=(()=>{
     if(!isMe&&p.user_id===api.uid){location.replace("#me");return}
     const uid=isMe?api.uid:p.user_id,again=()=>rProfile(user);
     const nivel=isMe?"yo":(api.demo?api._nivel(p.user_id):rel.dan[p.user_id]||(p.publico?"publico":null));
-    const [c,m,ps]=await Promise.all([api.cartera(uid).catch(()=>null),["yo","cercano"].includes(nivel)?api.montos(uid).catch(()=>null):null,nivel?api.posts([uid]).catch(()=>[]):[]]);
+    const verPosts=!!nivel||rel.sigo[p.user_id]===true;
+    const [c,m,ps,fn]=await Promise.all([api.cartera(uid).catch(()=>null),["yo","cercano"].includes(nivel)?api.montos(uid).catch(()=>null):null,verPosts?api.posts([uid]).catch(()=>[]):[],api.folN?api.folN(uid).catch(()=>null):null]);
     if(!live(v))return;const hold=(c?.pesos||[]).filter(x=>x.s!=="CASH").length;
-    v.append(profHead({...p,_racha:c?.racha||0},isMe,again,[[String(ps.length),"s2.stPosts"],[nivel?String(hold):"–","s2.stHold"],[c?.ganancia!=null?pctf(c.ganancia):"–","s2.stGain",c?.ganancia!=null?(c.ganancia>=0?"up":"dn"):""]]));
+    /* Seguidores: solo cuántas personas, nunca dinero */
+    v.append(profHead({...p,_racha:c?.racha||0,_fol:fn},isMe,again,[[String(ps.length),"s2.stPosts"],[nivel?String(hold):"–","s2.stHold"],[c?.ganancia!=null?pctf(c.ganancia):"–","s2.stGain",c?.ganancia!=null?(c.ganancia>=0?"up":"dn"):""]]));
     {const B=badges(c,ps.length);if(B.length){const bx=el("div",{class:"so-badges","data-noswipe":""});B.forEach(([e,k])=>bx.append(el("span",{class:"so-bdg",title:t(k+"D")},el("i",{"aria-hidden":"true"},e),t(k))));v.append(bx)}}
     if(isMe)v.append(el("p",{class:"small muted so-seeas"},t("so.seeAs")));
     if(!isMe&&profTab==="saved")profTab="port";
@@ -563,7 +599,7 @@ const PySocial=(()=>{
     else if(profTab==="saved"){const pb=el("div",{class:"so-feed"});v.append(pb);let S=Object.values(saved()).sort((a,b)=>b.at-a.at);
       if(!api.demo&&S.length){try{const vivos=new Set(await api.byIds(S.map(x=>x.p.id).filter(realId)));if(!live(v))return;const SS=saved();S=S.filter(x=>{const ok=vivos.has(String(x.p.id));if(!ok)delete SS[x.p.id];return ok});store.set("socSaved",SS)}catch(e){}}
       if(!S.length)pb.append(el("p",{class:"so-empty muted"},t("s2.noSaved")));else{const ids=S.map(x=>x.p.id),[L,cc]=await Promise.all([api.likes(ids).catch(()=>[]),api.cCounts(ids).catch(()=>({}))]);if(!live(v))return;S.forEach(x=>pb.append(postCard(x.p,x.prof,L,cc[x.p.id])))}}
-    else{const pb=el("div",{class:"so-feed"});v.append(pb);if(!nivel){pb.append(el("p",{class:"so-empty muted"},t("so.privatePosts")))}else await postList(pb,[uid],"so.noPosts")}
+    else{const pb=el("div",{class:"so-feed"});v.append(pb);if(!verPosts){pb.append(el("p",{class:"so-empty muted"},t("so.privatePosts")))}else await postList(pb,[uid],"so.noPosts")}
     if(!live(v))return;if(!isMe&&!premium&&window.PyAnuncios&&profTab==="port")v.append(PyAnuncios.espacio("normal"));
     if(isMe)changed()}
   /* ---------- Actividad: reacciones, comentarios y menciones para mí ---------- */

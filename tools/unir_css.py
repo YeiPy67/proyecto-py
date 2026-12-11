@@ -20,7 +20,7 @@ SALIDA = APP / "seed.css"
 ORDEN = [
     "app.css", "comunidad.css", "ia.css", "nav.css", "simular2.css", "comunidad2.css", "mercado.css", "dev.css", "qa.css",
     "pulido.css", "ventanas.css", "lego.css", "grupos.css", "ideas.css", "semanal.css", "invitado.css", "marca.css",
-    "informe.css", "premium.css", "anotar.css", "adelanto.css",
+    "informe.css", "premium.css", "anotar.css", "adelanto.css", "chat.css",
 ]
 
 

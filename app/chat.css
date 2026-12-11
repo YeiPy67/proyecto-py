@@ -1,0 +1,125 @@
+/* Seed — Mensajes 2 (estilo moderno): burbujas, responder (cita, deslizar, botones al pasar el mouse), instantáneas,
+   comunidades y botón Seguir. Marca negro/blanco/rojo; el único azul es el doble check de leído.
+   Va al final de ORDEN en tools/unir_css.py para ganar a las reglas viejas de comunidad*.css y lego.css. */
+
+/* ---------- Conversación ---------- */
+/* El botón redondo de «Crear» tapaba Enviar dentro de un chat */
+html:has(#v-chat:not([hidden])) .sn-new{display:none}
+#v-chat .m-thread{gap:3px;padding-bottom:110px}
+#v-chat .m-day{margin:14px 0 8px;padding:4px 12px;font-size:.74rem;background:color-mix(in srgb,var(--sunk) 85%,transparent);color:var(--muted);letter-spacing:.01em}
+.m-b{position:relative;max-width:min(80%,440px);padding:8px 12px 6px;gap:4px;touch-action:pan-y;-webkit-tap-highlight-color:transparent;
+  background:var(--surface);color:var(--fg);box-shadow:none;border:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+.soc-mode .m-b{border-radius:18px 18px 18px 6px}
+.soc-mode .m-b.mine{border-radius:18px 18px 6px 18px}
+.m-b.mine{background:var(--fg);color:var(--bg);border-color:transparent}
+/* Mensajes seguidos de la misma persona quedan más juntos; el primero del bloque se separa un poco */
+.m-b+.m-b.mine:not(.m-flash),.m-b.mine+.m-b:not(.mine){margin-top:8px}
+.m-b.mine+.m-b.mine{margin-top:0}
+.m-tx{font-size:.97rem;line-height:1.42}
+.m-time{display:inline-flex;align-items:center;gap:3px;font-size:.7rem;font-variant-numeric:tabular-nums;opacity:1;color:var(--muted)}
+.m-b.mine .m-time{color:color-mix(in srgb,var(--bg) 68%,transparent)}
+.m-b.mine .m-tick{color:color-mix(in srgb,var(--bg) 68%,transparent)}
+.m-b.mine .m-tick.seen,.m-tick.seen{color:#3aa0f0}
+.m-b.mine .m-att{background:color-mix(in srgb,var(--bg) 14%,transparent);color:var(--bg)}
+.m-b.mine .m-att .note{color:color-mix(in srgb,var(--bg) 78%,transparent)}
+.m-b.mine .m-att.up .m-att-v,.m-b.mine .m-att.dn .m-att-v{color:var(--bg)}
+#v-chat .m-b.g-oth{max-width:min(calc(80% - 40px),440px)}
+.m-from{font-size:.76rem}
+/* Escribiendo… */
+#v-chat .m-typing{border:1px solid color-mix(in srgb,var(--line) 70%,transparent);background:var(--surface);margin-top:6px}
+
+/* Cita (respuesta) dentro de la burbuja: toca para ir al original */
+.m-quote{display:grid;gap:1px;width:100%;min-width:min(220px,58vw);min-height:44px;margin:2px 0 2px;padding:7px 10px;border:0;border-radius:12px;text-align:left;cursor:pointer;font:inherit;
+  background:color-mix(in srgb,var(--fg) 7%,transparent);color:inherit}
+.m-b.mine .m-quote{background:color-mix(in srgb,var(--bg) 16%,transparent)}
+.m-quote:hover{background:color-mix(in srgb,var(--fg) 11%,transparent)}
+.m-b.mine .m-quote:hover{background:color-mix(in srgb,var(--bg) 24%,transparent)}
+.m-quote:focus-visible{outline:2px solid var(--red,#e4271b);outline-offset:2px}
+.m-qwho{font-size:.76rem;font-weight:700;color:hsl(var(--fh,0) 62% 40%)}
+:root[data-theme="dark"] .m-qwho{color:hsl(var(--fh,0) 70% 72%)}
+.m-quote:not([style]) .m-qwho{color:var(--red,#e4271b)}
+.m-b.mine .m-qwho,.m-b.mine .m-quote:not([style]) .m-qwho{color:var(--bg)}
+.m-qwho.me{color:inherit}
+.m-qtx{font-size:.84rem;line-height:1.3;opacity:.82;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
+.m-quote.gone{cursor:default;font-style:italic;min-height:36px}
+
+/* Resalte al saltar al mensaje citado */
+@keyframes mFlash{0%,35%{box-shadow:0 0 0 3px color-mix(in srgb,var(--red,#e4271b) 70%,transparent)}100%{box-shadow:0 0 0 3px transparent}}
+.m-b.m-flash{animation:mFlash 1.5s ease-out}
+.m-b:focus{outline:none}
+@media (prefers-reduced-motion:reduce){.m-b.m-flash{animation:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--red,#e4271b) 70%,transparent)}}
+
+/* Deslizar para responder: ícono que aparece a la izquierda */
+.m-swipe{position:absolute;left:-42px;top:50%;width:32px;height:32px;margin-top:-16px;display:grid;place-items:center;border-radius:50%;background:var(--sunk);color:var(--fg);pointer-events:none;transition:transform .15s,background-color .15s}
+.m-swipe svg,.m-act svg,.m-rx svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.m-act svg circle{fill:currentColor;stroke:none}
+.m-swipe.hit{background:var(--fg);color:var(--bg);transform:scale(1.12)}
+#v-chat .m-b.g-oth .m-swipe{left:-78px}
+
+/* Botones al pasar el mouse (computador): Responder y Más */
+.m-acts{position:absolute;top:50%;transform:translateY(-50%);display:flex;gap:2px;opacity:0;transition:opacity .12s;left:calc(100% + 6px)}
+.m-b.mine .m-acts{left:auto;right:calc(100% + 6px);flex-direction:row-reverse}
+.m-act{width:34px;height:34px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:var(--surface);color:var(--muted);cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.m-act:hover{color:var(--fg);background:var(--sunk)}
+.m-act:focus-visible{outline:2px solid var(--fg);outline-offset:2px;opacity:1}
+.m-b:hover .m-acts,.m-b:focus-within .m-acts{opacity:1}
+@media (hover:none),(pointer:coarse){.m-acts{display:none}}
+
+/* Barra «Respondiendo a…» sobre la caja de texto */
+.m-form{flex-wrap:wrap}
+.m-rbar{flex:1 0 100%;order:-1;display:flex;align-items:center;gap:6px;margin:0 0 4px;padding:6px 4px 6px 14px;border-radius:18px;background:var(--surface);
+  border:1px solid color-mix(in srgb,var(--line) 70%,transparent);box-shadow:0 4px 18px rgba(0,0,0,.08)}
+.m-rbar[hidden]{display:none}
+.m-rin{flex:1;min-width:0;display:grid;gap:1px}
+.m-rwho{font-size:.78rem;color:var(--red,#e4271b);font-weight:700}
+.m-rtx{font-size:.86rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.m-rx{background:transparent!important;box-shadow:none!important}
+
+/* ---------- Instantáneas ---------- */
+.m-snap-ic{flex:none;width:24px;height:24px;display:inline-grid;place-items:center;border-radius:50%;border:2px dashed currentColor;font:800 .72rem/1 var(--body,inherit)}
+.m-snap{display:flex;align-items:center;gap:10px;min-height:44px;min-width:190px;padding:8px 14px 8px 10px;border:0;border-radius:14px;cursor:pointer;font:600 .92rem var(--body,inherit);text-align:left;
+  background:color-mix(in srgb,var(--red,#e4271b) 10%,var(--surface));color:var(--fg)}
+.m-snap .m-snap-ic{color:var(--red,#e4271b);border-style:solid}
+.m-snap:hover:not(:disabled){background:color-mix(in srgb,var(--red,#e4271b) 16%,var(--surface))}
+.m-snap:focus-visible{outline:2px solid var(--red,#e4271b);outline-offset:2px}
+.m-snap:disabled{cursor:default}
+.m-snap.done,.m-snap.sent{background:transparent;color:var(--muted);font-weight:500;padding-left:2px;min-width:0}
+.m-snap.done .m-snap-ic,.m-snap.sent .m-snap-ic{color:inherit;border-style:dashed}
+.m-b.mine .m-snap{color:color-mix(in srgb,var(--bg) 80%,transparent)}
+/* Visor de una vez: no se puede arrastrar ni guardar con el menú */
+.m-view.once img{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;pointer-events:none}
+.m-view-once{position:absolute;left:0;right:0;bottom:max(18px,env(safe-area-inset-bottom,0px));margin:0 auto;width:max-content;max-width:calc(100% - 32px);display:flex;align-items:center;gap:8px;
+  padding:8px 14px;border-radius:99px;background:rgba(0,0,0,.6);color:#fff;font-size:.86rem}
+.m-view{background:rgba(6,6,6,.95)}
+/* Vista previa: botón «Ver una vez» */
+.m-once{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 10px;border-radius:99px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font:600 .88rem var(--body,inherit);cursor:pointer}
+.m-once[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.m-once:focus-visible{outline:2px solid var(--red,#e4271b);outline-offset:2px}
+.m-noterow{align-items:center}
+.m-noterow .m-note[hidden]{display:none}
+.m-oncehint{margin:0 0 10px}
+.m-prevbox.once img{filter:none}
+
+/* ---------- Lista de chats y comunidades ---------- */
+.so-ava.co-ava{border-radius:16px}
+.m-list .co-row .so-ava.co-ava{border-radius:18px}
+.co-empty{display:grid;justify-items:center;gap:6px;text-align:center;padding:24px 12px}
+.co-empty p{max-width:34ch;margin:0}
+.co-sheet .gr-head .so-ava.big{border-radius:24px}
+.co-h{margin:16px 0 6px;font:700 .95rem var(--body,inherit)}
+.co-descr{margin:0 0 6px;text-align:center}
+.co-grow{grid-template-columns:auto minmax(0,1fr) auto;cursor:default}
+.co-grow .note{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
+.co-acts{margin-top:14px}
+.co-ta{resize:vertical;min-height:64px;font:inherit}
+
+/* ---------- Perfil: Seguir y contadores ---------- */
+.so-folline{font-size:.86rem;color:var(--fg);font-variant-numeric:tabular-nums}
+/* dev.css usa la misma clase .m-chips con salto de línea: aquí van en una sola fila deslizable */
+.soc-mode #v-msgs .m-chips{flex-wrap:nowrap}
+.so-fol.on{background:var(--surface);color:var(--fg);border:1px solid var(--line)}
+@media (pointer:coarse){.m-quote{min-height:44px}.m-once,.m-snap{min-height:44px}}
+/* En oscuro el rojo de marca se aclara para que los nombres pequeños se lean bien */
+:root[data-theme="dark"] .m-rwho,:root[data-theme="dark"] .m-quote:not([style]) .m-qwho,:root[data-theme="dark"] .m-snap .m-snap-ic{color:#ff6b5f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .m-rwho,:root:not([data-theme="light"]) .m-quote:not([style]) .m-qwho,:root:not([data-theme="light"]) .m-snap .m-snap-ic{color:#ff6b5f}}
+#v-chat .m-b.mine .m-qwho{color:var(--bg)!important}

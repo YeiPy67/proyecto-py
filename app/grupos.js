@@ -70,7 +70,7 @@ window.PyGrupos=(()=>{
     const toMsg=m=>{const g=by[m.grupo_id];let leido=null;
       if(g){if(m.de===uid){const o=g.miembros.filter(x=>x!==uid);if(o.length&&o.every(x=>(g.leidos[x]||"")>=m.creado))leido=m.creado}
         else if((g.leidos[uid]||"")>=m.creado)leido=g.leidos[uid]}
-      return{id:"gm:"+m.id,de:m.de,a:key(m.grupo_id),texto:m.texto,adjunto:m.adjunto,creado:m.creado,leido}};
+      return{id:"gm:"+m.id,de:m.de,a:key(m.grupo_id),texto:m.texto,adjunto:m.adjunto,creado:m.creado,leido,reply_to:m.reply_to!=null?"gm:"+m.reply_to:null}};
     async function load(){if(loading)return loading;loading=(async()=>{try{
       const[g,m]=await Promise.all([GT().select("id,nombre,emoji,descripcion,creador,con_enlace,codigo,creado"),MT().select("grupo_id,user_id,rol,leido_hasta,creado")]);
       const gs=ok(g),ms=ok(m);by={};
@@ -95,11 +95,11 @@ window.PyGrupos=(()=>{
       load,list:()=>groups,get:k=>by[gidOf(k)]||null,
       msgs:async()=>{if(!groups.length)return[];return ok(await XT().select("*").gte("creado",thirty()).order("creado",{ascending:false}).limit(500)).map(toMsg)},
       thread:async k=>ok(await XT().select("*").eq("grupo_id",gidOf(k)).order("creado",{ascending:false}).limit(300)).reverse().map(toMsg),
-      send:async(k,texto,adjunto)=>{typing(k,false);return toMsg(ok(await XT().insert({grupo_id:gidOf(k),de:uid,texto:texto||"",adjunto:adjunto||null}).select().single()))},
-      /* Imagen: chat-imagenes/grupos/<grupo>/<mi id>/<hora>.webp (solo la ven los miembros) */
-      sendImg:async(k,img,texto)=>{const g=gidOf(k),ext=img.blob.type==="image/webp"?"webp":"jpg",path=`grupos/${g}/${uid}/${Date.now()}.${ext}`;
+      send:async(k,texto,adjunto,reply)=>{typing(k,false);return toMsg(ok(await XT().insert({grupo_id:gidOf(k),de:uid,texto:texto||"",adjunto:adjunto||null,...(reply?{reply_to:reply}:{})}).select().single()))},
+      /* Imagen: chat-imagenes/grupos/<grupo>/<mi id>/<hora>.webp (solo la ven los miembros). Instantánea: snapg/<grupo>/<mi id>/<hora>.webp */
+      sendImg:async(k,img,texto,reply,once)=>{const g=gidOf(k),ext=img.blob.type==="image/webp"?"webp":"jpg",path=`${once?"snapg":"grupos"}/${g}/${uid}/${Date.now()}.${ext}`;
         const up=await sb.storage.from(BUCKET).upload(path,img.blob,{contentType:img.blob.type,upsert:false});if(up.error){const e=new Error("storage");e.storage=true;e.cause=up.error;throw e}
-        return toMsg(ok(await XT().insert({grupo_id:g,de:uid,texto:texto||"",adjunto:{t:"img",path,w:img.w,h:img.h}}).select().single()))},
+        return toMsg(ok(await XT().insert({grupo_id:g,de:uid,texto:once?"":texto||"",adjunto:{t:once?"snap":"img",path,w:img.w,h:img.h},...(reply?{reply_to:reply}:{})}).select().single()))},
       read:async k=>{const g=by[gidOf(k)],now=new Date().toISOString();if(g)g.leidos[uid]=now;await MT().update({leido_hasta:now}).eq("grupo_id",gidOf(k)).eq("user_id",uid)},
       unread:async()=>{if(!groups.length)return 0;const r=await sb.rpc("grupo_no_leidos");if(r.error)throw r.error;return(r.data||[]).reduce((s,x)=>s+(x.no_leidos||0),0)},
       del:async id=>{ok(await XT().delete().eq("id",Number(String(id).slice(3))).eq("de",uid))},
@@ -135,7 +135,7 @@ window.PyGrupos=(()=>{
         box.append(E("label",{class:"m-row gr-frow",for:id},S().ava(p),E("span",{class:"stack0"},E("b",{},nameOf(p)),E("span",{class:"note"},"@"+p.usuario)),cb))})};
     q.oninput=draw;draw();return{el:[q,cnt,box],chosen}}
   /* Fila "Nuevo grupo" arriba de la lista de amigos (solo con cuenta y con las tablas de grupos) */
-  function newRow(A,close){if(!A||A.demo||!A.G)return null;const r=E("button",{type:"button",class:"m-row gr-newrow"});
+  function newRow(A,close){if(!A?.G)return null;const r=E("button",{type:"button",class:"m-row gr-newrow"});
     r.append(E("span",{class:"so-ava grp gr-plus","aria-hidden":"true"},E("i",{},"👥")),E("span",{class:"stack0"},E("b",{},t("g.new")),E("span",{class:"note"},t("g.newD"))));
     r.onclick=()=>{close?.();setTimeout(()=>create(A),250)};return r}
   /* ---------- Crear grupo ---------- */
@@ -160,7 +160,7 @@ window.PyGrupos=(()=>{
       if(!real)s.append(E("p",{class:"note gr-demo"},t("g.demo")));
       if(admin){const acts=E("div",{class:"gr-acts"});
         const b=(ic,k,fn)=>{const x=E("button",{type:"button",class:"btn gr-act"},E("span",{"aria-hidden":"true"},ic),E("span",{},t(k)));x.onclick=()=>{close();setTimeout(()=>fn(g),260)};acts.append(x)};
-        b("➕","g.add",x=>addSheet(x,A));b("✏️","g.edit",x=>editSheet(x,A));b("🔗","g.link",x=>linkSheet(x,A));s.append(acts)}
+        b("➕","g.add",x=>addSheet(x,A));b("✏️","g.edit",x=>editSheet(x,A));if(!A.demo)b("🔗","g.link",x=>linkSheet(x,A));s.append(acts)}
       const list=E("div",{class:"m-pick gr-members",role:"list"});s.append(list);
       const ids=g.miembros,have=profs||{},miss=ids.filter(x=>!have[x]);
       const more=miss.length?Object.fromEntries((await S()._api().profiles(miss).catch(()=>[])).map(x=>[x.user_id,x])):{},all={...have,...more};
@@ -205,6 +205,7 @@ window.PyGrupos=(()=>{
   /* ---------- Unirse con enlace: #chat?unirse-<código> ---------- */
   async function joinView(v,code,A){const card=E("div",{class:"gr-join"});v.append(E("div",{class:"m-chathd"},E("a",{class:"m-bk",href:"#msgs","aria-label":t("m.back")},"‹"),E("b",{},t("g.joinT"))),card);
     if(!A?.G){card.append(E("p",{class:"muted"},t(A?.demo?"g.joinAcct":"g.joinBad")));return}
+    if(A.demo){card.append(E("p",{class:"muted"},t("g.joinAcct")));return}
     card.append(E("p",{class:"muted small"},t("so.loading")));let g=null;try{g=await A.G.byLink(code)}catch(e){console.warn(e)}card.innerHTML="";
     if(!g){card.append(E("p",{class:"muted"},t("g.joinBad")),E("a",{class:"btn",href:"#msgs"},t("m.title")));return}
     card.append(S().ava({grupo:true,nombre:g.nombre,emoji:g.emoji,usuario:g.nombre},"big"),E("h2",{},g.nombre),E("p",{class:"note"},t("g.members",{n:g.miembros})));if(g.descripcion)card.append(E("p",{class:"gr-descr"},g.descripcion));
@@ -212,4 +213,4 @@ window.PyGrupos=(()=>{
     go.onclick=async()=>{if(g.ya_estoy){location.replace("#chat?"+encodeURIComponent(key(g.id)));return}go.disabled=true;
       try{const k=await A.G.join(code);navigator.vibrate?.(10);location.replace("#chat?"+encodeURIComponent(k))}catch(e){console.warn(e);go.disabled=false;toast(errMsg(e))}};
     card.append(go,E("p",{class:"note"},t("g.rules")))}
-  return{api,create,info,joinView,newRow,isReal}})();
+  return{api,create,info,joinView,newRow,isReal,emojiRow}})();
