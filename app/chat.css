@@ -114,6 +114,8 @@ html:has(#v-chat:not([hidden])) .sn-new{display:none}
 .co-ta{resize:vertical;min-height:64px;font:inherit}
 
 /* ---------- Perfil: Seguir y contadores ---------- */
-.so-stats{grid-template-columns:repeat(auto-fit,minmax(0,1fr))}
+.so-folline{font-size:.86rem;color:var(--fg);font-variant-numeric:tabular-nums}
+/* dev.css usa la misma clase .m-chips con salto de línea: aquí van en una sola fila deslizable */
+.soc-mode #v-msgs .m-chips{flex-wrap:nowrap}
 .so-fol.on{background:var(--surface);color:var(--fg);border:1px solid var(--line)}
 @media (pointer:coarse){.m-quote{min-height:44px}.m-once,.m-snap{min-height:44px}}

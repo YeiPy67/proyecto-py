@@ -75,6 +75,7 @@ Object.assign(window.TXT,{
 "so.followingB":["Siguiendo","Following","Seguindo","Abonné","Folge ich"],
 "so.followReq":["Solicitado","Requested","Solicitado","Demandé","Angefragt"],
 "so.followers":["Seguidores","Followers","Seguidores","Abonnés","Follower"],
+"so.folLine":["{a} seguidores · {b} siguiendo","{a} followers · {b} following","{a} seguidores · {b} seguindo","{a} abonnés · {b} abonnements","{a} Follower · folgt {b}"],
 "so.followingN":["Siguiendo","Following","Seguindo","Abonnements","Folge ich"],
 "so.tabFollowing":["Siguiendo","Following","Seguindo","Abonnements","Folge ich"],
 "so.emptyFollowing":["Aún no sigues a nadie. Sigue a personas desde su perfil para ver aquí lo que publican.","You don't follow anyone yet. Follow people from their profile to see their posts here.","Você ainda não segue ninguém. Siga pessoas pelo perfil para ver as publicações aqui.","Vous ne suivez personne. Suivez des personnes depuis leur profil pour voir leurs publications ici.","Du folgst noch niemandem. Folge Leuten über ihr Profil, um hier ihre Beiträge zu sehen."],

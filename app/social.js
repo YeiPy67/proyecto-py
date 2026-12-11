@@ -488,6 +488,7 @@ const PySocial=(()=>{
     const sid=isMe?api.uid:p.user_id;if(storyBy[sid]){av.classList.add("tap");av.onclick=()=>{stProfs[sid]=p;openStories([sid],0)}}
     const nums=el("div",{class:"so-stats"});stats.forEach(([v,k,cls])=>nums.append(el("div",{},el("b",{class:"num "+(cls||"")},v),el("span",{},t(k)))));
     h.append(av,nums);const tx=el("div",{class:"so-hname"});tx.append(el("h1",{},p.nombre||"@"+p.usuario),el("span",{class:"note"},"@"+p.usuario+" · "+t(p.publico?"so.public":"so.privateP")));
+    if(p._fol)tx.append(el("span",{class:"so-folline"},t("so.folLine",{a:Number(p._fol.seguidores||0).toLocaleString(loc()),b:Number(p._fol.siguiendo||0).toLocaleString(loc())})));
     if(isMe&&premium)tx.append(el("span",{class:"pill-pr so-prb"},"★ Premium"));if(p.mostrar?.bot===true){const tb=el("button",{class:"so-testb",type:"button"},"🤖 "+t("so.botTag"));tb.onclick=()=>toast(t("so.botD"));tx.append(tb)}if(p._racha>0)tx.append(el("span",{class:"so-streak"},"🔥 "+t(p._racha===1?"s2.streak1":"s2.streak",{n:p._racha})));if(p.bio)tx.append(el("p",{class:"so-bio"},p.bio));h.append(tx);
     const act=el("div",{class:"so-hact"});
     if(isMe){const ed=el("button",{class:"btn sm",type:"button"},t("so.edit"));ed.onclick=()=>editMe(after);const pv=el("button",{class:"btn sm ghost",type:"button","aria-label":t("s2.privT")},"🔒");pv.onclick=privacySheet;const cr=el("button",{class:"btn sm pri",type:"button"},"+ "+t("s2.nav.create"));cr.onclick=()=>create(after);act.append(ed,cr,pv)}
@@ -589,7 +590,7 @@ const PySocial=(()=>{
     const [c,m,ps,fn]=await Promise.all([api.cartera(uid).catch(()=>null),["yo","cercano"].includes(nivel)?api.montos(uid).catch(()=>null):null,verPosts?api.posts([uid]).catch(()=>[]):[],api.folN?api.folN(uid).catch(()=>null):null]);
     if(!live(v))return;const hold=(c?.pesos||[]).filter(x=>x.s!=="CASH").length;
     /* Seguidores: solo cuántas personas, nunca dinero */
-    v.append(profHead({...p,_racha:c?.racha||0},isMe,again,[[String(ps.length),"s2.stPosts"],...(fn?[[Number(fn.seguidores||0).toLocaleString(loc()),"so.followers"]]:[]),[nivel?String(hold):"–","s2.stHold"],[c?.ganancia!=null?pctf(c.ganancia):"–","s2.stGain",c?.ganancia!=null?(c.ganancia>=0?"up":"dn"):""]]));
+    v.append(profHead({...p,_racha:c?.racha||0,_fol:fn},isMe,again,[[String(ps.length),"s2.stPosts"],[nivel?String(hold):"–","s2.stHold"],[c?.ganancia!=null?pctf(c.ganancia):"–","s2.stGain",c?.ganancia!=null?(c.ganancia>=0?"up":"dn"):""]]));
     {const B=badges(c,ps.length);if(B.length){const bx=el("div",{class:"so-badges","data-noswipe":""});B.forEach(([e,k])=>bx.append(el("span",{class:"so-bdg",title:t(k+"D")},el("i",{"aria-hidden":"true"},e),t(k))));v.append(bx)}}
     if(isMe)v.append(el("p",{class:"small muted so-seeas"},t("so.seeAs")));
     if(!isMe&&profTab==="saved")profTab="port";

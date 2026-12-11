@@ -64,7 +64,7 @@ window.PyMsg=(()=>{
     const add=m=>{st.m.push(m);save();return m};
     /* Mismas acciones que PyGrupos.api (crear, agregar, salir, editar…), guardadas en el teléfono */
     const GG={rp:true,load:async()=>{regroup();return groups},list:()=>groups,get:k=>allG().find(g=>g.id===k)||null,
-      create:async o=>{const id="g"+(1000+(++st.n));st.gx.push({id,user_id:id,usuario:"g_l"+id.slice(1),nombre:o.nombre,emoji:o.emoji,descripcion:o.descripcion||"",grupo:true,real:true,local:true,mostrar:{},
+      create:async o=>{const id="g"+(1000+(++st.n));st.gx.push({id,user_id:id,usuario:id,nombre:o.nombre,emoji:o.emoji,descripcion:o.descripcion||"",grupo:true,real:true,local:true,mostrar:{},
         comunidad:o.comunidad||null,miembros:[uid,...(o.miembros||[])],roles:{[uid]:"admin"},creado:new Date().toISOString()});save();regroup();return id},
       add:async(k,ids)=>{const g=st.gx.find(x=>x.id===k);if(g){g.miembros=[...new Set([...g.miembros,...ids])];save();regroup()}return ids.length},
       leave:async k=>{st.gout.push(k);st.gin=st.gin.filter(x=>x!==k);save();regroup()},
@@ -108,7 +108,8 @@ window.PyMsg=(()=>{
   /* Perfil de una persona o grupo */
   async function prof(ids){const a=A,gs=a.groups.filter(g=>ids.includes(g.id)),rest=ids.filter(x=>!isG(x));return[...gs,...(rest.length?await S()._api().profiles(rest).catch(()=>[]):[])]}
   async function onNew(m){const key=isG(m.a)?m.a:m.de;delete typing[key];
-    if(VIEW==="chat"&&openPeer===key){appendMsg(m);A.read(key).catch(()=>{});setSub();if(A.demo)thread?.querySelectorAll(".m-b.mine .m-tick:not(.seen)").forEach(x=>{x.classList.add("seen");x.textContent="✓✓";x.setAttribute("aria-label",t("m.seen"))});return}
+    if(VIEW==="chat"&&openPeer===key){appendMsg(m);A.read(key).catch(()=>{});setSub();if(A.demo){thread?.querySelectorAll(".m-b.mine .m-tick:not(.seen)").forEach(x=>{x.classList.add("seen");x.textContent="✓✓";x.setAttribute("aria-label",t("m.seen"))});
+      thread?.querySelectorAll(".m-b.mine .m-snap.sent").forEach(x=>{x.classList.replace("sent","done");x.querySelector(".m-snap-l").textContent=t("m.snapOpened")})}return}
     unread++;paintBadges();const p=(await prof([m.de]))[0];navigator.vibrate?.(10);
     pend.push({key,txt:"💬 "+(p?.nombre||"@"+(p?.usuario||"?"))+": "+(m.texto||attLine(m.adjunto)).slice(0,60)});flush();if(VIEW==="msgs")rList(true)}
   /* Avisos de mensajes nuevos: no salen mientras escribes en una caja de texto ni para el chat que tienes abierto; se juntan y salen al terminar */
