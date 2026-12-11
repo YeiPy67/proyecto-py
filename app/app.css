@@ -1839,3 +1839,22 @@ svg.donut .dc-p{font-size:28px;font-weight:800;fill:var(--text,currentColor);fon
 #dlegend [data-i].on{background:var(--sunk)}
 /* Noticia: "Titular traducido automáticamente · Ver original" */
 .ns-tr{margin:-4px 0 10px}.ns-tr button{background:none;border:0;padding:4px 0;font:inherit;color:var(--fg);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+
+/* ---------- Primer uso con zoom o letra grande (prueba con 5 personas, dic-2026) ----------
+   Un solo desplazamiento (el del escenario), sin listas con scroll propio, y el botón «Siguiente» pegado abajo.
+   Nada se mide con vh/dvh: con zoom de página, 100vh queda más alto que la pantalla. */
+.wel-stage{grid-template-columns:minmax(0,1fr);padding-top:calc(72px + env(safe-area-inset-top,0px));padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))}
+.wel-step{max-width:100%;grid-template-columns:minmax(0,1fr)}
+.wel-step h2{padding:0}
+.wel-step .wel-sub{justify-self:center}
+.wel-pick{max-height:none!important;overflow:visible!important;max-width:560px!important;grid-template-columns:repeat(auto-fill,minmax(min(130px,42%),1fr))!important;margin-bottom:4px}
+.wel-cta{position:sticky;bottom:calc(-28px - env(safe-area-inset-bottom,0px));z-index:2;width:100%;display:flex;justify-content:center;padding:12px 0 calc(16px + env(safe-area-inset-bottom,0px));background:#000;border-top:1px solid #1f1f1f}
+.wel-cta .wel-btn{min-width:min(200px,100%)}
+.wel-back{background:#000}
+.wel-step.tappable{min-height:0}
+.tour-pop{overflow:auto;box-sizing:border-box}
+.overlay>.imp{max-height:100%}
+.an-co.card{position:relative}
+.an-co-hit{position:absolute;inset:0;z-index:0;border:0;margin:0;padding:0;background:none;border-radius:inherit;cursor:pointer}
+.an-co-hit:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+.an-co.card>:not(.an-co-hit){pointer-events:none}.an-co.card .gw{pointer-events:auto;position:relative;z-index:1}

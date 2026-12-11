@@ -71,7 +71,7 @@
         <span class="upd" id="upd"></span>
       </div>
       <div class="top-actions">
-        <a class="iconbtn" href="#premium" id="topPremium" aria-label="Premium" title="Premium">★</a>
+        <a class="iconbtn" href="#premium" id="topPremium" aria-label="Premium" title="Premium"><span aria-hidden="true">★</span><span class="tp-tx" data-t="top.prem">Premium</span></a>
         <a class="iconbtn" href="#search" id="topSearch" aria-label="Buscar" title="Buscar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5 16 16"/></svg></a>
         <button class="iconbtn" id="themeBtn" hidden type="button" aria-label="Tema" title="Tema"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg></button>
         <a class="iconbtn" href="#settings" aria-label="Ajustes" title="Ajustes"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></a>
@@ -159,8 +159,8 @@
           <details class="manual"><summary data-t="cash.add"></summary><div class="form-row">
             <div class="field"><label for="cNameIn" data-t="cash.name"></label><input type="text" id="cNameIn" data-tp="cash.namePh"></div>
             <div class="field"><label for="cAmt" id="cAmtL"></label><div class="row nowrap"><input type="number" id="cAmt" min="0" step="any" style="flex:1;min-width:0"><select id="cCur" aria-label="Moneda" style="width:auto"></select></div></div>
-            <div class="field"><label for="cRate" data-t="cash.rate"></label><input type="number" id="cRate" min="0" step="0.1" placeholder="9"></div>
-            <div class="field"><label for="cAcct" data-t="imp.where"></label><input type="text" id="cAcct" list="impApps" placeholder="Nu"></div>
+            <div class="field"><label for="cRate" data-t="cash.rate"></label><input type="number" id="cRate" min="0" step="0.1" data-eg="9"></div>
+            <div class="field"><label for="cAcct" data-t="imp.where"></label><input type="text" id="cAcct" list="impApps" data-eg="Nu"></div>
             <button class="btn tall" id="cAdd" type="button" data-t="cash.add"></button>
           </div></details>
         </div>
@@ -235,7 +235,7 @@
       <!-- ANÁLISIS -->
       <section class="view" id="v-analysis">
         <div class="sh"><h1 data-t="an.title"></h1><span class="note" data-t="an.disc"></span></div>
-        <div class="an-live" id="anLive"></div>
+        <div class="an-live" id="anLive" data-glos></div>
         <details class="an-wk" id="anWk"><summary><span class="lbl" data-t="an.wkT"></span><b id="anWkT"></b><span class="note" data-t="an.by"></span></summary>
         <div class="card an-head"><span class="lbl" id="anDate"></span><h2 id="anTit"></h2><p id="anSub"></p><div class="an-cifras" id="anCif"></div></div>
         <div class="an-warn" id="anOld" hidden></div>
@@ -255,7 +255,7 @@
       <section class="view" id="v-informe">
         <div class="sh"><h1 data-t="inf.title"></h1><span class="note" id="infSub"></span></div>
         <p class="note sem-lead" data-t="inf.sub"></p>
-        <div class="inf-body" id="infBody"></div>
+        <div class="inf-body" id="infBody" data-glos></div>
       </section>
 
       <!-- FECHAS -->
@@ -373,7 +373,7 @@
       <button class="imp-opt" type="button" data-imp="manual"><span class="ic"><svg viewBox="0 0 24 24" class="ico"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M11 8v6M8 11h6"/></svg></span><b data-t="imp.manual"></b><small data-t="imp.manualSub"></small></button>
     </div>
     <div id="imp-photo" class="stack" hidden>
-      <label class="field"><span class="small muted" data-t="imp.which"></span><input type="text" id="impPhotoApp" list="impApps" placeholder="Hapi"></label>
+      <label class="field"><span class="small muted" data-t="imp.which"></span><input type="text" id="impPhotoApp" list="impApps" data-eg="Hapi"></label>
       <label class="drop" for="impFiles"><span class="ic"><svg viewBox="0 0 24 24" class="ico"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span><b data-t="imp.pick"></b><small data-t="imp.privacy"></small></label>
       <input type="file" id="impFiles" accept="image/*" multiple hidden>
       <p class="small muted" id="impPhotoStatus" hidden></p>

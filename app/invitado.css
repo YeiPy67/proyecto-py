@@ -13,7 +13,7 @@
 .inv-sheet p{margin:0;max-width:38ch;line-height:1.45}
 .inv-ic{font-size:2rem;line-height:1}
 .inv-acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;width:100%}
-.inv-acts .btn,.inv-sheet .btn,.inv-exp>.btn,.inv-lock .btn,.inv-empty .btn,.acct-wall .inv-try,.acct-wall .inv-later{min-height:44px;font-size:.92rem;padding:10px 16px}
+.inv-acts .btn,.inv-sheet .btn,.inv-lock .btn,.inv-empty .btn,.acct-wall .inv-try,.acct-wall .inv-later{min-height:44px;font-size:.92rem;padding:10px 16px}
 .inv-acts .btn{flex:1 1 160px}
 
 /* Opción secundaria en el muro de cuenta */
@@ -21,16 +21,8 @@
 .acct-wall .inv-try:hover,.acct-wall .inv-later:hover{color:var(--fg)}
 .inv-keep{margin:0;padding:8px 10px;border-radius:10px;background:var(--sunk)}
 
-/* Ventana antes de entrar sin cuenta */
-.inv-exp{gap:8px}
-.inv-exp .inv-rec{margin:0;padding:10px 12px;border-radius:12px;background:var(--sunk);line-height:1.45}
-.inv-h{font-size:.85rem;margin-top:4px}
-.inv-list{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:.9rem;line-height:1.35}
-.inv-list li{display:grid;grid-template-columns:20px 1fr;gap:6px;align-items:start}
-.inv-li{font-weight:700;text-align:center}
-.inv-list.ok .inv-li{color:var(--up)}
-.inv-list.no{color:var(--muted)}.inv-list.no .inv-li{color:var(--muted)}
-.inv-exp>.btn{width:100%}
+/* «Probar sin cuenta»: qué queda fuera, en una línea debajo del botón */
+.acct-wall .inv-try-note{margin:-4px 0 0;text-align:center;line-height:1.4}
 
 /* Tarjeta con candado (análisis sin cuenta) */
 .inv-lock{padding:16px;display:grid;gap:12px;justify-items:start}
@@ -57,3 +49,17 @@
 #homePie .hp-x{min-width:44px;min-height:44px;margin:-8px -10px -8px 0}
 .acct-wall .aw-what{justify-self:center;min-height:44px;display:inline-flex;align-items:center;padding:0 8px;font-size:.85rem;color:var(--muted);text-underline-offset:3px}
 .acct-wall .aw-what:hover{color:var(--fg)}
+
+/* Sin cuenta: grupos de ejemplo en Mensajes y sin globos de avisos (no hay nada real detrás) */
+html.sin-cuenta .so-badge,html.sin-cuenta .m-badge{display:none!important}
+.inv-groups{padding:16px;display:grid;gap:10px;margin-top:12px}
+.inv-groups h2{margin:0;font-size:1.05rem}.inv-groups .note{margin:0}
+.inv-glist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.inv-grow{width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:12px 14px;min-height:56px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--fg);font:inherit;cursor:pointer}
+.inv-grow:hover{background:var(--sunk)}
+.inv-grow:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+.inv-gmid{flex:1;min-width:0;display:grid;gap:2px}.inv-gmid small{font-size:.82rem;line-height:1.35}
+.inv-gtag{flex:none;font:600 .72rem var(--body);letter-spacing:.02em;padding:3px 8px;border-radius:99px;border:1px solid var(--line);color:var(--muted);justify-self:start;width:max-content}
+.inv-groups>.btn{justify-self:start;min-height:44px}
+.inv-gsheet h2{margin:4px 0 0}
+.inv-gmsgs{display:grid;gap:6px;padding:10px 12px;border-radius:12px;background:var(--sunk);font-size:.92rem}.inv-gmsgs p{margin:0;line-height:1.4}

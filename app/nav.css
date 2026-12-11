@@ -151,3 +151,8 @@ button.set-row:hover,a.set-row:hover,label.set-row:hover{background:var(--sunk)}
 
 /* Inicio para quien llega nuevo: enlace a su lista de pasos */
 .start-card .start-steps{display:inline-block;margin-top:4px;padding:10px 0;font-weight:600}
+
+/* La estrella de arriba dice qué es: «★ Premium» (prueba con 5 personas: se confundía con «favoritos») */
+#topPremium{width:auto;padding:0 10px;grid-auto-flow:column;gap:5px;font:600 .8rem/1 var(--body);white-space:nowrap}
+#topPremium .tp-tx{letter-spacing:0}
+@media (max-width:359px){#topPremium{padding:0 8px}#topPremium .tp-tx{font-size:.75rem}}

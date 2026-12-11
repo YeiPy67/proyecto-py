@@ -67,9 +67,11 @@ function newsSheet(n){PyMedir.ev("noticia",n.k+" "+(n.f||""));const s=nKey(n),p=
       sh.append(im)}
     // Tres acciones claras
     {const r=el("div",{class:"ns-acts"});const B=(ic,l,f,cls)=>{const b=el("button",{type:"button",class:"ns-a"+(cls?" "+cls:"")});b.append(el("span",{class:"ns-ai","aria-hidden":"true"},ic),el("span",{},l));b.onclick=f;r.append(b)};
-      B("💬",t("ns.comm"),()=>{close();goSoc("#tema?"+encodeURIComponent(s||"")+"|"+encodeURIComponent(n.u||""))},"pri");
+      /* Sin cuenta no se puede comentar: la acción principal pasa a «Leer» y Comunidad queda como «Ver qué dicen» */
+      const inv=!!window.PyInvitado?.es?.(),web=/^https?:\/\//.test(n.u);
+      B("💬",t(inv?"ns.see":"ns.comm"),()=>{close();goSoc("#tema?"+encodeURIComponent(s||"")+"|"+encodeURIComponent(n.u||""))},inv&&web?"":"pri");
       B("➤",t("ns.send"),()=>window.PyMsg?.share({t:"news",h:String(nT(n)).slice(0,200),f:n.f||"",u:n.u||"",k:n.k},n.u?{title:nT(n),url:n.u}:null));
-      if(/^https?:\/\//.test(n.u))B("↗",t("ns.read"),()=>open(n.u,"_blank","noopener"));sh.append(r)}
+      if(web)B("↗",t("ns.read"),()=>open(n.u,"_blank","noopener"),inv?"pri":"");if(inv&&web)r.prepend(r.lastChild);sh.append(r)}
     // 1) En resumen
     {const x=nX(n),c=el("div",{class:"ss-box ns-sum"});c.append(el("span",{class:"ss-lbl"},t("st.sum")));
       c.append(el("p",{},x||t("st.noSum")));if(x&&nSrc(n)!==LANG)c.append(el("small",{class:"note"},t("st.autoTr")));sh.append(c);
@@ -101,6 +103,7 @@ Object.assign(TXT,{
 "ns.today":["{s} hoy","{s} today","{s} hoje","{s} aujourd’hui","{s} heute"],
 "ns.yours":["Lo tuyo hoy","Yours today","O seu hoje","Le vôtre aujourd’hui","Deins heute"],
 "ns.share":["es el {x} de tu dinero","is {x} of your money","é {x} do seu dinheiro","représente {x} de votre argent","sind {x} deines Geldes"],
+"ns.see":["Ver qué dicen","See what people say","Ver o que dizem","Voir les avis","Meinungen ansehen"],
 "ns.comm":["Comentar","Comment","Comentar","Commenter","Kommentieren"],
 "ns.send":["Enviar","Send","Enviar","Envoyer","Senden"],
 "ns.read":["Leer","Read","Ler","Lire","Lesen"],

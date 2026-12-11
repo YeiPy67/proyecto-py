@@ -123,9 +123,9 @@ window.PyMsg=(()=>{
   const imgErr=e=>toast(t(e?.big?"m.imgBig":e?.storage?"m.imgNoBase":/tipo/.test(e?.message||"")?"m.imgType":"so.err"));
   /* Tarjeta con mi reparto en % (sin montos), para mandar por chat */
   async function repartoCard(){const s=S().snapshot(),ps=(s.pesos||[]).slice(0,6),W=1080,H=1080,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d"),F=getComputedStyle(document.body).fontFamily;
-    x.fillStyle="#1a6fd8";x.fillRect(0,0,W,H);x.fillStyle="#fff";x.textAlign="left";
+    x.fillStyle="#0a0a0a";x.fillRect(0,0,W,H);x.fillStyle="#fff";x.textAlign="left";
     x.font=`800 64px ${F}`;x.fillText(t("m.cardT"),80,140);x.font=`500 36px ${F}`;x.globalAlpha=.85;x.fillText(t("m.cardS"),80,200);x.globalAlpha=1;
-    const C=["#ffffff","#bfe3ff","#ffd36b","#9ff0c8","#ffb3c7","#d7c6ff"];let a0=-Math.PI/2;const cx=300,cy=600,R=200;
+    const C=["#ffffff","#e4271b","#a3a3a3","#6b6b6b","#ff8a80","#d4d4d4"];let a0=-Math.PI/2;const cx=300,cy=600,R=200;
     if(!ps.length){x.font=`600 40px ${F}`;x.fillText(t("s2.noHold"),80,600)}
     ps.forEach((p,i)=>{const a1=a0+p.p/100*Math.PI*2;x.beginPath();x.moveTo(cx,cy);x.arc(cx,cy,R,a0,a1);x.closePath();x.fillStyle=C[i];x.fill();a0=a1;
       x.fillStyle=C[i];x.fillRect(560,450+i*70,34,34);x.fillStyle="#fff";x.font=`700 36px ${F}`;let lb=(p.s==="CASH"?t("so.cash"):lab(p.s));while(lb.length>4&&x.measureText(lb+"  00 %").width>440)lb=lb.slice(0,-2)+"…";x.fillText(lb+"  "+fix(p.p,0)+" %",610,480+i*70)});

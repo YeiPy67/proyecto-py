@@ -97,6 +97,7 @@ Object.assign(TXT,{
 "hold.pxUSD":["Precio de compra (US$)","Purchase price (US$)","Preço de compra (US$)","Prix d'achat ($US)","Kaufpreis (US$)"],
 "hold.acct":["¿En qué app o bróker?","Which app or broker?","Em qual app ou corretora?","Quelle app ou quel courtier ?","Welche App / welcher Broker?"],
 "hold.newAcct":["Otra app…","Other app…","Outro app…","Autre app…","Andere App…"],
+"hold.newAcctPh":["Ej.: Nu, Bancolombia","E.g. Revolut, Fidelity","Ex.: Nubank, XP","Ex. : Boursorama, Trade Republic","z. B. Trade Republic, Scalable"],
 "hold.fromCash":["Descontarlo de mi efectivo en esa app","Take it from my cash in that app","Descontar do meu saldo nesse app","Le déduire de mes liquidités dans cette app","Von meinem Guthaben in der App abziehen"],
 "hold.toCash":["Sumarlo a mi efectivo en esa app","Add it to my cash in that app","Somar ao meu saldo nesse app","L'ajouter à mes liquidités dans cette app","Zu meinem Guthaben in der App hinzufügen"],
 "hold.all":["Vendí todo","I sold everything","Vendi tudo","Tout vendu","Alles verkauft"],

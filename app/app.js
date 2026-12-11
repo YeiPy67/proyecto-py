@@ -22,6 +22,8 @@ let LANG=store.get("lang")||(LCODES.includes(QLANG)?QLANG:null)||(LCODES.include
 const t=(k,v={})=>{const row=TXT[k];let s=row?row[LCODES.indexOf(LANG)]||row[1]:k;for(const x in v)s=s.replace("{"+x+"}",v[x]);return s};
 function applyI18n(){document.documentElement.lang=LANG;if(typeof PyGlos!=="undefined")PyGlos.label();
   document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));
+  /* Ejemplos en los campos con «Ej.:» delante, para que no parezcan valores ya escritos (prueba con 5 personas) */
+  document.querySelectorAll("[data-eg]").forEach(e=>{const v=e.dataset.eg,n=+v;e.placeholder=t("ph.eg",{x:v&&!isNaN(n)?n.toLocaleString(loc()):v})});
   document.querySelectorAll("[data-tp]").forEach(e=>{e.placeholder=t(e.dataset.tp);if(!e.labels?.length&&(!e.hasAttribute("aria-label")||e.dataset.tpl))e.setAttribute("aria-label",e.dataset.tpl=e.placeholder)});try{const m=document.getElementById("bMoneyL");if(m)m.textContent=t("imp.orMoney",{c:CUR})}catch(e){}}
 
 /* ---------- Formatos ---------- */
@@ -347,8 +349,8 @@ function header(){
   else{const add=M.toOpen,sm=innerWidth<640,tt2=add>=1440?Math.floor(add/1440)+" d "+(sm?Math.floor(add%1440/60)+" h":hh(add%1440)):hh(add),key=M.k==="pre"?"mk.pre":M.k==="post"?"mk.post":"mk.closed";
     $("mkTxt").textContent=t(sm?key+"S":key,{t:tt2})}
   $("mk").title=$("mkTxt").textContent;if(innerWidth<400)$("mkTxt").textContent=t(open?"mk.openXS":M.k==="pre"?"mk.preXS":M.k==="post"?"mk.postXS":"mk.closedXS");
-  $("topPremium").style.opacity=premium?"1":".75";
-  {const lb=(e,k)=>{if(e){e.setAttribute("aria-label",t(k));e.title=t(k)}};lb($("topSearch"),"nav.search");lb(document.querySelector('.top-actions a.iconbtn[href="#settings"]'),"nav.settings")}
+  $("topPremium").classList.toggle("on",!!premium);
+  {const lb=(e,k)=>{if(e){e.setAttribute("aria-label",t(k));e.title=t(k)}};lb($("topPremium"),premium?"top.premOn":"top.premA");lb($("topSearch"),"nav.search");lb(document.querySelector('.top-actions a.iconbtn[href="#settings"]'),"nav.settings")}
 }
 setInterval(()=>D&&header(),60000);
 
@@ -551,7 +553,7 @@ function rPortfolio(){
   else ps.append(el("p",{class:"small muted"},t("home.moneyEmpty")));
   // Torta (inversiones + ahorro)
   if(tt.cashUSD)by["__cash"]=tt.cashUSD;
-  const svg=$("donut"),lg=$("dlegend"),tot=tt.totalUSD;svg.innerHTML="";lg.innerHTML="";const R=84,cx=110,cy=110,C=2*Math.PI*R;let off=0;
+  const svg=$("donut"),lg=$("dlegend"),tot=tt.totalUSD;svg.innerHTML="";svg.setAttribute("aria-label",t("port.split"));lg.innerHTML="";const R=84,cx=110,cy=110,C=2*Math.PI*R;let off=0;
   svg.append(sv("circle",{cx,cy,r:R,fill:"none",stroke:"var(--sunk)","stroke-width":"34"}));
   const ent=Object.entries(by).sort((a,b)=>b[1]-a[1]),epc=pct100(ent.map(x=>x[1]));
   const cols=PyColor.lista(ent.map(x=>x[0]));ent.forEach(([s,v],i)=>{const len=C*v/tot,c=cols[i];svg.append(sv("circle",{cx,cy,r:R,fill:"none",stroke:c,"stroke-width":"34",class:"dseg","data-i":i,"stroke-dasharray":`${Math.max(0,len-(ent.length>1?3:0))} ${C}`,"stroke-dashoffset":String(-off),transform:`rotate(-90 ${cx} ${cy})`}));off+=len;

@@ -39,7 +39,14 @@ const PyMedir=(()=>{
   /* ---- Aviso la primera vez (después de la bienvenida y del recorrido) ---- */
   const ocupado=()=>[...document.querySelectorAll(".wel,#onb,.sheet-wrap,#inter,.vid-full,.tour,#acctWall,#impModal")].some(e=>e.getClientRects().length&&!e.hidden);
   let esperando=false;
+  /* Se pregunta DESPUÉS del primer valor: cuando la persona ya vio su dinero un rato (o en una visita posterior).
+     Antes salía en la primera pantalla, encima del muro y del recorrido (prueba con 5 personas). */
+  let valorT=0;
+  function listo(){if(store.get("visits",0)>=1)return true;const tiene=(typeof holdings!=="undefined"&&holdings.length)||(typeof cash!=="undefined"&&cash.length);
+    let at=store.get("valorAt",0);if(!at&&tiene&&/^(home|portfolio)$/.test(typeof VIEW!=="undefined"?VIEW:"")){at=Date.now();store.set("valorAt",at)}
+    if(!at)return false;const falta=at+25000-Date.now();if(falta<=0)return true;clearTimeout(valorT);valorT=setTimeout(quizas,falta+200);return false}
   function quizas(){if(consent()||esperando)return;const fz=new URLSearchParams(location.search).has("consent");if(SHOT_SAFE()&&!fz)return;if(!store.get("onboarded")&&!fz)return;if(fz){aviso();$("consent").classList.add("on");return}
+    if(!listo())return;
     esperando=true;let n=0;const t0=setInterval(()=>{if(++n>120){clearInterval(t0);esperando=false;return}if(ocupado())return;clearInterval(t0);esperando=false;if(!consent())aviso()},1000)}
   function aviso(){if($("consent"))return;const b=el("div",{class:"consent",id:"consent",role:"dialog","aria-labelledby":"consentT"});
     const conAds=!!CFG.adsense?.client;b.append(el("b",{id:"consentT"},t("pv.askT")),el("p",{class:"small"},t(gpc?"pv.askGpc":conAds?"pv.askAds":"pv.ask")));

@@ -5,8 +5,8 @@
 .so-ava.ilus{background:transparent!important}
 .so-ava.ilus img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%}
 .so-ava.ilus i{visibility:hidden}
-.so-ava.grp{background:#d6e8ff!important}
-:root.soc-mode[data-theme="dark"] .so-ava.grp{background:#17345c!important}
+.so-ava.grp{background:var(--sunk)!important}
+:root.soc-mode[data-theme="dark"] .so-ava.grp{background:#1c1c1c!important}
 
 /* ---------- Íconos de 44 px (emoji, adjuntar, nuevo chat) ---------- */
 .emo-btn,.m-icon{flex:none;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:50%;background:transparent;color:var(--muted);cursor:pointer;padding:0}
@@ -138,7 +138,7 @@ html.emo-open .so-ta{max-height:24vh;min-height:0}
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]) .m-from{color:hsl(var(--fh,210) 75% 72%)}
-  :root.soc-mode:not([data-theme="light"]) .so-ava.grp{background:#17345c!important}
+  :root.soc-mode:not([data-theme="light"]) .so-ava.grp{background:#1c1c1c!important}
 }
 /* Perfiles de prueba (supabase/bots.sql): etiqueta discreta en la cabecera */
 .so-testb{display:inline-flex;align-items:center;gap:4px;margin:6px 6px 0 0;padding:3px 10px;border:1px dashed var(--line,#8884);border-radius:99px;background:transparent;color:var(--muted,#888);font:600 .74rem var(--body);cursor:pointer}
