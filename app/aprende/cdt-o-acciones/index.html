@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CDT o acciones: diferencias, riesgos y un ejemplo con números | Seed</title>
+<meta name="description" content="Un CDT te paga una tasa conocida desde el primer día; una acción puede subir o bajar. Compara cómo funciona cada uno, qué cubre Fogafín y qué pasa con la inflación.">
+<link rel="canonical" href="https://yeipy67.github.io/proyecto-py/aprende/cdt-o-acciones/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Seed">
+<meta property="og:url" content="https://yeipy67.github.io/proyecto-py/aprende/cdt-o-acciones/">
+<meta property="og:locale" content="es_CO">
+<meta property="og:title" content="CDT o acciones: diferencias, riesgos y un ejemplo con números">
+<meta property="og:description" content="Un CDT te paga una tasa conocida desde el primer día; una acción puede subir o bajar. Compara cómo funciona cada uno, qué cubre Fogafín y qué pasa con la inflación.">
+<meta property="og:image" content="https://yeipy67.github.io/proyecto-py/conoce/og-es.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preload" href="../../fuentes/BricolageGrotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://yeipy67.github.io/proyecto-py/#org", "name": "Seed", "url": "https://yeipy67.github.io/proyecto-py/", "logo": "https://yeipy67.github.io/proyecto-py/icon-512.png"}, {"@type": "Article", "@id": "https://yeipy67.github.io/proyecto-py/aprende/cdt-o-acciones/#guia", "headline": "CDT o acciones", "description": "Un CDT te paga una tasa conocida desde el primer día; una acción puede subir o bajar. Compara cómo funciona cada uno, qué cubre Fogafín y qué pasa con la inflación.", "inLanguage": "es", "mainEntityOfPage": "https://yeipy67.github.io/proyecto-py/aprende/cdt-o-acciones/", "url": "https://yeipy67.github.io/proyecto-py/aprende/cdt-o-acciones/", "datePublished": "2026-12-10", "dateModified": "2026-12-10", "image": "https://yeipy67.github.io/proyecto-py/conoce/og-es.png", "author": {"@id": "https://yeipy67.github.io/proyecto-py/#org"}, "publisher": {"@id": "https://yeipy67.github.io/proyecto-py/#org"}, "isAccessibleForFree": true}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Seed", "item": "https://yeipy67.github.io/proyecto-py/conoce/"}, {"@type": "ListItem", "position": 2, "name": "Guías", "item": "https://yeipy67.github.io/proyecto-py/aprende/"}, {"@type": "ListItem", "position": 3, "name": "CDT o acciones", "item": "https://yeipy67.github.io/proyecto-py/aprende/cdt-o-acciones/"}]}, {"@type": "FAQPage", "@id": "https://yeipy67.github.io/proyecto-py/aprende/cdt-o-acciones/#preguntas", "mainEntity": [{"@type": "Question", "name": "¿Qué cubre el seguro de Fogafín?", "acceptedAnswer": {"@type": "Answer", "text": "Si la entidad inscrita en Fogafín entra en liquidación, te devuelve hasta 50 millones de pesos por persona y por entidad, sumando tus cuentas y CDT en esa entidad. Lo que pase de ese tope se reclama ante el liquidador."}}, {"@type": "Question", "name": "¿Un CDT puede perder dinero?", "acceptedAnswer": {"@type": "Answer", "text": "En pesos no, si la entidad cumple: recibes lo pactado. Sí puede perder frente a la inflación si la tasa queda por debajo de lo que suben los precios."}}, {"@type": "Question", "name": "¿Las acciones tienen algún seguro?", "acceptedAnswer": {"@type": "Answer", "text": "No contra las caídas de precio. Si una empresa quiebra, su acción puede llegar a cero. Por eso se habla tanto de diversificar."}}]}]}</script>
+<style>
+/* ---------- tokens (Carnival, drop seed) ---------- */
+:root {
+  color-scheme: light;
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 1.953rem; --text-3xl: 2.441rem;
+  --text-display-s: clamp(2.25rem, 4vw + 0.5rem, 3.75rem); --text-display: clamp(2.6rem, 6vw + 0.5rem, 6rem);
+  --text-section: clamp(2rem, 2.5vw + 1rem, 3.5rem); --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem); --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
+  --text-quote: clamp(1.75rem, 1.6vw + 1.1rem, 2.6rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+  --color-error: oklch(52% 0.19 27); --color-success: oklch(50% 0.12 150);
+  --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
+  --color-paper: oklch(99.4% 0.005 28); --color-paper-2: oklch(96% 0.005 28); --color-paper-3: oklch(89% 0.005 28);
+  --color-ink: oklch(16% 0.006 28); --color-ink-2: oklch(30% 0.006 28); --color-muted: oklch(45% 0.006 28);
+  --color-rule: oklch(16% 0.006 28); --color-accent: oklch(54% 0.215 28); --color-accent-hover: oklch(48% 0.2 28); --color-accent-2: oklch(16% 0.006 28);
+  --color-accent-ink: oklch(99.4% 0.005 28); --color-focus: oklch(54% 0.215 28); --color-focus-dark: oklch(80% 0.13 40);
+  --font-display: "Bricolage Grotesque", "Arial Narrow", system-ui, sans-serif; --font-body: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-outlier: "Instrument Serif", Georgia, serif;
+  --radius-card: 2px; --radius-pill: 2px; --rule-hair: 1px; --rule-bar: 2px; --shadow-card: 6px 6px 0 var(--color-ink); --shadow-press: 1px 1px 0 var(--color-ink);
+  --tracking-display: -0.012em; --display-weight: 800;
+}
+
+/* ---------- base (scaffold) ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { scrollbar-color: var(--color-muted) var(--color-paper); scroll-padding-top: var(--space-3xl); }
+body { margin: 0; background: var(--color-paper); color: var(--color-ink); font-family: var(--font-body); font-size: var(--text-md); line-height: 1.55; -webkit-font-smoothing: antialiased; caret-color: var(--color-accent); font-variation-settings: "opsz" 14; }
+::selection { background: color-mix(in oklab, var(--color-accent) 22%, transparent); color: var(--color-ink); }
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.16em; }
+h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: var(--display-weight); font-synthesis: none; letter-spacing: var(--tracking-display); line-height: 1.08; overflow-wrap: break-word; min-width: 0; text-wrap: balance; text-transform: uppercase; font-variation-settings: "opsz" 96, "wdth" 75; }
+h1 { max-width: 16ch; font-size: var(--text-display); } h2 { max-width: 22ch; font-size: var(--text-section); } h3 { max-width: 40ch; font-size: var(--text-title); line-height: 1.08; }
+.lead { font-size: var(--text-lead); line-height: 1.45; max-width: 44ch; }
+p { margin: 0; text-wrap: pretty; }
+p:not([class]) { max-width: 65ch; }
+img, video { max-width: 100%; height: auto; display: block; }
+svg { display: block; }
+[hidden] { display: none !important; }
+button, input, select, textarea { font: inherit; }
+.container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); box-sizing: border-box; }
+.num, .figure { font-variant-numeric: tabular-nums; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.shot__frame, .crop { position: relative; overflow: hidden; background: var(--color-paper-2); }
+.shot__frame picture, .crop picture { display: block; height: 100%; }
+.shot__frame img, .crop img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+@media (max-width: 60rem) { :root { --gutter: 24px; --section-gap-s: 80px; --section-gap: 96px; --section-gap-l: 120px; } }
+@media (max-width: 40rem) { :root { --gutter: 16px; --section-gap-s: 56px; --section-gap: 72px; --section-gap-l: 96px; --gap-columns: 16px; } }
+@media (prefers-reduced-motion: reduce) { *:not(.keep-motion), *:not(.keep-motion)::before, *:not(.keep-motion)::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
+/* Hallmark · shape: Long Document · genre: editorial · theme: Carnival (by request: el mismo mundo de conoce/, en modo de lectura) · job: try (después de leer)
+ * hero: plain head, sin imagen · nav: edge-aligned, la marca, Guías y una acción · footer: statement · imagery: capturas reales de la app con la cartera de ejemplo (Playwright) · signature: la cuenta con números en pesos de cada guía, en una caja con la sombra dura de conoce/
+ * axes: light/text-heavy/chromatic-red · posture: ink on paper, el rojo solo en reglas, enlaces y el cierre · contrast: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H3 E4 S4 R4 V3 · weakest: H, la cabeza de una guía no lleva imagen; la carga la cuenta en pesos que sigue al primer párrafo */
+/* Hallmark · waive 44b · las guías son documentos de lectura: arriba van el título, una frase y la definición; la acción va al final y en la barra */
+/* Seed · fuente de verdad: tools/aprende/aprende.css; se incrusta con tools/aprende/generar.py detrás de los tokens y la base de tools/conoce/conoce.css */
+
+/* ---------- reading mode ---------- */
+body { font-size: 1.0625rem; line-height: 1.65; }
+h1 { font-size: var(--text-display-s); max-width: 18ch; }
+.skip { position: absolute; left: var(--space-md); top: calc(-1 * var(--space-3xl)); z-index: var(--z-toast); padding: var(--space-xs) var(--space-md); background: var(--color-ink); color: var(--color-paper); }
+.skip:focus-visible { top: var(--space-md); }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs); min-height: 52px; padding: 0 var(--space-lg); border: var(--rule-bar) solid var(--color-ink); border-radius: var(--radius-pill); box-shadow: var(--shadow-card); background: var(--color-paper); color: var(--color-ink); font-family: var(--font-display); font-weight: 800; font-size: var(--text-lg); line-height: 1; letter-spacing: 0.01em; text-transform: uppercase; font-variation-settings: "opsz" 96, "wdth" 75; text-decoration: none; text-align: center; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
+.btn:hover { background: var(--color-paper-2); }
+.btn:active { box-shadow: var(--shadow-press); transform: translate(5px, 5px); }
+.btn:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 4px; }
+.btn--small { min-height: 44px; padding: 0 var(--space-md); font-size: var(--text-md); box-shadow: 4px 4px 0 var(--color-ink); white-space: nowrap; }
+.btn--small:active { transform: translate(3px, 3px); }
+
+.nav { border-bottom: var(--rule-bar) solid var(--color-ink); }
+.nav .container { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); min-height: 76px; }
+.brand { display: inline-flex; align-items: center; gap: var(--space-sm); text-decoration: none; font-family: var(--font-display); font-weight: 800; font-size: var(--text-xl); letter-spacing: -0.01em; font-variation-settings: "opsz" 96; }
+.brand img { width: 36px; height: 36px; flex-shrink: 0; }
+.nav__links { display: flex; align-items: center; gap: var(--space-lg); }
+.nav__link { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--text-sm); font-weight: 600; text-decoration-color: var(--color-accent); text-decoration-thickness: 2px; }
+.nav__link:hover, .doc a:hover, .foot__links a:hover, .guias a:hover { color: var(--color-accent-hover); }
+
+/* the head of a guide */
+.crumbs { padding-top: var(--space-xl); }
+.crumbs ol { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-xs); margin: 0; padding: 0; list-style: none; font-size: var(--text-sm); color: var(--color-ink-2); }
+.crumbs li + li::before { content: "/"; margin-right: var(--space-xs); color: var(--color-muted); }
+.crumbs a { text-decoration-color: var(--color-accent); }
+.head { display: grid; gap: var(--space-lg); padding-block: var(--space-xl) var(--space-2xl); border-bottom: var(--rule-bar) solid var(--color-ink); }
+.head .lead { max-width: 40ch; }
+.fecha { font-size: var(--text-sm); color: var(--color-ink-2); }
+
+/* the document and its side column */
+.doc { display: grid; grid-template-columns: minmax(0, 44rem) minmax(0, 16rem); justify-content: start; gap: var(--space-3xl) calc(var(--space-3xl) + var(--space-xl)); padding-block: var(--space-2xl) var(--section-gap-s); }
+.doc article > * + * { margin-top: var(--space-lg); }
+.doc article > h2 { margin-top: var(--space-3xl); font-size: var(--text-2xl); max-width: 26ch; scroll-margin-top: var(--space-lg); }
+.doc article > h2 + * { margin-top: var(--space-md); }
+.doc h3 { font-family: var(--font-body); text-transform: none; font-weight: 700; font-size: var(--text-lg); letter-spacing: 0; line-height: 1.3; font-variation-settings: "opsz" 14; }
+.doc a { text-decoration-color: var(--color-accent); text-decoration-thickness: 2px; }
+.doc ul:not([class]), .doc ol:not([class]) { padding-left: 1.25em; max-width: 65ch; }
+.doc li + li { margin-top: var(--space-xs); }
+.doc strong { font-weight: 700; }
+.toc { position: sticky; top: var(--space-xl); align-self: start; display: grid; gap: var(--space-sm); padding-top: var(--space-md); border-top: var(--rule-bar) solid var(--color-accent); }
+.toc h2 { font-family: var(--font-body); text-transform: none; font-size: var(--text-md); font-weight: 700; letter-spacing: 0; font-variation-settings: "opsz" 14; }
+.toc ol { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--space-2xs); font-size: var(--text-sm); }
+.toc a { display: block; padding-block: var(--space-2xs); text-decoration: none; color: var(--color-ink-2); }
+.toc a:hover { color: var(--color-accent-hover); text-decoration: underline; }
+
+/* the glossary entry, quoted from the app */
+.dfn { margin: 0; padding: var(--space-lg); border: var(--rule-bar) solid var(--color-ink); border-radius: var(--radius-card); box-shadow: var(--shadow-card); background: var(--color-paper); display: grid; gap: var(--space-xs); max-width: 40rem; }
+.dfn p { max-width: none; }
+.dfn__de { font-size: var(--text-sm); color: var(--color-ink-2); }
+.dfn__t { font-weight: 700; }
+.dfn + .dfn { margin-top: var(--space-lg); }
+
+/* the worked example: the signature */
+.cuenta { margin-block: var(--space-xl); padding: var(--space-lg) 0 0; border-top: var(--rule-bar) solid var(--color-accent); max-width: 40rem; }
+.cuenta h3 { margin-bottom: var(--space-sm); }
+.cuenta dl { margin: 0; display: grid; }
+.cuenta dl div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-md); align-items: baseline; padding-block: var(--space-sm); border-bottom: var(--rule-hair) solid var(--color-paper-3); }
+.cuenta dt { color: var(--color-ink-2); }
+.cuenta dd { margin: 0; font-variant-numeric: tabular-nums; font-weight: 600; text-align: right; white-space: nowrap; }
+.cuenta .fin { border-bottom: var(--rule-bar) solid var(--color-ink); }
+.cuenta .fin dt { color: var(--color-ink); font-weight: 700; }
+.cuenta .fin dd { font-weight: 800; font-size: var(--text-lg); }
+.cuenta > p { margin-top: var(--space-sm); font-size: var(--text-sm); color: var(--color-ink-2); }
+
+/* big figures from the record */
+.cifras { list-style: none; margin: var(--space-xl) 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; border-top: var(--rule-bar) solid var(--color-ink); }
+.cifras li { margin: 0; padding: var(--space-lg) var(--space-lg) var(--space-lg) 0; border-bottom: var(--rule-hair) solid var(--color-ink); display: grid; gap: var(--space-xs); align-content: start; }
+.cifras li:nth-child(even) { padding-left: var(--space-lg); border-left: var(--rule-hair) solid var(--color-ink); }
+.cifras b { font-family: var(--font-display); font-weight: 800; font-size: clamp(2.25rem, 3vw + 1rem, 3.5rem); line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; font-variation-settings: "opsz" 96, "wdth" 75; }
+.cifras span { font-size: var(--text-sm); color: var(--color-ink-2); max-width: 28ch; }
+
+/* comparison tables */
+.tabla { width: 100%; max-width: 44rem; border-collapse: collapse; font-size: var(--text-sm); line-height: 1.45; }
+.tabla caption { text-align: left; font-weight: 700; font-size: var(--text-md); padding-bottom: var(--space-sm); color: var(--color-ink); }
+.tabla th, .tabla td { padding: var(--space-sm) var(--space-sm) var(--space-sm) 0; text-align: left; vertical-align: top; border-bottom: var(--rule-hair) solid var(--color-paper-3); }
+.tabla thead th { border-bottom: var(--rule-bar) solid var(--color-ink); font-weight: 700; }
+.tabla tbody th { font-weight: 600; color: var(--color-ink); width: 30%; }
+.tabla td.n, .tabla th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* a screen of the real app */
+.app { margin: var(--space-xl) 0; display: grid; gap: var(--space-md); max-width: 40rem; }
+.app .crop { position: relative; overflow: hidden; width: min(100%, 360px); border: var(--rule-bar) solid var(--color-ink); border-radius: var(--radius-card); box-shadow: var(--shadow-card); background: var(--color-paper); }
+.app picture { display: block; }
+.app img { display: block; width: 100%; height: auto; }
+.app figcaption { font-size: var(--text-sm); color: var(--color-ink-2); max-width: 46ch; }
+
+/* questions */
+.faq { display: grid; gap: 0; border-top: var(--rule-bar) solid var(--color-ink); max-width: 44rem; }
+.faq div { padding-block: var(--space-lg); border-bottom: var(--rule-hair) solid var(--color-ink); display: grid; gap: var(--space-xs); }
+
+/* sources */
+.fuentes { font-size: var(--text-sm); color: var(--color-ink-2); padding-left: 1.25em; max-width: 65ch; }
+.fuentes li + li { margin-top: var(--space-xs); }
+.aviso { font-size: var(--text-sm); color: var(--color-ink-2); max-width: 60ch; }
+
+/* other guides: ruled rows */
+.guias { list-style: none; margin: 0; padding: 0; border-top: var(--rule-bar) solid var(--color-accent); }
+.guias li { border-bottom: var(--rule-bar) solid var(--color-accent); }
+.guias a { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--gap-columns); align-items: baseline; padding-block: var(--space-lg); text-decoration: none; }
+.guias b { font-family: var(--font-display); font-weight: 800; font-size: var(--text-title); line-height: 1.1; text-transform: uppercase; letter-spacing: var(--tracking-display); font-variation-settings: "opsz" 96, "wdth" 75; }
+.guias span { color: var(--color-ink-2); }
+.guias a:hover b { text-decoration: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 2px; }
+.guias a:focus-visible { outline-offset: 4px; }
+.mas { padding-block: var(--section-gap-s); }
+.mas h2 { margin-bottom: var(--space-xl); font-size: var(--text-2xl); }
+.indice { padding-block: var(--space-2xl) var(--section-gap-s); }
+
+/* the close */
+.band-red { background: var(--color-accent); color: var(--color-accent-ink); border-block: var(--rule-bar) solid var(--color-ink); padding-top: var(--space-3xl); padding-bottom: var(--space-3xl); }
+.band-red :focus-visible { outline-color: var(--color-ink); }
+.cierre { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: var(--gap-columns); align-items: end; }
+.cierre div { display: grid; gap: var(--space-md); }
+.cierre h2 { font-size: var(--text-section); max-width: 20ch; }
+.cierre p { font-size: var(--text-lead); max-width: 44ch; }
+.cierre .btn { justify-self: end; }
+
+.foot { padding-block: var(--space-xl); }
+.foot__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-lg); }
+.foot__links { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-lg); }
+.foot__links a { display: inline-flex; align-items: center; min-height: 44px; text-decoration-color: var(--color-accent); text-decoration-thickness: 2px; }
+.foot small { font-size: var(--text-sm); color: var(--color-ink-2); max-width: 60ch; }
+
+@media (max-width: 60rem) {
+  .doc { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .toc { display: none; }
+  .guias a { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xs); }
+  .cierre { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
+  .cierre .btn { justify-self: start; }
+}
+@media (max-width: 40rem) {
+  body { font-size: 1rem; }
+  .nav__links { gap: var(--space-sm); }
+  .cifras { grid-template-columns: minmax(0, 1fr); }
+  .cifras li:nth-child(even) { padding-left: 0; border-left: 0; }
+  .tabla { font-size: var(--text-xs); }
+  .btn { font-size: var(--text-md); }
+}
+@media (prefers-reduced-motion: reduce) { .btn:active { transform: none; } }
+.tipos { margin: 0; max-width: 65ch; }
+.tipos dt { margin-top: var(--space-md); }
+.tipos dd { margin: var(--space-2xs) 0 0; }
+@font-face { font-family: "Bricolage Grotesque"; src: url("../../fuentes/BricolageGrotesque-latin.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="nav">
+  <div class="container">
+    <a class="brand" href="../../conoce/" aria-label="Seed, qué es"><img src="../../icon.svg" width="36" height="36" alt="">Seed</a>
+    <nav class="nav__links" aria-label="Principal">
+      <a class="nav__link" href="../../aprende/">Guías</a>
+      <a class="btn btn--small" href="../../?lang=es">Abrir Seed</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<nav class="crumbs container" aria-label="Ruta"><ol><li><a href="../../conoce/">Seed</a></li><li><a href="../../aprende/">Guías</a></li><li aria-current="page">CDT o acciones</li></ol></nav>
+<header class="head container">
+  <h1>CDT o acciones</h1>
+  <p class="lead">Uno te dice desde el primer día cuánto vas a recibir. El otro no.</p>
+  <p class="fecha">Actualizada el <time datetime="2026-12-10">10 de diciembre de 2026</time>.</p>
+</header>
+<div class="doc container">
+<article>
+<aside class="dfn" aria-label="En el diccionario de Seed: Acción"><p class="dfn__de">En el diccionario de Seed</p><p class="dfn__t">Acción</p><p>Un pedacito de una empresa. Si compras una acción de Apple, eres dueño de una parte diminuta de Apple: si a la empresa le va bien, tu pedacito vale más.</p></aside>
+<h2 id="cada-uno">Cómo funciona cada uno</h2><p>Un CDT (certificado de depósito a término) es dinero que le prestas a un banco u otra entidad por un plazo fijo, por ejemplo un año. Al final te lo devuelve con la tasa que pactaron al abrirlo.</p>
+<table class="tabla"><caption>CDT y acciones, lado a lado</caption><thead><tr><th scope="col">Qué miras</th><th scope="col">CDT</th><th scope="col">Acciones</th></tr></thead><tbody><tr><th scope="row">Cuánto vas a recibir</th><td>Lo sabes desde el día uno</td><td>Depende del precio y de los dividendos</td></tr><tr><th scope="row">Puede valer menos</th><td>No en pesos, si la entidad cumple</td><td>Sí, y por años</td></tr><tr><th scope="row">Sacarlo antes</th><td>En general no antes del vencimiento</td><td>Cuando la bolsa abre, al precio de ese momento</td></tr><tr><th scope="row">Seguro</th><td>Fogafín, hasta 50 millones por persona y entidad</td><td>No hay seguro contra caídas de precio</td></tr><tr><th scope="row">Moneda</th><td>Pesos</td><td>Muchas veces dólares</td></tr></tbody></table><h2 id="numeros">Un millón de pesos durante un año</h2><table class="tabla"><caption>Cómo terminó un millón según el año</caption><thead><tr><th scope="col">Dónde estaba</th><th scope="col" class=n>Así terminó</th><th scope="col" class=n>Cambio</th></tr></thead><tbody><tr><th scope="row">CDT a una tasa de 10 % al año</th><td class=n>1.100.000</td><td class=n>+10 %</td></tr><tr><th scope="row">Fondo del S&amp;P 500 en 2023</th><td class=n>1.260.600</td><td class=n>+26,1 %</td></tr><tr><th scope="row">Fondo del S&amp;P 500 en 2022</th><td class=n>819.600</td><td class=n>−18,0 %</td></tr></tbody></table>
+<p class="aviso">El CDT es un ejemplo con una tasa inventada y antes de la retención en la fuente. Los del S&amp;P 500 son sus resultados reales de esos años, en dólares y con dividendos, sin contar el cambio del dólar.</p><h2 id="inflacion">La inflación también juega</h2><aside class="dfn" aria-label="En el diccionario de Seed: Inflación"><p class="dfn__de">En el diccionario de Seed</p><p class="dfn__t">Inflación</p><p>Que las cosas suban de precio con el tiempo. Por eso el dinero guardado sin moverse pierde valor: con lo mismo compras menos cada año.</p></aside>
+<p>Si un CDT te paga 10 % en un año y los precios suben 5 %, lo que puedes comprar con tu dinero creció cerca de 5 %, no 10 %. Por eso conviene mirar la tasa al lado de la inflación del mismo periodo.</p><h2 id="tiempo">Lo que más pesa: cuándo vas a necesitar el dinero</h2><p>La diferencia de fondo es el tiempo. Un CDT te asegura el resultado en pesos al vencimiento. Las acciones pueden estar abajo justo el mes en que necesitas el dinero, como en 2022. En periodos largos, el S&amp;P 500 ha tenido más años buenos que malos, como cuenta la guía <a href="../que-es-el-sp-500/">qué es el S&amp;P 500</a>.</p>
+<p>Mucha gente tiene las dos cosas a la vez. En Seed, un CDT se anota en Ahorro, junto a tus inversiones, con su tasa y lo que te daría en el año.</p>
+<figure class="app"><div class="crop"><picture><source type="image/avif" srcset="../../aprende/img/ahorro-360.avif 360w, ../../aprende/img/ahorro-720.avif 720w" sizes="(max-width: 40rem) calc(100vw - 36px), 360px"><source type="image/webp" srcset="../../aprende/img/ahorro-360.webp 360w, ../../aprende/img/ahorro-720.webp 720w" sizes="(max-width: 40rem) calc(100vw - 36px), 360px"><img src="../../aprende/img/ahorro-720.webp" width="720" height="430" alt="Ahorro y efectivo en Seed: un CDT en Lulo al 13,0 % que da unos 31.200 pesos al año, por 240.000 pesos" loading="lazy" decoding="async"></picture></div><figcaption>Un CDT anotado en Seed, en la cartera de ejemplo.</figcaption></figure>
+<figure class="app"><div class="crop"><picture><source type="image/avif" srcset="../../aprende/img/plazo-360.avif 360w, ../../aprende/img/plazo-720.avif 720w" sizes="(max-width: 40rem) calc(100vw - 36px), 360px"><source type="image/webp" srcset="../../aprende/img/plazo-360.webp 360w, ../../aprende/img/plazo-720.webp 720w" sizes="(max-width: 40rem) calc(100vw - 36px), 360px"><img src="../../aprende/img/plazo-720.webp" width="720" height="648" alt="Simular en Seed: en 10 años tendrías 45,5 millones solo guardado, 53,5 con 3 %, 66,8 con 7 % y 79,0 con 10 %" loading="lazy" decoding="async"></picture></div><figcaption>En Simular comparas lo que tendrías solo guardado con distintas tasas que tú eliges. Son supuestos, no promesas.</figcaption></figure>
+<h2 id="preguntas">Preguntas frecuentes</h2>
+<div class="faq"><div><h3>¿Qué cubre el seguro de Fogafín?</h3><p>Si la entidad inscrita en Fogafín entra en liquidación, te devuelve hasta 50 millones de pesos por persona y por entidad, sumando tus cuentas y CDT en esa entidad. Lo que pase de ese tope se reclama ante el liquidador.</p></div><div><h3>¿Un CDT puede perder dinero?</h3><p>En pesos no, si la entidad cumple: recibes lo pactado. Sí puede perder frente a la inflación si la tasa queda por debajo de lo que suben los precios.</p></div><div><h3>¿Las acciones tienen algún seguro?</h3><p>No contra las caídas de precio. Si una empresa quiebra, su acción puede llegar a cero. Por eso se habla tanto de diversificar.</p></div></div>
+<h2 id="fuentes">Fuentes</h2><ol class="fuentes"><li>Fogafín: «ABC del proceso de pago del seguro de depósitos» (diciembre de 2025). <a href="https://www.fogafin.gov.co/sites/default/files/2025-12/ABC%20del%20proceso%20de%20pago%20del%20seguro%20de%20dep%C3%B3sitos.pdf" rel="noopener">www.fogafin.gov.co</a></li><li>Aswath Damodaran, NYU Stern: «Historical Returns on Stocks, Bonds and Bills», tabla anual del S&amp;P 500 con dividendos, 1928-2025 (actualizada en enero de 2026). Promedios y conteos: cálculo de Seed con esa tabla. <a href="https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html" rel="noopener">pages.stern.nyu.edu</a></li></ol>
+<p class="aviso">Esta guía explica conceptos con ejemplos y datos del pasado. No es consejo de inversión ni te dice qué comprar, vender o mantener.</p>
+</article>
+<aside class="toc" aria-labelledby="t-toc"><h2 id="t-toc">En esta guía</h2><ol><li><a href="#cada-uno">Cómo funciona cada uno</a></li><li><a href="#numeros">Un millón de pesos durante un año</a></li><li><a href="#inflacion">La inflación también juega</a></li><li><a href="#tiempo">Lo que más pesa: cuándo vas a necesitar el dinero</a></li><li><a href="#preguntas">Preguntas frecuentes</a></li></ol></aside>
+</div>
+<section class="mas container" aria-labelledby="t-mas"><h2 id="t-mas">Sigue leyendo</h2><ul class="guias"><li><a href="../../aprende/que-pasa-si-cae-la-bolsa/"><b>Si cae la bolsa</b><span>Lo que se pierde, lo que no y cuánto tardaron en volver las crisis reales.</span></a></li><li><a href="../../aprende/que-es-diversificar/"><b>Qué es diversificar</b><span>Repartir el dinero para que una sola caída no se lleve todo, con números.</span></a></li><li><a href="../../aprende/que-es-el-sp-500/"><b>Qué es el S&amp;P 500</b><span>La lista de 500 empresas que la gente llama «el mercado», con su historia desde 1928.</span></a></li></ul></section>
+<section class="band-red" aria-labelledby="t-cierre">
+  <div class="container cierre">
+    <div><h2 id="t-cierre">Tus CDT y tus acciones, en un solo lugar</h2><p>Anota tus ahorros y tus inversiones. Seed te muestra todo tu dinero junto y en tu moneda.</p></div>
+    <a class="btn" href="../../?lang=es#portfolio">Abrir Seed gratis</a>
+  </div>
+</section>
+
+</main>
+<footer class="foot">
+  <div class="container">
+    <div class="foot__row">
+      <a class="brand" href="#main" aria-label="Seed, volver arriba"><img src="../../icon.svg" width="36" height="36" alt="">Seed</a>
+      <nav class="foot__links" aria-label="Pie de página">
+        <a href="../../?lang=es">Abrir Seed</a>
+        <a href="../../aprende/">Guías</a>
+        <a href="../../conoce/">Qué es Seed</a>
+        <a href="../../legal.html">Términos y privacidad</a>
+      </nav>
+      <small>Seed no es un bróker y no da consejos de inversión. Estas guías explican conceptos con ejemplos; no te dicen qué comprar, vender ni mantener.</small>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
