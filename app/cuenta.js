@@ -67,14 +67,18 @@ const PyCuenta=(()=>{
   /* Cuenta obligatoria: si PY_CONFIG.cuentaObligatoria es true, después de la bienvenida se pide crear cuenta. */
   /* Modo invitado (invitado.js): el muro no sale solo; se abre con muro(true) al tocar "Crear cuenta" o algo bloqueado,
      y entonces se puede cerrar ("Seguir sin cuenta"). Debajo del muro normal está la opción "Probar sin cuenta". */
+  let tecleo=0;addEventListener("input",()=>{tecleo=Date.now()},true);
+  const ocupado=()=>{const a=document.activeElement;return !!document.querySelector('.sheet-wrap,.imp-wrap.open,[aria-modal="true"]:not(#acctWall):not(.tour),#impModal:not([hidden]),#onb:not([hidden]),.wel,.story')
+    ||!!(a&&a!==document.body&&(/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)||a.isContentEditable))||Date.now()-tecleo<8000};
   function muro(forzar){const w=$("acctWall"),fz=/[?&]wall=/.test(location.search),inv=!!window.PyInvitado?.es();forzar=forzar===true;
     if(user){w?.remove();window.PyInvitado?.salir();return}
     if(forzar){if(!ready){toast(t("acc.notReady"));return}w?.remove()}
     else{if(!CFG.cuentaObligatoria||!ready||(!fz&&/^#(learn|glos)/.test(location.hash))||(typeof IS_SHOT!=="undefined"&&IS_SHOT&&!fz)){w?.remove();return}
     if(inv&&!fz){if(w&&!w.dataset.inv)w.remove();return}
     if(!store.get("onboarded")&&!fz){w?.remove();return}if(w)return;}
-    /* No interrumpir: si hay una ventana abierta (por ejemplo "Anotar"), esperar a que se cierre. */
-    if(!fz&&!forzar&&document.querySelector('.sheet-wrap.open,.imp-wrap.open,[aria-modal="true"]:not(#acctWall):not(.tour),#impModal:not([hidden]),#onb:not([hidden]),.wel')){clearTimeout(muro.t);muro.t=setTimeout(muro,1500);return}
+    /* No interrumpir: si hay una ventana abierta (por ejemplo "Anotar"), un campo con el foco o algo escrito hace poco,
+       esperar. Así nunca se pierde lo que la persona estaba escribiendo (prueba con 5 personas). */
+    if(!fz&&!forzar&&ocupado()){clearTimeout(muro.t);muro.t=setTimeout(muro,1500);return}
     document.querySelector(".tour")?.remove();const o=el("div",{id:"acctWall",class:"acct-wall",role:"dialog","aria-modal":"true","aria-labelledby":"awT"}),b=el("div",{class:"aw-box"});
     b.append(el("img",{class:"aw-logo",src:"icon.svg",alt:"Seed"}),el("h2",{id:"awT"},t("aw.title")),el("p",{class:"muted"},t("aw.sub")));
     const em=el("input",{type:"email",name:"email",spellcheck:"false",autocapitalize:"off",placeholder:t("acc.email"),"aria-label":t("acc.email"),autocomplete:"email"}),send=el("button",{class:"btn pri",type:"button"},t("acc.send")),msg=el("p",{class:"small muted"});
@@ -86,7 +90,7 @@ const PyCuenta=(()=>{
     b.append(mk,au);
     if(window.PyInvitado){if(inv||forzar){o.dataset.inv="1";const no=el("button",{class:"btn ghost inv-later",type:"button"},t("inv.later"));const cerrar=()=>{removeEventListener("keydown",esc);o.remove();window.PyInvitado.banda()};
         const esc=e=>{if(e.key==="Escape")cerrar()};addEventListener("keydown",esc);no.onclick=cerrar;b.append(no);if(inv)b.querySelector("h2").after(el("p",{class:"inv-keep small"},t("inv.keep")))}
-      else{const tr=el("button",{class:"btn ghost inv-try",type:"button"},t("inv.try"));tr.onclick=()=>PyInvitado.explicar(b,()=>{o.remove();PyInvitado.entrar()});b.append(tr)}}
+      else{const tr=el("button",{class:"btn ghost inv-try",type:"button","aria-describedby":"awTry"},t("inv.try"));tr.onclick=()=>{o.remove();PyInvitado.entrar()};b.append(tr,el("p",{class:"note inv-try-note",id:"awTry"},t("inv.tryNote")))}}
     /* Quien llega sin saber qué es Seed puede leer la presentación pública (conoce/) antes de crear la cuenta */
     b.append(el("a",{class:"aw-what",href:LANG==="es"?"conoce/":"conoce/en/"},t("aw.what")));
     o.append(b);document.body.append(o);if(forzar)setTimeout(()=>b.querySelector("button")?.focus(),60)}
