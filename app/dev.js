@@ -11,6 +11,9 @@
    Los de Premium no llevan montos en dinero, solo porcentajes, y quien recibe los ve completos solo si es Premium. */
 const PyDev=(()=>{
   const HUELLA="ad3804dd6c960904856f30446a1b69213e4ff79e0816ba00b9d6563bcb3ebcfc";
+  /* Premium regalado: huellas SHA-256 de correos (en minúsculas) de amigos a quienes el dueño les da Premium para probar.
+     Entran con su cuenta (Google o correo) y se les enciende Premium; no ven el modo desarrollador. Ningún correo se guarda aquí. */
+  const REGALO=[];
   const K="seeddev.";
   const g=k=>{try{return localStorage.getItem(K+k)==="1"}catch(e){return false}};
   const s1=(k,v)=>{try{v?localStorage.setItem(K+k,"1"):localStorage.removeItem(K+k)}catch(e){}};
@@ -18,15 +21,15 @@ const PyDev=(()=>{
   const s01=(k,v)=>{try{localStorage.setItem(K+k,v?"1":"0")}catch(e){}};
   function porDefecto(){try{["iaej","sem"].forEach(k=>{if(localStorage.getItem(K+k)==null)localStorage.setItem(K+k,"1")})}catch(e){}
     if(store.get("premium",null)==null)store.set("premium",true)}
-  let owner=g("owner"),lastEmail,taps=0,tapT=0,ver=null;
+  let owner=g("owner"),regalo=g("regalo"),lastEmail,taps=0,tapT=0,ver=null;
   const on=()=>owner||g("tap");
   if(owner){porDefecto();if(!IS_SHOT)premium=!!store.get("premium",false)}
   const sync=()=>s1("on",on());
   sync();
   /* Premium solo con modo desarrollador (en ?shot=1 manda la URL) */
-  if(!IS_SHOT&&!owner)premium=false;
+  if(!IS_SHOT&&!owner)premium=regalo;
   const listo=()=>typeof D!=="undefined"&&D&&D.precios;
-  function aplicar(){if(!IS_SHOT)premium=owner?!!store.get("premium",false):false;if(!listo())return;header();
+  function aplicar(){if(!IS_SHOT)premium=owner?!!store.get("premium",false):regalo;if(!listo())return;header();
     if(VIEW==="settings")rSettings();else render()}
 
   /* ---------- ¿Es la sesión del dueño? ---------- */
@@ -34,8 +37,9 @@ const PyDev=(()=>{
   function ponerDueno(v){const was=on();owner=v;if(v){porDefecto();window.PyIA?.recargar?.()}s1("owner",v);sync();if(was!==on()||(v&&!IS_SHOT&&premium!==!!store.get("premium",false)))aplicar();else if(VIEW==="settings")draw()}
   async function revisar(){const c=window.PyCuenta?.cliente?.()||{},em=c.user?.email?String(c.user.email).trim().toLowerCase():"";
     if(em===lastEmail)return;
-    if(!em){if(c.sb||!window.PyCuenta?.ready?.()){lastEmail=em;if(owner)ponerDueno(false)}return}
-    lastEmail=em;let ok=false;try{ok=!!crypto?.subtle&&(await sha(em))===HUELLA}catch(e){}ponerDueno(ok)}
+    if(!em){if(c.sb||!window.PyCuenta?.ready?.()){lastEmail=em;if(regalo){regalo=false;s1("regalo",false);aplicar()}if(owner)ponerDueno(false)}return}
+    lastEmail=em;let ok=false,h="";try{h=crypto?.subtle?await sha(em):"";ok=h===HUELLA}catch(e){}
+    const rg=!!h&&REGALO.includes(h);if(rg!==regalo){regalo=rg;s1("regalo",rg);if(!ok)aplicar()}ponerDueno(ok)}
   setTimeout(revisar,0);setInterval(revisar,2000);
 
   /* ---------- Versión (7 toques) ---------- */
