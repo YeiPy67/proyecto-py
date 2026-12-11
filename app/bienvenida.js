@@ -18,7 +18,7 @@ function welcome(done,startAt=0){
   const prof=store.get("profile",{name:"",avatar:"∑"});if(!SYMBOLS.includes(prof.avatar))prof.avatar="∑";
   let lv=store.get("nivel",null),i=0;if(!store.get("cur"))CUR=guessCur();
   const steps=["lang","pick","next"]; /* sin pregunta de nivel ni video: todos ven lo mismo */
-  const dots=()=>{foot.innerHTML="";steps.slice(1,-1).forEach((_,k)=>foot.append(el("i",{class:k+1===i?"on":k+1<i?"past":""})))};
+  const dots=()=>{foot.innerHTML="";if(steps.length<4)return;steps.slice(1,-1).forEach((_,k)=>foot.append(el("i",{class:k+1===i?"on":k+1<i?"past":""})))};
   function go(n){const old=stage.querySelector(".wel-step");if(old){old.classList.add(n>i?"out-l":"out-r");setTimeout(()=>old.remove(),420)}
     const dir=n>=i?"in-r":"in-l";i=n;const s=el("div",{class:"wel-step "+dir});build(steps[i],s);stage.append(s);requestAnimationFrame(()=>requestAnimationFrame(()=>s.classList.remove(dir)));
     back.hidden=i<1||i===steps.length-1;foot.hidden=i===0||i===steps.length-1;dots();applyI18n()}

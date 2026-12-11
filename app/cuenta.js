@@ -34,12 +34,12 @@ const PyCuenta=(()=>{
       i.onchange=()=>{store.set("mkt",{on:i.checked,fecha:new Date().toISOString()});perfil();PyMedir.ev("correos",i.checked?"si":"no")};
       const tx=el("span",{});tx.append(el("b",{},t("acc.mkt")),el("small",{class:"muted"},t("acc.mktS")));l.append(i,tx);c.append(l)}
     if(!ready){c.append(el("p",{class:"note"},t("acc.notReady")));return}
-    if(!user){const em=el("input",{type:"email",placeholder:t("acc.email"),"aria-label":t("acc.email"),autocomplete:"email"}),send=el("button",{class:"btn pri",type:"button"},t("acc.send")),msg=el("p",{class:"small muted"});
+    if(!user){const em=el("input",{type:"email",name:"email",spellcheck:"false",autocapitalize:"off",placeholder:t("acc.email"),"aria-label":t("acc.email"),autocomplete:"email"}),send=el("button",{class:"btn pri",type:"button"},t("acc.send")),msg=el("p",{class:"small muted"});
       send.onclick=async()=>{if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em.value.trim())){msg.textContent=t("acc.badMail");em.focus();return}send.disabled=true;const {error}=await sb.auth.signInWithOtp({email:em.value.trim(),options:{emailRedirectTo:location.origin+location.pathname}});
         msg.textContent=error?t("acc.err",{m:error.message}):t("acc.sent");send.disabled=false};
       const g=gBtn("btn pri g-btn");
       const f=el("div",{class:"stack"}),au=el("p",{class:"note"});au.append(t("acc.auth1")+" ",el("a",{href:"legal.html#terminos"},t("pv.terms"))," "+t("acc.auth2")+" ",el("a",{href:"legal.html#privacidad"},t("pv.policy")),".");
-      if(CFG.googleLogin){send.className="btn";f.append(g,el("div",{class:"note center"},t("acc.or")))}f.append(em,send,au);f.append(msg);c.append(f);return}
+      if(CFG.googleLogin){send.className="btn";f.append(g,el("div",{class:"note center"},t("acc.orMail")))}f.append(em,send,au);f.append(msg);c.append(f);return}
     const who=el("div",{class:"row"});who.append(el("span",{class:"small"},t("acc.signedAs",{e:user.email||""})));
     const st=el("p",{class:"note"},lastSync?t("acc.synced",{t:new Date(lastSync).toLocaleString(loc(),{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"})}):"");
     const r2=el("div",{class:"row"}),sy=el("button",{class:"btn",type:"button"},"⟳ "+t("acc.sync")),out=el("button",{class:"btn danger",type:"button"},t("acc.out"));
@@ -75,9 +75,9 @@ const PyCuenta=(()=>{
     if(!store.get("onboarded")&&!fz){w?.remove();return}if(w)return;}
     /* No interrumpir: si hay una ventana abierta (por ejemplo "Anotar"), esperar a que se cierre. */
     if(!fz&&!forzar&&document.querySelector('.sheet-wrap.open,.imp-wrap.open,[aria-modal="true"]:not(#acctWall):not(.tour),#impModal:not([hidden]),#onb:not([hidden]),.wel')){clearTimeout(muro.t);muro.t=setTimeout(muro,1500);return}
-    document.querySelector(".tour")?.remove();const o=el("div",{id:"acctWall",class:"acct-wall",role:"dialog","aria-modal":"true"}),b=el("div",{class:"aw-box"});
-    b.append(el("img",{class:"aw-logo",src:"icon.svg",alt:"Seed"}),el("h2",{},t("aw.title")),el("p",{class:"muted"},t("aw.sub")));
-    const em=el("input",{type:"email",placeholder:t("acc.email"),autocomplete:"email"}),send=el("button",{class:"btn pri",type:"button"},t("acc.send")),msg=el("p",{class:"small muted"});
+    document.querySelector(".tour")?.remove();const o=el("div",{id:"acctWall",class:"acct-wall",role:"dialog","aria-modal":"true","aria-labelledby":"awT"}),b=el("div",{class:"aw-box"});
+    b.append(el("img",{class:"aw-logo",src:"icon.svg",alt:"Seed"}),el("h2",{id:"awT"},t("aw.title")),el("p",{class:"muted"},t("aw.sub")));
+    const em=el("input",{type:"email",name:"email",spellcheck:"false",autocapitalize:"off",placeholder:t("acc.email"),"aria-label":t("acc.email"),autocomplete:"email"}),send=el("button",{class:"btn pri",type:"button"},t("acc.send")),msg=el("p",{class:"small muted"});
     const mk=el("label",{class:"pv-row"}),mi=el("input",{type:"checkbox"});const mt=el("span",{});mt.append(el("b",{},t("acc.mkt")),el("small",{class:"muted"},t("acc.mktS")));mk.append(mi,mt);
     send.onclick=async()=>{if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em.value.trim())){msg.textContent=t("acc.badMail");em.focus();return}send.disabled=true;store.set("mkt",{on:mi.checked,fecha:new Date().toISOString()});
       const {error}=await sb.auth.signInWithOtp({email:em.value.trim(),options:{emailRedirectTo:location.origin+location.pathname}});msg.textContent=error?t("acc.err",{m:error.message}):t("acc.sent");send.disabled=false};

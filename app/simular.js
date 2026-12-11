@@ -81,9 +81,13 @@ function grow2(P0,C,h,R){const g=Math.pow(1+R,1/h)-1;return{end:P0*(1+R)+(Math.a
 let SM=null;
 /* Niveles plegables de Simular (divulgación progresiva): nivel 1 a la vista; 2 y 3 se abren si la persona quiere.
    Se recuerda cuáles abrió ("sim.lv") para la próxima vez. El contenido de un nivel cerrado no se construye. */
+/* Íconos lineales de los desplegables (mismo trazo que Ajustes); el emoji queda solo si no hay dibujo */
+const LV_IC={"⚠️":'<path d="M12 4.2 2.9 19.6h18.2z"/><path d="M12 10v4.4M12 17.1v.1"/>',
+  "⚙️":'<path d="M4 7h9M18 7h2M4 17h3M12 17h8"/><circle cx="15.5" cy="7" r="2.3"/><circle cx="9.5" cy="17" r="2.3"/>',
+  "📉":'<path d="M3.5 6.5 9 12l3.5-3.5 8 8"/><path d="M20.5 11.2v4.8h-4.8"/>'};
 const PyLv={is:k=>!!(store.get("sim.lv",{})||{})[k],set(k,v){const o=store.get("sim.lv",{})||{};o[k]=!!v;store.set("sim.lv",o)},
   box(k,ic,label,on){const d=el("details",{class:"card lv lv-"+k,"data-lv":k});if(PyLv.is(k))d.open=true;const s=el("summary",{class:"lv-sum"});
-    s.append(el("span",{class:"lv-ic","aria-hidden":"true"},ic),el("b",{},label));d.append(s);const b=el("div",{class:"lv-body"});d.append(b);d.body=b;
+    const ie=el("span",{class:"lv-ic"+(LV_IC[ic]?" set-ic":""),"aria-hidden":"true"},LV_IC[ic]?null:ic);if(LV_IC[ic])ie.innerHTML='<svg viewBox="0 0 24 24" class="ico">'+LV_IC[ic]+"</svg>";s.append(ie,el("b",{},label));d.append(s);const b=el("div",{class:"lv-body"});d.append(b);d.body=b;
     d.addEventListener("toggle",()=>{if(PyLv.is(k)===d.open)return;PyLv.set(k,d.open);window.PyMedir?.ev?.("sim_nivel",k+(d.open?":1":":0"));on&&on(d.open)});return d}};
 /* Cuántas veces de cada 10 terminó ganando en ese plazo */
 function winOf(rg){if(rg.all)return rg.all.filter(r=>r>0).length/rg.all.length;const l=x=>Math.log(1+x),sg=(l(rg.p[2])-l(rg.p[0]))/(2*1.2816)||1;return normCdf(l(rg.p[1])/sg)}

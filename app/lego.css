@@ -62,7 +62,7 @@
 
 /* Secciones de Buscar, aviso de constancia y columna lateral: tarjetas en vez de rayas */
 .soc-mode #views .so-sec{background:var(--surface)!important;border:0!important;border-radius:var(--lg-r)!important;box-shadow:var(--lg-sh)!important;padding:12px var(--lg-pad)!important;margin:0!important;gap:0}
-.soc-mode #views .so-sec>h3,.soc-mode #views .so-sec>summary{margin:4px 0 8px}
+.soc-mode #views .so-sec>h3,.soc-mode #views .so-sec>h2.h3,.soc-mode #views .so-sec>summary{margin:4px 0 8px}
 .soc-mode #views .so-sec>p{margin:4px 0 8px}
 .soc-mode .so-explain p:last-child{margin-bottom:4px}
 

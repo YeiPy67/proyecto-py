@@ -125,7 +125,7 @@ function niceTicks(lo,hi,n=5){const span=hi-lo;if(!(span>0))return[lo];const p=M
 const tickLbl=s=>String(s).replace(/[.,]0{1,2}(?=\D*$)/,"");
 function chart(svgId,boxId,tipId,cfg){
   const svg=$(svgId),box=$(boxId),tip=$(tipId);const W=Math.max(280,box.clientWidth),H=cfg.h||(W<520?220:290),m={l:8,r:72,t:14,b:26};
-  svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.innerHTML="";tip.hidden=true;
+  svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.innerHTML="";tip.hidden=true;if(cfg.label)svg.setAttribute("aria-label",cfg.label);svg.setAttribute("role",(cfg.dots||[]).length?"group":"img");
   const lines=cfg.lines.filter(l=>l.pts.length);
   if(!lines.length){svg.append(svt({x:W/2,y:H/2,"text-anchor":"middle",fill:"var(--muted)","font-size":"13"},t("mkt.nodata")));svg.onpointermove=null;return}
   const xs=lines.flatMap(l=>[l.pts[0][0],l.pts.at(-1)[0]]),x0=Math.min(...xs),x1=Math.max(...xs);
@@ -399,7 +399,7 @@ function rHome(){const P=D.precios,tt=totals();
       const k=Object.keys(by).sort((a,b)=>(dc>=0?by[b]-by[a]:by[a]-by[b]))[0];
       if(k&&Math.abs(pc)>=.1&&Math.sign(by[k])===Math.sign(dc)){const w=el("a",{class:"hm-why",href:"#market?"+encodeURIComponent(k)});w.append(document.createTextNode(t(PyMkt.esHoy(k)?"home.why":"home.whyLast",{s:nm(k)})+" "),el("b",{class:D.precios[k].cambio>=0?"up":"dn"},pctf(D.precios[k].cambio)));c.append(w)}}
     const hist=portfolioHistory();if(hist.length>3){const box=el("div",{class:"chartbox hm-chart",id:"hmBox"}),svgE=sv("svg",{class:"big",id:"hmChart"}),tip=el("div",{class:"tip",id:"hmTip",hidden:""});box.append(svgE,tip);c.append(box);
-      requestAnimationFrame(()=>chart("hmChart","hmBox","hmTip",{h:120,anim:!window.LIVE_TICK,lines:[{pts:hist.map(p=>[p[0],p[1]*fxNow()]),c:hist.at(-1)[1]>=hist[0][1]?"var(--up)":"var(--down)",area:true}],yfmt:q=>short(q),xfmt:timeFmt,tipx:timeTip,tipy:(x,q)=>money(q[1])}))}
+      requestAnimationFrame(()=>chart("hmChart","hmBox","hmTip",{h:120,label:t("home.30d"),anim:!window.LIVE_TICK,lines:[{pts:hist.map(p=>[p[0],p[1]*fxNow()]),c:hist.at(-1)[1]>=hist[0][1]?"var(--up)":"var(--down)",area:true}],yfmt:q=>short(q),xfmt:timeFmt,tipx:timeTip,tipy:(x,q)=>money(q[1])}))}
     const foot=el("div",{class:"hm-foot"});foot.append(el("span",{class:"note"},(hist.length>3?t("home.30d")+" · ":"")+t(tt.places===1?"home.in1":"home.in",{n:tt.places})+" · "+PyMkt.etiqueta(PyMkt.us().k)+" · "+t("upd.ago",{t:PyMkt.hora(Date.parse(D.generado))})),el("a",{class:"more-link",href:"#portfolio"},t("home.detail")+" ›"));c.id="homeMoney";c.addEventListener("click",e=>{if(!e.target.closest("button,a,.chartbox"))location.hash="#portfolio"});c.append(foot);c.classList.add("a-money");add(c)}
   else{const c=el("section",{class:"card start-card"});c.append(el("span",{class:"hand"},t("home.start")+" ↓"),el("p",{},t("home.startTxt")));const r=el("div",{class:"row"});
     [["photo","camera","imp.photo"],["voice","mic","imp.voice"],["text","keys","imp.text"]].filter(x=>x[0]!=="voice"||HAS_VOICE).forEach(([k,ic,l2],i)=>{const b=el("button",{class:"btn"+(i?"":" pri"),type:"button"});b.append(icoEl(ic,t(l2)));b.onclick=()=>PyImport.open(k);r.append(b)});c.append(r);
@@ -619,7 +619,7 @@ function drawProj(){if(VIEW!=="sim")return;
   const P=Math.max(0,numVal("sIni")||0),M=Math.max(0,numVal("sMes")||0),Y=+$("sAnios").value,up=Math.max(0,+$("sSube").value||0),meta=Math.max(0,numVal("sMeta")||0);
   $("sAniosL").textContent=t("sim.years",{n:Y});const res=SC.map(s=>grow(P,M,s.r,Y,up,meta));let put=P,m=M;for(let k=1;k<=Y*12;k++){put+=m;if(k%12===0)m*=1+up/100}
   const yr=new Date().getFullYear();
-  chart("projChart","projBox","ptip",{lines:SC.map((s,k)=>({name:`${t(s.k)} (${s.r} %)`,c:["var(--faint)","var(--p2)","var(--fg)","var(--p1)"][k],w:k===2?2.8:1.8,dash:k===0?"4 4":"none",pts:res[k].o.map((v,i)=>[i,v])})),refs:meta?[{v:meta,label:t("sim.goalL")+" "+short(meta),c:"var(--accent)"}]:[],
+  chart("projChart","projBox","ptip",{label:t("sim.have",{n:Y}),lines:SC.map((s,k)=>({name:`${t(s.k)} (${s.r} %)`,c:["var(--faint)","var(--p2)","var(--fg)","var(--p1)"][k],w:k===2?2.8:1.8,dash:k===0?"4 4":"none",pts:res[k].o.map((v,i)=>[i,v])})),refs:meta?[{v:meta,label:t("sim.goalL")+" "+short(meta),c:"var(--accent)"}]:[],
     floor0:true,yfmt:short,xfmt:v=>Math.round(v)===0?t("sim.now"):String(yr+Math.round(v)),tipx:v=>v===0?t("sim.now"):t("sim.year",{n:v})+` (${yr+v})`,tipy:(l,q)=>money(q[1])});
   const box=$("scen");box.innerHTML="";box.append(el("h2",{class:"h3"},t("sim.have",{n:Y})),el("p",{class:"small muted"},t("sim.put",{x:money(put)})));
   SC.forEach((s,k)=>{const d=el("div",{class:"sc"+(k===2?" main":"")}),inp=el("input",{type:"number",step:"0.5",min:"-20",max:"30","aria-label":t(s.k)});inp.value=s.r;
@@ -639,7 +639,7 @@ function rTM(){const S=$("tmSym");if(!S.options.length){ALL.filter(s=>s!=="^VIX"
 function drawTM(){if(VIEW!=="sim")return;const s=$("tmSym").value,mode=$("tmMode").value,amt=Math.max(0,numVal("tmAmt")||0),months=+$("tmYrs").value;store.set("tm2",{s,mode,amt,m:months});
   const per=months<24?t("u.m",{n:months}):t("u.y",{n:Math.round(months/12)});$("tmYrsL").textContent=t("sim.ago",{p:per});
   const{sr,k,long}=tmSerie(s),first=T(sr[0][0]),start=Math.max(END-months*30.44*864e5,first),pts=sr.filter(p=>T(p[0])>=start),out=$("tmOut");out.innerHTML="";
-  if(pts.length<2||!amt){chart("tmChart","tmBox","tmTip",{h:230,lines:[],yfmt:short,xfmt:timeFmt,tipx:timeTip,tipy:()=>""});return}
+  if(pts.length<2||!amt){chart("tmChart","tmBox","tmTip",{h:230,label:t("sim.tm"),lines:[],yfmt:short,xfmt:timeFmt,tipx:timeTip,tipy:()=>""});return}
   // Antes de 2021 no hay tipo de cambio guardado: se calcula en dólares y se pasa a tu moneda con el cambio de hoy.
   const fxOK=CUR==="USD"||!D.fx[CUR]||pts[0][0]>=D.fx[CUR].serie[0][0],fxf=d=>fxOK?fxAt(d):fxNow();
   let units=0,put=0,lastM="";const val=[],pl=[];
@@ -651,7 +651,7 @@ function drawTM(){if(VIEW!=="sim")return;const s=$("tmSym").value,mode=$("tmMode
   if(put>0&&endV>put*1.5)out.append(el("p",{class:"tm-x",style:"grid-column:1/-1"},t("sim.tmX",{x:fix(endV/put,endV/put<10?1:0)})));
   if(first>END-months*30.44*864e5)out.append(el("p",{class:"note",style:"grid-column:1/-1"},t("sim.tmSince",{s:lab(s),d:fT(first,{day:"numeric",month:"short",year:"numeric"})})));
   if(long)out.append(el("p",{class:"note",style:"grid-column:1/-1"},t("sim.tmDiv")));
-  chart("tmChart","tmBox","tmTip",{h:250,marks:CRISES.map(([d,l])=>({d,l:t(l)})),lines:[{name:t("sim.value"),c:g>=0?"var(--up)":"var(--down)",pts:val,area:true},{name:t("sim.putL"),c:"var(--muted)",dash:"4 4",w:1.6,pts:pl}],floor0:true,yfmt:short,xfmt:timeFmt,tipx:months>=120?(v=>fT(v,{month:"short",year:"numeric"})):timeTip,tipy:(l,q)=>money(q[1])});
+  chart("tmChart","tmBox","tmTip",{h:250,label:t("sim.tm"),marks:CRISES.map(([d,l])=>({d,l:t(l)})),lines:[{name:t("sim.value"),c:g>=0?"var(--up)":"var(--down)",pts:val,area:true},{name:t("sim.putL"),c:"var(--muted)",dash:"4 4",w:1.6,pts:pl}],floor0:true,yfmt:short,xfmt:timeFmt,tipx:months>=120?(v=>fT(v,{month:"short",year:"numeric"})):timeTip,tipy:(l,q)=>money(q[1])});
   rollIn(out)}
 ["tmSym","tmMode","tmAmt","tmYrs"].forEach(id=>$(id).addEventListener("input",drawTM));
 

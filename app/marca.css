@@ -64,3 +64,29 @@ html:not(.soc-mode) .empty{font-size:.95rem;line-height:1.45;text-align:left}
 .lk::before{content:"";display:inline-block;flex:none;width:1.05em;height:1.05em;margin-right:.38em;vertical-align:-.16em;background:currentColor;
   -webkit-mask:var(--candado) center/contain no-repeat;mask:var(--candado) center/contain no-repeat}
 .an-gate>b.lk,a.over>b.lk,.m-lock>b.lk{display:inline-flex;align-items:center;justify-content:center;gap:0}
+
+/* ---------- v70: pulido de Noticias, Fechas, Simular, ficha de empresa, Comunidad y Ajustes ---------- */
+/* Etiquetas de Fechas y demás .tag: en frase normal y legibles (eran 10 px en MAYÚSCULAS espaciadas) */
+.tag{font-size:.72rem!important;text-transform:none!important;letter-spacing:0!important;font-weight:650}
+/* Verde de los chips "▲ %" sobre su fondo verdoso: un punto más oscuro para llegar a 4,5:1 (como --down-ink) */
+:root{--up-ink:#07652f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--up-ink:var(--up)}}
+:root[data-theme="dark"]{--up-ink:var(--up)}
+.st-chg.up{color:var(--up-ink)}
+/* Simular: la tarjeta del gráfico no se estira hasta la altura de la columna de la derecha (dejaba un hueco blanco) */
+.proj{align-items:start}
+/* Máquina del tiempo: los tres resultados ocupan todo el ancho, no 3 de 4 columnas */
+@media (min-width:560px){#tmOut.pl{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* Íconos lineales de los desplegables de Simular, en la misma placa que los de Ajustes */
+.lv-ic.set-ic{width:32px;height:32px;flex:none}
+/* Ajustes › Cuenta: el botón de Google ocupa el ancho como la caja de correo; el título del interruptor sin interlineado de sobra */
+#acctCard .g-btn,#acctCard .stack>button.btn{width:100%}
+.set-mod .pv-row>span b{line-height:1.3}
+/* Enlaces de texto sueltos (p. ej. "Top de la comunidad ›"): al menos 24 px de alto para tocarlos */
+a.link{display:inline-flex;align-items:center;min-height:24px}
+/* Píldora de nivel del perfil: azul un punto más oscuro sobre su fondo celeste (4,5:1) */
+.so-lvpill{color:color-mix(in srgb,var(--accent) 78%,var(--fg))!important}
+/* Top › "Pronto": sin velo de opacidad, la píldora se lee (era 4,2:1) */
+.so-soon{opacity:1}.so-soonp{color:var(--fg)}
+/* Pie de Ajustes: letra un poco mayor para no pasar de ~80 caracteres por línea */
+.set-foot{font-size:.82rem}

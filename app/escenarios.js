@@ -222,7 +222,7 @@ const PyLab=(()=>{
   /* ---------- Pestañas de Simular ---------- */
   function tabs(){const v=$("v-what");let bar=$("smTabs");if(!bar){bar=E("div",{class:"seg lab-tabs",id:"smTabs",role:"tablist"});const sub=E("p",{class:"note lab-tabsub",id:"smTabSub"});
       const disc=v.querySelector(".sm-disc.first");disc.before(bar,sub);const lb=E("div",{id:"labBody",class:"lab-body"});$("whatBody").after(lb)}
-    bar.innerHTML="";[["plan","lb.tabPlan"],["inv","lb.tabInv"],["cr","lb.tabCr"]].forEach(([k,l])=>{const b=E("button",{type:"button",role:"tab","aria-selected":String(TAB===k),"aria-pressed":String(TAB===k)},t(l));
+    bar.innerHTML="";[["plan","lb.tabPlan"],["inv","lb.tabInv"],["cr","lb.tabCr"]].forEach(([k,l])=>{const b=E("button",{type:"button",role:"tab","aria-selected":String(TAB===k)},t(l));
       b.onclick=()=>{if(TAB===k)return;TAB=k;store.set("lab.tab",k);const arg=k==="plan"?"plan":k==="cr"?"crisis":(SM&&SM.s?encodeURIComponent(SM.s):"");ROUTE_ARG=arg;tabs.arg=arg;history.replaceState(null,"","#what"+(arg?"?"+arg:""));rWhat()};bar.append(b)});
     $("smTabSub").textContent=t(TAB==="plan"?"lb.sPlan":TAB==="cr"?"lb.sCr":"lb.sInv");$("smTabSub").hidden=true}
   const _rWhat=rWhat;
