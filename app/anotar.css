@@ -1,0 +1,22 @@
+/* Seed: anotar lo que tienes (buscador para elegir activo, revisión con ahorro y "No reconocí", importar Excel/CSV) */
+.imp-pick{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--fg);font:inherit;font-size:.9rem;text-align:left;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.imp-pick:hover{border-color:var(--fg)}
+.imp-pick::after{content:" ▾";color:var(--muted)}
+#impRows .imp-row.imp-cash{background:var(--surface)}
+.imp-unk{display:grid;gap:8px;padding:12px;border:1px solid var(--fg);border-radius:12px;font-size:.88rem}
+.imp-unk .note{margin:0}
+.imp-unk-r{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.imp-unk-n{font-weight:600;flex:1 1 100%}
+.imp-unk-r .ob{margin-left:auto}
+.an-pick input[type=search]{width:100%;min-height:44px;margin:6px 0}
+.an-list{display:grid;gap:2px;max-height:min(60vh,520px);overflow-y:auto;overscroll-behavior:contain}
+.an-it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;min-height:48px;padding:8px 10px;border:0;border-bottom:1px solid var(--line);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.an-it:hover,.an-it:focus-visible{background:var(--sunk)}
+.an-tx{display:grid;min-width:0}.an-tx .note{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.an-px{font-size:.86rem;color:var(--muted)}
+.an-manual{padding:12px 16px;border-top:1px solid var(--line)}
+.an-cols{display:block;padding:8px 10px;border-radius:8px;background:var(--sunk);font-size:.82rem;overflow-x:auto;white-space:nowrap}
+#imp-csv textarea{width:100%;font:.84rem/1.4 ui-monospace,monospace}
+#imp-csv .an-or{margin:0}
+.an-csv-out{display:grid;gap:8px}
+.an-errs{margin:0;padding-left:18px;font-size:.84rem;line-height:1.45;color:var(--down,var(--red))}

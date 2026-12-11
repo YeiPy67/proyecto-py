@@ -65,6 +65,45 @@ def precios_yahoo(s):
     ext = fuera_de_horario(s, m) if EXT else None
     if ext:
         out["ext"] = ext
+    moneda = m.get("currency") or "USD"
+    if moneda != "USD":
+        a_dolares(out, moneda)
+    return out
+
+
+def a_dolares(out, moneda):
+    """La app trabaja en dólares: lo que cotiza en otra moneda (WALMEX.MX en MXN, VWCE.DE en EUR, ECOPETROL.CL en COP,
+    VUSA.L en GBP y SWDA.L en peniques GBp) se pasa a USD día por día con la historia del tipo de cambio de Yahoo
+    (MXN=X = cuántos pesos vale 1 USD). Así la serie en dólares incluye el movimiento de la moneda, como la ve
+    alguien que mide en dólares; la app luego la pasa a la moneda de cada persona."""
+    cod = "GBP" if moneda in ("GBp", "GBX") else moneda.upper()
+    div = 100 if moneda in ("GBp", "GBX") else 1
+    r = json.loads(pedir("https://query1.finance.yahoo.com/v8/finance/chart/" + urllib.parse.quote(cod + "=X")
+                         + "?range=5y&interval=1d"))["chart"]["result"][0]
+    fx = sorted((datetime.fromtimestamp(t, timezone.utc).strftime("%Y-%m-%d"), c)
+                for t, c in zip(r["timestamp"], r["indicators"]["quote"][0]["close"]) if c)
+    hoy = r["meta"]["regularMarketPrice"]
+    if not fx or not hoy:
+        raise RuntimeError("sin tipo de cambio " + cod)
+    import bisect
+    fechas = [d for d, _ in fx]
+
+    def tasa(d):
+        i = bisect.bisect_right(fechas, d) - 1
+        return fx[max(i, 0)][1]
+
+    def usd(v, t):
+        v = v / div / t
+        return round(v, 4 if v < 10 else 2)
+    out["serie"] = [[d, usd(c, tasa(d))] for d, c in out["serie"]]
+    for k in ("precio", "max52", "min52"):
+        if out.get(k):
+            out[k] = usd(out[k], hoy)
+    out["div12"] = round(out.get("div12", 0) / div / hoy, 4)
+    out["divs"] = [[d, round(v / div / tasa(d), 6)] for d, v in out.get("divs", [])]
+    if out.get("ext"):
+        out["ext"]["p"] = usd(out["ext"]["p"], hoy)
+    out["moneda"] = moneda
     return out
 
 

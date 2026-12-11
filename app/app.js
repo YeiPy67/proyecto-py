@@ -525,10 +525,8 @@ $("alertBtn").addEventListener("click",()=>{if(window.PyInvitado?.pedir("avisos"
 
 /* ---------- Cartera ---------- */
 const CAT_DROP={funds:.3,tech:.5,ai:.5,fin:.5,latam:.5,crypto:.7};
-function rPortfolio(){{const m=$("bMoneyL");if(m)m.textContent=t("imp.orMoney",{c:CUR});$("bQ").placeholder=(.5).toLocaleString(loc());if($("bMoney"))$("bMoney").placeholder=(50000).toLocaleString(loc())}
+function rPortfolio(){
   {const empty=!holdings.length&&!cash.length;document.querySelector("#v-portfolio .donutcard").hidden=empty;$("v-portfolio").classList.toggle("is-empty",empty)}
-  const sel2=$("bSym");if(!sel2.options.length){ALL.filter(s=>!["^VIX","BZ=F"].includes(s)).forEach(s=>sel2.append(el("option",{value:s},`${lab(s)} · ${nm(s)}`)));sel2.value="VOO"}
-  else[...sel2.options].forEach(o=>o.textContent=`${lab(o.value)} · ${nm(o.value)}`);
   $("thLocal").textContent=t("port.local",{c:CUR});document.querySelector(".t-buys").classList.toggle("no-local",CUR==="USD");{const cc=$("cCur");if(!cc.options.length||cc.dataset.c!==CUR){cc.innerHTML="";CURS.forEach(([c])=>cc.append(el("option",{value:c},c)));cc.value=CUR;cc.dataset.c=CUR}}$("cAmtL").textContent=t("cash.amount",{c:$("cCur").value});if(!rPortfolio.mi){moneyInput("cAmt");rPortfolio.mi=1}
   const P=D.precios,tb=$("buys"),tt=totals();tb.innerHTML="";let cost=0,costed=0;const by={};
   if(!holdings.length){const tr=el("tr");tr.append(el("td",{colspan:"8",class:"empty"},t("port.empty")));tb.append(tr)}
@@ -584,10 +582,8 @@ function rPortfolio(){{const m=$("bMoneyL");if(m)m.textContent=t("imp.orMoney",{
       const b=el("button",{class:"btn sm",type:"button","aria-label":t("mkt.tAlert")});b.innerHTML=ICON.bell;b.onclick=()=>{const v=+inp.value;if(v)alerts[s]=v;else delete alerts[s];store.set("alerts",alerts);toast(t("t.saved"));PyAvisos.trasAlerta()};
       r.append(el("span",{},`${lab(s)} · ${fmtPx(s,D.precios[s].precio)} USD`),inp,b);ab.append(r)})}
 }
-$("bAdd").addEventListener("click",()=>{const s=$("bSym").value,px0=String($("bPx").value).trim()?PyParse.num(String($("bPx").value)):null,mon=PyParse.num(String($("bMoney")?.value||""))||0;let q=PyParse.num(String($("bQ").value))||0;
-  if(!q&&mon>0&&D.precios[s])q=mon/fxNow()/(px0||D.precios[s].precio);
-  if(!(q>0&&q<1e9)||(px0!=null&&!(px0>0&&px0<1e7))){toast(t("hold.badNum"));return}const px=px0||null;
-  const d=todayISO();holdings.push({id:Math.random().toString(36).slice(2,9),s,q,px,d,acct:$("bAcct").value.trim(),fx:fxNow(),cur:CUR});saveHoldings();$("bQ").value="";$("bPx").value="";if($("bMoney"))$("bMoney").value="";rPortfolio();toast(t("port.added"));window.PyIdeas?.compra([s])});
+/* "Agregar a mano": el buscador completo y el mismo formulario de la ficha ("Ya tengo de esta"), en anotar.js */
+$("bManual").addEventListener("click",()=>PyAnotar.manual());
 $("cCur").addEventListener("change",()=>$("cAmtL").textContent=t("cash.amount",{c:$("cCur").value}));
 $("cAdd").addEventListener("click",()=>{const name=$("cNameIn").value.trim()||t("port.cashL"),amt=numVal("cAmt");if(!(amt>0)){toast(t("port.need"));return}
   cash.push({id:Math.random().toString(36).slice(2,9),name,amt,cur:$("cCur").value||CUR,rate:+$("cRate").value||0,acct:$("cAcct").value.trim()});saveHoldings();["cNameIn","cAmt","cRate","cAcct"].forEach(i=>$(i).value="");rPortfolio();toast(t("t.saved"))});

@@ -9,6 +9,10 @@ Por cada símbolo devuelve, como lo muestran los brókers:
   ext      {p, t, k}: precio antes de abrir (k="pre", 4:00–9:30 ET), después del cierre (k="post", 16:00–20:00 ET)
            o de la sesión nocturna (k="night", 20:00–4:00 ET, solo si la fuente trae ese precio); solo EE. UU.
   nombre, tipo, max52, min52, tz
+  moneda   moneda original de la bolsa (MXN, COP, EUR, GBP…). La app trabaja todo en dólares: lo que cotiza en otra
+           moneda (WALMEX.MX, ECOPETROL.CL, VWCE.DE…) se pasa a USD con el tipo de cambio de Yahoo (MXN=X…) del momento.
+           Las libras en peniques (GBp, Londres) se dividen entre 100. Si no hay tipo de cambio, el símbolo se omite
+           (mejor sin precio que con uno en la moneda equivocada).
 
 Uso directo (modo rápido, 1-2 minutos, sin series): python3 pipeline/cotizaciones.py
   Rehace app/data/cotizaciones.json con los mismos símbolos y conserva la marca "tiene serie".
@@ -109,7 +113,39 @@ def cotizar(simbolos, pausa=0.4, log=print):
             e = _ext(m, intradia[s]) if s in intradia else None
             if e:
                 d["ext"] = e
+            d["moneda"] = m.get("currency") or "USD"
             out[s] = d
+    return a_usd(out, log)
+
+
+def a_usd(out, log=print):
+    """Pasa a dólares lo que cotiza en otra moneda (ver arriba). Devuelve el mismo diccionario."""
+    monedas = {d["moneda"] for d in out.values() if d.get("moneda") not in (None, "USD")}
+    if not monedas:
+        return out
+    codigos = {c: ("GBP" if c in ("GBp", "GBX") else c.upper()) for c in monedas}
+    tasas = {}
+    try:
+        fx = _lote(sorted({k + "=X" for k in codigos.values()}), "1d", "1d", False)
+        tasas = {k[:-2]: r["meta"]["regularMarketPrice"] for k, r in fx.items()}
+    except Exception as e:
+        log("cotizaciones (monedas)", e)
+    for s in list(out):
+        d = out[s]
+        c = d.get("moneda")
+        if c in (None, "USD"):
+            continue
+        tasa = tasas.get(codigos[c])
+        if not tasa:
+            log("sin tipo de cambio para", c, "· se omite", s)
+            del out[s]
+            continue
+        f = (0.01 if c in ("GBp", "GBX") else 1) / tasa
+        for k in ("precio", "prev", "max52", "min52"):
+            if d.get(k) is not None:
+                d[k] = _r(d[k] * f)
+        if d.get("ext"):
+            d["ext"]["p"] = _r(d["ext"]["p"] * f)
     return out
 
 

@@ -117,7 +117,7 @@ def categoria(x):
         return "crypto"
     if x.get("t") == "indice":
         return "funds"
-    if "latam" in x.get("i", []):
+    if {"latam", "mx", "co"} & set(x.get("i", [])):
         return "latam"
     if "Semiconductor" in x.get("sub", ""):
         return "ai"
