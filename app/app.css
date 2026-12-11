@@ -354,6 +354,9 @@ ol.steps .ops{display:flex;gap:2px;opacity:.6}
 .acct-chips{display:flex;flex-wrap:wrap;gap:6px}
 .acct{font-size:.78rem;padding:4px 10px;border-radius:99px;background:var(--sunk);border:1px solid transparent}
 .acct b{font-weight:600}
+.acct.acct-none{background:transparent;border:1px dashed var(--line);color:var(--muted)}
+.t-buys td.acct-none{color:var(--muted)}
+.t-buys td.note-num{color:var(--muted);font-size:.85em}
 .add-row{display:flex;flex-wrap:wrap;gap:8px}
 details.manual{border-top:1px solid var(--line)}
 details.manual summary{padding:12px 16px;cursor:pointer;font-weight:600;font-size:.88rem;color:var(--accent)}

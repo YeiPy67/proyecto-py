@@ -86,7 +86,11 @@ let cash=store.get("cash",[]);
 /* Defensa ante datos dañados (respaldo viejo, edición manual): siempre listas de objetos con número válido. */
 if(!Array.isArray(holdings))holdings=[];holdings=holdings.filter(h=>h&&typeof h.s==="string"&&Number.isFinite(+h.q)&&+h.q>0);
 if(!Array.isArray(cash))cash=[];cash=cash.filter(c=>c&&Number.isFinite(+c.amt));
-const saveHoldings=()=>{store.set("holdings",holdings);store.set("holdT",Date.now());store.set("cash",cash);window.PySocial?.changed()};
+/* Al guardar se bajan las series de lo nuevo: traen los dividendos (div12), así lo importado por CSV o anotado a mano
+   tiene los mismos datos que lo que ya estaba al abrir la app. */
+const saveHoldings=()=>{store.set("holdings",holdings);store.set("holdT",Date.now());store.set("cash",cash);window.PySocial?.changed();
+  const need=[...new Set(holdings.map(h=>h.s))].filter(s=>D?.precios?.[s]?.sinSerie&&D.precios[s].hs);
+  if(need.length&&window.PyMkt?.ensure)PyMkt.ensure(need).then(()=>{if(VIEW==="portfolio"&&!document.querySelector(".sheet-wrap"))rPortfolio()})};
 /* Historial de movimientos (compras, ventas, importaciones): solo para que la persona vea qué anotó y cuándo. */
 const logMove=o=>{const mv=store.get("moves",[]);mv.unshift({...o,d:o.d||todayISO()});store.set("moves",mv.slice(0,300))};
 const hasAny=()=>holdings.length||cash.length;
@@ -464,14 +468,15 @@ function pct100(vals){const tot=vals.reduce((a,b)=>a+b,0);if(!tot)return vals.ma
 const diaDe=(s,q)=>{const p=D.precios[s];return p&&q>0?q*(p.precio-(p.prev||p.precio)):0};
 function diaCartera(){let usd=0,val=0;const por={};holdings.forEach(h=>{const p=D.precios[h.s];if(!p||!(h.q>0))return;const d=diaDe(h.s,h.q);usd+=d;val+=h.q*p.precio;por[h.s]=(por[h.s]||0)+d});
   return{usd,pct:val-usd>0?usd/(val-usd)*100:0,por,val}}
-function totals(){const P=D.precios;let investUSD=0,cUSD=0;const byAcct={},other=t("port.where")+"?";
-  holdings.forEach(h=>{const p=P[h.s];if(!p)return;const v=h.q*p.precio;investUSD+=v;const a=h.acct||other;byAcct[a]=(byAcct[a]||0)+v});
+function totals(){const P=D.precios;let investUSD=0,cUSD=0;const byAcct={};
+  holdings.forEach(h=>{const p=P[h.s];if(!p)return;const v=h.q*p.precio;investUSD+=v;const a=h.acct||"";byAcct[a]=(byAcct[a]||0)+v});
   const dia=diaCartera(),dayUSD=dia.usd;
   cash.forEach(c=>{const v=cashUSD(c);cUSD+=v;const a=c.acct||c.name;byAcct[a]=(byAcct[a]||0)+v});
-  return{investUSD,dayUSD,dayPct:dia.pct,dayBy:dia.por,cashUSD:cUSD,totalUSD:investUSD+cUSD,byAcct,places:Object.keys(byAcct).length}}
+  return{investUSD,dayUSD,dayPct:dia.pct,dayBy:dia.por,cashUSD:cUSD,totalUSD:investUSD+cUSD,byAcct,places:Object.keys(byAcct).filter(Boolean).length||1}}
 
 /* Ganancia en tu moneda, con el dólar del día en que compraste: la misma cifra en Cartera (resumen y columna) y en la ficha */
-const costLocal=h=>h.q*h.px*(h.cur===CUR&&h.fx?h.fx:fxAt(h.d||todayISO()));
+/* pxo/mo: precio por unidad tal como lo escribiste y su moneda (98,50 EUR, 180 USD). Si es tu moneda, se usa tal cual. */
+const costLocal=h=>h.mo===CUR&&h.pxo>0?h.q*h.pxo:h.mo==="USD"&&h.pxo>0?h.q*h.pxo*fxAt(h.d||todayISO()):h.q*h.px*(h.cur===CUR&&h.fx?h.fx:fxAt(h.d||todayISO()));
 function gainLocal(hs){let c=0,v=0;hs.forEach(h=>{const p=D.precios[h.s];if(!p||!h.px)return;c+=costLocal(h);v+=h.q*p.precio*fxNow()});return{g:v-c,c,v,pc:c?(v-c)/c*100:0}}
 
 /* ---------- Mercado ---------- */
@@ -529,7 +534,7 @@ $("alertBtn").addEventListener("click",()=>{if(window.PyInvitado?.pedir("avisos"
 const CAT_DROP={funds:.3,tech:.5,ai:.5,fin:.5,latam:.5,crypto:.7};
 function rPortfolio(){
   {const empty=!holdings.length&&!cash.length;document.querySelector("#v-portfolio .donutcard").hidden=empty;$("v-portfolio").classList.toggle("is-empty",empty)}
-  $("thLocal").textContent=t("port.local",{c:CUR});document.querySelector(".t-buys").classList.toggle("no-local",CUR==="USD");{const cc=$("cCur");if(!cc.options.length||cc.dataset.c!==CUR){cc.innerHTML="";CURS.forEach(([c])=>cc.append(el("option",{value:c},c)));cc.value=CUR;cc.dataset.c=CUR}}$("cAmtL").textContent=t("cash.amount",{c:$("cCur").value});if(!rPortfolio.mi){moneyInput("cAmt");rPortfolio.mi=1}
+  $("thLocal").textContent=t("port.local",{c:"US$"});document.querySelector(".t-buys").classList.toggle("no-local",CUR==="USD");{const cc=$("cCur");if(!cc.options.length||cc.dataset.c!==CUR){cc.innerHTML="";CURS.forEach(([c])=>cc.append(el("option",{value:c},c)));cc.value=CUR;cc.dataset.c=CUR}}$("cAmtL").textContent=t("cash.amount",{c:$("cCur").value});if(!rPortfolio.mi){moneyInput("cAmt");rPortfolio.mi=1}
   const P=D.precios,tb=$("buys"),tt=totals();tb.innerHTML="";let cost=0,costed=0;const by={};
   if(!holdings.length){const tr=el("tr");tr.append(el("td",{colspan:"8",class:"empty"},t("port.empty")));tb.append(tr)}
   [...holdings].sort((a,b)=>(a.acct||"").localeCompare(b.acct||"")||a.s.localeCompare(b.s)).forEach(h=>{const p=P[h.s];if(!p){/* sin precio (retirado o desconocido): se muestra para poder borrarlo */
@@ -538,18 +543,23 @@ function rPortfolio(){
     const val=h.q*p.precio;by[h.s]=(by[h.s]||0)+val;
     const tr=el("tr"),x=el("button",{class:"ob",type:"button","aria-label":t("mkt.del")},"✕"),lt=el("td",{class:"r"});x.onclick=()=>{const bk=holdings.slice();holdings=holdings.filter(o=>o.id!==h.id);saveHoldings();rPortfolio();toast(t("t.deleted"),()=>{holdings=bk;saveHoldings();rPortfolio()})};lt.append(x);
     const a=el("td",{class:"port-go"});a.append(el("b",{},lab(h.s)),el("div",{class:"note"},nm(h.s)+" ›"));tr.classList.add("port-tr");tr.onclick=e=>{if(!e.target.closest("button"))location.hash="#market?"+encodeURIComponent(h.s)};
-    let gEl,lEl;if(h.px){const c=h.q*h.px,g=val-c;cost+=c;costed+=val;gEl=el("td",{class:"r num "+(g>=0?"up":"dn")},`${g>=0?"+":"−"}${usd(Math.abs(g))} (${pctf(g/c*100)})`);
-      const il=costLocal(h),vl=val*fxNow();lEl=el("td",{class:"r num "+(vl>=il?"up":"dn")},`${money(vl)} (${pctf((vl-il)/il*100)})`)}
-    else{gEl=el("td",{class:"r note"},t("port.noCost"));lEl=el("td",{class:"r num"},money(val*fxNow()))}
-    tr.append(a,el("td",{},h.acct||"—"),el("td",{class:"r num"},h.q.toLocaleString(loc(),{maximumFractionDigits:6})),el("td",{class:"r num"},h.px?usd(h.px):"—"),el("td",{class:"r num"},usd(val)),gEl,lEl,lt);tb.append(tr)});
-  $("investTot").textContent=holdings.length?(CUR==="USD"?usd(tt.investUSD):usd(tt.investUSD)+" · "+money(tt.investUSD*fxNow())):"";
+    /* Todo en TU moneda primero (costo por unidad, valor y ganancia con el cambio del día de compra); el US$ queda como detalle */
+    const vl=val*fxNow();let gEl,lEl,cEl;
+    if(h.px){const c=h.q*h.px,g=val-c;cost+=c;costed+=val;const il=costLocal(h),gl=vl-il;
+      gEl=el("td",{class:"r num "+(gl>=0?"up":"dn")},`${gl>=0?"+":"−"}${money(Math.abs(gl))} (${pctf(gl/il*100)})`);
+      lEl=el("td",{class:"r num note-num"},`${usd(val)} · ${g>=0?"+":"−"}${usd(Math.abs(g))}`);
+      cEl=el("td",{class:"r num"},money(il/h.q));if(h.mo&&h.mo!==CUR&&h.pxo>0)cEl.append(el("div",{class:"note"},money(h.pxo,h.mo)))}
+    else{gEl=el("td",{class:"r note"},t("port.noCost"));lEl=el("td",{class:"r num note-num"},usd(val));cEl=el("td",{class:"r num"},"—")}
+    const wEl=h.acct?el("td",{},h.acct):el("td",{class:"note acct-none"},t("port.noBroker"));
+    tr.append(a,wEl,el("td",{class:"r num"},h.q.toLocaleString(loc(),{maximumFractionDigits:6})),cEl,el("td",{class:"r num"},money(vl)),gEl,lEl,lt);tb.append(tr)});
+  $("investTot").textContent=holdings.length?(CUR==="USD"?usd(tt.investUSD):money(tt.investUSD*fxNow())+" · "+usd(tt.investUSD)):"";
   // Resumen
   const ps=$("portSummary");ps.innerHTML="";const pbn=el("div",{class:"big-n"});{const lr=el("span",{class:"lbl lbl-eye"});lr.append(document.createTextNode(t("port.total")),eyeBtn());ps.append(lr,pbn)}countUp(pbn,tt.totalUSD*fxNow(),v=>money(v),"port");
   if(hasAny()){ps.append(el("div",{class:"small muted"},`${t("port.invest")} ${money(tt.investUSD*fxNow())} · ${t("port.cashL")} ${money(tt.cashUSD*fxNow())}`));
     if(holdings.length&&tt.investUSD)ps.append(el("div",{class:"small port-day "+(tt.dayUSD>=0?"up":"dn"),id:"portDay"},t("port.today",{x:dayTxt(tt)})));
     ps.append(el("div",{class:"small muted port-when"},PyMkt.etiqueta(PyMkt.us().k)+" · "+t("upd.ago",{t:PyMkt.hora(Date.parse(D.generado))})));
     if(cost){const G=gainLocal(holdings),g=G.g;ps.append(el("div",{class:g>=0?"up":"dn"},t(g>=0?"port.youGain":"port.youLose",{x:money(Math.abs(g))+" ("+pctf(G.pc)+")"})))}
-    const chips=el("div",{class:"acct-chips"}),accs=Object.entries(tt.byAcct).sort((a,b)=>b[1]-a[1]),apc=pct100(accs.map(x=>x[1]));accs.forEach(([k,v],i)=>{const c=el("span",{class:"acct"});c.append(el("b",{},k),document.createTextNode(" "+apc[i]+" %"));chips.append(c)});ps.append(el("span",{class:"lbl"},t("port.byAcct")),chips)}
+    const chips=el("div",{class:"acct-chips"}),accs=Object.entries(tt.byAcct).sort((a,b)=>b[1]-a[1]),apc=pct100(accs.map(x=>x[1]));accs.forEach(([k,v],i)=>{const c=el("span",{class:"acct"+(k?"":" acct-none")});c.append(k?el("b",{},k):el("span",{},t("port.noBroker")),document.createTextNode(" "+apc[i]+" %"));chips.append(c)});ps.append(el("span",{class:"lbl"},t("port.byAcct")),chips)}
   else ps.append(el("p",{class:"small muted"},t("home.moneyEmpty")));
   // Torta (inversiones + ahorro)
   if(tt.cashUSD)by["__cash"]=tt.cashUSD;
@@ -574,8 +584,11 @@ function rPortfolio(){
   // Dividendos
   const db=$("divBody");db.innerHTML="";let dsum=0;const rowsD=[];
   Object.keys(by).filter(s=>s!=="__cash").forEach(s=>{const per=P[s].div12||0;if(!per)return;const q=holdings.filter(h=>h.s===s).reduce((a,h)=>a+h.q,0),v=q*per;dsum+=v;rowsD.push([s,v,per/P[s].precio*100])});
-  if(!rowsD.length)db.append(el("p",{class:"small muted"},holdings.length?t("div.none"):t("port.splitEmpty")));
-  else{db.append(el("div",{class:"big-n sm"},t("div.year",{x:money(dsum*fxNow())})));rowsD.sort((a,b)=>b[1]-a[1]).forEach(([s,v,y])=>{const r=el("div",{class:"cash-row"});r.append(el("b",{},lab(s)),el("span",{class:"note"},fix(y,2)+" %"),el("span",{class:"num"},usd(v)));db.append(r)})}
+  /* Los dividendos llegan con la serie de cada activo: si falta alguna (recién importado), se pide y no se dice "ninguno" todavía */
+  const dwT=rPortfolio.dwT||(rPortfolio.dwT=new Set()),divWait=Object.keys(by).filter(s=>s!=="__cash"&&P[s].sinSerie&&P[s].hs&&!dwT.has(s));
+  if(divWait.length){divWait.forEach(s=>dwT.add(s));PyMkt.ensure(divWait).then(()=>{if(VIEW==="portfolio"&&!document.querySelector(".sheet-wrap"))rPortfolio()})}
+  if(!rowsD.length)db.append(el("p",{class:"small muted"},!holdings.length?t("port.splitEmpty"):divWait.length?t("div.wait"):t("div.none")));
+  else{db.append(el("div",{class:"big-n sm"},t("div.year",{x:money(dsum*fxNow())})));rowsD.sort((a,b)=>b[1]-a[1]).forEach(([s,v,y])=>{const r=el("div",{class:"cash-row"});r.append(el("b",{},lab(s)),el("span",{class:"note"},fix(y,2)+" %"),el("span",{class:"num"},money(v*fxNow())));db.append(r)})}
   // Alertas (Premium)
   const ab=$("alertsBody");ab.innerHTML="";
   if(!premium){const lk=el("div",{class:"locked"});lk.append(el("div",{class:"blur"},"NVDA 120 · ANT 80 · VOO 600 · BTC 55 000"));const ov=el("div",{class:"over"});ov.append(el("a",{class:"btn pri sm",href:"#premium"},"★ "+t("pr.see")));lk.append(ov);ab.append(lk)}

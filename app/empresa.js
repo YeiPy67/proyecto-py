@@ -127,7 +127,7 @@ function coRender(s){const p=D.precios[s],own=ownQty(s);
     const k=(l,val,cls)=>{const d=el("div");d.append(el("span",{class:"lbl"},l),el("b",{class:cls||"","data-roll":""},val));g.append(d)};
     k(t("co.qty"),own.toLocaleString(loc(),{maximumFractionDigits:4}));k(t("co.value"),money(v*fxNow()));
     const known=hs.filter(h=>h.px),cost=known.reduce((a,h)=>a+h.q*h.px,0),vk=known.reduce((a,h)=>a+h.q,0)*p.precio;
-    if(known.length){const G=gainLocal(known),gn=G.g;k(t("co.gain"),(gn>=0?"+":"−")+money(Math.abs(gn))+" · "+pctf(G.pc),gn>=0?"up":"dn")}/* misma cuenta que Cartera (en tu moneda) */
+    if(known.length){const G=gainLocal(known),gn=G.g;k(t("port.cost"),money(G.c));k(t("co.gain"),(gn>=0?"+":"−")+money(Math.abs(gn))+" · "+pctf(G.pc),gn>=0?"up":"dn")}/* misma cuenta que Cartera (en tu moneda) */
     c.append(el("h2",{class:"h3"},t("co.yours")),g);if(!known.length)c.append(el("p",{class:"note"},t("co.noCost")));
     const br=el("div",{class:"row hold-btns"});[["buy","＋ ","hold.buy"],["sell","− ","hold.sell"],["edit","✎ ","hold.edit"]].forEach(([m,ic,l])=>{const b=el("button",{class:"btn sm"+(m==="buy"?" pri":""),type:"button"},ic+t(l));b.onclick=()=>holdSheet(s,m);br.append(b)});
     c.append(br);body.append(c)}

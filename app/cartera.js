@@ -55,7 +55,7 @@ function holdSheet(s,mode){const p=D.precios[s],fx=fxNow(),today=todayISO();
       amt.oninput=px.oninput=un.oninput=calc;
       go.onclick=()=>{if(go.disabled)return;const r=calc();if(!r||!(r.a<1e13)||!(r.q>0)){info.textContent=t("hold.need");info.classList.add("err");amt.focus();return}
         if(m==="sell"&&r.q>ownQty(s)*1.005){info.textContent=t("hold.tooMuch",{q:ownQty(s).toLocaleString(loc(),{maximumFractionDigits:6}),v:money(ownQty(s)*p.precio*fx)});info.classList.add("err");amt.focus();return}const acct=ac.value.trim(),usdAmt=r.a/fxD(),pxUSD=r.pr/fxD();
-        if(m==="buy"){holdings.push({id:Math.random().toString(36).slice(2,9),s,q:r.q,px:pxUSD,d:day(),acct,fx:fxD(),cur:CUR});
+        if(m==="buy"){holdings.push({id:Math.random().toString(36).slice(2,9),s,q:r.q,px:pxUSD,d:day(),acct,fx:fxD(),cur:CUR,pxo:r.pr,mo:CUR});
           if(useCash.checked&&!lc.hidden){const c=cashOf(acct);c.amt=Math.max(0,c.amt-toCashCur(usdAmt,c))}}
         else{let left=Math.min(r.q,ownQty(s));const lots=holdings.filter(h=>h.s===s).sort((a,b)=>(a.acct===acct?-1:1)-(b.acct===acct?-1:1)||(a.d||"").localeCompare(b.d||""));
           for(const h of lots){if(left<=1e-12)break;const take=Math.min(h.q,left);h.q-=take;left-=take}holdings=holdings.filter(h=>h.q>1e-9);
@@ -63,14 +63,16 @@ function holdSheet(s,mode){const p=D.precios[s],fx=fxNow(),today=todayISO();
         go.disabled=true;logMove({k:m,s,q:r.q,v:usdAmt,acct});saveHoldings();PyMedir.ev(m==="buy"?"compra":"venta",s);close();toast(t(m==="buy"?"hold.savedBuy":"hold.savedSell"));route();if(m==="buy")window.PyIdeas?.compra([s])};
       const g=el("div",{class:"sm-fields"});if(m==="buy")g.append(f1,fU);else g.append(f1,f2);body.append(g);if(m==="buy")body.append(f2,fD);if(m==="sell")body.append(all);body.append(f3,lc,info,go,el("p",{class:"note"},t("hold.note")))};
     const drawEdit=()=>{const lots=holdings.filter(h=>h.s===s);if(!lots.length){body.append(el("p",{class:"note"},t("hold.none")));return}
-      lots.forEach(h=>{const r=el("div",{class:"hold-lot"}),q=el("input",{type:"text",inputmode:"decimal",value:h.q.toLocaleString(loc(),{maximumFractionDigits:8,useGrouping:false})}),pr=el("input",{type:"text",inputmode:"decimal",value:h.px?(Math.round(h.px*100)/100).toLocaleString(loc(),{useGrouping:false}):"",placeholder:t("port.noCost")}),
+      lots.forEach(h=>{const r=el("div",{class:"hold-lot"}),q=el("input",{type:"text",inputmode:"decimal",value:h.q.toLocaleString(loc(),{maximumFractionDigits:8,useGrouping:false})}),pxL=h.px?costLocal(h)/h.q:0,pr=el("input",{type:"text",inputmode:"decimal",value:pxL?(Math.round(pxL*100)/100).toLocaleString(loc(),{useGrouping:false}):"",placeholder:t("port.noCost")}),
         ac=el("input",{type:"text",value:h.acct||"",placeholder:t("hold.acct")}),del=el("button",{type:"button",class:"btn sm danger"},t("mkt.del"));
         const lab2=(k,i)=>{const l=el("label",{class:"field"});l.append(el("span",{},k),i);return l};
-        r.append(el("span",{class:"note"},h.d?new Date(h.d+"T12:00").toLocaleDateString(loc(),{day:"numeric",month:"short",year:"numeric"}):""),lab2(t("co.qty"),q),lab2(t("hold.pxUSD"),pr),lab2(t("hold.acct"),ac),del);
+        r.append(el("span",{class:"note"},h.d?new Date(h.d+"T12:00").toLocaleDateString(loc(),{day:"numeric",month:"short",year:"numeric"}):""),lab2(t("co.qty"),q),lab2(t("hold.pxLocal",{c:CUR}),pr),lab2(t("hold.acct"),ac),del);
         const N=v=>PyParse.num(v);
         /* Si el campo no se tocó se usa el valor guardado: releer "1,125"/"1.125" lo volvía 1125 y el precio redondeado a 2 decimales perdía el costo de monedas baratas */
         let q0=q.value,p0=pr.value;
-        const upd=()=>{const nq=q.value===q0?h.q:N(q.value),np=pr.value===p0?(h.px||0):pr.value.trim()?N(pr.value):0;if(!(nq>0)||np==null||np<0||Number.isNaN(np)){toast(t("hold.badNum"));q.value=q0=h.q.toLocaleString(loc(),{maximumFractionDigits:8,useGrouping:false});return}h.q=nq;h.px=np>0?np:null;h.acct=ac.value.trim();q0=q.value;p0=pr.value;saveHoldings();toast(t("t.saved"))};q.onchange=pr.onchange=ac.onchange=upd;
+        const upd=()=>{const nq=q.value===q0?h.q:N(q.value),chP=pr.value!==p0,np=!chP?null:pr.value.trim()?N(pr.value):0;if(!(nq>0)||chP&&(np==null||np<0||Number.isNaN(np))){toast(t("hold.badNum"));q.value=q0=h.q.toLocaleString(loc(),{maximumFractionDigits:8,useGrouping:false});return}h.q=nq;
+          /* el precio se corrige en tu moneda: se guarda tal cual (pxo/mo) y en US$ con el dólar del día de compra */
+          if(np!=null){if(np>0){const f=h.cur===CUR&&h.fx?h.fx:fxAt(h.d||todayISO());h.pxo=np;h.mo=CUR;h.px=np/f;h.fx=f;h.cur=CUR}else{h.px=null;delete h.pxo;delete h.mo}}h.acct=ac.value.trim();q0=q.value;p0=pr.value;saveHoldings();toast(t("t.saved"))};q.onchange=pr.onchange=ac.onchange=upd;
         del.onclick=()=>{if(!confirm(t("hold.delQ")))return;holdings=holdings.filter(o=>o.id!==h.id);saveHoldings();body.innerHTML="";drawEdit();route()};body.append(r)});
       const ok=el("button",{class:"btn pri",type:"button"},t("hold.done"));ok.onclick=()=>{close();route()};body.append(ok)};
     draw(mode||"buy")})}
@@ -112,6 +114,9 @@ Object.assign(TXT,{
 "hold.none":["No tienes esta empresa anotada.","You don't have this company recorded.","Você não tem esta empresa anotada.","Cette entreprise n'est pas enregistrée.","Dieses Unternehmen ist nicht eingetragen."],
 "hold.delQ":["¿Borrar esta compra?","Delete this purchase?","Apagar esta compra?","Supprimer cet achat ?","Diesen Kauf löschen?"],
 "hold.done":["Listo","Done","Pronto","Terminé","Fertig"],
+"port.noBroker":["Sin bróker","No broker","Sem corretora","Sans courtier","Ohne Broker"],
+"div.wait":["Buscando los dividendos de lo que anotaste…","Looking up dividends for what you added…","Buscando os dividendos do que você anotou…","Recherche des dividendes de ce que vous avez ajouté…","Dividenden für deine Einträge werden gesucht…"],
+"hold.pxLocal":["Precio de compra por unidad ({c})","Purchase price per unit ({c})","Preço de compra por unidade ({c})","Prix d'achat unitaire ({c})","Kaufpreis pro Stück ({c})"],
 "co.haveIt":["Ya tengo de esta","I already own this","Já tenho desta","J'en possède déjà","Habe ich schon"],
 "co.notOwn":["No la tienes anotada en tu cartera.","Not in your portfolio yet.","Não está na sua carteira.","Pas encore dans votre portefeuille.","Noch nicht in deinem Depot."],
 "hold.btn":["Compré · Vendí · Corregir","Bought · Sold · Fix","Comprei · Vendi · Corrigir","Achat · Vente · Corriger","Kauf · Verkauf · Korrektur"]
