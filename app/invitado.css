@@ -49,3 +49,17 @@
 #homePie .hp-x{min-width:44px;min-height:44px;margin:-8px -10px -8px 0}
 .acct-wall .aw-what{justify-self:center;min-height:44px;display:inline-flex;align-items:center;padding:0 8px;font-size:.85rem;color:var(--muted);text-underline-offset:3px}
 .acct-wall .aw-what:hover{color:var(--fg)}
+
+/* Sin cuenta: grupos de ejemplo en Mensajes y sin globos de avisos (no hay nada real detrás) */
+html.sin-cuenta .so-badge,html.sin-cuenta .m-badge{display:none!important}
+.inv-groups{padding:16px;display:grid;gap:10px;margin-top:12px}
+.inv-groups h2{margin:0;font-size:1.05rem}.inv-groups .note{margin:0}
+.inv-glist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.inv-grow{width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:12px 14px;min-height:56px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--fg);font:inherit;cursor:pointer}
+.inv-grow:hover{background:var(--sunk)}
+.inv-grow:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+.inv-gmid{flex:1;min-width:0;display:grid;gap:2px}.inv-gmid small{font-size:.82rem;line-height:1.35}
+.inv-gtag{flex:none;font:600 .72rem var(--body);letter-spacing:.02em;padding:3px 8px;border-radius:99px;border:1px solid var(--line);color:var(--muted);justify-self:start;width:max-content}
+.inv-groups>.btn{justify-self:start;min-height:44px}
+.inv-gsheet h2{margin:4px 0 0}
+.inv-gmsgs{display:grid;gap:6px;padding:10px 12px;border-radius:12px;background:var(--sunk);font-size:.92rem}.inv-gmsgs p{margin:0;line-height:1.4}

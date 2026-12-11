@@ -11,14 +11,14 @@
 const PyInvitado=(()=>{
   const QG=/[?&]guest=/.test(location.search);
   function es(){if(window.PyCuenta?.user?.())return false;return !!store.get("invitado",false)||(typeof IS_SHOT!=="undefined"&&IS_SHOT&&QG)}
-  const MOT={comunidad:"inv.r.com",mensajes:"inv.r.msg",premium:"inv.r.prem",an:"inv.r.an",sem:"inv.r.sem",avisos:"inv.r.av",nube:"inv.r.nube"};
+  const MOT={grupos:"inv.r.grp",comunidad:"inv.r.com",mensajes:"inv.r.msg",premium:"inv.r.prem",an:"inv.r.an",sem:"inv.r.sem",avisos:"inv.r.av",nube:"inv.r.nube"};
   const crear=()=>window.PyCuenta?.muro(true);
 
   /* Aviso amable (no es un error): explica por qué y ofrece crear la cuenta */
   function pedir(m){if(!es())return false;aviso(m);return true}
   function aviso(m){if(document.querySelector(".inv-sheet"))return;PyMedir.ev("invitado_aviso",m||"");
     sheet((s,close)=>{s.classList.add("inv-sheet");
-      s.append(el("span",{class:"inv-ic","aria-hidden":"true"},m==="comunidad"||m==="mensajes"?"👋":m==="avisos"?"🔔":"🌱"),
+      s.append(el("span",{class:"inv-ic","aria-hidden":"true"},m==="comunidad"||m==="mensajes"||m==="grupos"?"👋":m==="avisos"?"🔔":"🌱"),
         el("h2",{},t("inv.askT",{x:t(MOT[m]||"inv.r.nube")})),el("p",{},t(m==="comunidad"?"inv.askCom":"inv.askS")));
       const r=el("div",{class:"inv-acts"}),go=el("button",{class:"btn pri",type:"button"},t("inv.bandBtn")),no=el("button",{class:"btn ghost",type:"button"},t("inv.notNow"));
       go.onclick=()=>{close();setTimeout(crear,260)};no.onclick=close;r.append(go,no);s.append(r,el("p",{class:"note"},t("inv.keep")))})}
@@ -29,7 +29,7 @@ const PyInvitado=(()=>{
   function salir(){if(store.get("invitado",false))store.del("invitado");document.querySelector(".inv-band")?.remove()}
 
   /* Banda discreta arriba de las pantallas */
-  function banda(){const old=document.querySelector(".inv-band");if(!es()){old?.remove();return}if(old){old.querySelector("span").textContent=t("inv.band");old.querySelector("button").textContent=t("inv.bandBtn");return}
+  function banda(){document.documentElement.classList.toggle("sin-cuenta",es());const old=document.querySelector(".inv-band");if(!es()){old?.remove();return}if(old){old.querySelector("span").textContent=t("inv.band");old.querySelector("button").textContent=t("inv.bandBtn");return}
     const v=$("views");if(!v)return;const b=el("div",{class:"inv-band",role:"note"}),bt=el("button",{type:"button",class:"inv-bbtn"},t("inv.bandBtn"));
     bt.onclick=crear;b.append(el("span",{},t("inv.band")),el("i",{"aria-hidden":"true"},"·"),bt);v.before(b)}
 
@@ -53,7 +53,27 @@ const PyInvitado=(()=>{
   function vacioMensajes(v){v.innerHTML="";const c=el("section",{class:"card inv-empty"});
     c.append(el("span",{class:"inv-ic","aria-hidden":"true"},"💬"),el("h2",{},t("inv.msgT")),el("p",{class:"muted"},t("inv.msgS")));
     const b=el("button",{class:"btn pri",type:"button"},t("inv.bandBtn"));b.onclick=crear;const see=el("a",{class:"btn ghost",href:"#social"},t("inv.msgSee"));
-    const r=el("div",{class:"inv-acts"});r.append(b,see);c.append(r);v.append(c)}
+    const r=el("div",{class:"inv-acts"});r.append(b,see);c.append(r);v.append(c,grupos())}
+
+  /* Grupos sin cuenta: se ven los grupos de EJEMPLO (prueba con 5 personas: sin cuenta no había forma de
+     encontrar Grupos). Abrirlos muestra de qué tratan; crear uno pide la cuenta. */
+  const L5=a=>a[LCODES.indexOf(LANG)]||a[1]||a[0];
+  function grupos(){const G=window.PyGente,gs=G?.groups||[];if(!gs.length)return "";
+    const s=el("section",{class:"card inv-groups","aria-labelledby":"invGT"});s.append(el("h2",{id:"invGT"},t("inv.gT")),el("p",{class:"note"},t("inv.gS")));
+    const ul=el("ul",{class:"inv-glist"});gs.forEach(g=>{const tx=G.GTX?.[g.id],nom=tx?L5(tx[0]):g.nombre;
+      const li=el("li",{}),b=el("button",{class:"inv-grow",type:"button"}),mid=el("span",{class:"inv-gmid"});
+      mid.append(el("b",{},nom),el("small",{class:"muted"},t("g.members",{n:g.miembros.length})+(tx?" · "+L5(tx[1]):"")));
+      b.append(mid,el("span",{class:"inv-gtag"},t("inv.gEj")));b.onclick=()=>verGrupo(g,nom,tx);li.append(b);ul.append(li)});
+    const nb=el("button",{class:"btn",type:"button"},"＋ "+t("g.new"));nb.onclick=()=>aviso("grupos");s.append(ul,nb);return s}
+  function verGrupo(g,nom,tx){const G=window.PyGente;sheet(s=>{s.classList.add("inv-gsheet");s.append(el("span",{class:"inv-gtag"},t("inv.gEj")),el("h2",{},nom));
+    if(tx)s.append(el("p",{},L5(tx[1])));
+    const P=Object.fromEntries((G.people||[]).map(p=>[p.user_id,p])),names=g.miembros.filter(x=>x!=="yo").map(x=>(P[x]?.nombre||"").split(" ")[0]).filter(Boolean);
+    s.append(el("p",{class:"note"},t("inv.gWho",{x:names.join(", ")})));
+    /* Los mensajes de ejemplo están escritos en español: solo se muestran con la app en español */
+    if(LANG==="es"){const ms=(G.msgs||[]).filter(m=>m.a===g.id).sort((x,y)=>y.h-x.h).slice(-4),box=el("div",{class:"inv-gmsgs"});
+      ms.forEach(m=>{const p=el("p",{});p.append(el("b",{},(P[m.de]?.nombre||"").split(" ")[0]+": "),m.texto);box.append(p)});s.append(box)}
+    const r=el("div",{class:"inv-acts"}),go=el("button",{class:"btn pri",type:"button"},t("inv.bandBtn"));go.onclick=()=>{document.querySelector(".sheet-wrap .x")?.click();setTimeout(crear,260)};
+    r.append(go);s.append(r,el("p",{class:"note"},t("inv.gNote")))})}
 
   /* Lo que se conserva al crear la cuenta: la cartera y lo que sigues de este dispositivo */
   const KEEP=["py.holdings","py.cash","py.watch","py.moves"];
@@ -85,6 +105,12 @@ Object.assign(TXT,{
 "inv.r.nube":["guardar una copia en la nube","keep a cloud backup","guardar uma cópia na nuvem","garder une copie dans le cloud","eine Cloud-Kopie zu speichern"],
 "inv.askS":["Es gratis y toma un minuto. Lo que anotaste en este dispositivo se conserva.","It's free and takes a minute. What you entered on this device is kept.","É grátis e leva um minuto. O que você anotou neste dispositivo é mantido.","C’est gratuit et prend une minute. Ce que vous avez noté sur cet appareil est conservé.","Kostenlos und in einer Minute erledigt. Was du auf diesem Gerät eingetragen hast, bleibt erhalten."],
 "inv.askCom":["Sin cuenta puedes mirar la Comunidad. Para publicar, reaccionar, comentar, seguir o escribir a alguien necesitas tu cuenta gratis.","Without an account you can look around the Community. To post, react, comment, follow or message someone you need your free account.","Sem conta você pode olhar a Comunidade. Para publicar, reagir, comentar, seguir ou escrever para alguém, precisa da sua conta grátis.","Sans compte, vous pouvez parcourir la Communauté. Pour publier, réagir, commenter, suivre ou écrire, il vous faut votre compte gratuit.","Ohne Konto kannst du dich in der Community umsehen. Zum Posten, Reagieren, Kommentieren, Folgen oder Schreiben brauchst du dein kostenloses Konto."],
+"inv.r.grp":["crear tu grupo","create your group","criar seu grupo","créer votre groupe","deine Gruppe zu erstellen"],
+"inv.gT":["Grupos","Groups","Grupos","Groupes","Gruppen"],
+"inv.gS":["Habla con varios amigos a la vez sobre lo que aprenden. Estos son grupos de ejemplo para que veas cómo funcionan.","Chat with several friends at once about what you’re learning. These are sample groups so you can see how they work.","Converse com vários amigos ao mesmo tempo sobre o que aprendem. Estes são grupos de exemplo para você ver como funcionam.","Discutez avec plusieurs amis à la fois de ce que vous apprenez. Voici des groupes d’exemple pour voir comment ça marche.","Chatte mit mehreren Freunden gleichzeitig über das, was ihr lernt. Das sind Beispielgruppen, damit du siehst, wie es funktioniert."],
+"inv.gEj":["Ejemplo","Sample","Exemplo","Exemple","Beispiel"],
+"inv.gWho":["Con {x} y tú.","With {x} and you.","Com {x} e você.","Avec {x} et vous.","Mit {x} und dir."],
+"inv.gNote":["Las personas de ejemplo son ficticias. Con tu cuenta gratis creas tu propio grupo e invitas a quien quieras.","The sample people are fictional. With your free account you create your own group and invite whoever you want.","As pessoas de exemplo são fictícias. Com sua conta grátis você cria seu grupo e convida quem quiser.","Les personnes d’exemple sont fictives. Avec votre compte gratuit, vous créez votre groupe et invitez qui vous voulez.","Die Beispielpersonen sind erfunden. Mit deinem kostenlosen Konto erstellst du deine eigene Gruppe und lädst ein, wen du willst."],
 "inv.notNow":["Ahora no","Not now","Agora não","Pas maintenant","Jetzt nicht"],
 "inv.msgT":["Tus mensajes","Your messages","Suas mensagens","Vos messages","Deine Nachrichten"],
 "inv.msgS":["Aquí vas a hablar con tus amigos de Seed. Para enviar y recibir mensajes necesitas una cuenta gratis.","This is where you'll chat with your Seed friends. To send and receive messages you need a free account.","Aqui você vai conversar com seus amigos do Seed. Para enviar e receber mensagens precisa de uma conta grátis.","C’est ici que vous discuterez avec vos amis Seed. Pour envoyer et recevoir des messages, il faut un compte gratuit.","Hier chattest du mit deinen Seed-Freunden. Zum Senden und Empfangen brauchst du ein kostenloses Konto."],
