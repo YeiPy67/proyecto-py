@@ -3,7 +3,34 @@
 Este documento explica, en simple, cuánto dinero cuesta que cada noticia de Seed tenga un resumen
 hecho con IA y un análisis de cómo puede afectar a las empresas. Todo está en **dólares (USD)**.
 
-## ACTUALIZADO (10-dic-2026): noticia con desglose completo, informe y semana con IA
+## ACTUALIZADO (11-dic-2026): tres niveles y lecturas a favor y en contra
+
+Cada noticia sigue siendo **un solo pedido** (Haiku 5.5 en Batch, compartido por todos), pero ahora devuelve
+los tres niveles de lectura (Básico, Normal y Avanzado), cada uno con su lectura a favor y su lectura en
+contra, los términos explicados, quiénes ganan y quiénes pierden, lo que no se sabe y la certeza, en 5 idiomas.
+Pedir los tres niveles juntos evita triplicar el costo: la noticia, las instrucciones y la lista de símbolos
+se pagan una vez. Medido sin red con `python3 pipeline/prompts/probar.py --medir` (entrada, con un artículo de
+6.000 caracteres, el tope) y `--validar` (salida de los 4 ejemplos escritos a mano de `pipeline/ia_ejemplos.json`):
+
+| | Tokens entrada | Tokens salida | Costo |
+|---|---|---|---|
+| Noticia, 3 niveles (Haiku 5.5 + Batch, sin caché) | ≈ 18.400 (≈ 16.300 sin artículo) | ≈ 11.000 | **≈ 0,0037 USD** |
+| Igual, con las instrucciones fijas en caché (≈ 11.000 tokens al 10 %) | | | **≈ 0,0032 USD** |
+| Antes (desglose de un solo nivel) | ≈ 15.700 | ≈ 8.700 | ≈ 0,0030 USD |
+
+Precios de Haiku 5.5: 0,10 USD por millón de tokens de entrada y 0,50 de salida; Batch a mitad de precio.
+La salida pesa el 75 % del costo: por eso subió poco (≈ +20 %) aunque el contenido es tres veces más útil.
+
+| Noticias nuevas al día | Al día | Al mes |
+|---|---|---|
+| 100 | 0,32-0,37 USD | **≈ 10-11 USD** |
+| 300 | 0,96-1,10 USD | **≈ 29-33 USD** |
+
+**Ojo con el tope:** `tope_usd_dia` sigue en 1 USD y la estimación previa al envío es conservadora
+(≈ 0,0035 USD por noticia), así que con 300 noticias al día se cortaría cerca de las 280 y el resto queda para
+el día siguiente. Si se quieren las 300, subir `tope_usd_dia` a 1,20 en `pipeline/config.json`.
+
+## (10-dic-2026, reemplazado arriba para las noticias): noticia con desglose completo, informe y semana con IA
 
 Desde esta versión cada noticia pide, en el mismo pedido de siempre (uno por noticia, compartido por todos
 los usuarios, Haiku 5.5 en Batch), además del resumen, un **desglose**: qué pasó y contexto, datos clave,
