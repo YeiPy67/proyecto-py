@@ -70,7 +70,8 @@ ECOPETROL.CL PFCIBEST.CL CIBEST.CL ISA.CL GEB.CL ICOLCAP.CL PFAVAL.CL CELSIA.CL 
 
 # Europa: ETF UCITS populares (Trade Republic, DEGIRO, XTB, Revolut) y algunas acciones grandes de España.
 EUROPA = """
-VWCE.DE CSPX.L IWDA.AS IWDA.L EUNL.DE SXR8.DE VUAA.DE VUSA.L VWRL.L EIMI.L SXRV.DE
+VWCE.DE CSPX.L IWDA.AS IWDA.L SWDA.L EUNL.DE SXR8.DE VUAA.DE VUSA.L VUSA.DE VWRL.L EIMI.L IS3N.DE SXRV.DE
+XDWD.DE IUSQ.DE SPPW.DE
 SAN.MC ITX.MC BBVA.MC IBE.MC
 """.split()
 
@@ -94,7 +95,10 @@ NOMBRE_BONITO = {"GOOGL": "Alphabet (Google) clase A", "GOOG": "Alphabet (Google
                  "SXR8.DE": "iShares Core S&P 500 UCITS (Acc)", "VUAA.DE": "Vanguard S&P 500 UCITS (Acc)",
                  "VUSA.L": "Vanguard S&P 500 UCITS", "VWRL.L": "Vanguard FTSE All-World UCITS", "EIMI.L": "iShares Core MSCI EM IMI UCITS",
                  "SXRV.DE": "iShares Nasdaq 100 UCITS (Acc)", "SAN.MC": "Banco Santander", "ITX.MC": "Inditex", "BBVA.MC": "BBVA",
-                 "IBE.MC": "Iberdrola"}
+                 "IBE.MC": "Iberdrola", "SWDA.L": "iShares Core MSCI World UCITS (Acc, Londres)",
+                 "VUSA.DE": "Vanguard S&P 500 UCITS", "IS3N.DE": "iShares Core MSCI EM IMI UCITS (Acc)",
+                 "XDWD.DE": "Xtrackers MSCI World UCITS (Acc)", "IUSQ.DE": "iShares MSCI ACWI UCITS (Acc)",
+                 "SPPW.DE": "SPDR MSCI World UCITS (Acc)"}
 
 
 class Tablas(HTMLParser):

@@ -3514,6 +3514,14 @@
 "n": "IRSA Inversiones y Representaciones Sociedad Anónima"
 },
 {
+"s": "IS3N.DE",
+"n": "iShares Core MSCI EM IMI UCITS (Acc)",
+"t": "etf",
+"i": [
+"eu"
+]
+},
+{
 "s": "ISA.CL",
 "n": "Interconexión Eléctrica S.A. E.S.P.",
 "t": "accion",
@@ -3579,6 +3587,14 @@
 "s": "ITX.MC",
 "n": "Inditex",
 "t": "accion",
+"i": [
+"eu"
+]
+},
+{
+"s": "IUSQ.DE",
+"n": "iShares MSCI ACWI UCITS (Acc)",
+"t": "etf",
 "i": [
 "eu"
 ]
@@ -5801,6 +5817,14 @@
 "n": "Spotify Technology S.A."
 },
 {
+"s": "SPPW.DE",
+"n": "SPDR MSCI World UCITS (Acc)",
+"t": "etf",
+"i": [
+"eu"
+]
+},
+{
 "s": "SPXL",
 "t": "etf",
 "n": "Direxion Daily S&P500 Bull 3X Shares"
@@ -5941,6 +5965,14 @@
 "sub": "Paper & Plastic Packaging Products & Materials",
 "i": [
 "sp"
+]
+},
+{
+"s": "SWDA.L",
+"n": "iShares Core MSCI World UCITS (Acc, Londres)",
+"t": "etf",
+"i": [
+"eu"
 ]
 },
 {
@@ -6836,6 +6868,14 @@
 "n": "Vanguard Morningstar Growth ETF"
 },
 {
+"s": "VUSA.DE",
+"n": "Vanguard S&P 500 UCITS",
+"t": "etf",
+"i": [
+"eu"
+]
+},
+{
 "s": "VUSA.L",
 "n": "Vanguard S&P 500 UCITS",
 "t": "etf",
@@ -7079,6 +7119,14 @@
 "s": "XBI",
 "t": "etf",
 "n": "State Street SPDR S&P Biotech ETF"
+},
+{
+"s": "XDWD.DE",
+"n": "Xtrackers MSCI World UCITS (Acc)",
+"t": "etf",
+"i": [
+"eu"
+]
 },
 {
 "s": "XEL",

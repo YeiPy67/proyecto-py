@@ -19,7 +19,7 @@ const PyParse=(()=>{
     /* Bolsa Mexicana, Bolsa de Colombia y ETF UCITS de Europa */
     "WALMEX.MX":["walmex","walmart de mexico","wal-mart de mexico","walmart mexico"],"NAFTRAC.MX":["naftrac"],"AMXB.MX":["america movil"],"GFNORTEO.MX":["banorte","gfnorte"],"FEMSAUBD.MX":["femsa"],"BIMBOA.MX":["bimbo"],"CEMEXCPO.MX":["cemex"],"GMEXICOB.MX":["grupo mexico"],"KOFUBL.MX":["coca-cola femsa","coca cola femsa"],"TLEVISACPO.MX":["televisa"],"IVVPESO.MX":["ivvpeso"],
     "ICOLCAP.CL":["icolcap","colcap"],"PFCIBEST.CL":["pfcibest","pfbcolom","preferencial bancolombia"],"ISA.CL":["interconexion electrica"],"GEB.CL":["grupo energia bogota"],"PFAVAL.CL":["grupo aval"],"GRUPOSURA.CL":["grupo sura","grupo suramericana"],"NUTRESA.CL":["nutresa"],"CELSIA.CL":["celsia"],
-    "VWCE.DE":["vwce","vanguard ftse all-world","ftse all-world","all-world"],"CSPX.L":["cspx"],"IWDA.AS":["iwda","msci world"],"EUNL.DE":["eunl"],"SXR8.DE":["sxr8"],"VUAA.DE":["vuaa"],"VUSA.L":["vusa"],"VWRL.L":["vwrl"],"EIMI.L":["eimi"],"SXRV.DE":["sxrv"],
+    "VWCE.DE":["vwce","vanguard ftse all-world","vanguard ftse all-world ucits","ftse all-world","all-world"],"CSPX.L":["cspx","ishares core s&p 500 ucits","ishares core s&p 500"],"IWDA.AS":["iwda","msci world","ishares core msci world","ishares core msci world ucits"],"SWDA.L":["swda"],"EUNL.DE":["eunl"],"SXR8.DE":["sxr8"],"VUAA.DE":["vuaa"],"VUSA.L":["vusa","vanguard s&p 500 ucits"],"VWRL.L":["vwrl"],"EIMI.L":["eimi","ishares core msci em imi"],"IS3N.DE":["is3n"],"SXRV.DE":["sxrv"],"XDWD.DE":["xdwd","xtrackers msci world"],"IUSQ.DE":["iusq","msci acwi","ishares msci acwi"],"SPPW.DE":["sppw","spdr msci world"],
     "SAN.MC":["banco santander"],"ITX.MC":["inditex"],"IBE.MC":["iberdrola"]};
   const UPPER={MA:"MA",BA:"BA",PG:"PG",GS:"GS",DIS:"DIS",COST:"COST",SHOP:"SHOP",SPOT:"SPOT",HOOD:"HOOD",COIN:"COIN",VALE:"VALE",ADA:"ADA-USD",DIA:"DIA",BAC:"BAC",CRM:"CRM",ANT:"ANT",NU:"NU",EC:"EC",CIB:"CIB",KO:"KO",V:"V",VT:"VT",SOL:"SOL-USD",TSM:"TSM",GLD:"GLD",GOLD:"GLD"};
   /* Bancos y billeteras: sirven para saber DÓNDE está algo. Un banco nombrado solo ("un CDT en Bancolombia", "2 millones en Nu")
@@ -174,10 +174,12 @@ const PyImport=(()=>{
   /* Al cerrar, el foco vuelve a donde estaba; Atrás del celular cierra la ventana (no la pantalla de detrás) */
   let back=null;
   addEventListener("popstate",e=>{if(!$("impModal").hidden&&!e.state?.imp&&!document.querySelector(".sheet-wrap"))close(true)});
-  function open(mode){if(mode==="manual"){window.PyAnotar?.manual();return}const m=$("impModal");if(m.hidden){back=document.activeElement;try{history.pushState(Object.assign({},history.state,{imp:1}),"")}catch(e){}}m.hidden=false;show(mode||"menu");setTimeout(()=>(m.querySelector("#imp-"+(mode||"menu")+" button, #imp-"+(mode||"menu")+" input, #impClose"))?.focus(),60)}
+  /* first: viene del primer uso (bienvenida). Al guardar se va a Inicio, a ver "Tu dinero hoy", y no a Cartera. */
+  let first=false;
+  function open(mode,opt){first=!!opt?.first;if(mode==="manual"){window.PyAnotar?.manual();return}const m=$("impModal");if(m.hidden){back=document.activeElement;try{history.pushState(Object.assign({},history.state,{imp:1}),"")}catch(e){}}m.hidden=false;show(mode||"menu");setTimeout(()=>(m.querySelector("#imp-"+(mode||"menu")+" button, #imp-"+(mode||"menu")+" input, #impClose"))?.focus(),60)}
   addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("impModal").hidden&&!document.querySelector(".sheet-wrap"))close()});
   addEventListener("hashchange",()=>{if(!$("impModal").hidden&&$("imp-review").hidden&&$("imp-csv").hidden)close()});
-  function close(byPop){if($("impModal").hidden)return;stopVoice();$("impModal").hidden=true;
+  function close(byPop){if($("impModal").hidden)return;setTimeout(()=>{first=false},0);stopVoice();$("impModal").hidden=true;
     if(byPop!==true)setTimeout(()=>{if(history.state?.imp)history.back()},0);
     if(back?.isConnected&&back!==document.body)back.focus?.({preventScroll:true});back=null}
   function show(mode){if(mode==="connect")mode="csv";source=mode;$("impBack").hidden=mode==="menu";["menu","photo","voice","text","csv","review"].forEach(k=>$("imp-"+k).hidden=k!==mode);
@@ -210,10 +212,10 @@ const PyImport=(()=>{
     if(mode!=="photo"&&mode!=="ocr"){const ac=[...new Set(rows.map(r=>r.acct).filter(Boolean))];if(ac.length===1)rows.forEach(r=>{if(!r.acct)r.acct=ac[0]});
       const sold=/(?<!\p{L})(vend[ií]|vendo|sold|sell|vendu|verkauft|vendi)(?!\p{L})/iu.test(text||"");if(sold){rows=[];cashRows=[];unknown=[];setTimeout(()=>toast(t("imp.sellHint")),400)}}
     SRC=mode;dupMode=mode!=="photo"&&mode!=="ocr"&&/compr|bought|buy|achet|kauf|gekauft/i.test(text||"")?"add":"replace";if(app)rows.forEach(r=>{if(!r.acct)r.acct=app});
-    rows.forEach(r=>{r.cost=costOf(r)});
+    rows.forEach(r=>{r.cost=r.cost0=costOf(r)});
     $("impRaw").textContent=String(text||"").trim();show("review");drawRows()}
   /* Para la importación de Excel/CSV: llega ya armado */
-  function reviewRows(list,cashList){rows=list;cashRows=cashList||[];unknown=[];SRC="csv";dupMode="add";$("impRaw").textContent="";show("review");drawRows()}
+  function reviewRows(list,cashList){rows=list;rows.forEach(r=>r.cost0=r.cost);cashRows=cashList||[];unknown=[];SRC="csv";dupMode="add";$("impRaw").textContent="";show("review");drawRows()}
   const field=(k,inp,full)=>{const f=el("label",{class:"field"});full=full||t(k);const m=full.match(/\s*\(([^)]*)\)\s*$/);if(m&&!inp.value)inp.placeholder=m[1];f.append(el("span",{title:full},m?full.slice(0,m.index):full),inp);return f};
   function count(){return rows.filter(r=>r.q>0&&D.precios[r.s]).length+cashRows.filter(c=>c.amt>0).length}
   function upd(){$("impSave").textContent=t("imp.save",{n:count()});$("impSave").disabled=!count();total()}
@@ -254,12 +256,16 @@ const PyImport=(()=>{
   function total(){dupBox();const e=$("impTotal"),v=rows.reduce((a,r)=>a+(r.q>0&&D.precios[r.s]?r.q*D.precios[r.s].precio:0),0)+cashRows.reduce((a,c)=>a+(c.amt>0?c.amt/fxOf(c.cur||CUR):0),0);
     e.hidden=!(rows.length||cashRows.length);if(e.hidden)return;
     e.innerHTML="";e.append(el("b",{},t("imp.total",{v:money(v*fxNow())})),document.createTextNode(" "+t("imp.totalHint")))}
-  function save(){const ok=rows.filter(r=>r.q>0&&D.precios[r.s]),cs=cashRows.filter(c=>c.amt>0);PyMedir.ev("importar",String(ok.length+cs.length));const today=todayISO();
-    ok.forEach(r=>{r.d=r.d&&r.d<=today?r.d:today;const f=r.d===today?fxNow():fxAt(r.d);r.px=r.cost>0?r.cost/f/r.q:null;r.fx=f});
+  function save(){const ok=rows.filter(r=>r.q>0&&D.precios[r.s]),cs=cashRows.filter(c=>c.amt>0),fu=first;PyMedir.ev("importar",String(ok.length+cs.length));const today=todayISO();
+    ok.forEach(r=>{r.d=r.d&&r.d<=today?r.d:today;const f=r.d===today?fxNow():fxAt(r.d);r.px=r.cost>0?r.cost/f/r.q:null;r.fx=f;
+      /* costo original y su moneda: si el monto no se cambió en la revisión, el de la hoja (98,50 EUR, 180 USD); si no, el escrito en tu moneda */
+      if(r.cost>0){const o=r.orig&&r.orig.c>0&&r.cost===r.cost0?r.orig:{c:r.cost,m:CUR};r.pxo=+(o.c/r.q).toPrecision(12);r.mo=o.m}});
     if(dupMode==="replace")ok.forEach(r=>{const old=holdings.filter(h=>same(h,r));if(!r.px&&old.length){const q=old.reduce((a,h)=>a+h.q,0),c=old.reduce((a,h)=>a+(h.px?h.q*h.px:0),0);if(c&&old.every(h=>h.px))r.px=c/q}if(!r.acct&&old.length===1)r.acct=old[0].acct;holdings=holdings.filter(h=>!same(h,r))});
-    ok.forEach(r=>holdings.push({id:Math.random().toString(36).slice(2,9),s:r.s,q:r.q,px:r.px||null,d:r.d,acct:(r.acct||"").trim(),fx:r.fx,cur:CUR}));
+    ok.forEach(r=>holdings.push(Object.assign({id:Math.random().toString(36).slice(2,9),s:r.s,q:r.q,px:r.px||null,d:r.d,acct:(r.acct||"").trim(),fx:r.fx,cur:CUR},r.px&&r.pxo>0?{pxo:r.pxo,mo:r.mo}:{})));
     cs.forEach(c=>cash.push({id:Math.random().toString(36).slice(2,9),name:(c.name||"").trim()||t("port.cashL"),amt:c.amt,cur:c.cur||CUR,rate:c.rate>0?c.rate:0,acct:(c.acct||"").trim()}));
-    ok.forEach(r=>logMove({k:dupMode==="replace"?"imp":"buy",s:r.s,q:r.q,v:r.px?r.q*r.px:r.q*(D.precios[r.s]?.precio||0),acct:r.acct||""}));saveHoldings();toast(t("imp.saved",{n:ok.length+cs.length}));close();if(VIEW==="portfolio")rPortfolio();if(dupMode!=="replace")window.PyIdeas?.compra(ok.map(r=>r.s));else location.hash="#portfolio"}
+    ok.forEach(r=>logMove({k:dupMode==="replace"?"imp":"buy",s:r.s,q:r.q,v:r.px?r.q*r.px:r.q*(D.precios[r.s]?.precio||0),acct:r.acct||""}));saveHoldings();toast(t("imp.saved",{n:ok.length+cs.length}));close();
+    if(fu){first=false;if(VIEW==="home"&&(location.hash==="#home"||!location.hash))route();else location.hash="#home";scrollTo(0,0);return}
+    if(VIEW==="portfolio")rPortfolio();if(dupMode!=="replace")window.PyIdeas?.compra(ok.map(r=>r.s));else location.hash="#portfolio"}
   function init(){
     document.querySelectorAll("[data-imp]").forEach(b=>b.addEventListener("click",()=>{const k=b.dataset.imp;if(k==="manual"){close();window.PyAnotar?.manual();return}if($("impModal").hidden)open(k);else show(k)}));
     $("impClose").onclick=close;$("impBack").onclick=()=>show("menu");
