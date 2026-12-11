@@ -29,26 +29,10 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fuentes/BricolageGrotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="app.css">
-<link rel="stylesheet" href="comunidad.css">
-<link rel="stylesheet" href="ia.css">
-<link rel="stylesheet" href="nav.css">
-<link rel="stylesheet" href="simular2.css">
-<link rel="stylesheet" href="comunidad2.css">
-<link rel="stylesheet" href="mercado.css">
-<link rel="stylesheet" href="dev.css">
-<link rel="stylesheet" href="qa.css">
-<link rel="stylesheet" href="pulido.css">
-<link rel="stylesheet" href="ventanas.css">
-<link rel="stylesheet" href="lego.css">
-<link rel="stylesheet" href="grupos.css">
-<link rel="stylesheet" href="ideas.css">
-<link rel="stylesheet" href="semanal.css">
-<link rel="stylesheet" href="invitado.css">
-<link rel="stylesheet" href="marca.css">
-<link rel="stylesheet" href="informe.css">
-<link rel="stylesheet" href="premium.css">
-<link rel="stylesheet" href="anotar.css">
+<!-- cuenta.js pide supabase-js a jsDelivr en cada arranque y luego habla con Supabase: abrir esas conexiones desde ya ahorra idas y vueltas en 4G -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="preconnect" href="https://gijkojbqenhwaqzsnhzo.supabase.co" crossorigin><!-- Estilos: seed.css lo genera tools/unir_css.py (une app.css, comunidad.css, ... marca.css, informe.css, premium.css, anotar.css en ese orden). -->
+<link rel="stylesheet" href="seed.css">
 </head>
 <body class="loading">
 <noscript><p style="padding:24px;font:16px/1.5 system-ui,sans-serif">Seed necesita JavaScript para funcionar. Mientras tanto puedes leer <a href="conoce/">qué es Seed</a> (<a href="conoce/en/" hreflang="en" lang="en">in English</a>).</p></noscript>

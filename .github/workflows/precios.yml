@@ -70,6 +70,8 @@ jobs:
         run: |
           [ -n "$PY_BOT_CLAVE" ] || { echo "sin secretos de avisos"; exit 0; }
           pip install -q pywebpush && python3 pipeline/avisos.py
+      - name: Estilos en un solo archivo (app/seed.css)
+        run: python3 tools/unir_css.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -14,4 +14,15 @@ App web instalable para seguir tu plata: mercado, listas, cartera, simulador, no
 
 Para probar: `cd app && python3 -m http.server 8067`.
 
+## Antes de publicar: estilos en un solo archivo
+
+La app carga un solo CSS, `app/seed.css`, generado a partir de `app/app.css`, `app/marca.css`, etc. (la lista y su orden de cascada están en `tools/unir_css.py`). Se edita siempre el archivo fuente, nunca `seed.css`. Después de cambiar cualquier `.css` de `app/`:
+
+```
+python3 tools/unir_css.py              # regenera app/seed.css
+python3 tools/unir_css.py --comprobar  # dice si quedó desactualizado
+```
+
+Los workflows de GitHub Actions lo corren antes de subir `app/` a Pages, así que lo publicado siempre sale al día; igual conviene correrlo y hacer commit de `seed.css` para probar en local. Una hoja nueva va en la lista `ORDEN` de ese script (no como otro `<link>`), y `seed.css` ya está en la lista `SHELL` de `app/sw.js`.
+
 No es consejo de inversión.
