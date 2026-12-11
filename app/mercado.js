@@ -74,7 +74,7 @@ const PyMkt=(()=>{
     if(td&&n.mins>=570&&n.mins<closeAt)k="open";else if(td&&n.mins>=240&&n.mins<570)k="pre";else if(td&&n.mins>=closeAt&&n.mins<1200)k="post";
     let toOpen=0;if(k!=="open"){if(td&&n.mins<570)toOpen=570-n.mins;else{toOpen=1440-n.mins+570;let d=nextYmd(n.ymd);while(!tradeDay(d)){toOpen+=1440;d=nextYmd(d)}}}
     return{k,ymd:n.ymd,toOpen,toClose:k==="open"?closeAt-n.mins:0}}
-  const kind=s=>/-USD$/.test(s)?"24h":/=X$/.test(s)?"fx":/=F$/.test(s)||METAL[s]?"fut":/^\^/.test(s)?"idx":EU.test(s)?"eu":"us";
+  const kind=s=>/-USD$/.test(s)?"24h":/=X$/.test(s)?"fx":METAL[s]?kind(fuenteMetal(s)?.[0]||METAL[s][1][0]):/=F$/.test(s)?"fut":/* el metal físico tiene el horario de su fuente (GLD: Nueva York) *//^\^/.test(s)?"idx":EU.test(s)?"eu":"us";
   /* Futuros (petróleo, índices…): de domingo 18:00 a viernes 17:00 de Nueva York, con pausa diaria de 17:00 a 18:00. */
   function fut(now){const n=ny(now);if(n.dow===6)return"closed";if(n.dow===0)return n.mins>=1080?"open":"closed";if(n.dow===5&&n.mins>=1020)return"closed";return n.mins>=1020&&n.mins<1080?"closed":"open"}
   /* Estado de UN símbolo: cripto 24 h; monedas de lunes a viernes; futuros casi 23 h; el resto, el horario de Nueva York
@@ -194,11 +194,18 @@ const PyMkt=(()=>{
        2. si no está, GLD (cada acción respalda unas 0,0912 onzas según SPDR; baja ~0,4 % al año por la comisión).
      Plata igual: SI=F / 31,1034768, o SLV (unas 0,904 onzas por acción). Es el precio internacional de referencia:
      lo que paga o cobra una joyería o un banco puede ser distinto (margen, pureza). */
-  const OZ=31.1034768,METAL={"XAU-G":[["GC=F",1/OZ],["GLD",1/(.0912*OZ)]],"XAG-G":[["SI=F",1/OZ],["SLV",1/(.904*OZ)]]};
+  /* v75: primero el FONDO (GLD / SLV) y no el futuro. El futuro opera casi 23 h y cambia de sesión a medianoche:
+     a las 6 de la mañana GC=F ya marcaba −2,1 % "de hoy" mientras GLD, IAU y GLDM seguían en el cierre de ayer
+     (+2,3 %), y el oro físico salía al revés que sus fondos (N3). Con el fondo, el oro físico usa la misma sesión,
+     el mismo cierre anterior y el mismo "antes de abrir" que GLD, IAU y GLDM. Onzas por acción: GLD nació con
+     0,1 onzas (nov. 2004) y SLV con 1 (abr. 2006, ya con el split) y bajan cada año por la comisión (0,40 % y 0,50 %):
+     hoy unas 0,0915 y 0,902, lo mismo que dice la proporción GC=F / GLD de los últimos meses (10,9-11,0). */
+  const OZ=31.1034768,anios=d=>(Date.now()-Date.parse(d))/(365.25*864e5),
+    METAL={"XAU-G":[["GLD",1/(.1*.996**anios("2004-11-18")*OZ)],["GC=F",1/OZ]],"XAG-G":[["SLV",1/(.995**anios("2006-04-28")*OZ)],["SI=F",1/OZ]]};
   const EU=/\.(DE|L|AS|PA|MC|MI|SW|F)$/;
   const fuenteMetal=s=>METAL[s].find(([x])=>D?.precios?.[x]?.precio>0);
   function metales(){Object.keys(METAL).forEach(s=>{const m=fuenteMetal(s);if(!m)return;const [x,f]=m,p=D.precios[x],o=D.precios[s]||(D.precios[s]={});
-    Object.assign(o,{nombre:nm(s),precio:+(p.precio*f).toFixed(4),prev:+((p.prev||p.precio)*f).toFixed(4),cambio:p.cambio,t:p.t,d:p.d,max52:p.max52*f,min52:p.min52*f,hs:false,ext:null,div12:0,
+    Object.assign(o,{nombre:nm(s),precio:+(p.precio*f).toFixed(4),prev:+((p.prev||p.precio)*f).toFixed(4),cambio:p.cambio,t:p.t,d:p.d,max52:p.max52*f,min52:p.min52*f,hs:false,ext:p.ext?{...p.ext,p:+(p.ext.p*f).toFixed(4)}:null,div12:0,
       serie:(p.serie||[]).map(([d,v])=>[d,+(v*f).toFixed(4)]),sinSerie:!!p.sinSerie,de:x})})}
   function etiquetas(){
     Object.keys(METAL).forEach(s=>{const k=s==="XAU-G"?"au":"ag";Object.defineProperty(LAB,s,{get:()=>t("mt."+k),configurable:true,enumerable:true});
