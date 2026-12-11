@@ -31,3 +31,39 @@
 .ia-lock{min-height:190px}
 .ia-lock .blur{display:grid;gap:10px}
 .ia-lock .over{text-decoration:none;color:var(--fg);padding:12px;text-align:center}
+
+/* ---------- Resumen en tres niveles y lecturas a favor / en contra (ia.js cuerpoNivel) ---------- */
+.ia-sum{gap:12px}
+.ia-lv{align-self:start}
+.ia-lv button{min-height:36px;padding:6px 14px;font-size:.85rem}
+.ia-body{display:grid;gap:14px}
+.ia-body>p{margin:0;font-size:1rem;line-height:1.6}
+.ia-sum .ia-body .ia-sub{border-top:0;padding-top:0;margin-top:0;gap:4px}
+.ia-sub h3.lbl{margin:0;font:600 .72rem/1.2 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.ia-sub>p{margin:0;font-size:1rem;line-height:1.6}
+.ia-body .ia-keys li{font-weight:400;line-height:1.5}
+.ia-lec{display:grid;gap:8px}
+.ia-lec-in{margin:0;font-size:.88rem;color:var(--muted);line-height:1.45}
+.ia-lec-g{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:stretch}
+@media (max-width:560px){.ia-lec-g{grid-template-columns:1fr}}
+.ia-lec-c{display:grid;align-content:start;gap:6px;padding:12px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.ia-lec-h{display:flex;align-items:center;gap:8px;margin:0;font:700 .98rem/1.25 var(--display,inherit);color:var(--fg)}
+.ia-lec-h svg{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+.ia-lec-c p,.ia-lec-c li{margin:0;font-size:.94rem;line-height:1.55}
+.ia-lec-c ul{margin:0;padding-left:1.1em;display:grid;gap:6px}
+.ia-terms{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;font-size:.94rem}
+.ia-terms .lbl{flex-basis:100%}
+.ia-body .gw{color:inherit}
+/* Sin análisis: la descripción del medio, marcada como tal */
+.ns-src>p{font-size:1rem;line-height:1.6}
+/* Simular esta noticia: botón claro, arriba, junto a lo tuyo */
+.ns-sim{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer;font:inherit;transition:border-color .2s,background-color .2s,transform .25s var(--spring,ease)}
+.ns-sim:hover{border-color:var(--fg)}
+.ns-sim:active{transform:scale(.98)}
+.ns-sim:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+.ns-simt{display:grid;gap:2px;flex:1;min-width:0}
+.ns-simt b{font:700 1rem/1.25 var(--display,inherit)}
+.ns-simt .note{font-size:.85rem;line-height:1.4}
+.ns-simgo{font-size:1.4rem;line-height:1;color:var(--muted)}
+/* En celular la ✕ ya no flota encima del texto al desplazar: queda arriba (se cierra también deslizando hacia abajo o con Atrás) */
+@media (max-width:900px){.sheet.story-sheet>.x{position:static;margin-top:-6px}}
