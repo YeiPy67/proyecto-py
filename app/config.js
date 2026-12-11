@@ -9,7 +9,7 @@ window.PY_CONFIG = {
   /* Datos legales que muestra legal.html (obligatorios antes de cobrar o poner anuncios reales). */
   /* true = hay que crear cuenta para usar la app (después de la bienvenida). Ver explicación en el informe. */
   cuentaObligatoria: true,
-  vivo: false,  /* poner true después de pegar supabase/vivo.sql (noticias casi al minuto) */
+  vivo: true,   /* poner true después de pegar supabase/vivo.sql (noticias casi al minuto) */
   /* vacío = sale [NOMBRE COMPLETO], [CÉDULA], [NIT / RUT], [DIRECCIÓN…], [TELÉFONO], [CIUDAD], [CORREO DE CONTACTO], [DOMINIO], [REPRESENTANTE EN LA UE…].
      direccion y telefono los exigen el art. 50 de la Ley 1480 y el art. 13 del Decreto 1377. nit: si el RUT usa la cédula, se puede dejar vacío. */
   legal: { responsable: "", cedula: "", nit: "", direccion: "", telefono: "", ciudad: "", correo: "", dominio: "", representanteUE: "" },
