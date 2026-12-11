@@ -28,35 +28,40 @@ function cashOf(acct){return cash.find(c=>(c.acct||c.name)===acct)}
 function holdSheet(s,mode){const p=D.precios[s],fx=fxNow(),today=todayISO();
   sheet((sh,close)=>{sh.classList.add("hold-sheet");
     const tabs=el("div",{class:"seg"}),body=el("div",{class:"stack"});
-    const M=[["buy","hold.buy"],["sell","hold.sell"],["edit","hold.edit"]];
+    const M=[["buy",ownQty(s)?"hold.buy":"hold.first"],["sell","hold.sell"],["edit","hold.edit"]];
     sh.append(el("h2",{},nm(s)),el("p",{class:"small muted"},t("hold.now",{p:money(p.precio*fx),q:ownQty(s).toLocaleString(loc(),{maximumFractionDigits:6})})),tabs,body);
     const draw=m=>{mode=m;tabs.innerHTML="";M.forEach(([k,l])=>{const b=el("button",{type:"button","aria-pressed":String(k===m)},t(l));b.onclick=()=>draw(k);if(k!=="buy"&&!ownQty(s))b.disabled=true;tabs.append(b)});body.innerHTML="";
       if(m==="edit")return drawEdit();
       const amt=el("input",{type:"text",inputmode:"decimal",placeholder:"0",id:"hAmt"}),px=el("input",{type:"text",inputmode:"decimal",placeholder:money(p.precio*fx),id:"hPx"});
       const f1=el("label",{class:"field"});f1.append(el("span",{},t(m==="buy"?"hold.amtBuy":"hold.amtSell",{c:CUR})),amt);
       const f2=el("label",{class:"field"});f2.append(el("span",{},t("hold.px",{c:CUR})),px);
+      /* Compra: cuánto pusiste (en tu moneda) + unidades opcionales. Con los dos, el costo por unidad sale exacto. */
+      const un=el("input",{type:"text",inputmode:"decimal",placeholder:t("hold.unitsPh"),id:"hUnits",autocomplete:"off"}),fU=el("label",{class:"field"});fU.append(el("span",{},t("hold.units")),un);
       const dt=el("input",{type:"date",max:today,min:p.serie?.[0]?.[0]||"",value:today}),fD=el("label",{class:"field"});fD.append(el("span",{},t("hold.date")),dt);
       const day=()=>m==="buy"&&dt.value&&dt.value<today?dt.value:today,fxD=()=>day()===today?fx:fxAt(day()),pxD=()=>day()===today?p.precio*fxD():valAt(p.serie,day())*fxD();
       dt.oninput=()=>{if(dt.value>today)dt.value=today;px.placeholder=money(pxD());calc()};
-      const ac=el("select",{});const list=accts();const def=holdings.find(h=>h.s===s)?.acct||list[0]||"";
-      [...new Set([def,...list])].filter(x=>x!=null).forEach(a=>ac.append(el("option",{value:a},a||"—")));ac.append(el("option",{value:"__new"},t("hold.newAcct")));ac.value=def;
+      /* Bróker: se escribe o se elige de la lista (tus cuentas + apps conocidas); ya no abre la ventanita del navegador */
+      const list=accts(),def=holdings.find(h=>h.s===s)?.acct||list[0]||"",dl=$("impApps");if(dl)list.forEach(a=>{if(![...dl.options].some(o=>o.value===a))dl.append(el("option",{value:a}))});
+      const ac=el("input",{type:"text",list:"impApps",autocomplete:"off",placeholder:"Hapi, GBM, Bitso…",id:"hAcct"});ac.value=def;
       const f3=el("label",{class:"field"});f3.append(el("span",{},t("hold.acct")),ac);
       const useCash=el("input",{type:"checkbox"}),lc=el("label",{class:"check"});lc.append(useCash,el("span",{},t(m==="buy"?"hold.fromCash":"hold.toCash")));
-      const syncCash=()=>{const c=cashOf(ac.value);lc.hidden=m!=="sell"&&!c;useCash.checked=m==="sell"||!!c};ac.onchange=()=>{if(ac.value==="__new"){const n=prompt(t("hold.newAcct"));if(n){ac.append(el("option",{value:n},n));ac.value=n}else ac.value=def}syncCash()};syncCash();
+      const syncCash=()=>{const c=cashOf(ac.value);lc.hidden=m!=="sell"&&!c;useCash.checked=m==="sell"||!!c};ac.oninput=syncCash;syncCash();
       const all=el("button",{type:"button",class:"btn sm"},t("hold.all"));all.onclick=()=>{amt.value=Math.round(ownQty(s)*p.precio*fx*100)/100};
       const info=el("p",{class:"note"}),go=el("button",{class:"btn pri",type:"button"},t(m==="buy"?"hold.saveBuy":"hold.saveSell"));
       const num=v=>PyParse?.num?PyParse.num(v):+String(v).replace(/[^\d.,-]/g,"").replace(",",".");
-      const calc=()=>{const a=num(amt.value),pr=num(px.value)||pxD();if(!(a>0)){info.textContent="";return null}const q=a/pr;info.textContent=t("hold.equals",{q:q.toLocaleString(loc(),{maximumFractionDigits:6}),s:lab(s)});return{a,pr,q}};
-      amt.oninput=px.oninput=calc;
-      go.onclick=()=>{if(go.disabled)return;const r=calc();if(!r||!(r.a<1e13)){amt.focus();return}
-        if(m==="sell"&&r.q>ownQty(s)*1.005){info.textContent=t("hold.tooMuch",{q:ownQty(s).toLocaleString(loc(),{maximumFractionDigits:6}),v:money(ownQty(s)*p.precio*fx)});info.classList.add("err");amt.focus();return}const acct=ac.value==="__new"?"":ac.value,usdAmt=r.a/fxD(),pxUSD=r.pr/fxD();
+      const calc=()=>{let a=num(amt.value),pr=num(px.value);const u=m==="buy"?num(un.value):null;info.classList.remove("err");
+        if(u>0){a=a>0?a:u*(pr>0?pr:pxD());pr=a/u;info.textContent=t("hold.equalsU",{q:u.toLocaleString(loc(),{maximumFractionDigits:6}),s:lab(s),p:money(pr),a:money(a)});return{a,pr,q:u}}
+        pr=pr>0?pr:pxD();if(!(a>0)){info.textContent="";return null}const q=a/pr;info.textContent=t("hold.equals",{q:q.toLocaleString(loc(),{maximumFractionDigits:6}),s:lab(s)});return{a,pr,q}};
+      amt.oninput=px.oninput=un.oninput=calc;
+      go.onclick=()=>{if(go.disabled)return;const r=calc();if(!r||!(r.a<1e13)||!(r.q>0)){info.textContent=t("hold.need");info.classList.add("err");amt.focus();return}
+        if(m==="sell"&&r.q>ownQty(s)*1.005){info.textContent=t("hold.tooMuch",{q:ownQty(s).toLocaleString(loc(),{maximumFractionDigits:6}),v:money(ownQty(s)*p.precio*fx)});info.classList.add("err");amt.focus();return}const acct=ac.value.trim(),usdAmt=r.a/fxD(),pxUSD=r.pr/fxD();
         if(m==="buy"){holdings.push({id:Math.random().toString(36).slice(2,9),s,q:r.q,px:pxUSD,d:day(),acct,fx:fxD(),cur:CUR});
           if(useCash.checked&&!lc.hidden){const c=cashOf(acct);c.amt=Math.max(0,c.amt-toCashCur(usdAmt,c))}}
         else{let left=Math.min(r.q,ownQty(s));const lots=holdings.filter(h=>h.s===s).sort((a,b)=>(a.acct===acct?-1:1)-(b.acct===acct?-1:1)||(a.d||"").localeCompare(b.d||""));
           for(const h of lots){if(left<=1e-12)break;const take=Math.min(h.q,left);h.q-=take;left-=take}holdings=holdings.filter(h=>h.q>1e-9);
           if(useCash.checked){let c=cashOf(acct);if(!c){c={id:Math.random().toString(36).slice(2,9),name:acct||t("port.cashL"),amt:0,cur:CUR,rate:0,acct};cash.push(c)}c.amt+=toCashCur(usdAmt,c)}}
         go.disabled=true;logMove({k:m,s,q:r.q,v:usdAmt,acct});saveHoldings();PyMedir.ev(m==="buy"?"compra":"venta",s);close();toast(t(m==="buy"?"hold.savedBuy":"hold.savedSell"));route();if(m==="buy")window.PyIdeas?.compra([s])};
-      const g=el("div",{class:"sm-fields"});g.append(f1,f2);body.append(g);if(m==="buy")body.append(fD);if(m==="sell")body.append(all);body.append(f3,lc,info,go,el("p",{class:"note"},t("hold.note")))};
+      const g=el("div",{class:"sm-fields"});if(m==="buy")g.append(f1,fU);else g.append(f1,f2);body.append(g);if(m==="buy")body.append(f2,fD);if(m==="sell")body.append(all);body.append(f3,lc,info,go,el("p",{class:"note"},t("hold.note")))};
     const drawEdit=()=>{const lots=holdings.filter(h=>h.s===s);if(!lots.length){body.append(el("p",{class:"note"},t("hold.none")));return}
       lots.forEach(h=>{const r=el("div",{class:"hold-lot"}),q=el("input",{type:"text",inputmode:"decimal",value:h.q.toLocaleString(loc(),{maximumFractionDigits:8,useGrouping:false})}),pr=el("input",{type:"text",inputmode:"decimal",value:h.px?(Math.round(h.px*100)/100).toLocaleString(loc(),{useGrouping:false}):"",placeholder:t("port.noCost")}),
         ac=el("input",{type:"text",value:h.acct||"",placeholder:t("hold.acct")}),del=el("button",{type:"button",class:"btn sm danger"},t("mkt.del"));
@@ -77,6 +82,11 @@ Object.assign(TXT,{
 "hp.show":["Mostrar el reparto de tu dinero en el inicio","Show your money split on home","Mostrar a divisão do dinheiro no início","Afficher la répartition sur l'accueil","Verteilung auf Start anzeigen"],
 "hp.rest":["{n} más","{n} more","mais {n}","{n} autres","{n} weitere"],
 "hold.buy":["Compré más","I bought more","Comprei mais","J’en ai racheté","Nachgekauft"],
+"hold.first":["Lo que tengo","What I own","O que eu tenho","Ce que j'ai","Was ich habe"],
+"hold.units":["Unidades (opcional)","Units (optional)","Unidades (opcional)","Unités (facultatif)","Stück (optional)"],
+"hold.unitsPh":["Ej.: 10 acciones o 50 gramos","E.g. 10 shares or 50 grams","Ex.: 10 ações ou 50 gramas","Ex. : 10 actions ou 50 grammes","Z. B. 10 Aktien oder 50 Gramm"],
+"hold.equalsU":["{q} unidades de {s} a {p} cada una: pagaste {a} en total.","{q} units of {s} at {p} each: you paid {a} in total.","{q} unidades de {s} a {p} cada: você pagou {a} no total.","{q} unités de {s} à {p} l'une : {a} payés au total.","{q} Stück {s} zu je {p}: insgesamt {a} bezahlt."],
+"hold.need":["Escribe cuánto dinero pusiste o cuántas unidades tienes.","Enter how much you put in or how many units you own.","Digite quanto você colocou ou quantas unidades tem.","Indiquez combien vous avez mis ou combien d'unités vous avez.","Gib an, wie viel du investiert hast oder wie viele Stück du hast."],
 "hold.sell":["Vendí","I sold","Vendi","J'ai vendu","Verkauft"],
 "hold.edit":["Corregir","Fix","Corrigir","Corriger","Korrigieren"],
 "hold.now":["Precio hoy {p} · tienes {q}","Price today {p} · you have {q}","Preço hoje {p} · você tem {q}","Prix {p} · vous avez {q}","Kurs heute {p} · du hast {q}"],
