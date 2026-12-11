@@ -462,7 +462,7 @@ Object.assign(TXT,{
 "inf.iaK":["Escrito con IA a partir de tus datos","Written with AI from your data","Escrito com IA a partir dos seus dados","Rédigé par IA à partir de vos données","Mit KI aus deinen Daten geschrieben"],
 "inf.iaEj":["Ejemplo escrito con IA (cartera de muestra)","AI-written example (sample portfolio)","Exemplo escrito com IA (carteira de exemplo)","Exemple rédigé par IA (portefeuille type)","KI-Beispiel (Musterdepot)"],
 "inf.iaEjS":["ejemplo con IA","AI example","exemplo com IA","exemple IA","KI-Beispiel"],
-"inf.baseK":["Los datos detrás (calculados en tu teléfono)","The data behind it (calculated on your phone)","Os dados por trás (calculados no seu celular)","Les données derrière (calculées sur votre téléphone)","Die Daten dahinter (auf deinem Handy berechnet)"],
+"inf.baseK":["Los datos detrás (calculados en tu dispositivo)","The data behind it (calculated on your device)","Os dados por trás (calculados no seu dispositivo)","Les données derrière (calculées sur votre appareil)","Die Daten dahinter (auf deinem Gerät berechnet)"],
 "inf.iaPedir":["Escribir mi informe con IA","Write my report with AI","Escrever meu relatório com IA","Rédiger mon rapport avec l’IA","Meinen Bericht mit KI schreiben"],
 "inf.iaEspera":["Escribiendo… (unos segundos)","Writing… (a few seconds)","Escrevendo… (alguns segundos)","Rédaction… (quelques secondes)","Wird geschrieben … (ein paar Sekunden)"],
 "inf.iaError":["No se pudo escribir ahora. Inténtalo más tarde.","Couldn't write it now. Try again later.","Não foi possível agora. Tente mais tarde.","Impossible pour l’instant. Réessayez plus tard.","Gerade nicht möglich. Versuch es später."],
