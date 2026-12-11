@@ -201,7 +201,7 @@ window.PyGente=(()=>{
   const DM=[
     ["u1","yo","¡Hola! Vi que empezaste con VOO 🙌 ¿Cada cuánto vas a meterle?",26,1],["yo","u1","Cada mes, poquito. ¿Tú también?",25.5,1],["u1","yo","Sí, el mismo día siempre. Así no lo pienso mucho.",25,1],
     ["u1","yo","Mira esto:",3,0],["u1","yo","",3,0,{t:"asset",s:"VOO"}],
-    ["u2","yo","Lo aburrido funciona 😄",30,1],["yo","u2","Jajaja ese debería ser tu lema",29.8,1],["u2","yo","Ya es mi bio 😎",29.5,1],
+    ["u2","yo","Lo aburrido funciona 😄",30,1],["yo","u2","Jajaja ese debería ser tu lema",29.8,1,null,5],["u2","yo","Ya es mi bio 😎",29.5,1],
     ["u7","yo","Holaa, perdón que te escriba 🙈 ¿Tú también te asustaste la primera vez que bajó?",1.2,0],["u7","yo","Hoy hice mi primera compra y ya estoy mirando el precio cada 5 minutos 😅",1.1,0],
     ["u9","yo","Te dejo el resumen que hice del libro de Babilonia, por si te sirve 📚",50,1],["yo","u9","¡Gracias Cami! Lo leo esta semana",49,1],["u9","yo","Cuéntame qué te pareció 😊",48.5,1],
     ["u6","yo","Buenas. Vi su pregunta sobre los dividendos. Yo los anoto en un cuaderno: fecha, empresa y cuánto. Así veo si alguna los recorta.",120,1],["yo","u6","¡Muchas gracias don Hernán! Voy a empezar a hacerlo",118,1],["u6","yo","A la orden. Despacito y con calma.",117,1],
@@ -213,11 +213,28 @@ window.PyGente=(()=>{
     {id:"g2",usuario:"g_aprendiendo",nombre:"Aprendiendo juntos 📚",miembros:["u7","u9","u20","u16","yo"],ilus:[0,0,0,0,45,45]}];
   const GM=[
     ["u8","g1","Recordatorio de los 5 de cada mes: aporte hecho ✅",28,1],["u2","g1","Hecho ✅",27.5,1],["u26","g1","Hecho, y sin mirar el precio 😇",27,1],["u1","g1","¡Hecho! ¿Alguien más se dio cuenta de que Nvidia pesa demasiado en mi cartera? 😂",26,1],
-    ["u8","g1","Pasa. Yo una vez al año miro si algo se fue muy arriba del reparto que quiero.",25.5,1],["u2","g1","Yo ni toco, pero yo solo tengo dos cosas 😄",25,1],["u26","g1","Me encanta este grupo, es lo opuesto a los grupos de \"señales\" jajaja",2.4,0],["u1","g1","Aquí nadie promete nada 😂",2.2,0],
+    ["u8","g1","Pasa. Yo una vez al año miro si algo se fue muy arriba del reparto que quiero.",25.5,1,3],["u2","g1","Yo ni toco, pero yo solo tengo dos cosas 😄",25,1],["u26","g1","Me encanta este grupo, es lo opuesto a los grupos de \"señales\" jajaja",2.4,0],["u1","g1","Aquí nadie promete nada 😂",2.2,0],
     ["u20","g2","Les dejo la tarea de la semana: anotar en una línea por qué tienen cada inversión 📝",48,1],["u7","g2","Uy, la mía sería \"porque la vi en un video\" 🙈",47,1],["u9","g2","Jaja por algo se empieza. Después le agregas qué hace la empresa",46.5,1],
     ["u16","g2","Hoy bajó todo y casi vendo. Al final no hice nada.",9,1],["u20","g2","¡Bien, Fer! Lo importante es que lo pensaste antes de actuar.",8.8,1],["u7","g2","Yo hice lo mismo 🫂",8.5,1],
     ["u9","g2","¿Alguien quiere que hagamos un resumen de conceptos en simple? Yo me ofrezco con «interés compuesto»",.9,0]];
-  const msgs=[...DM.map(([de,a,texto,h,leido,adj],i)=>({id:"d"+i,de,a,texto,h,leido:!!leido,adjunto:adj||null})),...GM.map(([de,a,texto,h,leido],i)=>({id:"gm"+i,de,a,texto,h,leido:!!leido,adjunto:null}))];
+  /* Comunidad de ejemplo: un tema con varios grupos. Ya estás en "General"; a los otros te puedes unir. */
+  GROUPS.push({id:"g3",usuario:"g_col_general",nombre:"General",emoji:"📣",comunidad:"c1",descripcion:"Bienvenida y avisos",miembros:["u1","u3","u5","u6","u24","yo"]},
+    {id:"g4",usuario:"g_col_primeros",nombre:"Primeros pasos",emoji:"🌱",comunidad:"c1",descripcion:"Dudas de quien empieza",miembros:["u7","u9","u16","u24","u3"]},
+    {id:"g5",usuario:"g_col_dividendos",nombre:"Dividendos y CDT",emoji:"📚",comunidad:"c1",descripcion:"Cómo funcionan, sin recomendaciones",miembros:["u6","u5","u12","u20"]});
+  Object.assign(GTX,{g3:[["General","General","Geral","Général","Allgemein"],["Bienvenida y avisos de la comunidad Invertir desde Colombia.","Welcome and notices of the Investing from Colombia community.","Boas-vindas e avisos da comunidade Investir da Colômbia.","Accueil et annonces de la communauté Investir depuis la Colombie.","Willkommen und Hinweise der Community Investieren aus Kolumbien."]],
+    g4:[["Primeros pasos","First steps","Primeiros passos","Premiers pas","Erste Schritte"],["Dudas de quien empieza.","Questions from beginners.","Dúvidas de quem começa.","Questions de débutants.","Fragen von Einsteigern."]],
+    g5:[["Dividendos y CDT","Dividends and CDs","Dividendos e CDB","Dividendes et dépôts à terme","Dividenden und Festgeld"],["Cómo funcionan, sin recomendaciones.","How they work, no recommendations.","Como funcionam, sem recomendações.","Comment ça marche, sans recommandations.","Wie sie funktionieren, ohne Empfehlungen."]]});
+  const COMMS=[{id:"c1",nombre:"Invertir desde Colombia",emoji:"🌎",descripcion:"Para quienes invierten desde Colombia: brókers, impuestos y dudas del día a día. Aquí nadie recomienda qué comprar.",miembros:248,admin:false}];
+  GM.push(["u24","g3","¡Bienvenidos! Aquí compartimos dudas sobre invertir desde Colombia. Nada de señales ni promesas 🙌",70,1],["u6","g3","Recuerden: la declaración de renta se hace con calma y con los certificados del bróker.",30,1],
+    ["u3","g3","¿Alguien sabe si el certificado de retención llega solo o hay que pedirlo?",6,1],["u1","g3","A mí me llegó al correo, pero lo pedí por la app del bróker 😊",5.8,1,17],
+    ["u7","g4","¿Cuánto tiempo se demoran en aparecer las acciones después de comprar?",20,1],["u9","g4","Un par de días hábiles, tranqui 🙂",19.5,1],
+    ["u6","g5","Un CDT paga una tasa fija; una acción puede o no pagar dividendos. Son cosas distintas.",40,1],["u20","g5","Exacto. Y ninguna es mejor para todos: depende de lo que cada uno necesite.",39,1]);
+  /* Instantánea de ejemplo (una foto que se ve una vez): dibujo de una matera con una semilla, sin cifras */
+  const SNAP_SRC="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200"><rect width="900" height="1200" fill="#f3efe6"/><rect y="820" width="900" height="380" fill="#e4dccb"/><path d="M330 760h240l-30 230H360z" fill="#b5562e"/><rect x="315" y="735" width="270" height="44" rx="10" fill="#c96a3d"/><path d="M450 740c0-120 10-200 0-300" stroke="#2f7a3a" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M450 560c-90-10-150-70-160-150 90 0 150 60 160 150z" fill="#3f9a4b"/><path d="M452 500c80-20 140-90 140-170-80 10-140 80-140 170z" fill="#4fb35b"/><text x="450" y="230" font-family="sans-serif" font-size="64" font-weight="700" text-anchor="middle" fill="#1a1a1a">Mi primera matera</text><text x="450" y="300" font-family="sans-serif" font-size="40" text-anchor="middle" fill="#555">día 1 de ahorrar</text></svg>');
+  DM.push(["u7","yo","",.9,0,{t:"snap",src:SNAP_SRC,w:900,h:1200}]);
+  /* Seguir: quién te sigue y quién pidió seguirte (ejemplo) */
+  const fol={meSiguen:["u13","u22","u28","u5","u11"],piden:["u19"]};
+  const msgs=[...DM.map(([de,a,texto,h,leido,adj,rp],i)=>({id:"d"+i,de,a,texto,h,leido:!!leido,adjunto:adj||null,reply_to:rp!=null?"d"+rp:null})),...GM.map(([de,a,texto,h,leido,rp],i)=>({id:"gm"+i,de,a,texto,h,leido:!!leido,adjunto:null,reply_to:rp!=null?"gm"+rp:null}))];
 
   /* Respuestas automáticas en el chat de ejemplo (amables, nunca consejos de compra) */
   const REPLY=["¡Gracias! Lo miro con calma 👀","Uy, interesante 🤔","Jajaja sí 😂","Qué buen dato, gracias 🙌","Lo voy a leer con calma 📚","👏👏","Totalmente de acuerdo","¿Y tú cómo lo ves?","Me sirvió, gracias 🫂","Anotado 📝"];
@@ -225,4 +242,4 @@ window.PyGente=(()=>{
   /* Alguien escribe solo cuando abres los chats (una vez por visita) */
   const SPONT={de:"u26",texto:"¿Viste lo que se movió hoy? Yo cerré la app y salí a caminar 😂"};
 
-  return{url,svg,people,C,TOT,RA,mes,parSol,posts,comments,likes,stories,amigos,sol,msgs,groups:GROUPS,GTX,postsFor,REPLY,REPLY_IMG,SPONT}})();
+  return{url,svg,people,C,TOT,RA,mes,parSol,posts,comments,likes,stories,amigos,sol,msgs,comms:COMMS,fol,groups:GROUPS,GTX,postsFor,REPLY,REPLY_IMG,SPONT}})();
