@@ -70,7 +70,16 @@ const nDate=n=>n.d?Date.UTC(+n.d.slice(0,4),+n.d.slice(4,6)-1,+n.d.slice(6,8),+n
 /* Idioma de cada titular: se muestra traducido al idioma de la app si el bot lo tradujo. */
 const LCODE={Spanish:"es",English:"en",Portuguese:"pt",French:"fr",German:"de"};
 const nSrc=n=>LCODE[n.l]||"";
-const nTr=n=>nSrc(n)!==LANG&&!!n.tr?.[LANG];
+/* Traducción del bot que salió rota: empieza con un signo suelto ("– ndices clave"), en minúscula cuando el original
+   no, con el carácter de reemplazo, o deja palabras comunes del inglés sin traducir ("Face rate Decisión… Six Falls").
+   En esos casos se muestra el titular original. */
+const TR_EN=/\b(the|and|with|after|before|amid|over|face|faces|falls|rises|says|could|will|six|stocks|shares)\b/gi;
+function trOk(o,x){if(!x||/\uFFFD/.test(x))return false;x=x.trim();o=String(o||"").trim();
+  if(/^[^\p{L}\p{N}"'“¿¡(]/u.test(x)&&!/^[^\p{L}\p{N}]/u.test(o))return false;
+  if(/^\p{Ll}/u.test(x)&&/^\p{Lu}/u.test(o))return false;
+  if(LANG!=="en"){const m=(x.match(TR_EN)||[]).filter(w=>new RegExp("\\b"+w+"\\b","i").test(o));if(m.length>=2||m.some(w=>/^\p{Lu}/u.test(w)&&x.indexOf(w)>0))return false}
+  return true}
+const nTr=n=>nSrc(n)!==LANG&&trOk(n.t,n.tr?.[LANG]);
 /* Quita la "firma" del medio al final del titular: "… – NewsRadio 740 KTRH – KTRH Noticias locales…" */
 const cleanT=(tx,f)=>{if(!tx)return tx;const words=String(f||"").toLowerCase().split(/[.\-]/).filter(w=>w.length>=3&&!/^(www|com|net|org|news|html)$/.test(w));
   let parts=tx.split(/\s[–—|-]\s/);{const m=tx.match(/,\s*([^,]{2,30})$/);if(m&&words.some(w=>m[1].toLowerCase().includes(w)))return cleanT(tx.slice(0,m.index),f)}while(parts.length>1){const last=parts.at(-1).toLowerCase();const raw=parts.at(-1).trim().split(/\s+/);if(words.some(w=>last.includes(w))||raw.length<=4&&!/\d/.test(last)&&raw.every(x=>!/^\p{L}/u.test(x)||/^\p{Lu}/u.test(x))&&parts.slice(0,-1).join(" ").split(/\s+/).length>=6)parts.pop();else break}

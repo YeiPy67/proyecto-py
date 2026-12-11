@@ -1,1033 +1,1534 @@
 [
  {
-  "k": "MSFT",
-  "u": "https://www.aol.com/articles/microsoft-stock-getting-crushed-openais-105251000.html",
+  "k": "MUNDO",
+  "u": "https://ktxs.com/news/nation-world/fed-raises-rates-predicts-additional-increases-despite-pressure-to-lower-rates-by-trump-intrerest-kevin-warsh-federal-reserve-economy-borrowing-tariffs-central-bank",
+  "palabras": [
+   "Fed raises rates",
+   "predicts additional increases"
+  ],
   "salida": {
    "relevante": true,
-   "resumen": {
-    "es": "Las acciones de Microsoft han bajado con fuerza en los últimos días. Según el medio, buena parte de la caída se debe a dudas sobre OpenAI, la empresa de inteligencia artificial en la que Microsoft invirtió mucho dinero. Si OpenAI crece más lento, Microsoft podría ganar menos de lo que el mercado esperaba con la inteligencia artificial.",
-    "en": "Microsoft shares have fallen sharply in recent days. According to the outlet, much of the drop comes from doubts about OpenAI, the artificial intelligence company Microsoft invested heavily in. If OpenAI grows more slowly, Microsoft could earn less from artificial intelligence than the market expected.",
-    "pt": "As ações da Microsoft caíram forte nos últimos dias. Segundo o veículo, boa parte da queda vem de dúvidas sobre a OpenAI, a empresa de inteligência artificial em que a Microsoft investiu muito dinheiro. Se a OpenAI crescer mais devagar, a Microsoft pode ganhar menos com inteligência artificial do que o mercado esperava.",
-    "fr": "L'action Microsoft a fortement baissé ces derniers jours. Selon le média, une grande partie de la baisse vient de doutes sur OpenAI, l'entreprise d'intelligence artificielle dans laquelle Microsoft a beaucoup investi. Si OpenAI grandit plus lentement, Microsoft pourrait gagner moins que prévu avec l'intelligence artificielle.",
-    "de": "Die Microsoft-Aktie ist in den letzten Tagen stark gefallen. Laut dem Medium liegt das vor allem an Zweifeln an OpenAI, dem KI-Unternehmen, in das Microsoft viel Geld investiert hat. Wächst OpenAI langsamer, könnte Microsoft mit künstlicher Intelligenz weniger verdienen als der Markt erwartet hat."
+   "basico": {
+    "resumen": {
+     "es": "El banco central de Estados Unidos subió un poco el costo de pedir dinero prestado y avisó que podría volver a subirlo el próximo año. Lo hizo aunque el presidente Trump pedía lo contrario. Cuando pedir prestado cuesta más, empresas y personas suelen gastar menos, y eso puede cambiar el valor de lo que tienes invertido.",
+     "en": "The US central bank raised the cost of borrowing a little and said it could raise it again next year. It did so even though President Trump was asking for the opposite. When borrowing costs more, companies and people tend to spend less, and that can change the value of what you have invested.",
+     "pt": "O banco central dos Estados Unidos aumentou um pouco o custo de pegar dinheiro emprestado e avisou que pode aumentá-lo de novo no ano que vem. Fez isso mesmo com o presidente Trump pedindo o contrário. Quando pegar emprestado fica mais caro, empresas e pessoas costumam gastar menos, e isso pode mudar o valor do que você tem investido.",
+     "fr": "La banque centrale des États-Unis a légèrement augmenté le coût de l'emprunt et a prévenu qu'elle pourrait recommencer l'an prochain. Elle l'a fait alors que le président Trump demandait l'inverse. Quand emprunter coûte plus cher, entreprises et ménages dépensent souvent moins, ce qui peut changer la valeur de ce que tu as investi.",
+     "de": "Die US-Notenbank hat Kredite etwas teurer gemacht und angekündigt, dass sie das nächstes Jahr wieder tun könnte. Das tat sie, obwohl Präsident Trump das Gegenteil forderte. Wenn Leihen teurer wird, geben Firmen und Menschen meist weniger aus, und das kann den Wert deiner Geldanlagen verändern."
+    },
+    "a_favor": {
+     "es": "Si así se frena la subida de precios, tu dinero conserva mejor su valor y los ahorros pueden pagar más intereses.",
+     "en": "If this slows rising prices, your money keeps its value better and savings can pay more interest.",
+     "pt": "Se isso frear a alta dos preços, seu dinheiro conserva melhor o valor e a poupança pode render mais juros.",
+     "fr": "Si cela freine la hausse des prix, ton argent garde mieux sa valeur et l'épargne peut rapporter plus d'intérêts.",
+     "de": "Bremst das den Preisanstieg, behält dein Geld besser seinen Wert, und Ersparnisse können mehr Zinsen bringen."
+    },
+    "en_contra": {
+     "es": "Si pedir prestado sigue encareciéndose, muchas empresas pueden ganar menos, y eso suele pesar en el precio de sus acciones.",
+     "en": "If borrowing keeps getting more expensive, many companies may earn less, and that tends to weigh on their share prices.",
+     "pt": "Se pegar emprestado continuar ficando mais caro, muitas empresas podem lucrar menos, e isso costuma pesar no preço das ações.",
+     "fr": "Si l'emprunt continue de renchérir, beaucoup d'entreprises peuvent gagner moins, ce qui pèse souvent sur le cours de leurs actions.",
+     "de": "Wird Leihen weiter teurer, verdienen viele Firmen womöglich weniger, und das drückt oft auf ihre Aktienkurse."
+    }
    },
-   "por_que_importa": {
-    "es": "Microsoft es una de las empresas más grandes del mundo y pesa mucho en fondos como el S&P 500, así que sus caídas también mueven esos fondos.",
-    "en": "Microsoft is one of the largest companies in the world and carries a lot of weight in funds like the S&P 500, so its drops also move those funds.",
-    "pt": "A Microsoft é uma das maiores empresas do mundo e pesa muito em fundos como o S&P 500, então suas quedas também movem esses fundos.",
-    "fr": "Microsoft est l'une des plus grandes entreprises du monde et pèse lourd dans des fonds comme le S&P 500 : ses baisses font aussi bouger ces fonds.",
-    "de": "Microsoft gehört zu den größten Unternehmen der Welt und hat großes Gewicht in Fonds wie dem S&P 500 – fällt die Aktie, bewegen sich auch diese Fonds."
+   "normal": {
+    "que_paso": {
+     "es": "La Reserva Federal (la Fed), el banco central de Estados Unidos, subió el miércoles su tasa de interés de referencia en un cuarto de punto. También dio señales de que podría haber más subidas el próximo año. Tomó la decisión aunque el presidente Donald Trump pedía bajar las tasas. La nota no dice en qué nivel quedó la tasa ni cuántas subidas más se esperan.",
+     "en": "The Federal Reserve (the Fed), the US central bank, raised its benchmark interest rate by a quarter point on Wednesday. It also signaled that more increases could come next year. It made the decision even though President Donald Trump was calling for lower rates. The story doesn't say where the rate now stands or how many more increases are expected.",
+     "pt": "O Federal Reserve (o Fed), o banco central dos Estados Unidos, aumentou na quarta-feira sua taxa de juros de referência em um quarto de ponto. Também sinalizou que pode haver mais altas no ano que vem. Tomou a decisão mesmo com o presidente Donald Trump pedindo juros mais baixos. A notícia não diz em que nível a taxa ficou nem quantas altas a mais são esperadas.",
+     "fr": "La Réserve fédérale (la Fed), la banque centrale des États-Unis, a relevé mercredi son taux directeur d'un quart de point. Elle a aussi laissé entendre que d'autres hausses pourraient suivre l'an prochain. Elle a pris cette décision alors que le président Donald Trump réclamait une baisse. L'article ne précise ni le niveau atteint par le taux ni le nombre de hausses attendues.",
+     "de": "Die Federal Reserve (Fed), die US-Notenbank, hat am Mittwoch ihren Leitzins um einen Viertelpunkt erhöht. Sie deutete außerdem weitere Erhöhungen im nächsten Jahr an. Sie entschied so, obwohl Präsident Donald Trump niedrigere Zinsen forderte. Der Artikel nennt weder das neue Zinsniveau noch, wie viele weitere Erhöhungen erwartet werden."
+    },
+    "por_que_paso": {
+     "es": "La nota no da el motivo. En general, un banco central sube la tasa cuando los precios siguen subiendo más rápido de lo que quiere: al encarecer el crédito, la gente y las empresas piden menos prestado, gastan menos y los precios se frenan. Que no haga caso a la presión del presidente muestra que la Fed decide por su cuenta, como está pensada para hacerlo.",
+     "en": "The story doesn't give the reason. In general, a central bank raises rates when prices keep rising faster than it wants: making credit more expensive leads people and companies to borrow less and spend less, which slows prices. Ignoring the president's pressure shows the Fed decides on its own, as it is designed to.",
+     "pt": "A notícia não dá o motivo. Em geral, um banco central sobe os juros quando os preços continuam subindo mais rápido do que ele quer: com o crédito mais caro, pessoas e empresas pegam menos emprestado, gastam menos e os preços desaceleram. Não ceder à pressão do presidente mostra que o Fed decide por conta própria, como foi pensado para fazer.",
+     "fr": "L'article ne donne pas la raison. En général, une banque centrale relève ses taux quand les prix montent plus vite qu'elle ne le souhaite : un crédit plus cher pousse ménages et entreprises à moins emprunter et moins dépenser, ce qui freine les prix. Ne pas céder à la pression du président montre que la Fed décide seule, comme elle est conçue pour le faire.",
+     "de": "Der Artikel nennt keinen Grund. Allgemein erhöht eine Notenbank die Zinsen, wenn die Preise schneller steigen, als sie will: Teurere Kredite führen dazu, dass Menschen und Firmen weniger leihen und weniger ausgeben, und das bremst die Preise. Dass sie den Druck des Präsidenten ignoriert, zeigt, dass die Fed unabhängig entscheidet, wie es vorgesehen ist."
+    },
+    "por_que_importa": {
+     "es": "La tasa de la Fed es la base de casi todo el crédito en Estados Unidos: hipotecas, tarjetas y préstamos a empresas. Si sube, las empresas que viven de la deuda pagan más intereses y les queda menos ganancia. Al mismo tiempo, los bonos y las cuentas de ahorro pagan más, y compiten con las acciones por el dinero de la gente.",
+     "en": "The Fed's rate is the base for almost all credit in the US: mortgages, cards and business loans. When it rises, companies that rely on debt pay more interest and keep less profit. At the same time, bonds and savings accounts pay more and compete with stocks for people's money.",
+     "pt": "A taxa do Fed é a base de quase todo o crédito nos Estados Unidos: hipotecas, cartões e empréstimos a empresas. Se ela sobe, empresas que dependem de dívida pagam mais juros e sobra menos lucro. Ao mesmo tempo, títulos e contas de poupança pagam mais e competem com as ações pelo dinheiro das pessoas.",
+     "fr": "Le taux de la Fed sert de base à presque tout le crédit aux États-Unis : prêts immobiliers, cartes, prêts aux entreprises. S'il monte, les entreprises qui vivent de la dette paient plus d'intérêts et gardent moins de bénéfice. En même temps, obligations et comptes d'épargne rapportent plus et font concurrence aux actions pour l'argent des gens.",
+     "de": "Der Fed-Zins ist die Basis für fast alle Kredite in den USA: Hypotheken, Kreditkarten und Firmenkredite. Steigt er, zahlen Firmen mit viel Schulden mehr Zinsen und behalten weniger Gewinn. Gleichzeitig bringen Anleihen und Sparkonten mehr und konkurrieren mit Aktien um das Geld der Leute."
+    },
+    "a_favor": [
+     {
+      "es": "Para quien ahorra: las cuentas, los fondos de dinero y los bonos nuevos pueden pagar más intereses.",
+      "en": "For savers: accounts, money market funds and new bonds can pay more interest.",
+      "pt": "Para quem poupa: contas, fundos de renda fixa curta e títulos novos podem pagar mais juros.",
+      "fr": "Pour les épargnants : comptes, fonds monétaires et nouvelles obligations peuvent rapporter plus d'intérêts.",
+      "de": "Für Sparer: Konten, Geldmarktfonds und neue Anleihen können mehr Zinsen zahlen."
+     },
+     {
+      "es": "Si las subidas frenan la inflación, la Fed tendría luego margen para bajar la tasa, y una inflación baja protege lo que vale tu dinero.",
+      "en": "If the increases slow inflation, the Fed would later have room to cut, and low inflation protects what your money is worth.",
+      "pt": "Se as altas frearem a inflação, o Fed teria depois espaço para cortar os juros, e inflação baixa protege o valor do seu dinheiro.",
+      "fr": "Si les hausses freinent l'inflation, la Fed aurait ensuite de la marge pour baisser ses taux, et une inflation basse protège la valeur de ton argent.",
+      "de": "Bremsen die Erhöhungen die Inflation, hätte die Fed später Spielraum für Senkungen, und niedrige Inflation schützt den Wert deines Geldes."
+     },
+     {
+      "es": "Para bancos como JPMorgan, cobrar más por prestar puede subir lo que ganan con cada crédito, si la gente sigue pidiendo prestado y pagando.",
+      "en": "For banks like JPMorgan, charging more to lend can raise what they earn on each loan, as long as people keep borrowing and repaying.",
+      "pt": "Para bancos como o JPMorgan, cobrar mais para emprestar pode aumentar o que ganham em cada crédito, se as pessoas continuarem pegando emprestado e pagando.",
+      "fr": "Pour des banques comme JPMorgan, prêter plus cher peut augmenter ce qu'elles gagnent sur chaque crédit, tant que les gens continuent d'emprunter et de rembourser.",
+      "de": "Für Banken wie JPMorgan kann teureres Verleihen den Gewinn pro Kredit erhöhen, solange die Leute weiter leihen und zurückzahlen."
+     }
+    ],
+    "en_contra": [
+     {
+      "es": "Las empresas con mucha deuda, o que necesitan crédito para crecer, pagan más intereses y les queda menos ganancia.",
+      "en": "Companies with a lot of debt, or that need credit to grow, pay more interest and keep less profit.",
+      "pt": "Empresas muito endividadas, ou que precisam de crédito para crescer, pagam mais juros e sobra menos lucro.",
+      "fr": "Les entreprises très endettées, ou qui ont besoin de crédit pour croître, paient plus d'intérêts et gardent moins de bénéfice.",
+      "de": "Firmen mit hohen Schulden oder Kreditbedarf fürs Wachstum zahlen mehr Zinsen und behalten weniger Gewinn."
+     },
+     {
+      "es": "Anunciar más subidas para el próximo año alarga el tiempo de crédito caro, algo que suele pesar más en las acciones tecnológicas.",
+      "en": "Signaling more increases next year stretches out the period of expensive credit, which tends to weigh most on tech stocks.",
+      "pt": "Sinalizar mais altas no ano que vem prolonga o período de crédito caro, o que costuma pesar mais nas ações de tecnologia.",
+      "fr": "Annoncer d'autres hausses pour l'an prochain prolonge la période de crédit cher, ce qui pèse souvent davantage sur les valeurs technologiques.",
+      "de": "Weitere Erhöhungen im nächsten Jahr verlängern die Phase teurer Kredite, und das trifft Tech-Aktien meist am stärksten."
+     },
+     {
+      "es": "Si el crédito caro frena demasiado el gasto, la economía podría enfriarse y bajar las ventas de muchas empresas a la vez.",
+      "en": "If expensive credit slows spending too much, the economy could cool and many companies' sales could fall at once.",
+      "pt": "Se o crédito caro frear demais o consumo, a economia pode esfriar e as vendas de muitas empresas caírem ao mesmo tempo.",
+      "fr": "Si le crédit cher freine trop les dépenses, l'économie pourrait ralentir et les ventes de nombreuses entreprises baisser en même temps.",
+      "de": "Bremsen teure Kredite die Ausgaben zu stark, könnte die Wirtschaft abkühlen und der Umsatz vieler Firmen gleichzeitig sinken."
+     }
+    ]
    },
-   "que_vigilar": {
-    "es": "Lo que diga Microsoft sobre su negocio de nube e inteligencia artificial en su próximo informe de resultados, y nuevas noticias sobre el crecimiento de OpenAI.",
-    "en": "What Microsoft says about its cloud and AI business in its next earnings report, and new reports on OpenAI's growth.",
-    "pt": "O que a Microsoft disser sobre seu negócio de nuvem e IA no próximo relatório de resultados, e novas notícias sobre o crescimento da OpenAI.",
-    "fr": "Ce que Microsoft dira de son activité cloud et IA dans ses prochains résultats, et les nouvelles sur la croissance d'OpenAI.",
-    "de": "Was Microsoft im nächsten Quartalsbericht über Cloud und KI sagt, und neue Meldungen zum Wachstum von OpenAI."
+   "avanzado": {
+    "mecanismos": {
+     "es": "Una acción vale, en parte, lo que se espera que gane en el futuro traído a hoy con una tasa de descuento: si las tasas suben, esas ganancias futuras valen menos hoy. Por eso las empresas cuyo valor depende de ganancias lejanas, como las tecnológicas de crecimiento, suelen moverse más que las que ya ganan dinero estable. Los bonos ya emitidos pierden precio cuando suben las tasas, porque los nuevos pagan más, y los de plazo largo lo sienten más. Una tasa más alta en EE. UU. también suele atraer dinero hacia el dólar, lo que encarece las deudas en dólares de otros países. La señal de más subidas pesa tanto como la subida: los precios se ajustan a lo que el mercado espera, no solo a lo que ya pasó.",
+     "en": "A stock is worth, in part, its expected future profits brought to today with a discount rate: when rates rise, those future profits are worth less today. That's why companies whose value depends on distant profits, like growth tech, tend to move more than those with steady earnings now. Existing bonds lose value when rates rise, because new ones pay more, and long-dated bonds feel it most. A higher US rate also tends to pull money toward the dollar, which makes other countries' dollar debts more expensive. The signal of more increases matters as much as the increase itself: prices adjust to what the market expects, not only to what already happened.",
+     "pt": "Uma ação vale, em parte, o lucro que se espera no futuro trazido a valor de hoje com uma taxa de desconto: se os juros sobem, esse lucro futuro vale menos hoje. Por isso, empresas cujo valor depende de lucros distantes, como as de tecnologia em crescimento, costumam oscilar mais do que as que já têm lucro estável. Títulos já emitidos perdem preço quando os juros sobem, porque os novos pagam mais, e os de prazo longo sentem mais. Juros mais altos nos EUA também costumam atrair dinheiro para o dólar, o que encarece as dívidas em dólar de outros países. O sinal de novas altas pesa tanto quanto a alta: os preços se ajustam ao que o mercado espera, não só ao que já aconteceu.",
+     "fr": "Une action vaut, en partie, ses bénéfices futurs attendus ramenés à aujourd'hui avec un taux d'actualisation : si les taux montent, ces bénéfices futurs valent moins aujourd'hui. C'est pourquoi les entreprises dont la valeur repose sur des bénéfices lointains, comme la tech de croissance, bougent souvent plus que celles aux bénéfices stables. Les obligations déjà émises perdent de la valeur quand les taux montent, car les nouvelles rapportent plus, et les échéances longues le ressentent le plus. Un taux américain plus élevé attire aussi souvent l'argent vers le dollar, ce qui renchérit les dettes en dollars d'autres pays. Le signal de nouvelles hausses compte autant que la hausse : les prix s'ajustent à ce que le marché anticipe, pas seulement à ce qui s'est passé.",
+     "de": "Eine Aktie ist teilweise das wert, was sie künftig verdienen soll, mit einem Diskontzins auf heute umgerechnet: Steigen die Zinsen, sind diese künftigen Gewinne heute weniger wert. Darum schwanken Firmen, deren Wert an fernen Gewinnen hängt, etwa wachstumsstarke Tech-Firmen, meist stärker als solche mit stabilen Gewinnen. Bereits ausgegebene Anleihen verlieren an Wert, wenn die Zinsen steigen, weil neue mehr zahlen; lange Laufzeiten trifft das am stärksten. Ein höherer US-Zins zieht zudem oft Geld in den Dollar, was Dollarschulden anderer Länder verteuert. Das Signal weiterer Erhöhungen zählt so viel wie die Erhöhung selbst: Preise richten sich nach dem, was der Markt erwartet, nicht nur nach dem, was passiert ist."
+    },
+    "a_favor": [
+     {
+      "es": "Credibilidad: subir la tasa pese a la presión política puede convencer al mercado de que la inflación se controlará, lo que con el tiempo suele bajar las tasas de los bonos largos.",
+      "en": "Credibility: raising rates despite political pressure can convince the market that inflation will be contained, which over time tends to lower long-term bond yields.",
+      "pt": "Credibilidade: subir os juros apesar da pressão política pode convencer o mercado de que a inflação será controlada, o que com o tempo costuma baixar os juros dos títulos longos.",
+      "fr": "Crédibilité : relever les taux malgré la pression politique peut convaincre le marché que l'inflation sera maîtrisée, ce qui tend à faire baisser à terme les taux longs.",
+      "de": "Glaubwürdigkeit: Trotz politischem Druck die Zinsen zu erhöhen, kann den Markt überzeugen, dass die Inflation unter Kontrolle kommt; das senkt mit der Zeit oft die Renditen langer Anleihen."
+     },
+     {
+      "es": "Bancos: con tasas más altas, la diferencia entre lo que cobran por prestar y lo que pagan por los depósitos puede ampliarse, siempre que no suban mucho los préstamos impagos.",
+      "en": "Banks: with higher rates, the gap between what they charge on loans and what they pay on deposits can widen, as long as unpaid loans don't rise much.",
+      "pt": "Bancos: com juros mais altos, a diferença entre o que cobram ao emprestar e o que pagam pelos depósitos pode aumentar, desde que a inadimplência não suba muito.",
+      "fr": "Banques : avec des taux plus hauts, l'écart entre ce qu'elles facturent sur les prêts et ce qu'elles versent sur les dépôts peut s'élargir, tant que les impayés n'augmentent pas trop.",
+      "de": "Banken: Bei höheren Zinsen kann die Spanne zwischen Kredit- und Einlagenzins wachsen, solange die Kreditausfälle nicht stark steigen."
+     },
+     {
+      "es": "Ahorro sin riesgo: los fondos de mercado monetario y los bonos cortos nuevos rinden más, lo que mejora la parte conservadora de una cartera.",
+      "en": "Low-risk savings: money market funds and new short-term bonds yield more, which improves the conservative part of a portfolio.",
+      "pt": "Reserva sem risco: fundos de curto prazo e títulos curtos novos rendem mais, o que melhora a parte conservadora de uma carteira.",
+      "fr": "Épargne sans risque : fonds monétaires et nouvelles obligations courtes rapportent plus, ce qui améliore la partie prudente d'un portefeuille.",
+      "de": "Sicheres Sparen: Geldmarktfonds und neue kurze Anleihen bringen mehr, das stärkt den vorsichtigen Teil eines Depots."
+     }
+    ],
+    "en_contra": [
+     {
+      "es": "Valoración: una tasa de descuento mayor reduce el valor de hoy de las ganancias futuras, con más efecto en las empresas de crecimiento y en el Nasdaq que en sectores de ganancias estables.",
+      "en": "Valuation: a higher discount rate lowers today's value of future profits, hitting growth companies and the Nasdaq harder than sectors with steady earnings.",
+      "pt": "Avaliação: uma taxa de desconto maior reduz o valor presente dos lucros futuros, com mais efeito nas empresas de crescimento e na Nasdaq do que em setores de lucro estável.",
+      "fr": "Valorisation : un taux d'actualisation plus élevé réduit la valeur actuelle des bénéfices futurs, surtout pour les valeurs de croissance et le Nasdaq, moins pour les secteurs aux bénéfices stables.",
+      "de": "Bewertung: Ein höherer Diskontzins senkt den heutigen Wert künftiger Gewinne, stärker bei Wachstumsfirmen und im Nasdaq als in Branchen mit stabilen Gewinnen."
+     },
+     {
+      "es": "Bonos ya emitidos: si suben las tasas, bajan sus precios; los fondos de bonos largos, como TLT, son los más sensibles.",
+      "en": "Existing bonds: when rates rise, their prices fall; long-bond funds like TLT are the most sensitive.",
+      "pt": "Títulos já emitidos: se os juros sobem, os preços caem; fundos de títulos longos, como o TLT, são os mais sensíveis.",
+      "fr": "Obligations existantes : quand les taux montent, leurs prix baissent ; les fonds d'obligations longues comme TLT sont les plus sensibles.",
+      "de": "Bestehende Anleihen: Steigen die Zinsen, fallen ihre Kurse; Fonds mit langen Anleihen wie TLT reagieren am stärksten."
+     },
+     {
+      "es": "Deuda: las empresas con préstamos a tasa variable, o que deben refinanciar pronto, ven subir su gasto en intereses y se les aprietan los márgenes.",
+      "en": "Debt: companies with floating-rate loans, or that must refinance soon, see interest costs rise and margins squeezed.",
+      "pt": "Dívida: empresas com empréstimos a juros variáveis, ou que precisam refinanciar logo, veem o gasto com juros subir e as margens apertarem.",
+      "fr": "Dette : les entreprises à taux variable, ou qui doivent se refinancer bientôt, voient leurs charges d'intérêts monter et leurs marges se resserrer.",
+      "de": "Schulden: Firmen mit variabel verzinsten Krediten oder baldiger Refinanzierung zahlen mehr Zinsen, ihre Margen werden enger."
+     },
+     {
+      "es": "Crecimiento: si la Fed cumple las subidas que anticipa, aumenta el riesgo de que el consumo y la inversión se frenen más de lo previsto.",
+      "en": "Growth: if the Fed follows through on the increases it signals, the risk rises that spending and investment slow more than expected.",
+      "pt": "Crescimento: se o Fed cumprir as altas que sinaliza, aumenta o risco de o consumo e o investimento desacelerarem mais do que o previsto.",
+      "fr": "Croissance : si la Fed réalise les hausses annoncées, le risque augmente que consommation et investissement ralentissent plus que prévu.",
+      "de": "Wachstum: Setzt die Fed die angedeuteten Erhöhungen um, steigt das Risiko, dass Konsum und Investitionen stärker als erwartet nachlassen."
+     }
+    ],
+    "riesgos": [
+     {
+      "es": "Si los próximos datos de inflación bajan rápido, la Fed podría no hacer las subidas que anticipa, y la lectura cambiaría a favor de acciones y bonos.",
+      "en": "If upcoming inflation data drop quickly, the Fed might skip the increases it signals, and the reading would shift in favor of stocks and bonds.",
+      "pt": "Se os próximos dados de inflação caírem rápido, o Fed pode não fazer as altas que sinaliza, e a leitura mudaria a favor de ações e títulos.",
+      "fr": "Si les prochains chiffres d'inflation baissent vite, la Fed pourrait renoncer aux hausses annoncées, et la lecture deviendrait favorable aux actions et aux obligations.",
+      "de": "Sinken die nächsten Inflationsdaten schnell, könnte die Fed auf die angedeuteten Erhöhungen verzichten, und die Lesart würde für Aktien und Anleihen günstiger."
+     },
+     {
+      "es": "Si la presión política sobre la Fed crece, el mercado podría dudar de su independencia y pedir más interés por los bonos largos.",
+      "en": "If political pressure on the Fed grows, the market could doubt its independence and demand more interest on long bonds.",
+      "pt": "Se a pressão política sobre o Fed crescer, o mercado pode duvidar da sua independência e exigir mais juros nos títulos longos.",
+      "fr": "Si la pression politique sur la Fed s'accentue, le marché pourrait douter de son indépendance et exiger plus d'intérêts sur les obligations longues.",
+      "de": "Wächst der politische Druck auf die Fed, könnte der Markt an ihrer Unabhängigkeit zweifeln und höhere Zinsen für lange Anleihen verlangen."
+     }
+    ],
+    "datos_a_mirar": [
+     {
+      "fecha": "",
+      "que": {
+       "es": "El próximo dato de inflación de EE. UU.: si baja, las subidas anunciadas pierden fuerza; si sube, se vuelven más probables.",
+       "en": "The next US inflation report: if it falls, the signaled increases lose force; if it rises, they become more likely.",
+       "pt": "O próximo dado de inflação dos EUA: se cair, as altas anunciadas perdem força; se subir, ficam mais prováveis.",
+       "fr": "Le prochain chiffre d'inflation américain : s'il baisse, les hausses annoncées perdent de leur force ; s'il monte, elles deviennent plus probables.",
+       "de": "Die nächsten US-Inflationsdaten: Sinken sie, verlieren die angedeuteten Erhöhungen an Gewicht; steigen sie, werden sie wahrscheinlicher."
+      }
+     },
+     {
+      "fecha": "",
+      "que": {
+       "es": "La tasa del bono del Tesoro a 10 años: si sube tras la decisión, también se encarece el crédito largo, como las hipotecas.",
+       "en": "The 10-year Treasury yield: if it rises after the decision, long-term credit such as mortgages also gets more expensive.",
+       "pt": "O juro do título do Tesouro de 10 anos: se subir depois da decisão, o crédito longo, como as hipotecas, também fica mais caro.",
+       "fr": "Le taux du bon du Trésor à 10 ans : s'il monte après la décision, le crédit long, comme les prêts immobiliers, renchérit aussi.",
+       "de": "Die Rendite zehnjähriger US-Staatsanleihen: Steigt sie nach dem Entscheid, werden auch lange Kredite wie Hypotheken teurer."
+      }
+     }
+    ]
    },
+   "terminos": [
+    {
+     "termino": {
+      "es": "Reserva Federal (Fed)",
+      "en": "Federal Reserve (Fed)",
+      "pt": "Federal Reserve (Fed)",
+      "fr": "Réserve fédérale (Fed)",
+      "de": "Federal Reserve (Fed)"
+     },
+     "definicion": {
+      "es": "El banco central de Estados Unidos. Fija la tasa de interés de referencia y busca que los precios suban poco y que haya empleo.",
+      "en": "The central bank of the United States. It sets the benchmark interest rate and aims for low inflation and strong employment.",
+      "pt": "O banco central dos Estados Unidos. Define a taxa de juros de referência e busca preços estáveis e emprego.",
+      "fr": "La banque centrale des États-Unis. Elle fixe le taux directeur et vise des prix stables et un emploi élevé.",
+      "de": "Die Zentralbank der USA. Sie legt den Leitzins fest und soll für stabile Preise und hohe Beschäftigung sorgen."
+     }
+    },
+    {
+     "termino": {
+      "es": "Tasa de interés de referencia",
+      "en": "Benchmark interest rate",
+      "pt": "Taxa de juros de referência",
+      "fr": "Taux directeur",
+      "de": "Leitzins"
+     },
+     "definicion": {
+      "es": "El interés que fija el banco central para los préstamos de un día entre bancos. De ella dependen las tasas de hipotecas, tarjetas y préstamos.",
+      "en": "The interest rate the central bank sets for overnight loans between banks. Rates on mortgages, cards and loans follow it.",
+      "pt": "Os juros que o banco central define para empréstimos de um dia entre bancos. Deles dependem os juros de hipotecas, cartões e empréstimos.",
+      "fr": "Le taux que fixe la banque centrale pour les prêts au jour le jour entre banques. Les taux des crédits immobiliers, cartes et prêts en dépendent.",
+      "de": "Der Zins, den die Notenbank für Übernachtkredite zwischen Banken festlegt. Davon hängen die Zinsen für Hypotheken, Karten und Kredite ab."
+     }
+    },
+    {
+     "termino": {
+      "es": "Cuarto de punto",
+      "en": "Quarter point",
+      "pt": "Um quarto de ponto",
+      "fr": "Quart de point",
+      "de": "Viertelpunkt"
+     },
+     "definicion": {
+      "es": "0,25 puntos porcentuales, el tamaño más común de una subida o bajada de tasas. Por ejemplo, de 3 % a 3,25 %.",
+      "en": "0.25 percentage points, the most common size of a rate move. For example, from 3% to 3.25%.",
+      "pt": "0,25 ponto percentual, o tamanho mais comum de uma alta ou corte de juros. Por exemplo, de 3 % para 3,25 %.",
+      "fr": "0,25 point de pourcentage, la taille la plus courante d'une hausse ou d'une baisse de taux. Par exemple, de 3 % à 3,25 %.",
+      "de": "0,25 Prozentpunkte, die übliche Größe einer Zinsänderung. Zum Beispiel von 3 % auf 3,25 %."
+     }
+    },
+    {
+     "termino": {
+      "es": "Inflación",
+      "en": "Inflation",
+      "pt": "Inflação",
+      "fr": "Inflation",
+      "de": "Inflation"
+     },
+     "definicion": {
+      "es": "Cuánto suben los precios en general. Con inflación alta, el mismo dinero compra menos cosas.",
+      "en": "How much prices rise in general. With high inflation, the same money buys fewer things.",
+      "pt": "Quanto os preços sobem em geral. Com inflação alta, o mesmo dinheiro compra menos coisas.",
+      "fr": "La hausse générale des prix. Avec une inflation élevée, le même argent achète moins de choses.",
+      "de": "Wie stark die Preise insgesamt steigen. Bei hoher Inflation kauft man mit demselben Geld weniger."
+     }
+    }
+   ],
+   "afectados": [
+    {
+     "nombre": {
+      "es": "Bonos largos de EE. UU.",
+      "en": "Long-term US bonds",
+      "pt": "Títulos longos dos EUA",
+      "fr": "Obligations longues américaines",
+      "de": "Lange US-Anleihen"
+     },
+     "simbolo": "TLT",
+     "tipo": "fondo",
+     "efecto": "baja",
+     "intensidad": "media",
+     "plazo": "meses",
+     "porque": {
+      "es": "Cuando suben las tasas, los bonos ya emitidos pierden precio porque los nuevos pagan más; los de plazo largo son los más sensibles.",
+      "en": "When rates rise, existing bonds lose value because new ones pay more; long-dated bonds are the most sensitive.",
+      "pt": "Quando os juros sobem, os títulos já emitidos perdem preço porque os novos pagam mais; os de prazo longo são os mais sensíveis.",
+      "fr": "Quand les taux montent, les obligations existantes perdent de la valeur car les nouvelles rapportent plus ; les longues sont les plus sensibles.",
+      "de": "Steigen die Zinsen, verlieren bestehende Anleihen an Wert, weil neue mehr zahlen; lange Laufzeiten sind am empfindlichsten."
+     }
+    },
+    {
+     "nombre": {
+      "es": "Tecnológicas (Nasdaq 100)",
+      "en": "Tech stocks (Nasdaq 100)",
+      "pt": "Tecnologia (Nasdaq 100)",
+      "fr": "Tech (Nasdaq 100)",
+      "de": "Tech-Werte (Nasdaq 100)"
+     },
+     "simbolo": "QQQ",
+     "tipo": "fondo",
+     "efecto": "baja",
+     "intensidad": "media",
+     "plazo": "meses",
+     "porque": {
+      "es": "Su valor depende mucho de ganancias futuras, que valen menos hoy cuando las tasas suben.",
+      "en": "Their value depends heavily on future profits, which are worth less today when rates rise.",
+      "pt": "Seu valor depende muito de lucros futuros, que valem menos hoje quando os juros sobem.",
+      "fr": "Leur valeur dépend beaucoup de bénéfices futurs, qui valent moins aujourd'hui quand les taux montent.",
+      "de": "Ihr Wert hängt stark an künftigen Gewinnen, die bei steigenden Zinsen heute weniger wert sind."
+     }
+    },
+    {
+     "nombre": {
+      "es": "JPMorgan",
+      "en": "JPMorgan",
+      "pt": "JPMorgan",
+      "fr": "JPMorgan",
+      "de": "JPMorgan"
+     },
+     "simbolo": "JPM",
+     "tipo": "empresa",
+     "efecto": "mixto",
+     "intensidad": "baja",
+     "plazo": "meses",
+     "porque": {
+      "es": "Puede cobrar más por prestar, pero el crédito caro también puede bajar la demanda de préstamos y subir los impagos.",
+      "en": "It can charge more to lend, but expensive credit can also cut loan demand and raise defaults.",
+      "pt": "Pode cobrar mais para emprestar, mas o crédito caro também pode reduzir a procura por empréstimos e aumentar a inadimplência.",
+      "fr": "Elle peut prêter plus cher, mais le crédit cher peut aussi réduire la demande de prêts et augmenter les impayés.",
+      "de": "Sie kann mehr für Kredite verlangen, aber teure Kredite können auch die Nachfrage senken und Ausfälle erhöhen."
+     }
+    },
+    {
+     "nombre": {
+      "es": "S&P 500",
+      "en": "S&P 500",
+      "pt": "S&P 500",
+      "fr": "S&P 500",
+      "de": "S&P 500"
+     },
+     "simbolo": "VOO",
+     "tipo": "fondo",
+     "efecto": "baja",
+     "intensidad": "baja",
+     "plazo": "meses",
+     "porque": {
+      "es": "Un crédito más caro por más tiempo suele presionar las ganancias de muchas empresas a la vez.",
+      "en": "Credit staying expensive for longer tends to squeeze many companies' profits at once.",
+      "pt": "Crédito mais caro por mais tempo costuma pressionar o lucro de muitas empresas ao mesmo tempo.",
+      "fr": "Un crédit cher plus longtemps pèse souvent sur les bénéfices de nombreuses entreprises à la fois.",
+      "de": "Länger teure Kredite drücken meist die Gewinne vieler Firmen gleichzeitig."
+     }
+    },
+    {
+     "nombre": {
+      "es": "Dólar",
+      "en": "US dollar",
+      "pt": "Dólar",
+      "fr": "Dollar",
+      "de": "US-Dollar"
+     },
+     "simbolo": "",
+     "tipo": "moneda",
+     "efecto": "sube",
+     "intensidad": "baja",
+     "plazo": "dias",
+     "porque": {
+      "es": "Tasas más altas en EE. UU. suelen atraer dinero hacia inversiones en dólares.",
+      "en": "Higher US rates tend to draw money into dollar investments.",
+      "pt": "Juros mais altos nos EUA costumam atrair dinheiro para investimentos em dólar.",
+      "fr": "Des taux américains plus élevés attirent souvent l'argent vers les placements en dollars.",
+      "de": "Höhere US-Zinsen ziehen oft Geld in Dollar-Anlagen."
+     }
+    }
+   ],
    "empresas": [
     {
-     "simbolo": "MSFT",
-     "confianza": "media",
+     "simbolo": "VOO",
      "corto": {
-      "tono": "negativo",
+      "tono": "neutral",
       "texto": {
-       "es": "Mientras sigan las dudas sobre OpenAI, la acción puede seguir bajo presión en los próximos días.",
-       "en": "While doubts about OpenAI persist, the stock may stay under pressure in the coming days.",
-       "pt": "Enquanto houver dúvidas sobre a OpenAI, a ação pode continuar pressionada nos próximos dias.",
-       "fr": "Tant que les doutes sur OpenAI persistent, l'action peut rester sous pression dans les prochains jours.",
-       "de": "Solange die Zweifel an OpenAI bleiben, kann die Aktie in den nächsten Tagen unter Druck bleiben."
+       "es": "La nota no dice cómo reaccionó la bolsa ni si la subida ya se esperaba.",
+       "en": "The story doesn't say how stocks reacted or whether the increase was expected.",
+       "pt": "A notícia não diz como a bolsa reagiu nem se a alta já era esperada.",
+       "fr": "L'article ne dit pas comment la Bourse a réagi ni si la hausse était attendue.",
+       "de": "Der Artikel sagt nicht, wie die Börse reagierte oder ob die Erhöhung erwartet war."
       }
      },
      "largo": {
       "tono": "mixto",
       "texto": {
-       "es": "A largo plazo pesa más si su negocio de nube sigue creciendo; una sola noticia rara vez cambia eso.",
-       "en": "In the long run, what matters more is whether its cloud business keeps growing; a single story rarely changes that.",
-       "pt": "No longo prazo, pesa mais se o negócio de nuvem continuar crescendo; uma única notícia raramente muda isso.",
-       "fr": "À long terme, l'essentiel est que son activité cloud continue de croître ; une seule nouvelle change rarement cela.",
-       "de": "Langfristig zählt eher, ob das Cloud-Geschäft weiter wächst; eine einzelne Nachricht ändert das selten."
+       "es": "Crédito caro por más tiempo presiona las ganancias, pero controlar la inflación ayuda a la economía con los años.",
+       "en": "Credit staying expensive longer squeezes profits, but controlling inflation helps the economy over the years.",
+       "pt": "Crédito caro por mais tempo pressiona os lucros, mas controlar a inflação ajuda a economia ao longo dos anos.",
+       "fr": "Un crédit cher plus longtemps pèse sur les bénéfices, mais maîtriser l'inflation aide l'économie au fil des ans.",
+       "de": "Länger teure Kredite drücken die Gewinne, aber eine kontrollierte Inflation hilft der Wirtschaft über die Jahre."
       }
-     }
+     },
+     "confianza": "baja"
     },
     {
-     "simbolo": "VOO",
-     "confianza": "media",
+     "simbolo": "TLT",
      "corto": {
       "tono": "negativo",
       "texto": {
-       "es": "Microsoft es una parte grande del S&P 500, así que su caída resta un poco al fondo, aunque el efecto es pequeño.",
-       "en": "Microsoft is a large part of the S&P 500, so its drop pulls the fund down a little, although the effect is small.",
-       "pt": "A Microsoft é uma parte grande do S&P 500, então sua queda puxa o fundo um pouco para baixo, embora o efeito seja pequeno.",
-       "fr": "Microsoft représente une grande part du S&P 500 : sa baisse pèse un peu sur le fonds, mais l'effet reste faible.",
-       "de": "Microsoft ist ein großer Teil des S&P 500; der Rückgang drückt den Fonds etwas, der Effekt ist aber klein."
+       "es": "Los bonos largos suelen perder precio cuando el mercado espera más subidas de tasas.",
+       "en": "Long bonds tend to lose value when the market expects more rate increases.",
+       "pt": "Títulos longos costumam perder preço quando o mercado espera mais altas de juros.",
+       "fr": "Les obligations longues perdent souvent de la valeur quand le marché anticipe d'autres hausses.",
+       "de": "Lange Anleihen verlieren meist an Wert, wenn der Markt weitere Erhöhungen erwartet."
       }
      },
      "largo": {
-      "tono": "neutral",
+      "tono": "mixto",
       "texto": {
-       "es": "El fondo reparte tu dinero en 500 empresas, así que una sola empresa casi nunca decide su resultado a largo plazo.",
-       "en": "The fund spreads your money across 500 companies, so a single company almost never decides its long-term result.",
-       "pt": "O fundo divide seu dinheiro entre 500 empresas, então uma só empresa quase nunca decide o resultado no longo prazo.",
-       "fr": "Le fonds répartit votre argent sur 500 entreprises : une seule entreprise ne décide presque jamais du résultat à long terme.",
-       "de": "Der Fonds verteilt dein Geld auf 500 Unternehmen; ein einzelnes entscheidet fast nie über das langfristige Ergebnis."
+       "es": "Si la inflación cede, las tasas largas podrían bajar después y estos bonos recuperar precio.",
+       "en": "If inflation eases, long rates could fall later and these bonds regain value.",
+       "pt": "Se a inflação ceder, os juros longos podem cair depois e esses títulos recuperar preço.",
+       "fr": "Si l'inflation reflue, les taux longs pourraient baisser ensuite et ces obligations se reprendre.",
+       "de": "Lässt die Inflation nach, könnten die langen Zinsen später sinken und diese Anleihen sich erholen."
       }
-     }
+     },
+     "confianza": "baja"
     }
    ],
-   "desglose": {
-    "que_paso": {
-     "es": "Las acciones de Microsoft bajaron con fuerza en pocos días. El medio relaciona buena parte de la caída con dudas sobre OpenAI, la empresa que hace ChatGPT y en la que Microsoft invirtió miles de millones de dólares. Microsoft vende acceso a los modelos de OpenAI dentro de su nube (Azure) y de productos como Copilot. Si OpenAI crece más lento o gasta más de lo previsto, el negocio de inteligencia artificial de Microsoft podría dejar menos ganancias de las que el mercado ya había puesto en el precio.",
-     "en": "Microsoft shares fell sharply in a few days. The outlet links much of the drop to doubts about OpenAI, the company behind ChatGPT, in which Microsoft has invested billions of dollars. Microsoft sells access to OpenAI's models through its cloud (Azure) and products like Copilot. If OpenAI grows more slowly or spends more than expected, Microsoft's AI business could earn less than the market had already priced in."
-    },
-    "contexto": {
-     "es": "Durante dos años el mercado premió a las empresas que más invertían en inteligencia artificial. Ahora la pregunta cambió: ya no es quién invierte más, sino quién logra cobrar lo suficiente para recuperar ese gasto. Microsoft es de las que más gasta en centros de datos, así que es de las primeras en sentir esa duda.",
-     "en": "For two years the market rewarded companies that invested most in AI. Now the question has changed: it's no longer who invests most, but who manages to charge enough to recover that spending. Microsoft is among the biggest spenders on data centers, so it's among the first to feel that doubt."
-    },
-    "datos_clave": [
-     {
-      "es": "La caída se concentró en pocos días, según el medio.",
-      "en": "The drop was concentrated in a few days, according to the outlet."
-     }
-    ],
-    "afectados": [
-     {
-      "nombre": {
-       "es": "Microsoft",
-       "en": "Microsoft"
-      },
-      "simbolo": "MSFT",
-      "tipo": "empresa",
-      "efecto": "baja",
-      "intensidad": "alta",
-      "plazo": "dias",
-      "porque": {
-       "es": "Es la socia principal de OpenAI: si OpenAI vale menos o gasta más, Microsoft gana menos por su inversión y por Azure.",
-       "en": "It's OpenAI's main partner: if OpenAI is worth less or spends more, Microsoft earns less on its stake and on Azure."
-      }
-     },
-     {
-      "nombre": {
-       "es": "Nvidia",
-       "en": "Nvidia"
-      },
-      "simbolo": "NVDA",
-      "tipo": "empresa",
-      "efecto": "baja",
-      "intensidad": "media",
-      "plazo": "meses",
-      "porque": {
-       "es": "Si los grandes clientes dudan de la ganancia de la IA, podrían comprar menos chips para centros de datos.",
-       "en": "If big customers doubt AI's payoff, they could buy fewer data center chips."
-      }
-     },
-     {
-      "nombre": {
-       "es": "Alphabet (Google)",
-       "en": "Alphabet (Google)"
-      },
-      "simbolo": "GOOGL",
-      "tipo": "empresa",
-      "efecto": "mixto",
-      "intensidad": "baja",
-      "plazo": "meses",
-      "porque": {
-       "es": "Compite con OpenAI con Gemini: podría ganar clientes, pero también sufre la misma duda sobre el gasto en IA.",
-       "en": "It competes with OpenAI through Gemini: it could win customers, but it faces the same doubt about AI spending."
-      }
-     },
-     {
-      "nombre": {
-       "es": "Oracle",
-       "en": "Oracle"
-      },
-      "simbolo": "ORCL",
-      "tipo": "empresa",
-      "efecto": "baja",
-      "intensidad": "media",
-      "plazo": "meses",
-      "porque": {
-       "es": "Tiene grandes contratos de nube con OpenAI; menos crecimiento de OpenAI podría significar menos ingresos futuros.",
-       "en": "It has large cloud contracts with OpenAI; slower OpenAI growth could mean less future revenue."
-      }
-     },
-     {
-      "nombre": {
-       "es": "S&P 500",
-       "en": "S&P 500"
-      },
-      "simbolo": "VOO",
-      "tipo": "fondo",
-      "efecto": "baja",
-      "intensidad": "baja",
-      "plazo": "dias",
-      "porque": {
-       "es": "Microsoft pesa cerca del 6 % del índice: cuando cae fuerte, arrastra un poco a todo el fondo.",
-       "en": "Microsoft is about 6% of the index: when it falls hard, it drags the whole fund down a little."
-      }
-     }
-    ],
-    "segundo_orden": [
-     {
-      "es": "Si el mercado sigue dudando de la ganancia de la IA, las grandes tecnológicas podrían moderar su gasto en centros de datos, y eso llegaría a los vendedores de chips, energía y equipos.",
-      "en": "If the market keeps doubting AI's payoff, big tech could slow its data center spending, and that would reach sellers of chips, power and equipment."
-     }
-    ],
-    "vigilar": [
-     {
-      "fecha": "",
-      "que": {
-       "es": "Lo que diga Microsoft sobre sus ingresos de Azure en su próximo informe: si la nube sigue creciendo rápido, la duda pierde fuerza.",
-       "en": "What Microsoft says about Azure revenue in its next report: if the cloud keeps growing fast, the doubt loses strength."
-      }
-     },
-     {
-      "fecha": "",
-      "que": {
-       "es": "Noticias sobre la financiación de OpenAI: una ronda a menor valor sería una mala señal; una a mayor valor, una buena.",
-       "en": "News on OpenAI's funding: a round at a lower value would be a bad sign; a higher one, a good sign."
-      }
-     }
-    ],
-    "no_sabemos": {
-     "es": "La nota no da cifras de cuánto gana Microsoft hoy con OpenAI, así que no se puede medir cuánto de la caída es justificada.",
-     "en": "The piece gives no figures on how much Microsoft earns from OpenAI today, so it's hard to measure how much of the drop is justified."
-    },
-    "certeza": "media",
-    "certeza_porque": {
-     "es": "La caída es un hecho, pero la causa es la interpretación del medio y puede haber otras razones.",
-     "en": "The drop is a fact, but the cause is the outlet's interpretation and there may be other reasons."
-    }
+   "no_sabemos": {
+    "es": "La nota no dice en qué nivel quedó la tasa, cuántas subidas más anticipa la Fed ni cómo reaccionaron los mercados. Saber si la subida ya se esperaba cambiaría mucho la lectura.",
+    "en": "The story doesn't say where the rate now stands, how many more increases the Fed expects or how markets reacted. Knowing whether the move was already expected would change the reading a lot.",
+    "pt": "A notícia não diz em que nível a taxa ficou, quantas altas a mais o Fed prevê nem como os mercados reagiram. Saber se a alta já era esperada mudaria muito a leitura.",
+    "fr": "L'article ne dit pas où se situe le taux, combien de hausses la Fed prévoit ni comment les marchés ont réagi. Savoir si la hausse était attendue changerait beaucoup la lecture.",
+    "de": "Der Artikel nennt weder das Zinsniveau noch, wie viele Erhöhungen die Fed erwartet oder wie die Märkte reagierten. Ob die Erhöhung erwartet war, würde die Lesart stark verändern."
+   },
+   "certeza": "media",
+   "certeza_porque": {
+    "es": "La decisión es un hecho confirmado, pero solo tenemos el título y la descripción, y el efecto en los mercados depende de datos que la nota no da.",
+    "en": "The decision is a confirmed fact, but we only have the headline and description, and the market effect depends on data the story doesn't give.",
+    "pt": "A decisão é um fato confirmado, mas só temos o título e a descrição, e o efeito nos mercados depende de dados que a notícia não traz.",
+    "fr": "La décision est un fait confirmé, mais nous n'avons que le titre et la description, et l'effet sur les marchés dépend de données absentes de l'article.",
+    "de": "Die Entscheidung ist bestätigt, aber wir haben nur Titel und Beschreibung, und die Wirkung auf die Märkte hängt von Daten ab, die der Artikel nicht nennt."
    }
   }
  },
  {
   "k": "NVDA",
-  "u": "https://www.fool.com/investing/2026/12/06/nvidia-s-q-10-report-is-late-here-s-what-you-need-to-know/",
+  "u": "https://www.aol.com/articles/nvidia-faces-filing-deadline-warning-155031000.html",
+  "palabras": [
+   "Weak Financial Controls",
+   "Filing Deadline"
+  ],
   "salida": {
    "relevante": true,
-   "resumen": {
-    "es": "Nvidia no entregó a tiempo su informe trimestral obligatorio (llamado 10-Q), donde las empresas de EE. UU. muestran sus cuentas. El retraso llega mientras la junta directiva investiga a su director ejecutivo. El medio explica qué significa el retraso y qué puede pasar después.",
-    "en": "Nvidia did not file its required quarterly report (called a 10-Q), where US companies show their accounts, on time. The delay comes while the board investigates its CEO. The outlet explains what the delay means and what could happen next.",
-    "pt": "A Nvidia não entregou no prazo seu relatório trimestral obrigatório (chamado 10-Q), onde as empresas dos EUA mostram suas contas. O atraso acontece enquanto o conselho investiga o seu CEO. O veículo explica o que o atraso significa e o que pode acontecer depois.",
-    "fr": "Nvidia n'a pas déposé à temps son rapport trimestriel obligatoire (appelé 10-Q), où les entreprises américaines présentent leurs comptes. Ce retard survient alors que le conseil d'administration enquête sur son PDG. Le média explique ce que signifie ce retard et la suite possible.",
-    "de": "Nvidia hat den vorgeschriebenen Quartalsbericht (10-Q), in dem US-Unternehmen ihre Zahlen zeigen, nicht rechtzeitig eingereicht. Die Verzögerung kommt, während der Verwaltungsrat den Firmenchef untersucht. Das Medium erklärt, was das bedeutet und was folgen könnte."
-   },
-   "por_que_importa": {
-    "es": "Cuando una empresa tan grande se atrasa con sus cuentas, los inversionistas suelen ponerse nerviosos hasta saber el motivo, y eso puede mover el precio.",
-    "en": "When a company this large is late with its accounts, investors tend to get nervous until they know why, and that can move the price.",
-    "pt": "Quando uma empresa tão grande atrasa suas contas, os investidores costumam ficar nervosos até saber o motivo, e isso pode mexer no preço.",
-    "fr": "Quand une entreprise aussi grande publie ses comptes en retard, les investisseurs s'inquiètent souvent jusqu'à en connaître la raison, ce qui peut faire bouger le cours.",
-    "de": "Wenn ein so großes Unternehmen seine Zahlen verspätet vorlegt, werden Anleger oft nervös, bis der Grund klar ist – das kann den Kurs bewegen."
-   },
-   "que_vigilar": {
-    "es": "La fecha en que Nvidia entregue el informe y el resultado de la investigación de la junta directiva.",
-    "en": "The date Nvidia files the report and the outcome of the board's investigation.",
-    "pt": "A data em que a Nvidia entregar o relatório e o resultado da investigação do conselho.",
-    "fr": "La date à laquelle Nvidia déposera le rapport et l'issue de l'enquête du conseil.",
-    "de": "Wann Nvidia den Bericht einreicht und wie die Untersuchung des Verwaltungsrats ausgeht."
-   },
-   "empresas": [
-    {
-     "simbolo": "NVDA",
-     "confianza": "media",
-     "corto": {
-      "tono": "negativo",
-      "texto": {
-       "es": "La incertidumbre puede hacer que la acción se mueva más de lo normal hasta que se publique el informe.",
-       "en": "The uncertainty may make the stock move more than usual until the report is published.",
-       "pt": "A incerteza pode fazer a ação oscilar mais do que o normal até o relatório sair.",
-       "fr": "L'incertitude peut faire bouger l'action plus que d'habitude jusqu'à la publication du rapport.",
-       "de": "Die Unsicherheit kann die Aktie stärker schwanken lassen, bis der Bericht erscheint."
-      }
-     },
-     "largo": {
-      "tono": "mixto",
-      "texto": {
-       "es": "Si las cuentas salen en orden, el efecto suele pasar; si aparecen problemas, podría pesar más tiempo.",
-       "en": "If the accounts turn out fine, the effect usually fades; if problems appear, it could weigh for longer.",
-       "pt": "Se as contas estiverem em ordem, o efeito costuma passar; se surgirem problemas, pode pesar por mais tempo.",
-       "fr": "Si les comptes sont en ordre, l'effet s'estompe souvent ; si des problèmes apparaissent, il pourrait durer.",
-       "de": "Sind die Zahlen in Ordnung, verfliegt der Effekt meist; tauchen Probleme auf, könnte er länger wirken."
-      }
-     }
+   "basico": {
+    "resumen": {
+     "es": "Nvidia no entregó a tiempo el informe de cuentas que debe presentar cada tres meses. También reconoció ante las autoridades que algunos de sus jefes no contaron relaciones que podían chocar con los intereses de la empresa. Importa porque quien invierte necesita confiar en que las cuentas de una empresa están bien revisadas.",
+     "en": "Nvidia didn't deliver on time the financial report it must file every three months. It also told the authorities that some of its top managers didn't disclose relationships that could clash with the company's interests. This matters because investors need to trust that a company's books are properly checked.",
+     "pt": "A Nvidia não entregou a tempo o relatório de contas que precisa apresentar a cada três meses. Também admitiu às autoridades que alguns de seus chefes não informaram relações que podiam entrar em conflito com os interesses da empresa. Importa porque quem investe precisa confiar que as contas de uma empresa são bem revisadas.",
+     "fr": "Nvidia n'a pas remis à temps le rapport financier qu'elle doit publier tous les trois mois. Elle a aussi reconnu auprès des autorités que certains dirigeants n'avaient pas déclaré des relations pouvant aller contre les intérêts de l'entreprise. C'est important, car un investisseur doit pouvoir se fier aux comptes d'une entreprise.",
+     "de": "Nvidia hat den Finanzbericht, den sie alle drei Monate einreichen muss, nicht rechtzeitig abgegeben. Außerdem räumte sie gegenüber den Behörden ein, dass einige Chefs Beziehungen verschwiegen haben, die den Interessen der Firma schaden könnten. Das zählt, weil Anleger darauf vertrauen müssen, dass die Zahlen einer Firma sauber geprüft sind."
+    },
+    "a_favor": {
+     "es": "Lo reconoció ella misma, lo que puede ser el primer paso para corregirlo, y la nota no habla de menos ventas de chips.",
+     "en": "The company disclosed it itself, which can be the first step to fixing it, and the story doesn't mention lower chip sales.",
+     "pt": "A própria empresa admitiu, o que pode ser o primeiro passo para corrigir, e a notícia não fala em menos vendas de chips.",
+     "fr": "L'entreprise l'a reconnu elle-même, ce qui peut être un premier pas pour corriger, et l'article ne parle pas de baisse des ventes de puces.",
+     "de": "Die Firma hat es selbst offengelegt, das kann der erste Schritt zur Behebung sein, und der Artikel spricht nicht von weniger Chipverkäufen."
+    },
+    "en_contra": {
+     "es": "Si las cuentas no están bien vigiladas, los inversores confían menos, y por una empresa en la que se confía menos se suele pagar menos.",
+     "en": "If the books aren't well controlled, investors trust the company less, and people usually pay less for a company they trust less.",
+     "pt": "Se as contas não são bem vigiadas, os investidores confiam menos, e por uma empresa em que se confia menos costuma-se pagar menos.",
+     "fr": "Si les comptes sont mal surveillés, les investisseurs font moins confiance, et on paie généralement moins cher une entreprise en qui on a moins confiance.",
+     "de": "Werden die Zahlen schlecht kontrolliert, vertrauen Anleger weniger, und für eine Firma mit weniger Vertrauen zahlt man meist weniger."
     }
-   ],
-   "desglose": {
+   },
+   "normal": {
     "que_paso": {
-     "es": "Nvidia no presentó a tiempo su 10-Q, el informe trimestral obligatorio donde las empresas de EE. UU. muestran sus cuentas al regulador (la SEC). El retraso llega mientras la junta directiva investiga al director ejecutivo. Presentar tarde no significa que las cuentas estén mal, pero sí que la empresa necesita más tiempo para revisar algo. El medio explica que Nvidia tiene un plazo para ponerse al día y qué puede pasar si no lo cumple.",
-     "en": "Nvidia didn't file its 10-Q on time, the mandatory quarterly report in which US companies show their accounts to the regulator (the SEC). The delay comes while the board investigates the CEO. Filing late doesn't mean the accounts are wrong, but it does mean the company needs more time to review something. The outlet explains that Nvidia has a deadline to catch up and what could happen if it misses it."
+     "es": "Nvidia no presentó a tiempo su informe trimestral ante la SEC, el regulador de la bolsa de EE. UU.; el plazo vencía el viernes. Le dijo a los reguladores que algunos altos ejecutivos no revelaron relaciones que podrían ser conflictos de interés, y por eso reconoce debilidades en sus controles financieros. La nota no dice qué relaciones son ni cuándo entregará el informe.",
+     "en": "Nvidia didn't file its quarterly report with the SEC, the US securities regulator, on time; the deadline was Friday. It told regulators that some senior executives failed to disclose relationships that could be conflicts of interest, and so it acknowledges weaknesses in its financial controls. The story doesn't say what the relationships are or when the report will be filed.",
+     "pt": "A Nvidia não apresentou a tempo seu relatório trimestral à SEC, o regulador da bolsa dos EUA; o prazo vencia na sexta-feira. Disse aos reguladores que alguns altos executivos não revelaram relações que poderiam ser conflitos de interesse e, por isso, reconhece fraquezas em seus controles financeiros. A notícia não diz que relações são nem quando o relatório será entregue.",
+     "fr": "Nvidia n'a pas déposé à temps son rapport trimestriel auprès de la SEC, le gendarme boursier américain ; l'échéance était vendredi. Elle a indiqué aux régulateurs que des cadres dirigeants n'avaient pas déclaré des relations pouvant constituer des conflits d'intérêts, et reconnaît donc des faiblesses dans ses contrôles financiers. L'article ne précise ni la nature de ces relations ni la date du dépôt.",
+     "de": "Nvidia hat ihren Quartalsbericht nicht fristgerecht bei der SEC, der US-Börsenaufsicht, eingereicht; die Frist lief am Freitag ab. Sie teilte den Behörden mit, dass einige Top-Manager Beziehungen nicht offengelegt haben, die Interessenkonflikte sein könnten, und räumt deshalb Schwächen in ihren Finanzkontrollen ein. Der Artikel sagt nicht, um welche Beziehungen es geht und wann der Bericht kommt."
     },
-    "contexto": {
-     "es": "Nvidia es la empresa más grande del mundo en chips para inteligencia artificial y una de las que más pesa en los índices. Por eso, cualquier duda sobre su gestión o sus cuentas mueve a muchos fondos a la vez, no solo a quienes tienen la acción.",
-     "en": "Nvidia is the world's largest AI chip company and one of the heaviest weights in the indexes. That's why any doubt about its management or accounts moves many funds at once, not just its shareholders."
+    "por_que_paso": {
+     "es": "La nota presenta los dos hechos juntos. Por cómo funciona este trámite, antes de publicar el informe la empresa debe declarar si sus controles funcionan; si descubre un problema así, suele necesitar más tiempo para revisarlo con sus auditores.",
+     "en": "The story presents the two facts together. Given how this process works, before publishing the report the company must state whether its controls work; if it finds a problem like this, it usually needs more time to review it with its auditors.",
+     "pt": "A notícia apresenta os dois fatos juntos. Pelo funcionamento desse processo, antes de publicar o relatório a empresa precisa declarar se seus controles funcionam; se descobre um problema assim, costuma precisar de mais tempo para revisá-lo com os auditores.",
+     "fr": "L'article présente les deux faits ensemble. Dans ce type de procédure, l'entreprise doit déclarer avant publication si ses contrôles fonctionnent ; si elle découvre un tel problème, il lui faut souvent plus de temps pour l'examiner avec ses auditeurs.",
+     "de": "Der Artikel nennt beide Fakten zusammen. Bei diesem Verfahren muss die Firma vor der Veröffentlichung erklären, ob ihre Kontrollen funktionieren; findet sie ein solches Problem, braucht sie meist mehr Zeit, um es mit den Prüfern zu klären."
     },
-    "datos_clave": [
+    "por_que_importa": {
+     "es": "El precio de una acción se basa en lo que dicen sus cuentas. Si los controles fallan, crece la duda sobre si esas cifras y las decisiones de los jefes son confiables, y esa duda suele traducirse en un precio más bajo. Si el retraso se alarga, la bolsa donde cotiza puede enviarle avisos formales.",
+     "en": "A stock's price is based on what the company's accounts say. If controls fail, doubts grow about whether those numbers and management's decisions can be trusted, and that doubt usually means a lower price. If the delay drags on, the exchange where it trades can send formal notices.",
+     "pt": "O preço de uma ação se baseia no que dizem as contas da empresa. Se os controles falham, cresce a dúvida sobre se esses números e as decisões dos chefes são confiáveis, e essa dúvida costuma virar um preço mais baixo. Se o atraso se prolongar, a bolsa onde ela é negociada pode enviar avisos formais.",
+     "fr": "Le cours d'une action repose sur ce que disent les comptes. Si les contrôles défaillent, on doute davantage de ces chiffres et des décisions des dirigeants, et ce doute se traduit souvent par un cours plus bas. Si le retard se prolonge, la Bourse où elle est cotée peut lui envoyer des avis formels.",
+     "de": "Der Aktienkurs stützt sich auf das, was die Bilanzen sagen. Versagen die Kontrollen, wachsen Zweifel an diesen Zahlen und an den Entscheidungen der Führung, und dieser Zweifel bedeutet meist einen niedrigeren Kurs. Zieht sich die Verzögerung hin, kann die Börse formelle Mahnungen schicken."
+    },
+    "a_favor": [
      {
-      "es": "Informe 10-Q presentado fuera de plazo.",
-      "en": "10-Q report filed past the deadline."
+      "es": "El problema descrito está en los controles internos, no en la demanda de sus chips: la nota no habla de menos ventas.",
+      "en": "The problem described is in internal controls, not in demand for its chips: the story doesn't mention lower sales.",
+      "pt": "O problema descrito está nos controles internos, não na demanda pelos chips: a notícia não fala em menos vendas.",
+      "fr": "Le problème décrit touche les contrôles internes, pas la demande pour ses puces : l'article ne parle pas de baisse des ventes.",
+      "de": "Das beschriebene Problem liegt in den internen Kontrollen, nicht in der Nachfrage nach Chips: Von weniger Umsatz ist nicht die Rede."
      },
      {
-      "es": "La junta investiga al director ejecutivo.",
-      "en": "The board is investigating the CEO."
+      "es": "Reconocer la debilidad ante el regulador abre la puerta a corregirla; un problema de control se puede arreglar sin que cambie el negocio.",
+      "en": "Acknowledging the weakness to the regulator opens the door to fixing it; a control problem can be fixed without the business changing.",
+      "pt": "Reconhecer a fraqueza ao regulador abre caminho para corrigi-la; um problema de controle pode ser resolvido sem mudar o negócio.",
+      "fr": "Reconnaître la faiblesse devant le régulateur ouvre la voie à sa correction ; un problème de contrôle peut se régler sans que l'activité change.",
+      "de": "Die Schwäche gegenüber der Aufsicht einzuräumen, ebnet den Weg zur Behebung; ein Kontrollproblem lässt sich lösen, ohne dass sich das Geschäft ändert."
      }
     ],
-    "afectados": [
+    "en_contra": [
      {
-      "nombre": {
-       "es": "Nvidia",
-       "en": "Nvidia"
-      },
-      "simbolo": "NVDA",
-      "tipo": "empresa",
-      "efecto": "baja",
-      "intensidad": "alta",
-      "plazo": "dias",
-      "porque": {
-       "es": "La incertidumbre sobre sus cuentas y su liderazgo hace que muchos inversionistas pidan un descuento hasta que se aclare.",
-       "en": "Uncertainty about its accounts and leadership makes many investors demand a discount until it clears up."
-      }
+      "es": "Un conflicto de interés no revelado en la cúpula golpea la confianza en quienes dirigen la empresa, algo que pesa en el precio más allá de las ventas.",
+      "en": "An undisclosed conflict of interest at the top hurts trust in the people running the company, which weighs on the price beyond sales.",
+      "pt": "Um conflito de interesse não revelado na cúpula abala a confiança em quem dirige a empresa, algo que pesa no preço além das vendas.",
+      "fr": "Un conflit d'intérêts non déclaré au sommet entame la confiance envers la direction, ce qui pèse sur le cours au-delà des ventes.",
+      "de": "Ein verschwiegener Interessenkonflikt an der Spitze beschädigt das Vertrauen in die Führung, und das belastet den Kurs unabhängig vom Umsatz."
      },
      {
-      "nombre": {
-       "es": "S&P 500 y Nasdaq 100",
-       "en": "S&P 500 and Nasdaq 100"
-      },
-      "simbolo": "VOO",
-      "tipo": "fondo",
-      "efecto": "baja",
-      "intensidad": "baja",
-      "plazo": "dias",
-      "porque": {
-       "es": "Nvidia pesa cerca del 7 % del S&P 500: su caída se nota en el fondo entero.",
-       "en": "Nvidia is about 7% of the S&P 500: its drop shows up in the whole fund."
-      }
+      "es": "Mientras no entregue el informe, faltan cifras para saber cómo le va, y la incertidumbre suele castigar el precio.",
+      "en": "Until the report is filed, the numbers showing how it's doing are missing, and uncertainty tends to hurt the price.",
+      "pt": "Enquanto o relatório não sai, faltam números para saber como a empresa vai, e a incerteza costuma pesar no preço.",
+      "fr": "Tant que le rapport n'est pas déposé, il manque les chiffres pour juger la situation, et l'incertitude pèse souvent sur le cours.",
+      "de": "Solange der Bericht fehlt, fehlen die Zahlen zur Lage, und Unsicherheit drückt meist auf den Kurs."
      },
      {
-      "nombre": {
-       "es": "AMD",
-       "en": "AMD"
-      },
-      "simbolo": "AMD",
-      "tipo": "empresa",
-      "efecto": "mixto",
-      "intensidad": "baja",
-      "plazo": "meses",
-      "porque": {
-       "es": "Podría ganar clientes que quieran depender menos de Nvidia, pero también se mueve con el ánimo de todo el sector.",
-       "en": "It could win customers who want to depend less on Nvidia, but it also moves with the whole sector's mood."
-      }
+      "es": "Podrían venir investigaciones del regulador o demandas de accionistas, que cuestan dinero y quitan tiempo a los directivos.",
+      "en": "Regulator investigations or shareholder lawsuits could follow, costing money and management time.",
+      "pt": "Podem vir investigações do regulador ou processos de acionistas, que custam dinheiro e tomam tempo dos executivos.",
+      "fr": "Des enquêtes du régulateur ou des actions d'actionnaires pourraient suivre, coûteuses en argent et en temps pour la direction.",
+      "de": "Ermittlungen der Aufsicht oder Aktionärsklagen könnten folgen; sie kosten Geld und binden die Führung."
+     }
+    ]
+   },
+   "avanzado": {
+    "mecanismos": {
+     "es": "Las empresas que cotizan en EE. UU. deben evaluar sus controles sobre la información financiera y declarar cualquier debilidad grave (la llamada 'debilidad material'); eso obliga a más trabajo de auditoría y suele retrasar el informe. La nota habla de 'debilidades en sus controles financieros' sin decir qué tan graves son. Un retraso así no cambia por sí solo los ingresos, pero sube la prima de riesgo: con más incertidumbre, el mercado paga menos por cada dólar de ganancia esperada, es decir, baja el múltiplo de valoración. Como Nvidia pesa mucho en el Nasdaq 100, el S&P 500 y los fondos de semiconductores, su caída arrastra esos fondos aunque el resto no cambie.",
+     "en": "Companies listed in the US must assess their controls over financial reporting and disclose any serious weakness (a so-called 'material weakness'); that requires more audit work and often delays the report. The story speaks of 'weaknesses in its financial controls' without saying how serious they are. A delay like this doesn't change revenue by itself, but it raises the risk premium: with more uncertainty, the market pays less for each dollar of expected profit, which lowers the valuation multiple. Because Nvidia carries a lot of weight in the Nasdaq 100, the S&P 500 and semiconductor funds, a drop drags those funds even if nothing else changes.",
+     "pt": "Empresas listadas nos EUA precisam avaliar seus controles sobre a informação financeira e declarar qualquer fraqueza grave (a chamada 'fraqueza material'); isso exige mais trabalho de auditoria e costuma atrasar o relatório. A notícia fala em 'fraquezas em seus controles financeiros' sem dizer quão graves são. Um atraso assim não muda a receita por si só, mas eleva o prêmio de risco: com mais incerteza, o mercado paga menos por cada dólar de lucro esperado, ou seja, cai o múltiplo de avaliação. Como a Nvidia pesa muito no Nasdaq 100, no S&P 500 e nos fundos de semicondutores, sua queda arrasta esses fundos mesmo que o resto não mude.",
+     "fr": "Les sociétés cotées aux États-Unis doivent évaluer leurs contrôles sur l'information financière et déclarer toute faiblesse grave (une « faiblesse significative ») ; cela impose davantage d'audit et retarde souvent le rapport. L'article parle de « faiblesses dans ses contrôles financiers » sans en préciser la gravité. Un tel retard ne change pas le chiffre d'affaires en soi, mais il relève la prime de risque : avec plus d'incertitude, le marché paie moins chaque dollar de bénéfice attendu, ce qui abaisse le multiple de valorisation. Comme Nvidia pèse lourd dans le Nasdaq 100, le S&P 500 et les fonds de semi-conducteurs, sa baisse entraîne ces fonds même si rien d'autre ne change.",
+     "de": "In den USA gelistete Firmen müssen ihre Kontrollen über die Finanzberichterstattung prüfen und jede ernste Schwäche (eine sogenannte „wesentliche Schwäche“) melden; das erfordert mehr Prüfungsarbeit und verzögert oft den Bericht. Der Artikel spricht von „Schwächen in ihren Finanzkontrollen“, ohne zu sagen, wie ernst sie sind. Eine solche Verzögerung ändert den Umsatz nicht, erhöht aber die Risikoprämie: Bei mehr Unsicherheit zahlt der Markt weniger pro Dollar erwartetem Gewinn, das Bewertungsmultiple sinkt. Weil Nvidia im Nasdaq 100, im S&P 500 und in Halbleiterfonds viel Gewicht hat, zieht ein Rückgang diese Fonds mit, auch wenn sich sonst nichts ändert."
+    },
+    "a_favor": [
+     {
+      "es": "Si el problema se limita a no haber declarado relaciones personales, y no a errores en las cifras, el informe podría salir sin cambios en ventas ni ganancias, y la prima de riesgo volver a bajar.",
+      "en": "If the problem is limited to undisclosed personal relationships, not errors in the numbers, the report could come out with no change to sales or profits, and the risk premium could ease again.",
+      "pt": "Se o problema se limitar a relações pessoais não declaradas, e não a erros nos números, o relatório pode sair sem mudanças em vendas ou lucros, e o prêmio de risco voltar a cair.",
+      "fr": "Si le problème se limite à des relations personnelles non déclarées, et non à des erreurs de chiffres, le rapport pourrait paraître sans changement des ventes ni des bénéfices, et la prime de risque se détendre.",
+      "de": "Beschränkt sich das Problem auf verschwiegene persönliche Beziehungen und nicht auf falsche Zahlen, könnte der Bericht ohne Änderungen bei Umsatz oder Gewinn kommen und die Risikoprämie wieder sinken."
      },
      {
-      "nombre": {
-       "es": "TSMC",
-       "en": "TSMC"
-      },
-      "simbolo": "TSM",
-      "tipo": "empresa",
-      "efecto": "neutral",
-      "intensidad": "baja",
-      "plazo": "meses",
-      "porque": {
-       "es": "Fabrica los chips de Nvidia; mientras la demanda de chips de IA siga, un problema contable no cambia sus pedidos.",
-       "en": "It makes Nvidia's chips; as long as AI chip demand holds, an accounting issue doesn't change its orders."
-      }
+      "es": "La demanda de sus chips depende de lo que gastan sus clientes en centros de datos, algo que esta nota no toca; si ese gasto sigue, el negocio de fondo no cambia.",
+      "en": "Demand for its chips depends on what customers spend on data centers, which this story doesn't touch; if that spending continues, the underlying business is unchanged.",
+      "pt": "A demanda pelos chips depende do que os clientes gastam em data centers, algo que esta notícia não toca; se esse gasto continuar, o negócio de fundo não muda.",
+      "fr": "La demande pour ses puces dépend des dépenses de ses clients en centres de données, que cet article n'aborde pas ; si elles se poursuivent, l'activité de fond ne change pas.",
+      "de": "Die Nachfrage nach ihren Chips hängt an den Rechenzentrums-Ausgaben der Kunden, die dieser Artikel nicht berührt; laufen sie weiter, ändert sich das Kerngeschäft nicht."
+     },
+     {
+      "es": "Un plan de corrección creíble, como cambios en el comité de auditoría o en las personas involucradas, suele ser lo que necesita el mercado para volver a confiar.",
+      "en": "A credible remediation plan, such as changes to the audit committee or the people involved, is usually what the market needs to trust again.",
+      "pt": "Um plano de correção crível, como mudanças no comitê de auditoria ou nas pessoas envolvidas, costuma ser o que o mercado precisa para voltar a confiar.",
+      "fr": "Un plan de correction crédible, comme des changements au comité d'audit ou parmi les personnes en cause, est souvent ce qu'il faut au marché pour retrouver confiance.",
+      "de": "Ein glaubwürdiger Behebungsplan, etwa Änderungen im Prüfungsausschuss oder bei den beteiligten Personen, ist meist das, was der Markt braucht, um wieder zu vertrauen."
      }
     ],
-    "segundo_orden": [
+    "en_contra": [
      {
-      "es": "Si el retraso se alarga y la SEC abre una investigación, algunos fondos con reglas estrictas podrían reducir su posición, lo que presionaría el precio más allá de la noticia en sí.",
-      "en": "If the delay drags on and the SEC opens an investigation, some funds with strict rules could cut their stake, putting pressure on the price beyond the news itself."
+      "es": "Si la revisión obliga a corregir cifras ya publicadas, cambiaría la base sobre la que se valoró la empresa.",
+      "en": "If the review forces corrections to numbers already published, the basis on which the company was valued would change.",
+      "pt": "Se a revisão obrigar a corrigir números já publicados, mudaria a base sobre a qual a empresa foi avaliada.",
+      "fr": "Si l'examen oblige à corriger des chiffres déjà publiés, la base de valorisation de l'entreprise changerait.",
+      "de": "Muss die Prüfung bereits veröffentlichte Zahlen korrigieren, ändert sich die Grundlage, auf der die Firma bewertet wurde."
+     },
+     {
+      "es": "Los conflictos de interés en la cúpula pueden traer investigaciones del regulador y demandas colectivas, con costos legales y una gerencia distraída.",
+      "en": "Conflicts of interest at the top can bring regulator probes and class actions, with legal costs and distracted management.",
+      "pt": "Conflitos de interesse na cúpula podem trazer investigações do regulador e ações coletivas, com custos legais e uma gestão distraída.",
+      "fr": "Des conflits d'intérêts au sommet peuvent entraîner enquêtes du régulateur et actions collectives, avec des frais juridiques et une direction accaparée.",
+      "de": "Interessenkonflikte an der Spitze können Ermittlungen und Sammelklagen nach sich ziehen, mit Anwaltskosten und einer abgelenkten Führung."
+     },
+     {
+      "es": "Al pesar tanto en los índices, la desconfianza puede pasar a fondos amplios y de semiconductores, aunque nada cambie en las demás empresas.",
+      "en": "Because it weighs so much in the indexes, the distrust can spill into broad and semiconductor funds, even if nothing changes at the other companies.",
+      "pt": "Por pesar tanto nos índices, a desconfiança pode passar para fundos amplos e de semicondutores, mesmo que nada mude nas outras empresas.",
+      "fr": "Vu son poids dans les indices, la méfiance peut gagner les fonds larges et de semi-conducteurs, même si rien ne change chez les autres entreprises.",
+      "de": "Wegen ihres großen Indexgewichts kann das Misstrauen auf breite Fonds und Halbleiterfonds übergreifen, auch wenn sich bei den anderen Firmen nichts ändert."
      }
     ],
-    "vigilar": [
+    "riesgos": [
      {
-      "fecha": "2026-12-09",
+      "es": "Que aparezcan más relaciones no reveladas, o que involucren a personas de más arriba, lo que alargaría el retraso.",
+      "en": "More undisclosed relationships coming to light, or involving people higher up, which would extend the delay.",
+      "pt": "Surgirem mais relações não reveladas, ou envolvendo pessoas mais acima, o que prolongaria o atraso.",
+      "fr": "Que d'autres relations non déclarées apparaissent, ou impliquent des personnes plus haut placées, ce qui prolongerait le retard.",
+      "de": "Dass weitere verschwiegene Beziehungen auftauchen oder höhere Personen betreffen, was die Verzögerung verlängern würde."
+     },
+     {
+      "es": "Que la revisión encuentre errores en las cifras, no solo fallas al declarar relaciones.",
+      "en": "The review finding errors in the numbers, not just failures to disclose relationships.",
+      "pt": "A revisão encontrar erros nos números, não apenas falhas ao declarar relações.",
+      "fr": "Que l'examen trouve des erreurs dans les chiffres, et pas seulement des manquements de déclaration.",
+      "de": "Dass die Prüfung Fehler in den Zahlen findet, nicht nur fehlende Offenlegungen."
+     }
+    ],
+    "datos_a_mirar": [
+     {
+      "fecha": "",
       "que": {
-       "es": "Si Nvidia presenta el 10-Q antes del plazo y sin cambios importantes, la duda se reduce; si pide más tiempo o corrige cifras, crecería.",
-       "en": "If Nvidia files the 10-Q before the deadline with no major changes, the doubt shrinks; if it asks for more time or restates figures, it would grow."
+       "es": "Si Nvidia entrega el informe trimestral y qué dice de sus controles: sin cambios en las cifras apoyaría la lectura a favor; más retraso, la lectura en contra.",
+       "en": "Whether Nvidia files the quarterly report and what it says about its controls: no changes to the numbers would support the favorable reading; more delay, the unfavorable one.",
+       "pt": "Se a Nvidia entrega o relatório trimestral e o que diz sobre seus controles: sem mudanças nos números apoiaria a leitura a favor; mais atraso, a leitura contra.",
+       "fr": "Si Nvidia dépose son rapport trimestriel et ce qu'il dit des contrôles : des chiffres inchangés appuieraient la lecture favorable ; un nouveau retard, la lecture défavorable.",
+       "de": "Ob Nvidia den Quartalsbericht einreicht und was er zu den Kontrollen sagt: Unveränderte Zahlen stützen die günstige Lesart, weitere Verzögerung die ungünstige."
       }
      },
      {
       "fecha": "",
       "que": {
-       "es": "El resultado de la investigación de la junta sobre el director ejecutivo.",
-       "en": "The outcome of the board's investigation into the CEO."
+       "es": "Si hay salidas o cambios entre los ejecutivos involucrados, o un comunicado del comité de auditoría.",
+       "en": "Any departures or changes among the executives involved, or a statement from the audit committee.",
+       "pt": "Se houver saídas ou mudanças entre os executivos envolvidos, ou um comunicado do comitê de auditoria.",
+       "fr": "D'éventuels départs ou changements parmi les dirigeants concernés, ou un communiqué du comité d'audit.",
+       "de": "Ob es Abgänge oder Wechsel bei den beteiligten Managern gibt oder eine Erklärung des Prüfungsausschusses."
+      }
+     },
+     {
+      "fecha": "",
+      "que": {
+       "es": "Avisos formales de la bolsa o anuncios de investigación del regulador: harían más pesada la lectura en contra.",
+       "en": "Formal notices from the exchange or announcements of a regulator probe: they would strengthen the unfavorable reading.",
+       "pt": "Avisos formais da bolsa ou anúncios de investigação do regulador: reforçariam a leitura contra.",
+       "fr": "Des avis formels de la Bourse ou l'annonce d'une enquête du régulateur : ils renforceraient la lecture défavorable.",
+       "de": "Formelle Mahnungen der Börse oder angekündigte Ermittlungen der Aufsicht: Sie würden die ungünstige Lesart stärken."
       }
      }
-    ],
-    "no_sabemos": {
-     "es": "No se sabe qué está revisando exactamente la empresa ni si afecta a cifras ya publicadas.",
-     "en": "We don't know exactly what the company is reviewing or whether it affects figures already published."
+    ]
+   },
+   "terminos": [
+    {
+     "termino": {
+      "es": "Informe trimestral",
+      "en": "Quarterly report",
+      "pt": "Relatório trimestral",
+      "fr": "Rapport trimestriel",
+      "de": "Quartalsbericht"
+     },
+     "definicion": {
+      "es": "Las cuentas que toda empresa que cotiza en EE. UU. debe entregar al regulador cada tres meses (se llama 10-Q).",
+      "en": "The accounts every company listed in the US must file with the regulator every three months (it's called a 10-Q).",
+      "pt": "As contas que toda empresa listada nos EUA precisa entregar ao regulador a cada três meses (chama-se 10-Q).",
+      "fr": "Les comptes que toute société cotée aux États-Unis doit remettre au régulateur tous les trois mois (le « 10-Q »).",
+      "de": "Die Zahlen, die jede in den USA gelistete Firma alle drei Monate bei der Aufsicht einreichen muss (heißt 10-Q)."
+     }
     },
-    "certeza": "media",
-    "certeza_porque": {
-     "es": "El retraso está confirmado; su efecto depende de lo que se descubra.",
-     "en": "The delay is confirmed; its effect depends on what is found."
+    {
+     "termino": {
+      "es": "SEC",
+      "en": "SEC",
+      "pt": "SEC",
+      "fr": "SEC",
+      "de": "SEC"
+     },
+     "definicion": {
+      "es": "La Comisión de Bolsa y Valores de EE. UU., el regulador que vigila a las empresas que cotizan y lo que informan.",
+      "en": "The US Securities and Exchange Commission, the regulator that oversees listed companies and what they report.",
+      "pt": "A Comissão de Valores Mobiliários dos EUA, o regulador que fiscaliza as empresas listadas e o que elas informam.",
+      "fr": "La Commission des valeurs mobilières des États-Unis, qui surveille les sociétés cotées et ce qu'elles publient.",
+      "de": "Die US-Börsenaufsicht, die gelistete Firmen und ihre Berichte überwacht."
+     }
+    },
+    {
+     "termino": {
+      "es": "Conflicto de interés",
+      "en": "Conflict of interest",
+      "pt": "Conflito de interesse",
+      "fr": "Conflit d'intérêts",
+      "de": "Interessenkonflikt"
+     },
+     "definicion": {
+      "es": "Cuando un directivo tiene un interés personal, como un negocio o una relación, que puede chocar con lo que le conviene a la empresa.",
+      "en": "When an executive has a personal interest, such as a business or a relationship, that can clash with what is good for the company.",
+      "pt": "Quando um executivo tem um interesse pessoal, como um negócio ou uma relação, que pode ir contra o que convém à empresa.",
+      "fr": "Quand un dirigeant a un intérêt personnel, comme une affaire ou une relation, qui peut aller contre l'intérêt de l'entreprise.",
+      "de": "Wenn eine Führungskraft ein persönliches Interesse hat, etwa ein Geschäft oder eine Beziehung, das dem Wohl der Firma widersprechen kann."
+     }
+    },
+    {
+     "termino": {
+      "es": "Controles financieros",
+      "en": "Financial controls",
+      "pt": "Controles financeiros",
+      "fr": "Contrôles financiers",
+      "de": "Finanzkontrollen"
+     },
+     "definicion": {
+      "es": "Las reglas y revisiones internas que aseguran que las cuentas de la empresa sean correctas y que nadie las manipule.",
+      "en": "The internal rules and checks that make sure the company's accounts are correct and that no one manipulates them.",
+      "pt": "As regras e revisões internas que garantem que as contas da empresa estejam corretas e que ninguém as manipule.",
+      "fr": "Les règles et vérifications internes qui garantissent que les comptes sont justes et que personne ne les manipule.",
+      "de": "Interne Regeln und Prüfungen, die sicherstellen, dass die Zahlen der Firma stimmen und niemand sie manipuliert."
+     }
     }
+   ],
+   "afectados": [
+    {
+     "nombre": {
+      "es": "Nvidia",
+      "en": "Nvidia",
+      "pt": "Nvidia",
+      "fr": "Nvidia",
+      "de": "Nvidia"
+     },
+     "simbolo": "NVDA",
+     "tipo": "empresa",
+     "efecto": "baja",
+     "intensidad": "media",
+     "plazo": "dias",
+     "porque": {
+      "es": "Más dudas sobre sus cuentas y su dirección suelen hacer que el mercado pague menos por cada dólar que gana.",
+      "en": "More doubts about its accounts and leadership tend to make the market pay less for each dollar it earns.",
+      "pt": "Mais dúvidas sobre as contas e a gestão costumam fazer o mercado pagar menos por cada dólar que ela ganha.",
+      "fr": "Plus de doutes sur ses comptes et sa direction poussent souvent le marché à payer moins chaque dollar gagné.",
+      "de": "Mehr Zweifel an Zahlen und Führung lassen den Markt meist weniger pro verdientem Dollar zahlen."
+     }
+    },
+    {
+     "nombre": {
+      "es": "Fondos de semiconductores",
+      "en": "Semiconductor funds",
+      "pt": "Fundos de semicondutores",
+      "fr": "Fonds de semi-conducteurs",
+      "de": "Halbleiterfonds"
+     },
+     "simbolo": "SMH",
+     "tipo": "fondo",
+     "efecto": "baja",
+     "intensidad": "baja",
+     "plazo": "dias",
+     "porque": {
+      "es": "Nvidia es una de sus mayores posiciones, así que una caída suya pesa en el fondo.",
+      "en": "Nvidia is one of their largest holdings, so a drop in it weighs on the fund.",
+      "pt": "A Nvidia é uma das maiores posições, então uma queda dela pesa no fundo.",
+      "fr": "Nvidia est l'une de leurs plus grosses positions, donc sa baisse pèse sur le fonds.",
+      "de": "Nvidia ist eine der größten Positionen, ein Rückgang belastet also den Fonds."
+     }
+    },
+    {
+     "nombre": {
+      "es": "Nasdaq 100",
+      "en": "Nasdaq 100",
+      "pt": "Nasdaq 100",
+      "fr": "Nasdaq 100",
+      "de": "Nasdaq 100"
+     },
+     "simbolo": "QQQ",
+     "tipo": "fondo",
+     "efecto": "baja",
+     "intensidad": "baja",
+     "plazo": "dias",
+     "porque": {
+      "es": "Nvidia es de las empresas que más pesan en el índice.",
+      "en": "Nvidia is among the heaviest companies in the index.",
+      "pt": "A Nvidia está entre as empresas que mais pesam no índice.",
+      "fr": "Nvidia fait partie des entreprises qui pèsent le plus dans l'indice.",
+      "de": "Nvidia gehört zu den schwersten Werten im Index."
+     }
+    }
+   ],
+   "empresas": [
+    {
+     "simbolo": "NVDA",
+     "corto": {
+      "tono": "negativo",
+      "texto": {
+       "es": "Mientras no entregue el informe y explique el problema, la duda puede pesar en el precio.",
+       "en": "Until it files the report and explains the problem, doubt can weigh on the price.",
+       "pt": "Enquanto não entregar o relatório e explicar o problema, a dúvida pode pesar no preço.",
+       "fr": "Tant qu'elle n'a pas déposé le rapport ni expliqué le problème, le doute peut peser sur le cours.",
+       "de": "Bis der Bericht vorliegt und das Problem erklärt ist, kann der Zweifel auf den Kurs drücken."
+      }
+     },
+     "largo": {
+      "tono": "neutral",
+      "texto": {
+       "es": "La nota no dice que cambie el negocio de chips; pesará más si la revisión encuentra errores en las cifras.",
+       "en": "The story doesn't say the chip business changes; it will matter more if the review finds errors in the numbers.",
+       "pt": "A notícia não diz que o negócio de chips muda; pesará mais se a revisão encontrar erros nos números.",
+       "fr": "L'article ne dit pas que l'activité de puces change ; cela pèsera davantage si l'examen trouve des erreurs de chiffres.",
+       "de": "Der Artikel sagt nicht, dass sich das Chipgeschäft ändert; schwerer wiegt es, falls die Prüfung Zahlenfehler findet."
+      }
+     },
+     "confianza": "media"
+    }
+   ],
+   "no_sabemos": {
+    "es": "No sabemos qué relaciones son, quiénes están involucrados, si cambian las cifras ya publicadas ni cuándo se entregará el informe.",
+    "en": "We don't know what the relationships are, who is involved, whether published numbers change or when the report will be filed.",
+    "pt": "Não sabemos que relações são, quem está envolvido, se os números já publicados mudam nem quando o relatório será entregue.",
+    "fr": "On ignore la nature des relations, les personnes en cause, si les chiffres publiés changent et quand le rapport sera déposé.",
+    "de": "Wir wissen nicht, um welche Beziehungen es geht, wer beteiligt ist, ob sich veröffentlichte Zahlen ändern und wann der Bericht kommt."
+   },
+   "certeza": "media",
+   "certeza_porque": {
+    "es": "Los hechos los informó la propia empresa al regulador, pero solo tenemos el título y la descripción, sin detalles.",
+    "en": "The company itself reported the facts to the regulator, but we only have the headline and description, without details.",
+    "pt": "Os fatos foram informados pela própria empresa ao regulador, mas só temos o título e a descrição, sem detalhes.",
+    "fr": "L'entreprise a elle-même signalé les faits au régulateur, mais nous n'avons que le titre et la description, sans détails.",
+    "de": "Die Firma hat die Fakten selbst der Aufsicht gemeldet, aber wir haben nur Titel und Beschreibung, ohne Details."
    }
   }
  },
  {
   "k": "BTC-USD",
-  "u": "https://www.ibtimes.com.au/bitcoin-price-outlook-fed-etf-outflows-quantum-fears-1879857",
+  "u": "https://www.aol.com/articles/crypto-could-soon-401-k-225141000.html",
+  "palabras": [
+   "401",
+   "Labor Department"
+  ],
   "salida": {
    "relevante": true,
-   "resumen": {
-    "es": "Bitcoin empieza la semana entre 42.000 y 44.000 dólares, después de perder más de una cuarta parte de su valor. El medio dice que lo que pase depende de tres cosas: la decisión de tasas de interés de la Reserva Federal de EE. UU., el dinero que sale de los fondos de bitcoin (ETF) y el miedo a que las computadoras cuánticas debiliten su seguridad.",
-    "en": "Bitcoin starts the week between $42,000 and $44,000 after losing more than a quarter of its value. The outlet says what happens next depends on three things: the US Federal Reserve's interest rate decision, money leaving bitcoin funds (ETFs) and fears that quantum computers could weaken its security.",
-    "pt": "O bitcoin começa a semana entre 42.000 e 44.000 dólares, depois de perder mais de um quarto do seu valor. O veículo diz que o que vem depende de três coisas: a decisão de juros do Federal Reserve dos EUA, o dinheiro que sai dos fundos de bitcoin (ETF) e o medo de que computadores quânticos enfraqueçam sua segurança.",
-    "fr": "Le bitcoin commence la semaine entre 42 000 et 44 000 dollars, après avoir perdu plus d'un quart de sa valeur. Selon le média, la suite dépend de trois choses : la décision de taux de la Réserve fédérale américaine, l'argent qui sort des fonds bitcoin (ETF) et la crainte que les ordinateurs quantiques affaiblissent sa sécurité.",
-    "de": "Bitcoin startet zwischen 42.000 und 44.000 Dollar in die Woche, nachdem es mehr als ein Viertel seines Werts verloren hat. Laut dem Medium hängt es von drei Dingen ab: der Zinsentscheidung der US-Notenbank, Abflüssen aus Bitcoin-Fonds (ETFs) und der Sorge, Quantencomputer könnten die Sicherheit schwächen."
+   "basico": {
+    "resumen": {
+     "es": "En Estados Unidos, una regla nueva del gobierno podría permitir pronto que los planes de ahorro para la jubilación incluyan criptomonedas, como bitcoin, y otras inversiones privadas. Si pasa, a estas inversiones podría llegar dinero de millones de personas que ahorran para su retiro.",
+     "en": "In the United States, a new government rule could soon allow retirement savings plans to include cryptocurrencies, like bitcoin, and other private investments. If it happens, money from millions of people saving for retirement could flow into these investments.",
+     "pt": "Nos Estados Unidos, uma nova regra do governo pode permitir em breve que os planos de previdência incluam criptomoedas, como o bitcoin, e outros investimentos privados. Se isso acontecer, dinheiro de milhões de pessoas que poupam para a aposentadoria pode chegar a esses investimentos.",
+     "fr": "Aux États-Unis, une nouvelle règle du gouvernement pourrait bientôt permettre aux plans d'épargne retraite d'inclure des cryptomonnaies, comme le bitcoin, et d'autres placements privés. Si c'est le cas, l'argent de millions d'épargnants pourrait affluer vers ces placements.",
+     "de": "In den USA könnte eine neue Regel der Regierung bald erlauben, dass Altersvorsorgepläne Kryptowährungen wie Bitcoin und andere private Anlagen enthalten. Dann könnte Geld von Millionen Menschen, die für die Rente sparen, in diese Anlagen fließen."
+    },
+    "a_favor": {
+     "es": "Más dinero de ahorradores para la jubilación podría sumar compradores estables de bitcoin y clientes para quienes administran estos fondos.",
+     "en": "More money from retirement savers could add steady bitcoin buyers and clients for the firms that run these funds.",
+     "pt": "Mais dinheiro de quem poupa para a aposentadoria pode somar compradores estáveis de bitcoin e clientes para quem administra esses fundos.",
+     "fr": "Plus d'argent d'épargnants retraite pourrait ajouter des acheteurs réguliers de bitcoin et des clients pour les gérants de ces fonds.",
+     "de": "Mehr Geld von Rentensparern könnte Bitcoin stetige Käufer bringen und den Anbietern dieser Fonds Kunden."
+    },
+    "en_contra": {
+     "es": "Es solo una puerta que se abre: cada plan decide si lo ofrece, y bitcoin sube y baja mucho, algo delicado en ahorros para la jubilación.",
+     "en": "It only opens a door: each plan decides whether to offer it, and bitcoin swings a lot, which is delicate for retirement savings.",
+     "pt": "É só uma porta que se abre: cada plano decide se oferece, e o bitcoin sobe e cai muito, algo delicado para a aposentadoria.",
+     "fr": "Ce n'est qu'une porte qui s'ouvre : chaque plan décide de le proposer ou non, et le bitcoin varie beaucoup, ce qui est délicat pour une épargne retraite.",
+     "de": "Es öffnet nur eine Tür: Jeder Plan entscheidet selbst, und Bitcoin schwankt stark, was für die Altersvorsorge heikel ist."
+    }
    },
-   "por_que_importa": {
-    "es": "Las criptomonedas pueden subir o bajar mucho en pocos días; entender qué las mueve ayuda a no llevarse sorpresas.",
-    "en": "Cryptocurrencies can rise or fall a lot in a few days; knowing what moves them helps avoid surprises.",
-    "pt": "As criptomoedas podem subir ou cair muito em poucos dias; entender o que as move ajuda a evitar surpresas.",
-    "fr": "Les cryptomonnaies peuvent monter ou baisser fortement en quelques jours ; comprendre ce qui les fait bouger évite les surprises.",
-    "de": "Kryptowährungen können in wenigen Tagen stark steigen oder fallen; zu wissen, was sie bewegt, hilft gegen Überraschungen."
+   "normal": {
+    "que_paso": {
+     "es": "El Departamento de Trabajo de EE. UU. tiene una regla nueva que podría permitir que los 401(k), los planes de ahorro para la jubilación de los empleados, incluyan criptomonedas y capital privado. La nota dice que podría pasar \"pronto\", pero no da una fecha ni detalla las condiciones.",
+     "en": "The US Labor Department has a new rule that could allow 401(k)s, employees' retirement savings plans, to include crypto and private equity. The story says it could happen \"soon\" but gives no date or conditions.",
+     "pt": "O Departamento do Trabalho dos EUA tem uma nova regra que pode permitir que os 401(k), os planos de previdência dos empregados, incluam criptomoedas e private equity. A notícia diz que isso pode acontecer \"em breve\", mas não dá data nem condições.",
+     "fr": "Le ministère du Travail américain a une nouvelle règle qui pourrait permettre aux 401(k), les plans d'épargne retraite des salariés, d'inclure des cryptomonnaies et du capital-investissement. L'article parle de « bientôt », sans date ni conditions.",
+     "de": "Das US-Arbeitsministerium hat eine neue Regel, nach der 401(k)-Pläne, die Altersvorsorge von Angestellten, Krypto und Private Equity enthalten könnten. Laut Artikel könnte das „bald“ geschehen, ein Datum oder Bedingungen fehlen."
+    },
+    "por_que_paso": {
+     "es": "La nota no explica el motivo. El Departamento de Trabajo vigila estos planes y exige que cuiden el dinero de los trabajadores; por esa exigencia, la mayoría de los planes evitaba inversiones tan riesgosas o difíciles de valorar. Una regla nueva puede darles más tranquilidad legal a los que quieran incluirlas.",
+     "en": "The story doesn't explain why. The Labor Department oversees these plans and requires them to protect workers' money; because of that, most plans avoided investments this risky or hard to value. A new rule can give more legal comfort to those that want to include them.",
+     "pt": "A notícia não explica o motivo. O Departamento do Trabalho fiscaliza esses planos e exige que protejam o dinheiro dos trabalhadores; por isso, a maioria evitava investimentos tão arriscados ou difíceis de avaliar. Uma regra nova pode dar mais segurança jurídica a quem quiser incluí-los.",
+     "fr": "L'article n'explique pas pourquoi. Le ministère du Travail surveille ces plans et exige qu'ils protègent l'argent des salariés ; à cause de cette exigence, la plupart évitaient des placements aussi risqués ou difficiles à évaluer. Une nouvelle règle peut rassurer juridiquement ceux qui veulent les inclure.",
+     "de": "Der Artikel nennt keinen Grund. Das Arbeitsministerium beaufsichtigt diese Pläne und verlangt, dass sie das Geld der Beschäftigten schützen; deshalb mieden die meisten so riskante oder schwer bewertbare Anlagen. Eine neue Regel kann denen rechtliche Sicherheit geben, die sie aufnehmen wollen."
+    },
+    "por_que_importa": {
+     "es": "Los 401(k) reúnen muchísimo dinero y reciben aportes de cada sueldo, todos los meses. Aunque solo una parte pequeña fuera a cripto o a capital privado, sería una fuente nueva y constante de dinero para esos activos y para las empresas que los administran.",
+     "en": "401(k)s hold a huge amount of money and receive contributions from every paycheck, every month. Even if only a small share went to crypto or private equity, it would be a new, steady source of money for those assets and the firms that manage them.",
+     "pt": "Os 401(k) reúnem muito dinheiro e recebem aportes de cada salário, todo mês. Mesmo que só uma parte pequena fosse para cripto ou private equity, seria uma fonte nova e constante de dinheiro para esses ativos e para as empresas que os administram.",
+     "fr": "Les 401(k) rassemblent énormément d'argent et reçoivent des versements à chaque paie, tous les mois. Même si une petite part seulement allait vers la crypto ou le capital-investissement, ce serait une source d'argent nouvelle et régulière pour ces actifs et leurs gérants.",
+     "de": "401(k)-Pläne verwalten enorm viel Geld und bekommen jeden Monat Beiträge aus jedem Gehalt. Selbst wenn nur ein kleiner Teil in Krypto oder Private Equity ginge, wäre das eine neue, stetige Geldquelle für diese Anlagen und ihre Verwalter."
+    },
+    "a_favor": [
+     {
+      "es": "Para bitcoin, aportes mensuales desde planes de jubilación podrían sumar compradores de largo plazo, que venden menos en los días malos.",
+      "en": "For bitcoin, monthly contributions from retirement plans could add long-term buyers who sell less on bad days.",
+      "pt": "Para o bitcoin, aportes mensais de planos de previdência podem somar compradores de longo prazo, que vendem menos nos dias ruins.",
+      "fr": "Pour le bitcoin, des versements mensuels de plans retraite pourraient ajouter des acheteurs de long terme, qui vendent moins les mauvais jours.",
+      "de": "Für Bitcoin könnten monatliche Beiträge aus Rentenplänen langfristige Käufer bringen, die an schlechten Tagen weniger verkaufen."
+     },
+     {
+      "es": "Para gestoras como Blackstone y para fondos como IBIT, llegar a millones de ahorradores podría aumentar el dinero que administran y lo que cobran por hacerlo.",
+      "en": "For managers like Blackstone and funds like IBIT, reaching millions of savers could increase the money they manage and the fees they earn.",
+      "pt": "Para gestoras como a Blackstone e fundos como o IBIT, chegar a milhões de poupadores pode aumentar o dinheiro que administram e o que cobram por isso.",
+      "fr": "Pour des gérants comme Blackstone et des fonds comme IBIT, toucher des millions d'épargnants pourrait accroître l'argent géré et les frais perçus.",
+      "de": "Für Verwalter wie Blackstone und Fonds wie IBIT könnte der Zugang zu Millionen Sparern das verwaltete Geld und die Gebühren erhöhen."
+     }
+    ],
+    "en_contra": [
+     {
+      "es": "Que algo esté permitido no significa que se use: muchos planes pueden no ofrecerlo por miedo a demandas si los trabajadores pierden dinero.",
+      "en": "Being allowed doesn't mean being used: many plans may not offer it for fear of lawsuits if workers lose money.",
+      "pt": "Ser permitido não significa ser usado: muitos planos podem não oferecer por medo de processos se os trabalhadores perderem dinheiro.",
+      "fr": "Autorisé ne veut pas dire utilisé : beaucoup de plans pourraient ne pas le proposer, par crainte de procès si les salariés perdent de l'argent.",
+      "de": "Erlaubt heißt nicht genutzt: Viele Pläne könnten aus Angst vor Klagen verzichten, falls Beschäftigte Geld verlieren."
+     },
+     {
+      "es": "Bitcoin puede caer mucho en poco tiempo; si pasa justo cuando entran los ahorradores, la regla podría revisarse o frenarse.",
+      "en": "Bitcoin can fall sharply in a short time; if that happens just as savers come in, the rule could be revisited or halted.",
+      "pt": "O bitcoin pode cair muito em pouco tempo; se isso acontecer justo quando os poupadores entrarem, a regra pode ser revista ou freada.",
+      "fr": "Le bitcoin peut chuter fortement en peu de temps ; si cela arrive juste à l'arrivée des épargnants, la règle pourrait être revue ou suspendue.",
+      "de": "Bitcoin kann in kurzer Zeit stark fallen; passiert das gerade beim Einstieg der Sparer, könnte die Regel überprüft oder gestoppt werden."
+     }
+    ]
    },
-   "que_vigilar": {
-    "es": "La decisión de tasas de la Reserva Federal esta semana y si sigue saliendo dinero de los fondos de bitcoin.",
-    "en": "The Federal Reserve's rate decision this week and whether money keeps leaving bitcoin funds.",
-    "pt": "A decisão de juros do Federal Reserve nesta semana e se o dinheiro continua saindo dos fundos de bitcoin.",
-    "fr": "La décision de taux de la Réserve fédérale cette semaine et la poursuite ou non des sorties des fonds bitcoin.",
-    "de": "Die Zinsentscheidung der US-Notenbank diese Woche und ob weiter Geld aus Bitcoin-Fonds abfließt."
-   },
-   "empresas": [
-    {
-     "simbolo": "BTC-USD",
-     "confianza": "baja",
-     "corto": {
-      "tono": "mixto",
-      "texto": {
-       "es": "Puede rebotar o seguir bajando: la noticia plantea preguntas, no da una respuesta.",
-       "en": "It could bounce or keep falling: the story raises questions rather than giving an answer.",
-       "pt": "Pode subir de volta ou continuar caindo: a notícia levanta perguntas, não dá uma resposta.",
-       "fr": "Il peut rebondir ou continuer à baisser : l'article pose des questions plus qu'il n'y répond.",
-       "de": "Es kann sich erholen oder weiter fallen: Der Artikel stellt Fragen, gibt aber keine Antwort."
+   "avanzado": {
+    "mecanismos": {
+     "es": "Quien elige las opciones de inversión de un 401(k) tiene un deber fiduciario: puede ser demandado si ofrece algo imprudente o caro. Por eso pesa tanto lo que diga el Departamento de Trabajo: una regla más clara baja ese riesgo legal, pero no lo elimina. El efecto en precios depende del flujo: el dinero de los 401(k) entra poco a poco, con cada sueldo, y suele quedarse años, a diferencia del dinero que busca ganancias rápidas. Para el capital privado el atractivo es otro: hoy capta dinero sobre todo de grandes instituciones y de personas con mucho patrimonio, y los 401(k) serían un canal nuevo, aunque exigen productos que se puedan valorar a diario y retirar con facilidad.",
+     "en": "Whoever picks a 401(k)'s investment options has a fiduciary duty: they can be sued for offering something imprudent or expensive. That's why the Labor Department's position matters so much: a clearer rule lowers that legal risk but doesn't remove it. The price effect depends on flows: 401(k) money comes in gradually, with each paycheck, and tends to stay for years, unlike money chasing quick gains. For private equity the appeal is different: today it raises money mostly from large institutions and wealthy individuals, and 401(k)s would be a new channel, though they require products that can be valued daily and withdrawn easily.",
+     "pt": "Quem escolhe as opções de investimento de um 401(k) tem dever fiduciário: pode ser processado se oferecer algo imprudente ou caro. Por isso pesa tanto a posição do Departamento do Trabalho: uma regra mais clara reduz esse risco jurídico, mas não o elimina. O efeito nos preços depende do fluxo: o dinheiro dos 401(k) entra aos poucos, a cada salário, e costuma ficar por anos, ao contrário do dinheiro que busca ganhos rápidos. Para o private equity o atrativo é outro: hoje ele capta sobretudo de grandes instituições e pessoas de alto patrimônio, e os 401(k) seriam um canal novo, embora exijam produtos que possam ser avaliados diariamente e resgatados com facilidade.",
+     "fr": "Celui qui choisit les options d'un 401(k) a un devoir fiduciaire : il peut être poursuivi s'il propose un placement imprudent ou coûteux. D'où le poids de la position du ministère du Travail : une règle plus claire réduit ce risque juridique sans le supprimer. L'effet sur les prix dépend des flux : l'argent des 401(k) arrive peu à peu, à chaque paie, et reste souvent des années, contrairement à l'argent spéculatif. Pour le capital-investissement, l'attrait est autre : il lève aujourd'hui surtout auprès de grandes institutions et de particuliers fortunés, et les 401(k) seraient un nouveau canal, même s'ils exigent des produits valorisables chaque jour et faciles à retirer.",
+     "de": "Wer die Anlageoptionen eines 401(k) auswählt, hat eine Treuepflicht: Er kann verklagt werden, wenn er etwas Unvorsichtiges oder Teures anbietet. Darum zählt die Haltung des Arbeitsministeriums so sehr: Eine klarere Regel senkt dieses Rechtsrisiko, beseitigt es aber nicht. Die Wirkung auf Preise hängt von den Zuflüssen ab: 401(k)-Geld kommt nach und nach mit jedem Gehalt und bleibt meist jahrelang, anders als Geld auf der Suche nach schnellen Gewinnen. Für Private Equity ist der Reiz ein anderer: Es sammelt heute vor allem bei großen Institutionen und Vermögenden, und 401(k)-Pläne wären ein neuer Kanal, verlangen aber Produkte, die täglich bewertet und leicht ausgezahlt werden können."
+    },
+    "a_favor": [
+     {
+      "es": "Flujo estable: aportes automáticos y periódicos crean una demanda que depende menos del precio del día, lo que con el tiempo podría hacer a bitcoin algo menos volátil.",
+      "en": "Steady flows: automatic, periodic contributions create demand that depends less on the day's price, which over time could make bitcoin somewhat less volatile.",
+      "pt": "Fluxo estável: aportes automáticos e periódicos criam uma demanda que depende menos do preço do dia, o que com o tempo pode deixar o bitcoin um pouco menos volátil.",
+      "fr": "Flux réguliers : des versements automatiques et périodiques créent une demande moins sensible au prix du jour, ce qui pourrait à terme rendre le bitcoin un peu moins volatil.",
+      "de": "Stetige Zuflüsse: Automatische, regelmäßige Beiträge schaffen Nachfrage, die weniger vom Tageskurs abhängt, und könnten Bitcoin mit der Zeit etwas weniger schwankungsanfällig machen."
+     },
+     {
+      "es": "Gestoras de capital privado: un canal nuevo de venta podría aumentar sus activos administrados y sus ingresos por comisiones, que es de donde sale buena parte de su valor.",
+      "en": "Private equity managers: a new sales channel could grow their assets under management and fee income, which is where much of their value comes from.",
+      "pt": "Gestoras de private equity: um canal novo de venda pode aumentar os ativos sob gestão e as receitas com taxas, de onde vem boa parte do seu valor.",
+      "fr": "Gérants de capital-investissement : un nouveau canal de distribution pourrait accroître leurs actifs gérés et leurs revenus de commissions, d'où vient une bonne part de leur valeur.",
+      "de": "Private-Equity-Verwalter: Ein neuer Vertriebskanal könnte das verwaltete Vermögen und die Gebühreneinnahmen steigern, aus denen ein Großteil ihres Werts kommt."
+     },
+     {
+      "es": "Fondos cotizados de bitcoin como IBIT son la forma más simple de incluir cripto en un plan, así que serían candidatos naturales a recibir ese dinero.",
+      "en": "Listed bitcoin funds like IBIT are the simplest way to put crypto in a plan, so they'd be natural candidates to receive that money.",
+      "pt": "Fundos listados de bitcoin como o IBIT são a forma mais simples de incluir cripto num plano, então seriam candidatos naturais a receber esse dinheiro.",
+      "fr": "Les fonds cotés en bitcoin comme IBIT sont le moyen le plus simple d'inclure de la crypto dans un plan : ils seraient les candidats naturels pour recevoir cet argent.",
+      "de": "Börsengehandelte Bitcoin-Fonds wie IBIT sind der einfachste Weg, Krypto in einen Plan aufzunehmen, und wären daher naheliegende Empfänger dieses Geldes."
+     }
+    ],
+    "en_contra": [
+     {
+      "es": "Riesgo legal: el deber fiduciario sigue ahí; mientras no haya casos que lo aclaren, la mayoría de los planes podría esperar, y el flujo real sería pequeño por un buen tiempo.",
+      "en": "Legal risk: the fiduciary duty remains; until cases clarify it, most plans may wait, and actual flows would stay small for a good while.",
+      "pt": "Risco jurídico: o dever fiduciário continua; enquanto não houver casos que o esclareçam, a maioria dos planos pode esperar, e o fluxo real seria pequeno por um bom tempo.",
+      "fr": "Risque juridique : le devoir fiduciaire demeure ; tant que la jurisprudence ne l'aura pas clarifié, la plupart des plans pourraient attendre, et les flux réels resteraient faibles un bon moment.",
+      "de": "Rechtsrisiko: Die Treuepflicht bleibt; solange Gerichtsfälle sie nicht klären, könnten die meisten Pläne abwarten, und die tatsächlichen Zuflüsse blieben lange klein."
+     },
+     {
+      "es": "Diseño del producto: los planes necesitan valorar sus inversiones a diario y permitir retiros; el capital privado no funciona así, y adaptarlo puede bajar sus márgenes.",
+      "en": "Product design: plans need daily valuations and easy withdrawals; private equity doesn't work that way, and adapting it could squeeze margins.",
+      "pt": "Desenho do produto: os planos precisam avaliar os investimentos diariamente e permitir resgates; o private equity não funciona assim, e adaptá-lo pode reduzir margens.",
+      "fr": "Conception du produit : les plans exigent une valorisation quotidienne et des retraits faciles ; le capital-investissement ne fonctionne pas ainsi, et l'adapter pourrait réduire ses marges.",
+      "de": "Produktgestaltung: Pläne brauchen tägliche Bewertungen und einfache Auszahlungen; Private Equity funktioniert so nicht, und eine Anpassung könnte die Margen drücken."
+     },
+     {
+      "es": "Si el mercado ya esperaba esta regla, parte del efecto puede estar en el precio, y la noticia mover menos de lo que sugiere el titular.",
+      "en": "If the market already expected this rule, part of the effect may be priced in, and the news may move prices less than the headline suggests.",
+      "pt": "Se o mercado já esperava essa regra, parte do efeito pode estar no preço, e a notícia mexer menos do que sugere o título.",
+      "fr": "Si le marché attendait déjà cette règle, une partie de l'effet peut être dans les prix, et la nouvelle bouger moins que ne le suggère le titre.",
+      "de": "Hat der Markt die Regel schon erwartet, kann ein Teil der Wirkung eingepreist sein, und die Nachricht bewegt weniger, als die Überschrift vermuten lässt."
+     }
+    ],
+    "riesgos": [
+     {
+      "es": "Que la regla final sea más estricta que lo anunciado, con límites de porcentaje o requisitos de información, y reduzca cuánto dinero puede llegar.",
+      "en": "The final rule being stricter than announced, with percentage caps or disclosure requirements, reducing how much money can flow in.",
+      "pt": "A regra final ser mais rígida do que o anunciado, com limites percentuais ou exigências de informação, e reduzir quanto dinheiro pode chegar.",
+      "fr": "Que la règle finale soit plus stricte qu'annoncé, avec des plafonds ou des obligations d'information, et réduise l'argent qui peut arriver.",
+      "de": "Dass die endgültige Regel strenger ausfällt, mit Prozentgrenzen oder Informationspflichten, und weniger Geld fließen kann."
+     },
+     {
+      "es": "Demandas contra los primeros planes que la usen, que desanimarían al resto.",
+      "en": "Lawsuits against the first plans that use it, which would discourage the rest.",
+      "pt": "Processos contra os primeiros planos que a usarem, o que desanimaria os demais.",
+      "fr": "Des procès contre les premiers plans qui l'utilisent, qui décourageraient les autres.",
+      "de": "Klagen gegen die ersten Pläne, die sie nutzen, was die übrigen abschrecken würde."
+     }
+    ],
+    "datos_a_mirar": [
+     {
+      "fecha": "",
+      "que": {
+       "es": "El texto final de la regla y desde cuándo rige: un límite bajo de porcentaje haría pequeño el efecto.",
+       "en": "The final text of the rule and when it takes effect: a low percentage cap would make the effect small.",
+       "pt": "O texto final da regra e quando entra em vigor: um limite percentual baixo deixaria o efeito pequeno.",
+       "fr": "Le texte final de la règle et sa date d'entrée en vigueur : un plafond bas rendrait l'effet faible.",
+       "de": "Der endgültige Regeltext und ab wann er gilt: Eine niedrige Prozentgrenze würde die Wirkung klein halten."
       }
      },
-     "largo": {
-      "tono": "mixto",
-      "texto": {
-       "es": "El miedo a las computadoras cuánticas es un tema de largo plazo; depende de si la red se actualiza a tiempo.",
-       "en": "The quantum computing fear is a long-term issue; it depends on whether the network upgrades in time.",
-       "pt": "O medo dos computadores quânticos é um tema de longo prazo; depende de a rede se atualizar a tempo.",
-       "fr": "La crainte quantique est un sujet de long terme ; tout dépend de la mise à jour du réseau à temps.",
-       "de": "Die Quanten-Sorge ist ein langfristiges Thema; es hängt davon ab, ob das Netz rechtzeitig aufgerüstet wird."
+     {
+      "fecha": "",
+      "que": {
+       "es": "Si grandes administradores de 401(k) anuncian opciones con cripto o capital privado; sin ellos, el efecto se quedaría en el papel.",
+       "en": "Whether large 401(k) providers announce crypto or private equity options; without them, the effect would stay on paper.",
+       "pt": "Se grandes administradoras de 401(k) anunciarem opções com cripto ou private equity; sem elas, o efeito ficaria no papel.",
+       "fr": "Si de grands gestionnaires de 401(k) annoncent des options crypto ou capital-investissement ; sans eux, l'effet resterait théorique.",
+       "de": "Ob große 401(k)-Anbieter Krypto- oder Private-Equity-Optionen ankündigen; ohne sie bliebe die Wirkung auf dem Papier."
       }
+     }
+    ]
+   },
+   "terminos": [
+    {
+     "termino": {
+      "es": "401(k)",
+      "en": "401(k)",
+      "pt": "401(k)",
+      "fr": "401(k)",
+      "de": "401(k)"
+     },
+     "definicion": {
+      "es": "El plan de ahorro para la jubilación más común en EE. UU.: el trabajador aporta parte de su sueldo, a veces con un aporte extra de la empresa, y lo invierte en las opciones del plan.",
+      "en": "The most common retirement savings plan in the US: the worker contributes part of their salary, sometimes with an employer match, and invests it in the plan's options.",
+      "pt": "O plano de previdência mais comum nos EUA: o trabalhador aporta parte do salário, às vezes com uma contrapartida da empresa, e investe nas opções do plano.",
+      "fr": "Le plan d'épargne retraite le plus courant aux États-Unis : le salarié verse une partie de son salaire, parfois complétée par l'employeur, et l'investit dans les options du plan.",
+      "de": "Der verbreitetste Altersvorsorgeplan in den USA: Beschäftigte zahlen einen Teil des Gehalts ein, oft mit Zuschuss des Arbeitgebers, und legen ihn in den Optionen des Plans an."
      }
     },
     {
+     "termino": {
+      "es": "Capital privado",
+      "en": "Private equity",
+      "pt": "Private equity",
+      "fr": "Capital-investissement",
+      "de": "Private Equity"
+     },
+     "definicion": {
+      "es": "Inversiones en empresas que no cotizan en bolsa, hechas por gestoras como Blackstone o KKR. Suelen cobrar comisiones altas y no se pueden vender rápido.",
+      "en": "Investments in companies that aren't listed on the stock market, made by managers like Blackstone or KKR. They usually charge high fees and can't be sold quickly.",
+      "pt": "Investimentos em empresas que não estão na bolsa, feitos por gestoras como Blackstone ou KKR. Costumam cobrar taxas altas e não podem ser vendidos rápido.",
+      "fr": "Des placements dans des entreprises non cotées, faits par des gérants comme Blackstone ou KKR. Les frais sont souvent élevés et on ne peut pas revendre vite.",
+      "de": "Beteiligungen an nicht börsennotierten Firmen, verwaltet von Häusern wie Blackstone oder KKR. Meist mit hohen Gebühren und nicht schnell verkäuflich."
+     }
+    },
+    {
+     "termino": {
+      "es": "Deber fiduciario",
+      "en": "Fiduciary duty",
+      "pt": "Dever fiduciário",
+      "fr": "Devoir fiduciaire",
+      "de": "Treuepflicht"
+     },
+     "definicion": {
+      "es": "La obligación legal de cuidar el dinero de otros con prudencia y sin cobrar de más, como si fuera propio.",
+      "en": "The legal obligation to look after other people's money prudently and without overcharging, as if it were your own.",
+      "pt": "A obrigação legal de cuidar do dinheiro dos outros com prudência e sem cobrar demais, como se fosse seu.",
+      "fr": "L'obligation légale de gérer l'argent des autres avec prudence et sans frais excessifs, comme le sien.",
+      "de": "Die rechtliche Pflicht, fremdes Geld umsichtig und ohne überhöhte Kosten zu verwalten, wie das eigene."
+     }
+    }
+   ],
+   "afectados": [
+    {
+     "nombre": {
+      "es": "Bitcoin",
+      "en": "Bitcoin",
+      "pt": "Bitcoin",
+      "fr": "Bitcoin",
+      "de": "Bitcoin"
+     },
+     "simbolo": "BTC-USD",
+     "tipo": "cripto",
+     "efecto": "sube",
+     "intensidad": "media",
+     "plazo": "meses",
+     "porque": {
+      "es": "Podría recibir dinero nuevo y constante de ahorradores, si los planes deciden ofrecerlo.",
+      "en": "It could receive new, steady money from savers, if plans decide to offer it.",
+      "pt": "Pode receber dinheiro novo e constante de poupadores, se os planos decidirem oferecer.",
+      "fr": "Il pourrait recevoir de l'argent nouveau et régulier d'épargnants, si les plans décident de le proposer.",
+      "de": "Es könnte neues, stetiges Geld von Sparern bekommen, falls Pläne es anbieten."
+     }
+    },
+    {
+     "nombre": {
+      "es": "iShares Bitcoin Trust",
+      "en": "iShares Bitcoin Trust",
+      "pt": "iShares Bitcoin Trust",
+      "fr": "iShares Bitcoin Trust",
+      "de": "iShares Bitcoin Trust"
+     },
      "simbolo": "IBIT",
-     "confianza": "baja",
-     "corto": {
-      "tono": "mixto",
-      "texto": {
-       "es": "Este fondo sigue el precio del bitcoin, así que se mueve casi igual que él.",
-       "en": "This fund tracks the price of bitcoin, so it moves almost exactly like it.",
-       "pt": "Este fundo acompanha o preço do bitcoin, então se move quase igual a ele.",
-       "fr": "Ce fonds suit le prix du bitcoin : il bouge presque exactement comme lui.",
-       "de": "Dieser Fonds bildet den Bitcoin-Preis ab und bewegt sich fast genauso."
-      }
+     "tipo": "fondo",
+     "efecto": "sube",
+     "intensidad": "baja",
+     "plazo": "meses",
+     "porque": {
+      "es": "Es una forma sencilla de incluir bitcoin en un plan de jubilación.",
+      "en": "It's a simple way to include bitcoin in a retirement plan.",
+      "pt": "É uma forma simples de incluir bitcoin num plano de previdência.",
+      "fr": "C'est un moyen simple d'inclure du bitcoin dans un plan retraite.",
+      "de": "Es ist ein einfacher Weg, Bitcoin in einen Rentenplan aufzunehmen."
+     }
+    },
+    {
+     "nombre": {
+      "es": "Blackstone",
+      "en": "Blackstone",
+      "pt": "Blackstone",
+      "fr": "Blackstone",
+      "de": "Blackstone"
      },
-     "largo": {
-      "tono": "mixto",
-      "texto": {
-       "es": "Si sigue saliendo dinero de los fondos de bitcoin, puede pesar; si vuelve, puede ayudar.",
-       "en": "If money keeps leaving bitcoin funds it may weigh on it; if it comes back, it may help.",
-       "pt": "Se o dinheiro continuar saindo dos fundos de bitcoin, pode pesar; se voltar, pode ajudar.",
-       "fr": "Si l'argent continue de quitter les fonds bitcoin, cela peut peser ; s'il revient, cela peut aider.",
-       "de": "Fließt weiter Geld aus Bitcoin-Fonds ab, kann das belasten; kommt es zurück, kann es helfen."
-      }
+     "simbolo": "BX",
+     "tipo": "empresa",
+     "efecto": "sube",
+     "intensidad": "baja",
+     "plazo": "anios",
+     "porque": {
+      "es": "Tendría un canal nuevo para ofrecer sus fondos privados a millones de ahorradores.",
+      "en": "It would gain a new channel to offer its private funds to millions of savers.",
+      "pt": "Teria um canal novo para oferecer seus fundos privados a milhões de poupadores.",
+      "fr": "Elle disposerait d'un nouveau canal pour proposer ses fonds privés à des millions d'épargnants.",
+      "de": "Sie bekäme einen neuen Kanal, um ihre privaten Fonds Millionen Sparern anzubieten."
+     }
+    },
+    {
+     "nombre": {
+      "es": "Coinbase",
+      "en": "Coinbase",
+      "pt": "Coinbase",
+      "fr": "Coinbase",
+      "de": "Coinbase"
+     },
+     "simbolo": "COIN",
+     "tipo": "empresa",
+     "efecto": "sube",
+     "intensidad": "baja",
+     "plazo": "meses",
+     "porque": {
+      "es": "Más dinero en cripto suele traer más operaciones y más activos en custodia, por los que cobra comisiones.",
+      "en": "More money in crypto usually brings more trading and more assets in custody, on which it earns fees.",
+      "pt": "Mais dinheiro em cripto costuma trazer mais operações e mais ativos em custódia, pelos quais cobra taxas.",
+      "fr": "Plus d'argent dans la crypto entraîne souvent plus de transactions et d'actifs en garde, sur lesquels elle prend des frais.",
+      "de": "Mehr Geld in Krypto bringt meist mehr Handel und mehr verwahrte Werte, an denen sie Gebühren verdient."
      }
     }
    ],
-   "desglose": {
-    "que_paso": {
-     "es": "Bitcoin empieza la semana entre 42.000 y 44.000 dólares, después de perder más de una cuarta parte de su valor en pocas semanas. El medio dice que lo que pase ahora depende de tres cosas: la decisión de tasas de interés de la Reserva Federal (el banco central de EE. UU.), el dinero que sale de los fondos cotizados de bitcoin (ETF) y el miedo a que las computadoras cuánticas puedan debilitar la seguridad de su red.",
-     "en": "Bitcoin starts the week between $42,000 and $44,000, after losing more than a quarter of its value in a few weeks. The outlet says what happens next depends on three things: the Federal Reserve's interest rate decision (the US central bank), money leaving bitcoin exchange-traded funds (ETFs), and fears that quantum computers could weaken its network's security."
-    },
-    "contexto": {
-     "es": "Cuando las tasas de interés suben, los activos que no pagan intereses ni dividendos, como bitcoin, suelen perder atractivo. Además, desde que existen los ETF de bitcoin, el dinero de grandes fondos entra y sale más rápido, y eso agranda los movimientos.",
-     "en": "When interest rates rise, assets that pay no interest or dividends, like bitcoin, tend to lose appeal. And since bitcoin ETFs exist, big funds' money moves in and out faster, which amplifies the swings."
-    },
-    "datos_clave": [
-     {
-      "es": "Precio entre 42.000 y 44.000 dólares.",
-      "en": "Price between $42,000 and $44,000."
-     },
-     {
-      "es": "Caída de más del 25 % en pocas semanas.",
-      "en": "Drop of more than 25% in a few weeks."
-     }
-    ],
-    "afectados": [
-     {
-      "nombre": {
-       "es": "Bitcoin",
-       "en": "Bitcoin"
-      },
-      "simbolo": "BTC-USD",
-      "tipo": "cripto",
-      "efecto": "mixto",
-      "intensidad": "alta",
-      "plazo": "dias",
-      "porque": {
-       "es": "Una Fed más dura y más salidas de los ETF lo presionarían; una pausa en las tasas podría frenar la caída.",
-       "en": "A tougher Fed and more ETF outflows would pressure it; a pause in rates could slow the fall."
-      }
-     },
-     {
-      "nombre": {
-       "es": "iShares Bitcoin Trust",
-       "en": "iShares Bitcoin Trust"
-      },
-      "simbolo": "IBIT",
-      "tipo": "fondo",
-      "efecto": "mixto",
-      "intensidad": "alta",
-      "plazo": "dias",
-      "porque": {
-       "es": "Sigue el precio de bitcoin casi exactamente.",
-       "en": "It tracks bitcoin's price almost exactly."
-      }
-     },
-     {
-      "nombre": {
-       "es": "Ethereum",
-       "en": "Ethereum"
-      },
-      "simbolo": "ETH-USD",
-      "tipo": "cripto",
-      "efecto": "baja",
-      "intensidad": "media",
-      "plazo": "dias",
-      "porque": {
-       "es": "Las criptomonedas suelen caer juntas cuando el ánimo con bitcoin empeora.",
-       "en": "Cryptocurrencies tend to fall together when the mood around bitcoin sours."
-      }
-     },
-     {
-      "nombre": {
-       "es": "Coinbase",
-       "en": "Coinbase"
-      },
-      "simbolo": "COIN",
-      "tipo": "empresa",
-      "efecto": "baja",
-      "intensidad": "media",
-      "plazo": "meses",
-      "porque": {
-       "es": "Gana comisiones por cada operación: con precios bajos y menos interés, suele haber menos actividad.",
-       "en": "It earns fees per trade: with low prices and less interest, there's usually less activity."
-      }
-     },
-     {
-      "nombre": {
-       "es": "Empresas que guardan bitcoin",
-       "en": "Companies holding bitcoin"
-      },
-      "simbolo": "MSTR",
-      "tipo": "empresa",
-      "efecto": "baja",
-      "intensidad": "alta",
-      "plazo": "dias",
-      "porque": {
-       "es": "Su valor depende casi por completo del precio de bitcoin y muchas se endeudaron para comprarlo.",
-       "en": "Their value depends almost entirely on bitcoin's price, and many borrowed to buy it."
-      }
-     },
-     {
-      "nombre": {
-       "es": "Mineros de bitcoin",
-       "en": "Bitcoin miners"
-      },
-      "simbolo": "",
-      "tipo": "sector",
-      "efecto": "baja",
-      "intensidad": "media",
-      "plazo": "meses",
-      "porque": {
-       "es": "Con el precio bajo, lo que ganan por minar puede no cubrir el costo de la electricidad.",
-       "en": "With a low price, what they earn from mining may not cover the cost of electricity."
-      }
-     }
-    ],
-    "segundo_orden": [
-     {
-      "es": "Si bitcoin sigue cayendo, las empresas que se endeudaron para comprarlo podrían verse obligadas a vender, y esas ventas empujarían el precio aún más abajo.",
-      "en": "If bitcoin keeps falling, companies that borrowed to buy it could be forced to sell, and those sales would push the price even lower."
-     }
-    ],
-    "vigilar": [
-     {
-      "fecha": "2026-12-09",
-      "que": {
-       "es": "La decisión de tasas de la Fed: una subida suele pesar sobre bitcoin; una pausa podría darle aire.",
-       "en": "The Fed's rate decision: a hike usually weighs on bitcoin; a pause could give it some air."
-      }
-     },
-     {
-      "fecha": "",
-      "que": {
-       "es": "Si los ETF de bitcoin vuelven a recibir dinero en vez de perderlo.",
-       "en": "Whether bitcoin ETFs start receiving money again instead of losing it."
-      }
-     }
-    ],
-    "no_sabemos": {
-     "es": "Nadie sabe cuándo terminan este tipo de caídas; el miedo cuántico, además, es un riesgo de largo plazo difícil de medir.",
-     "en": "Nobody knows when these drops end; the quantum fear is also a long-term risk that's hard to measure."
-    },
-    "certeza": "baja",
-    "certeza_porque": {
-     "es": "Son escenarios que plantea el medio sobre un activo muy volátil, no hechos ya ocurridos.",
-     "en": "These are scenarios the outlet lays out for a very volatile asset, not events that have happened."
-    }
-   }
-  }
- },
- {
-  "k": "TSM",
-  "u": "https://www.digitimes.com/news/a20261204PD210/tsmc-kumamoto-fab-investment-3nm.html",
-  "salida": {
-   "relevante": true,
-   "resumen": {
-    "es": "TSMC, el mayor fabricante de chips por encargo del mundo, amplía su fábrica de Kumamoto, en Japón. La planta pasará a producir chips de 3 nanómetros, de los más avanzados, con una inversión de 17.000 millones de dólares. Antes iba a fabricar chips de generaciones más antiguas.",
-    "en": "TSMC, the world's largest contract chipmaker, is expanding its Kumamoto factory in Japan. The plant will make 3-nanometer chips, among the most advanced, with a $17 billion investment. It was previously meant to make older-generation chips.",
-    "pt": "A TSMC, a maior fabricante de chips sob encomenda do mundo, amplia sua fábrica de Kumamoto, no Japão. A unidade vai produzir chips de 3 nanômetros, dos mais avançados, com um investimento de 17 bilhões de dólares. Antes, ia fabricar chips de gerações mais antigas.",
-    "fr": "TSMC, premier fabricant mondial de puces à façon, agrandit son usine de Kumamoto, au Japon. Le site produira des puces de 3 nanomètres, parmi les plus avancées, pour un investissement de 17 milliards de dollars. Il devait auparavant fabriquer des puces d'anciennes générations.",
-    "de": "TSMC, der weltgrößte Auftragsfertiger für Chips, baut sein Werk im japanischen Kumamoto aus. Dort sollen 3-Nanometer-Chips entstehen, die zu den modernsten gehören – für 17 Milliarden Dollar. Ursprünglich waren ältere Chip-Generationen geplant."
-   },
-   "por_que_importa": {
-    "es": "Fabricar en más países reduce el riesgo de depender solo de Taiwán, algo que los inversionistas miran con atención.",
-    "en": "Producing in more countries reduces the risk of depending only on Taiwan, something investors watch closely.",
-    "pt": "Produzir em mais países reduz o risco de depender só de Taiwan, algo que os investidores acompanham de perto.",
-    "fr": "Produire dans plus de pays réduit le risque de dépendre uniquement de Taïwan, un point que les investisseurs suivent de près.",
-    "de": "Produktion in mehr Ländern senkt das Risiko, nur von Taiwan abzuhängen – darauf achten Anleger genau."
-   },
-   "que_vigilar": {
-    "es": "Cuándo empieza a producir la planta y si el gasto afecta las ganancias de TSMC en los próximos trimestres.",
-    "en": "When the plant starts producing and whether the spending affects TSMC's profits in the coming quarters.",
-    "pt": "Quando a fábrica começa a produzir e se o gasto afeta os lucros da TSMC nos próximos trimestres.",
-    "fr": "Quand l'usine commencera à produire et si la dépense pèse sur les bénéfices de TSMC dans les prochains trimestres.",
-    "de": "Wann das Werk die Produktion startet und ob die Ausgaben TSMCs Gewinne in den nächsten Quartalen belasten."
-   },
    "empresas": [
-    {
-     "simbolo": "TSM",
-     "confianza": "media",
-     "corto": {
-      "tono": "neutral",
-      "texto": {
-       "es": "Es una inversión planeada y grande, pero poco sorpresiva; no suele mover mucho el precio en días.",
-       "en": "It is a large, planned investment but not much of a surprise; it usually doesn't move the price much in days.",
-       "pt": "É um investimento grande e planejado, mas pouco surpreendente; não costuma mexer muito no preço em dias.",
-       "fr": "C'est un investissement important et prévu, peu surprenant ; il bouge rarement beaucoup le cours en quelques jours.",
-       "de": "Eine große, geplante Investition ohne große Überraschung; sie bewegt den Kurs kurzfristig meist kaum."
-      }
-     },
-     "largo": {
-      "tono": "positivo",
-      "texto": {
-       "es": "Más capacidad para chips avanzados y menos dependencia de un solo país podrían fortalecer su negocio con los años.",
-       "en": "More capacity for advanced chips and less reliance on a single country could strengthen its business over the years.",
-       "pt": "Mais capacidade para chips avançados e menos dependência de um só país podem fortalecer o negócio com os anos.",
-       "fr": "Plus de capacité pour les puces avancées et moins de dépendance à un seul pays pourraient renforcer son activité au fil des ans.",
-       "de": "Mehr Kapazität für moderne Chips und weniger Abhängigkeit von einem Land könnten das Geschäft über Jahre stärken."
-      }
-     }
-    },
-    {
-     "simbolo": "NVDA",
-     "confianza": "baja",
-     "corto": {
-      "tono": "neutral",
-      "texto": {
-       "es": "Nvidia encarga muchos de sus chips a TSMC; en el corto plazo esto casi no cambia nada para ella.",
-       "en": "Nvidia has many of its chips made by TSMC; in the short term this changes almost nothing for it.",
-       "pt": "A Nvidia encomenda muitos dos seus chips à TSMC; no curto prazo isso quase não muda nada para ela.",
-       "fr": "Nvidia fait fabriquer beaucoup de ses puces par TSMC ; à court terme, cela ne change presque rien pour elle.",
-       "de": "Nvidia lässt viele Chips bei TSMC fertigen; kurzfristig ändert das für Nvidia fast nichts."
-      }
-     },
-     "largo": {
-      "tono": "positivo",
-      "texto": {
-       "es": "Más fábricas avanzadas en distintos países pueden dar más seguridad a quienes, como Nvidia, dependen de TSMC.",
-       "en": "More advanced factories in different countries can give more security to companies, like Nvidia, that rely on TSMC.",
-       "pt": "Mais fábricas avançadas em países diferentes podem dar mais segurança a quem, como a Nvidia, depende da TSMC.",
-       "fr": "Plus d'usines avancées dans différents pays peuvent sécuriser ceux qui, comme Nvidia, dépendent de TSMC.",
-       "de": "Mehr moderne Werke in verschiedenen Ländern können Abnehmern wie Nvidia, die von TSMC abhängen, mehr Sicherheit geben."
-      }
-     }
-    }
-   ],
-   "desglose": {
-    "que_paso": {
-     "es": "TSMC, el mayor fabricante de chips por encargo del mundo, cambia los planes de su fábrica de Kumamoto, en Japón. En vez de chips de generaciones antiguas, la planta producirá chips de 3 nanómetros, de los más avanzados que existen, con una inversión de 17.000 millones de dólares. Así, TSMC tendrá fuera de Taiwán una parte mayor de su producción de punta.",
-     "en": "TSMC, the world's largest contract chipmaker, is changing plans for its Kumamoto factory in Japan. Instead of older-generation chips, the plant will produce 3-nanometer chips, among the most advanced in existence, with a $17 billion investment. That way TSMC will have a bigger share of its cutting-edge production outside Taiwan."
-    },
-    "contexto": {
-     "es": "Casi todos los chips avanzados del mundo se fabrican en Taiwán, y eso preocupa a gobiernos y clientes por la tensión con China. Japón y EE. UU. pagan subsidios para atraer fábricas, y TSMC reparte su producción para reducir ese riesgo.",
-     "en": "Almost all of the world's advanced chips are made in Taiwan, which worries governments and customers because of tension with China. Japan and the US pay subsidies to attract factories, and TSMC is spreading its production to reduce that risk."
-    },
-    "datos_clave": [
-     {
-      "es": "Inversión de 17.000 millones de dólares.",
-      "en": "$17 billion investment."
-     },
-     {
-      "es": "Chips de 3 nanómetros en Kumamoto (Japón).",
-      "en": "3-nanometer chips in Kumamoto (Japan)."
-     }
-    ],
-    "afectados": [
-     {
-      "nombre": {
-       "es": "TSMC",
-       "en": "TSMC"
-      },
-      "simbolo": "TSM",
-      "tipo": "empresa",
-      "efecto": "mixto",
-      "intensidad": "media",
-      "plazo": "anios",
-      "porque": {
-       "es": "Gana clientes que quieren chips hechos fuera de Taiwán, pero producir en Japón cuesta más y podría bajar un poco su margen (lo que gana por cada dólar vendido).",
-       "en": "It wins customers who want chips made outside Taiwan, but producing in Japan costs more and could trim its margin (what it earns per dollar sold)."
-      }
-     },
-     {
-      "nombre": {
-       "es": "Fabricantes de equipos (ASML, Tokyo Electron)",
-       "en": "Equipment makers (ASML, Tokyo Electron)"
-      },
-      "simbolo": "ASML",
-      "tipo": "empresa",
-      "efecto": "sube",
-      "intensidad": "media",
-      "plazo": "meses",
-      "porque": {
-       "es": "Cada fábrica nueva necesita máquinas carísimas: 17.000 millones se convierten en pedidos para ellos.",
-       "en": "Every new factory needs very expensive machines: $17 billion turns into orders for them."
-      }
-     },
-     {
-      "nombre": {
-       "es": "Nvidia, Apple y AMD",
-       "en": "Nvidia, Apple and AMD"
-      },
-      "simbolo": "NVDA",
-      "tipo": "empresa",
-      "efecto": "sube",
-      "intensidad": "baja",
-      "plazo": "anios",
-      "porque": {
-       "es": "Sus chips dependen de TSMC; más producción fuera de Taiwán reduce el riesgo de quedarse sin suministro.",
-       "en": "Their chips depend on TSMC; more production outside Taiwan reduces the risk of running out of supply."
-      }
-     },
-     {
-      "nombre": {
-       "es": "Samsung e Intel (fundición)",
-       "en": "Samsung and Intel (foundry)"
-      },
-      "simbolo": "INTC",
-      "tipo": "empresa",
-      "efecto": "baja",
-      "intensidad": "baja",
-      "plazo": "anios",
-      "porque": {
-       "es": "Querían atraer a los clientes que buscan alternativas a Taiwán; TSMC les quita ese argumento.",
-       "en": "They wanted to attract customers looking for alternatives to Taiwan; TSMC takes that argument away."
-      }
-     },
-     {
-      "nombre": {
-       "es": "Japón",
-       "en": "Japan"
-      },
-      "simbolo": "",
-      "tipo": "pais",
-      "efecto": "sube",
-      "intensidad": "baja",
-      "plazo": "anios",
-      "porque": {
-       "es": "Gana una industria de punta, empleo y proveedores locales.",
-       "en": "It gains a cutting-edge industry, jobs and local suppliers."
-      }
-     }
-    ],
-    "segundo_orden": [
-     {
-      "es": "Si las fábricas fuera de Taiwán cuestan más, TSMC podría subir sus precios, y esa presión llegaría a los márgenes de Nvidia, Apple y AMD, o al precio final de los aparatos.",
-      "en": "If factories outside Taiwan cost more, TSMC could raise its prices, and that pressure would reach Nvidia's, Apple's and AMD's margins, or the final price of devices."
-     }
-    ],
-    "vigilar": [
-     {
-      "fecha": "",
-      "que": {
-       "es": "Cuánto paga el gobierno de Japón en subsidios: mientras más alto, menor el costo extra para TSMC.",
-       "en": "How much Japan's government pays in subsidies: the higher it is, the lower TSMC's extra cost."
-      }
-     },
-     {
-      "fecha": "",
-      "que": {
-       "es": "Lo que diga TSMC sobre sus márgenes en su próximo informe de resultados.",
-       "en": "What TSMC says about its margins in its next earnings report."
-      }
-     }
-    ],
-    "no_sabemos": {
-     "es": "No se sabe cuándo empieza a producir la planta ni qué clientes tendrá.",
-     "en": "We don't know when the plant starts producing or which customers it will have."
-    },
-    "certeza": "alta",
-    "certeza_porque": {
-     "es": "Es un anuncio de inversión concreto; lo incierto es el efecto en las ganancias, que tardaría años.",
-     "en": "It's a concrete investment announcement; what's uncertain is the effect on profits, which would take years."
-    }
-   }
-  }
- },
- {
-  "k": "MERCADO",
-  "u": "https://aa.com.tr/en/economy/global-markets-plunge-due-to-new-crypto-security-fears-ai-profitability-concerns/4147428",
-  "salida": {
-   "relevante": true,
-   "resumen": {
-    "es": "Los mercados del mundo cayeron con fuerza por dos miedos: nuevas dudas sobre la seguridad de las criptomonedas y dudas sobre si la inteligencia artificial dará las ganancias esperadas. Bitcoin bajó más de 10 %. El oro subió al principio y luego retrocedió, y la tasa de los bonos de EE. UU. a 10 años se mantuvo sobre 5 %.",
-    "en": "Global markets fell sharply on two fears: new doubts about cryptocurrency security and doubts about whether artificial intelligence will deliver the expected profits. Bitcoin fell more than 10%. Gold rose at first and then pulled back, and the US 10-year bond yield stayed above 5%.",
-    "pt": "Os mercados do mundo caíram forte por dois medos: novas dúvidas sobre a segurança das criptomoedas e dúvidas sobre se a inteligência artificial trará os lucros esperados. O bitcoin caiu mais de 10 %. O ouro subiu no início e depois recuou, e a taxa dos títulos de 10 anos dos EUA ficou acima de 5 %.",
-    "fr": "Les marchés mondiaux ont fortement baissé sur deux craintes : de nouveaux doutes sur la sécurité des cryptomonnaies et sur la rentabilité de l'intelligence artificielle. Le bitcoin a perdu plus de 10 %. L'or a d'abord monté puis reculé, et le taux à 10 ans américain est resté au-dessus de 5 %.",
-    "de": "Die Weltmärkte sind wegen zweier Sorgen deutlich gefallen: neue Zweifel an der Sicherheit von Kryptowährungen und Zweifel, ob künstliche Intelligenz die erhofften Gewinne bringt. Bitcoin fiel um mehr als 10 %. Gold stieg zunächst und gab dann nach; die Rendite 10-jähriger US-Anleihen blieb über 5 %."
-   },
-   "por_que_importa": {
-    "es": "Cuando caen muchos mercados a la vez, casi todas las carteras bajan un poco, incluso las que están bien repartidas.",
-    "en": "When many markets fall at once, almost every portfolio drops a bit, even well-diversified ones.",
-    "pt": "Quando muitos mercados caem ao mesmo tempo, quase todas as carteiras caem um pouco, mesmo as bem diversificadas.",
-    "fr": "Quand beaucoup de marchés baissent en même temps, presque tous les portefeuilles reculent un peu, même bien diversifiés.",
-    "de": "Wenn viele Märkte gleichzeitig fallen, sinken fast alle Depots etwas, auch gut gestreute."
-   },
-   "que_vigilar": {
-    "es": "Si la tasa de los bonos de EE. UU. sigue sobre 5 % y los próximos resultados de las grandes empresas de inteligencia artificial.",
-    "en": "Whether the US bond yield stays above 5% and the next results from the big artificial intelligence companies.",
-    "pt": "Se a taxa dos títulos dos EUA continua acima de 5 % e os próximos resultados das grandes empresas de IA.",
-    "fr": "Si le taux des obligations américaines reste au-dessus de 5 % et les prochains résultats des grandes entreprises d'IA.",
-    "de": "Ob die US-Anleiherendite über 5 % bleibt und die nächsten Zahlen der großen KI-Unternehmen."
-   },
-   "empresas": [
-    {
-     "simbolo": "VOO",
-     "confianza": "alta",
-     "corto": {
-      "tono": "negativo",
-      "texto": {
-       "es": "Las caídas generales bajan este fondo; en días así es normal verlo en rojo.",
-       "en": "Broad drops pull this fund down; on days like this it is normal to see it in the red.",
-       "pt": "As quedas gerais puxam este fundo para baixo; em dias assim é normal vê-lo no vermelho.",
-       "fr": "Les baisses générales font reculer ce fonds ; ces jours-là, il est normal de le voir dans le rouge.",
-       "de": "Breite Rückgänge ziehen diesen Fonds nach unten; an solchen Tagen ist Rot normal."
-      }
-     },
-     "largo": {
-      "tono": "neutral",
-      "texto": {
-       "es": "Históricamente el S&P 500 ha pasado por muchas caídas así; lo que pesa a largo plazo son las ganancias de las empresas.",
-       "en": "Historically the S&P 500 has gone through many drops like this; what matters long term is company earnings.",
-       "pt": "Historicamente o S&P 500 passou por muitas quedas assim; o que pesa no longo prazo são os lucros das empresas.",
-       "fr": "Historiquement, le S&P 500 a connu beaucoup de baisses de ce type ; à long terme, ce sont les bénéfices des entreprises qui comptent.",
-       "de": "Historisch hat der S&P 500 viele solche Rückgänge erlebt; langfristig zählen die Unternehmensgewinne."
-      }
-     }
-    },
     {
      "simbolo": "BTC-USD",
-     "confianza": "alta",
      "corto": {
-      "tono": "negativo",
-      "texto": {
-       "es": "Fue lo que más cayó: los miedos sobre su seguridad golpean directo a su precio.",
-       "en": "It fell the most: fears about its security hit its price directly.",
-       "pt": "Foi o que mais caiu: os medos sobre sua segurança atingem o preço diretamente.",
-       "fr": "C'est ce qui a le plus baissé : les craintes sur sa sécurité frappent directement son prix.",
-       "de": "Es fiel am stärksten: Sorgen um die Sicherheit treffen den Preis direkt."
-      }
-     },
-     "largo": {
-      "tono": "mixto",
-      "texto": {
-       "es": "Depende de si la red logra responder a esas dudas de seguridad.",
-       "en": "It depends on whether the network manages to answer those security doubts.",
-       "pt": "Depende de a rede conseguir responder a essas dúvidas de segurança.",
-       "fr": "Cela dépend de la capacité du réseau à répondre à ces doutes de sécurité.",
-       "de": "Es hängt davon ab, ob das Netz diese Sicherheitszweifel ausräumen kann."
-      }
-     }
-    },
-    {
-     "simbolo": "GLD",
-     "confianza": "media",
-     "corto": {
-      "tono": "mixto",
-      "texto": {
-       "es": "El oro subió al principio como refugio y luego bajó: hoy no tiene una dirección clara.",
-       "en": "Gold first rose as a safe haven and then fell: it has no clear direction today.",
-       "pt": "O ouro subiu primeiro como refúgio e depois caiu: hoje não tem direção clara.",
-       "fr": "L'or a d'abord monté comme valeur refuge puis reculé : pas de direction claire aujourd'hui.",
-       "de": "Gold stieg zunächst als sicherer Hafen und fiel dann: heute ohne klare Richtung."
-      }
-     },
-     "largo": {
       "tono": "neutral",
       "texto": {
-       "es": "Una sola jornada así casi no cambia su comportamiento a largo plazo.",
-       "en": "A single day like this barely changes its long-term behavior.",
-       "pt": "Um único dia assim quase não muda o comportamento no longo prazo.",
-       "fr": "Une seule séance de ce type change peu son comportement à long terme.",
-       "de": "Ein einzelner solcher Tag ändert sein langfristiges Verhalten kaum."
+       "es": "La nota no da fecha; en días, el efecto depende de si el mercado ya lo esperaba.",
+       "en": "The story gives no date; in the short run, the effect depends on whether the market already expected it.",
+       "pt": "A notícia não dá data; em dias, o efeito depende de o mercado já esperar isso.",
+       "fr": "L'article ne donne pas de date ; à court terme, l'effet dépend de ce que le marché anticipait déjà.",
+       "de": "Der Artikel nennt kein Datum; kurzfristig hängt die Wirkung davon ab, ob der Markt es schon erwartet hat."
       }
-     }
+     },
+     "largo": {
+      "tono": "positivo",
+      "texto": {
+       "es": "Si la regla se aplica y los planes la usan, el ahorro para la jubilación sería una demanda nueva y estable.",
+       "en": "If the rule takes effect and plans use it, retirement savings would be a new, steady source of demand.",
+       "pt": "Se a regra valer e os planos a usarem, a poupança para aposentadoria seria uma demanda nova e estável.",
+       "fr": "Si la règle s'applique et que les plans s'en servent, l'épargne retraite serait une demande nouvelle et stable.",
+       "de": "Tritt die Regel in Kraft und nutzen Pläne sie, wäre Rentensparen eine neue, stabile Nachfrage."
+      }
+     },
+     "confianza": "baja"
+    },
+    {
+     "simbolo": "BX",
+     "corto": {
+      "tono": "neutral",
+      "texto": {
+       "es": "La nota no da plazos ni condiciones; en días, no hay base para un efecto claro.",
+       "en": "The story gives no timing or conditions; in the short run, there's no basis for a clear effect.",
+       "pt": "A notícia não dá prazos nem condições; em dias, não há base para um efeito claro.",
+       "fr": "L'article ne donne ni délais ni conditions ; à court terme, rien ne justifie un effet net.",
+       "de": "Der Artikel nennt weder Fristen noch Bedingungen; kurzfristig gibt es keine Grundlage für eine klare Wirkung."
+      }
+     },
+     "largo": {
+      "tono": "positivo",
+      "texto": {
+       "es": "Un canal nuevo hacia millones de ahorradores podría aumentar el dinero que administra con los años.",
+       "en": "A new channel to millions of savers could grow the money it manages over the years.",
+       "pt": "Um canal novo para milhões de poupadores pode aumentar o dinheiro que administra ao longo dos anos.",
+       "fr": "Un nouveau canal vers des millions d'épargnants pourrait accroître l'argent géré au fil des ans.",
+       "de": "Ein neuer Kanal zu Millionen Sparern könnte das verwaltete Geld über die Jahre steigern."
+      }
+     },
+     "confianza": "baja"
     }
    ],
-   "desglose": {
+   "no_sabemos": {
+    "es": "No sabemos cuándo entra en vigor, si pone límites a cuánto se puede invertir ni si los grandes planes la van a usar.",
+    "en": "We don't know when it takes effect, whether it caps how much can be invested, or whether large plans will use it.",
+    "pt": "Não sabemos quando entra em vigor, se limita quanto pode ser investido nem se os grandes planos vão usá-la.",
+    "fr": "On ne sait pas quand elle entre en vigueur, si elle plafonne les montants ni si les grands plans l'utiliseront.",
+    "de": "Wir wissen nicht, ab wann sie gilt, ob sie Obergrenzen setzt und ob große Pläne sie nutzen werden."
+   },
+   "certeza": "media",
+   "certeza_porque": {
+    "es": "La regla la menciona el medio, pero solo tenemos el título y una descripción corta, con tono de nota para consumidores y sin detalles.",
+    "en": "The outlet mentions the rule, but we only have the headline and a short consumer-style description without details.",
+    "pt": "O veículo menciona a regra, mas só temos o título e uma descrição curta, em tom de nota para consumidores e sem detalhes.",
+    "fr": "Le média évoque la règle, mais nous n'avons que le titre et une courte description grand public, sans détails.",
+    "de": "Das Medium nennt die Regel, aber wir haben nur Titel und eine kurze, verbrauchernahe Beschreibung ohne Details."
+   }
+  }
+ },
+ {
+  "k": "TSLA",
+  "u": "https://www.diariolasamericas.com/florida/tesla-estrena-el-cybercab-miami-el-jueves-habra-taxis-conductor-ni-volante-la-ciudad-n5406434",
+  "palabras": [
+   "Cybercab"
+  ],
+  "salida": {
+   "relevante": true,
+   "basico": {
+    "resumen": {
+     "es": "Tesla empieza a usar en Miami el Cybercab, un auto de dos asientos sin volante ni conductor que se pide desde una aplicación. Se suma a los taxis sin conductor que Tesla ya tenía en la zona desde julio. Importa porque buena parte de lo que se espera de Tesla depende de que este negocio funcione.",
+     "en": "Tesla is starting to use the Cybercab in Miami, a two-seat car with no steering wheel or driver that you order from an app. It joins the driverless taxis Tesla has run in the area since July. It matters because much of what people expect from Tesla depends on this business working.",
+     "pt": "A Tesla começa a usar em Miami o Cybercab, um carro de dois lugares sem volante nem motorista que se pede por aplicativo. Ele se junta aos táxis sem motorista que a Tesla já tinha na região desde julho. Importa porque boa parte do que se espera da Tesla depende de esse negócio dar certo.",
+     "fr": "Tesla commence à utiliser à Miami le Cybercab, une voiture à deux places sans volant ni chauffeur, qu'on commande via une application. Il rejoint les taxis sans chauffeur que Tesla exploite dans la région depuis juillet. C'est important, car une bonne partie de ce qu'on attend de Tesla dépend du succès de cette activité.",
+     "de": "Tesla setzt in Miami den Cybercab ein, ein zweisitziges Auto ohne Lenkrad und ohne Fahrer, das man per App bestellt. Er ergänzt die fahrerlosen Taxis, die Tesla dort seit Juli betreibt. Das zählt, weil vieles, was man von Tesla erwartet, davon abhängt, dass dieses Geschäft funktioniert."
+    },
+    "a_favor": {
+     "es": "Poner en la calle un auto hecho solo para andar sin conductor muestra avance en el negocio en el que más confían quienes valoran a Tesla.",
+     "en": "Putting a car built only for driverless use on the street shows progress in the business Tesla's backers count on most.",
+     "pt": "Colocar na rua um carro feito só para rodar sem motorista mostra avanço no negócio em que mais confiam os que valorizam a Tesla.",
+     "fr": "Mettre en circulation une voiture conçue uniquement pour rouler sans chauffeur montre des progrès dans l'activité sur laquelle misent le plus les partisans de Tesla.",
+     "de": "Ein Auto, das nur fürs fahrerlose Fahren gebaut ist, auf die Straße zu bringen, zeigt Fortschritt in dem Geschäft, auf das Teslas Anhänger am meisten setzen."
+    },
+    "en_contra": {
+     "es": "Una zona es una prueba pequeña: falta ver si gana dinero, si es seguro y si se puede llevar a muchas más ciudades.",
+     "en": "One area is a small test: it remains to be seen whether it makes money, is safe and can expand to many more cities.",
+     "pt": "Uma região é um teste pequeno: falta ver se dá lucro, se é seguro e se pode chegar a muitas outras cidades.",
+     "fr": "Une zone, c'est un petit test : reste à voir si c'est rentable, sûr et transposable à beaucoup d'autres villes.",
+     "de": "Ein Gebiet ist ein kleiner Test: Offen ist, ob es Geld bringt, sicher ist und sich auf viele weitere Städte ausweiten lässt."
+    }
+   },
+   "normal": {
     "que_paso": {
-     "es": "Las bolsas del mundo cayeron con fuerza por dos miedos al mismo tiempo: nuevas dudas sobre la seguridad de las criptomonedas y dudas sobre si la inteligencia artificial dará las ganancias que se esperaban. Bitcoin bajó más de 10 %. El oro subió al principio, como suele pasar cuando hay miedo, pero luego retrocedió. La tasa de los bonos del gobierno de EE. UU. a 10 años se mantuvo sobre 5 %.",
-     "en": "Stock markets around the world fell hard on two fears at once: new doubts about cryptocurrency security and doubts about whether AI will deliver the expected profits. Bitcoin fell more than 10%. Gold rose at first, as it usually does when there's fear, but then pulled back. The 10-year US government bond yield stayed above 5%."
+     "es": "Desde el jueves, Tesla suma el Cybercab a su servicio de taxis sin conductor en el condado de Miami, que funciona desde julio. Es un vehículo de dos plazas, sin volante, y nadie va a bordo además del pasajero, que pide el viaje desde una aplicación. La nota no dice cuántos vehículos habrá ni cuánto costará el viaje.",
+     "en": "Starting Thursday, Tesla adds the Cybercab to its driverless taxi service in Miami's county, which has run since July. It's a two-seat vehicle with no steering wheel, and nobody is on board besides the passenger, who books the ride in an app. The story doesn't say how many vehicles there will be or what a ride will cost.",
+     "pt": "A partir de quinta-feira, a Tesla inclui o Cybercab em seu serviço de táxis sem motorista no condado de Miami, que funciona desde julho. É um veículo de dois lugares, sem volante, e ninguém vai a bordo além do passageiro, que pede a corrida pelo aplicativo. A notícia não diz quantos veículos haverá nem quanto custará a corrida.",
+     "fr": "À partir de jeudi, Tesla ajoute le Cybercab à son service de taxis sans chauffeur dans le comté de Miami, actif depuis juillet. C'est un véhicule biplace sans volant, et personne n'est à bord à part le passager, qui commande la course dans une application. L'article ne dit ni combien de véhicules il y aura ni le prix d'une course.",
+     "de": "Ab Donnerstag nimmt Tesla den Cybercab in seinen fahrerlosen Taxidienst im County Miami auf, der seit Juli läuft. Das Fahrzeug hat zwei Sitze und kein Lenkrad, und außer dem Fahrgast, der per App bucht, ist niemand an Bord. Der Artikel sagt nicht, wie viele Fahrzeuge es gibt oder was eine Fahrt kostet."
     },
-    "contexto": {
-     "es": "Una tasa de bonos sobre 5 % es alta: significa que prestarle al gobierno de EE. UU. paga bien, y eso hace que las acciones y las criptomonedas tengan que competir más para atraer dinero. Con tasas altas, cualquier duda sobre ganancias futuras pesa más.",
-     "en": "A bond yield above 5% is high: lending to the US government pays well, so stocks and crypto have to compete harder to attract money. With high rates, any doubt about future profits weighs more."
+    "por_que_paso": {
+     "es": "La nota no da el motivo de la fecha. Tesla ya tenía robotaxis en el condado desde julio, y el Cybercab es el modelo pensado solo para ese uso (por eso no tiene volante), así que llevarlo a una zona donde el servicio ya funciona es un paso lógico.",
+     "en": "The story doesn't explain the timing. Tesla already had robotaxis in the county since July, and the Cybercab is the model designed only for that use (hence no steering wheel), so bringing it to an area where the service already runs is a logical step.",
+     "pt": "A notícia não explica a data. A Tesla já tinha robotáxis no condado desde julho, e o Cybercab é o modelo pensado só para esse uso (por isso não tem volante), então levá-lo a uma região onde o serviço já funciona é um passo lógico.",
+     "fr": "L'article n'explique pas le calendrier. Tesla avait déjà des robotaxis dans le comté depuis juillet, et le Cybercab est le modèle conçu uniquement pour cet usage (d'où l'absence de volant) : l'introduire là où le service fonctionne déjà est une étape logique.",
+     "de": "Der Artikel erklärt den Zeitpunkt nicht. Tesla hatte seit Juli schon Robotaxis im County, und der Cybercab ist das Modell nur für diesen Zweck (deshalb ohne Lenkrad); ihn dort einzusetzen, wo der Dienst schon läuft, ist ein logischer Schritt."
     },
-    "datos_clave": [
+    "por_que_importa": {
+     "es": "Una parte grande del valor que el mercado le da a Tesla se basa en lo que podría ganar con taxis sin conductor, no solo en vender autos. Cada paso que muestra que el servicio funciona en la calle, o que falla, cambia esa expectativa y con ella el precio.",
+     "en": "A large part of the value the market gives Tesla rests on what it could earn from driverless taxis, not just from selling cars. Each step that shows the service working on the street, or failing, changes that expectation and the price with it.",
+     "pt": "Uma parte grande do valor que o mercado dá à Tesla se baseia no que ela poderia ganhar com táxis sem motorista, não só com a venda de carros. Cada passo que mostra o serviço funcionando na rua, ou falhando, muda essa expectativa e, com ela, o preço.",
+     "fr": "Une grande partie de la valeur que le marché accorde à Tesla repose sur ce qu'elle pourrait gagner avec les taxis sans chauffeur, pas seulement sur la vente de voitures. Chaque étape qui montre le service fonctionner, ou échouer, modifie cette attente et donc le cours.",
+     "de": "Ein großer Teil des Werts, den der Markt Tesla gibt, beruht darauf, was fahrerlose Taxis einbringen könnten, nicht nur auf dem Autoverkauf. Jeder Schritt, der zeigt, dass der Dienst funktioniert oder scheitert, verändert diese Erwartung und damit den Kurs."
+    },
+    "a_favor": [
      {
-      "es": "Bitcoin: caída de más de 10 %.",
-      "en": "Bitcoin: drop of more than 10%."
+      "es": "Para Tesla, sacar a la calle un auto sin volante muestra confianza en su sistema de conducción y acerca un negocio que podría dejar más ganancia por auto que venderlo una sola vez.",
+      "en": "For Tesla, putting a car without a steering wheel on the road shows confidence in its driving system and brings closer a business that could earn more per car than a one-time sale.",
+      "pt": "Para a Tesla, colocar na rua um carro sem volante mostra confiança em seu sistema de direção e aproxima um negócio que pode render mais por carro do que vendê-lo uma vez.",
+      "fr": "Pour Tesla, faire rouler une voiture sans volant montre sa confiance dans son système de conduite et rapproche une activité qui pourrait rapporter plus par voiture qu'une vente unique.",
+      "de": "Für Tesla zeigt ein Auto ohne Lenkrad auf der Straße Vertrauen ins eigene Fahrsystem und bringt ein Geschäft näher, das pro Auto mehr einbringen könnte als ein einmaliger Verkauf."
      },
      {
-      "es": "Tasa del bono de EE. UU. a 10 años: sobre 5 %.",
-      "en": "US 10-year bond yield: above 5%."
+      "es": "Sumar un modelo nuevo a una red que funciona desde julio sugiere que el servicio sigue creciendo en vez de quedarse en prueba.",
+      "en": "Adding a new model to a network running since July suggests the service keeps growing instead of staying a trial.",
+      "pt": "Somar um modelo novo a uma rede que funciona desde julho sugere que o serviço continua crescendo em vez de ficar em teste.",
+      "fr": "Ajouter un nouveau modèle à un réseau actif depuis juillet suggère que le service continue de croître au lieu de rester un essai.",
+      "de": "Ein neues Modell in einem seit Juli laufenden Netz deutet darauf hin, dass der Dienst wächst, statt ein Test zu bleiben."
      }
     ],
-    "afectados": [
+    "en_contra": [
      {
-      "nombre": {
-       "es": "S&P 500",
-       "en": "S&P 500"
-      },
-      "simbolo": "VOO",
-      "tipo": "fondo",
-      "efecto": "baja",
-      "intensidad": "media",
-      "plazo": "dias",
-      "porque": {
-       "es": "Las grandes tecnológicas pesan mucho en el índice y son las más tocadas por la duda sobre la IA.",
-       "en": "Big tech weighs heavily in the index and is the most affected by the AI doubt."
-      }
+      "es": "La nota no da cantidades: unos pocos autos en un condado todavía no cambian los ingresos de Tesla.",
+      "en": "The story gives no numbers: a few cars in one county don't yet change Tesla's revenue.",
+      "pt": "A notícia não dá quantidades: poucos carros em um condado ainda não mudam a receita da Tesla.",
+      "fr": "L'article ne donne aucun chiffre : quelques voitures dans un comté ne changent pas encore les revenus de Tesla.",
+      "de": "Der Artikel nennt keine Zahlen: Ein paar Autos in einem County ändern Teslas Umsatz noch nicht."
      },
      {
-      "nombre": {
-       "es": "Bitcoin",
-       "en": "Bitcoin"
-      },
-      "simbolo": "BTC-USD",
-      "tipo": "cripto",
-      "efecto": "baja",
-      "intensidad": "alta",
-      "plazo": "dias",
-      "porque": {
-       "es": "Es el centro del miedo sobre seguridad y no paga intereses que compitan con el 5 % de los bonos.",
-       "en": "It's at the center of the security fear and pays no interest to compete with 5% bonds."
-      }
+      "es": "Sin nadie a bordo, cualquier accidente o falla sería muy visible y podría traer más control de los reguladores.",
+      "en": "With nobody on board, any accident or failure would be highly visible and could bring tighter oversight from regulators.",
+      "pt": "Sem ninguém a bordo, qualquer acidente ou falha seria muito visível e poderia trazer mais controle dos reguladores.",
+      "fr": "Sans personne à bord, tout accident ou défaillance serait très visible et pourrait entraîner un contrôle accru des régulateurs.",
+      "de": "Ohne jemanden an Bord wäre jeder Unfall oder Fehler sehr sichtbar und könnte strengere Aufsicht nach sich ziehen."
      },
      {
-      "nombre": {
-       "es": "Oro",
-       "en": "Gold"
-      },
-      "simbolo": "GLD",
-      "tipo": "materia_prima",
-      "efecto": "mixto",
-      "intensidad": "baja",
-      "plazo": "dias",
-      "porque": {
-       "es": "El miedo lo empuja hacia arriba, pero las tasas altas lo frenan porque el oro no paga intereses.",
-       "en": "Fear pushes it up, but high rates hold it back because gold pays no interest."
-      }
+      "es": "Otras empresas, como Waymo (de Alphabet), también operan taxis sin conductor; ser de los primeros no asegura quedarse con el negocio.",
+      "en": "Other companies, like Waymo (owned by Alphabet), also run driverless taxis; being early doesn't guarantee winning the business.",
+      "pt": "Outras empresas, como a Waymo (da Alphabet), também operam táxis sem motorista; estar entre os primeiros não garante ficar com o negócio.",
+      "fr": "D'autres entreprises, comme Waymo (filiale d'Alphabet), exploitent aussi des taxis sans chauffeur ; être parmi les premiers ne garantit pas de remporter le marché.",
+      "de": "Andere Firmen wie Waymo (von Alphabet) betreiben ebenfalls fahrerlose Taxis; früh dabei zu sein, sichert das Geschäft nicht."
+     }
+    ]
+   },
+   "avanzado": {
+    "mecanismos": {
+     "es": "El atractivo económico de un robotaxi es que el conductor es el mayor costo de un viaje: sin él, cada auto puede trabajar muchas más horas y dejar más margen por kilómetro, siempre que vaya ocupado. Un vehículo de dos asientos y sin volante apunta a costar menos por kilómetro que un auto normal, pero solo sirve para este uso: si la regulación o la demanda no acompañan, no se puede vender como auto común. En la valoración, Tesla cotiza muy por encima de otros fabricantes por cada dólar de ganancia, y esa diferencia se explica sobre todo por las expectativas en conducción autónoma; por eso las noticias de robotaxi suelen mover su precio más que las de venta de autos.",
+     "en": "The economic appeal of a robotaxi is that the driver is the biggest cost of a ride: without one, each car can work many more hours and earn more margin per mile, as long as it stays busy. A two-seat vehicle with no steering wheel aims to cost less per mile than a regular car, but it only serves this purpose: if regulation or demand don't follow, it can't be sold as a normal car. On valuation, Tesla trades far above other carmakers per dollar of profit, a gap explained mainly by expectations for autonomous driving; that's why robotaxi news tends to move its price more than car-sales news.",
+     "pt": "O atrativo econômico de um robotáxi é que o motorista é o maior custo de uma corrida: sem ele, cada carro pode trabalhar muito mais horas e deixar mais margem por quilômetro, desde que esteja ocupado. Um veículo de dois lugares e sem volante busca custar menos por quilômetro que um carro comum, mas só serve para esse uso: se a regulação ou a demanda não acompanharem, não pode ser vendido como carro comum. Na avaliação, a Tesla é negociada muito acima de outras montadoras por dólar de lucro, diferença explicada sobretudo pelas expectativas em direção autônoma; por isso notícias de robotáxi costumam mexer mais no preço do que as de venda de carros.",
+     "fr": "L'intérêt économique d'un robotaxi, c'est que le chauffeur est le premier coût d'une course : sans lui, chaque voiture peut rouler bien plus d'heures et dégager plus de marge par kilomètre, à condition d'être occupée. Un véhicule biplace sans volant vise un coût au kilomètre inférieur à celui d'une voiture classique, mais il ne sert qu'à cela : si la réglementation ou la demande ne suivent pas, on ne peut pas le vendre comme une voiture normale. En valorisation, Tesla se paie bien plus cher que les autres constructeurs par dollar de bénéfice, un écart surtout dû aux attentes sur la conduite autonome ; c'est pourquoi les nouvelles de robotaxi font souvent plus bouger son cours que celles des ventes.",
+     "de": "Der wirtschaftliche Reiz eines Robotaxis: Der Fahrer ist der größte Kostenblock einer Fahrt; ohne ihn kann jedes Auto viel mehr Stunden arbeiten und mehr Marge pro Kilometer bringen, solange es ausgelastet ist. Ein Zweisitzer ohne Lenkrad soll pro Kilometer weniger kosten als ein normales Auto, taugt aber nur für diesen Zweck: Ziehen Regulierung oder Nachfrage nicht mit, lässt er sich nicht als normales Auto verkaufen. Bei der Bewertung wird Tesla pro Dollar Gewinn weit höher gehandelt als andere Autobauer, vor allem wegen der Erwartungen ans autonome Fahren; darum bewegen Robotaxi-Nachrichten den Kurs meist stärker als Verkaufszahlen."
+    },
+    "a_favor": [
+     {
+      "es": "Economía por auto: sin conductor desaparece el costo principal del viaje; si la ocupación es buena, cada auto podría dejar más ganancia que venderlo una vez.",
+      "en": "Per-car economics: without a driver, the main cost of a ride disappears; with good utilization, each car could earn more than a one-time sale.",
+      "pt": "Economia por carro: sem motorista some o principal custo da corrida; com boa ocupação, cada carro pode render mais do que vendê-lo uma vez.",
+      "fr": "Économie par voiture : sans chauffeur, le principal coût de la course disparaît ; avec un bon taux d'occupation, chaque voiture pourrait rapporter plus qu'une vente unique.",
+      "de": "Wirtschaftlichkeit pro Auto: Ohne Fahrer entfällt der größte Kostenpunkt; bei guter Auslastung könnte jedes Auto mehr einbringen als ein einmaliger Verkauf."
      },
      {
-      "nombre": {
-       "es": "Nasdaq 100",
-       "en": "Nasdaq 100"
-      },
-      "simbolo": "QQQ",
-      "tipo": "fondo",
-      "efecto": "baja",
-      "intensidad": "media",
-      "plazo": "dias",
-      "porque": {
-       "es": "Está lleno de empresas de tecnología e IA, justo las más cuestionadas.",
-       "en": "It's full of tech and AI companies, exactly the ones being questioned."
-      }
-     },
-     {
-      "nombre": {
-       "es": "Bonos del gobierno de EE. UU.",
-       "en": "US government bonds"
-      },
-      "simbolo": "",
-      "tipo": "sector",
-      "efecto": "sube",
-      "intensidad": "baja",
-      "plazo": "meses",
-      "porque": {
-       "es": "Con 5 % de interés, atraen a quienes huyen del riesgo de las acciones.",
-       "en": "At 5% interest, they attract people fleeing stock market risk."
-      }
+      "es": "Ejecución: pasar de autos adaptados a un modelo sin volante en una red que ya opera acorta la distancia entre la promesa y el producto, que es lo que más pesa en su valoración.",
+      "en": "Execution: moving from adapted cars to a wheel-less model on a network already running narrows the gap between promise and product, which is what weighs most in its valuation.",
+      "pt": "Execução: passar de carros adaptados a um modelo sem volante numa rede que já opera encurta a distância entre a promessa e o produto, o que mais pesa na avaliação.",
+      "fr": "Exécution : passer de voitures adaptées à un modèle sans volant sur un réseau déjà actif réduit l'écart entre promesse et produit, ce qui pèse le plus dans sa valorisation.",
+      "de": "Umsetzung: Der Schritt von umgerüsteten Autos zu einem Modell ohne Lenkrad in einem laufenden Netz verkleinert die Lücke zwischen Versprechen und Produkt, und genau das zählt bei der Bewertung am meisten."
      }
     ],
-    "segundo_orden": [
+    "en_contra": [
      {
-      "es": "Si la duda sobre la IA se mantiene, las empresas podrían recortar gasto en centros de datos, y eso golpearía después a los fabricantes de chips y a las eléctricas que contaban con esa demanda.",
-      "en": "If the AI doubt persists, companies could cut data center spending, which would later hit chipmakers and utilities counting on that demand."
+      "es": "Escala: sin número de autos ni de viajes no se puede estimar ingreso, y una sola zona no prueba que el modelo funcione en otras ciudades con otras reglas.",
+      "en": "Scale: without the number of cars or rides, revenue can't be estimated, and one area doesn't prove the model works in other cities with other rules.",
+      "pt": "Escala: sem número de carros nem de corridas não dá para estimar receita, e uma só região não prova que o modelo funcione em outras cidades com outras regras.",
+      "fr": "Échelle : sans nombre de voitures ni de courses, impossible d'estimer le chiffre d'affaires, et une seule zone ne prouve pas que le modèle marche ailleurs, avec d'autres règles.",
+      "de": "Größe: Ohne Zahl der Autos oder Fahrten lässt sich kein Umsatz schätzen, und ein Gebiet beweist nicht, dass das Modell in anderen Städten mit anderen Regeln funktioniert."
+     },
+     {
+      "es": "Responsabilidad: sin conductor ni volante, Tesla asume el riesgo de cada viaje; un incidente grave podría frenar permisos en otros lugares.",
+      "en": "Liability: with no driver or steering wheel, Tesla carries the risk of every ride; a serious incident could slow permits elsewhere.",
+      "pt": "Responsabilidade: sem motorista nem volante, a Tesla assume o risco de cada corrida; um incidente grave poderia frear licenças em outros lugares.",
+      "fr": "Responsabilité : sans chauffeur ni volant, Tesla porte le risque de chaque course ; un incident grave pourrait freiner les autorisations ailleurs.",
+      "de": "Haftung: Ohne Fahrer und Lenkrad trägt Tesla das Risiko jeder Fahrt; ein schwerer Vorfall könnte Genehmigungen anderswo bremsen."
+     },
+     {
+      "es": "Valoración exigente: como el precio ya incluye mucho de este negocio, un avance esperado puede mover poco y un tropiezo, mucho.",
+      "en": "Demanding valuation: since the price already reflects much of this business, an expected step may move it little and a stumble a lot.",
+      "pt": "Avaliação exigente: como o preço já inclui muito desse negócio, um avanço esperado pode mexer pouco e um tropeço, muito.",
+      "fr": "Valorisation exigeante : comme le cours intègre déjà beaucoup de cette activité, une avancée attendue peut peu le faire bouger, et un faux pas beaucoup.",
+      "de": "Anspruchsvolle Bewertung: Da der Kurs schon viel von diesem Geschäft enthält, bewegt ein erwarteter Fortschritt wenig, ein Rückschlag dagegen viel."
      }
     ],
-    "vigilar": [
+    "riesgos": [
      {
-      "fecha": "2026-12-09",
-      "que": {
-       "es": "La decisión de la Fed: si sube tasas, la presión sobre acciones y cripto podría seguir.",
-       "en": "The Fed decision: if it raises rates, pressure on stocks and crypto could continue."
-      }
+      "es": "Un accidente o falla con pasajeros a bordo y sin nadie que pueda tomar el control.",
+      "en": "An accident or failure with passengers on board and nobody able to take control.",
+      "pt": "Um acidente ou falha com passageiros a bordo e ninguém que possa assumir o controle.",
+      "fr": "Un accident ou une défaillance avec des passagers à bord et personne pour reprendre le contrôle.",
+      "de": "Ein Unfall oder Ausfall mit Fahrgästen an Bord und niemandem, der eingreifen kann."
      },
+     {
+      "es": "Que los reguladores de Florida o de EE. UU. pidan cambios o limiten el servicio.",
+      "en": "Florida or US regulators requiring changes or limiting the service.",
+      "pt": "Reguladores da Flórida ou dos EUA exigirem mudanças ou limitarem o serviço.",
+      "fr": "Que les régulateurs de Floride ou américains exigent des changements ou limitent le service.",
+      "de": "Dass Aufsichtsbehörden in Florida oder den USA Änderungen verlangen oder den Dienst einschränken."
+     }
+    ],
+    "datos_a_mirar": [
      {
       "fecha": "2026-12-10",
       "que": {
-       "es": "El dato de inflación de EE. UU.: una inflación alta haría pensar en más subidas de tasas.",
-       "en": "The US inflation figure: high inflation would point to more rate hikes."
+       "es": "El inicio del servicio el jueves: si funciona sin incidentes visibles, apoya la lectura a favor; problemas en los primeros días, la lectura en contra.",
+       "en": "The service launch on Thursday: running without visible incidents supports the favorable reading; problems in the first days, the unfavorable one.",
+       "pt": "O início do serviço na quinta-feira: funcionar sem incidentes visíveis apoia a leitura a favor; problemas nos primeiros dias, a leitura contra.",
+       "fr": "Le lancement jeudi : un fonctionnement sans incident visible appuie la lecture favorable ; des problèmes les premiers jours, la lecture défavorable.",
+       "de": "Der Start am Donnerstag: Läuft er ohne sichtbare Vorfälle, stützt das die günstige Lesart; Probleme in den ersten Tagen die ungünstige."
+      }
+     },
+     {
+      "fecha": "",
+      "que": {
+       "es": "Cuántos Cybercab y viajes reporta Tesla en sus próximos resultados: es la cifra que dirá si esto ya genera ingresos.",
+       "en": "How many Cybercabs and rides Tesla reports in its next results: that's the figure that will show whether this already brings in revenue.",
+       "pt": "Quantos Cybercab e corridas a Tesla informar nos próximos resultados: é o número que dirá se isso já gera receita.",
+       "fr": "Combien de Cybercab et de courses Tesla annoncera dans ses prochains résultats : c'est le chiffre qui dira si cela rapporte déjà.",
+       "de": "Wie viele Cybercabs und Fahrten Tesla in den nächsten Zahlen meldet: Daran zeigt sich, ob das schon Umsatz bringt."
       }
      }
-    ],
-    "no_sabemos": {
-     "es": "No está claro qué tan grave es el problema de seguridad de las criptomonedas ni si ya está resuelto.",
-     "en": "It's unclear how serious the crypto security issue is or whether it has been fixed."
+    ]
+   },
+   "terminos": [
+    {
+     "termino": {
+      "es": "Robotaxi",
+      "en": "Robotaxi",
+      "pt": "Robotáxi",
+      "fr": "Robotaxi",
+      "de": "Robotaxi"
+     },
+     "definicion": {
+      "es": "Un taxi que se maneja solo, sin conductor. Se pide desde una aplicación, como un viaje de Uber.",
+      "en": "A taxi that drives itself, with no driver. You order it in an app, like an Uber ride.",
+      "pt": "Um táxi que dirige sozinho, sem motorista. É pedido por aplicativo, como uma corrida de Uber.",
+      "fr": "Un taxi qui roule tout seul, sans chauffeur. On le commande dans une application, comme une course Uber.",
+      "de": "Ein Taxi, das selbst fährt, ohne Fahrer. Man bestellt es per App, wie eine Uber-Fahrt."
+     }
     },
-    "certeza": "media",
-    "certeza_porque": {
-     "es": "Las caídas son hechos; las causas son la lectura del medio.",
-     "en": "The drops are facts; the causes are the outlet's reading."
+    {
+     "termino": {
+      "es": "Cybercab",
+      "en": "Cybercab",
+      "pt": "Cybercab",
+      "fr": "Cybercab",
+      "de": "Cybercab"
+     },
+     "definicion": {
+      "es": "El modelo de Tesla hecho solo para ser robotaxi: dos asientos y sin volante.",
+      "en": "Tesla's model built only to be a robotaxi: two seats and no steering wheel.",
+      "pt": "O modelo da Tesla feito só para ser robotáxi: dois lugares e sem volante.",
+      "fr": "Le modèle de Tesla conçu uniquement comme robotaxi : deux places et pas de volant.",
+      "de": "Teslas Modell nur als Robotaxi: zwei Sitze, kein Lenkrad."
+     }
+    },
+    {
+     "termino": {
+      "es": "Valoración",
+      "en": "Valuation",
+      "pt": "Avaliação",
+      "fr": "Valorisation",
+      "de": "Bewertung"
+     },
+     "definicion": {
+      "es": "Cuánto vale una empresa en la bolsa comparado con lo que gana hoy. Una valoración alta significa que el precio depende de ganancias que se esperan en el futuro.",
+      "en": "How much a company is worth on the stock market compared with what it earns today. A high valuation means the price depends on profits expected in the future.",
+      "pt": "Quanto uma empresa vale na bolsa comparado com o que lucra hoje. Uma avaliação alta significa que o preço depende de lucros esperados no futuro.",
+      "fr": "Ce que vaut une entreprise en Bourse par rapport à ce qu'elle gagne aujourd'hui. Une valorisation élevée signifie que le cours dépend de bénéfices attendus dans le futur.",
+      "de": "Was eine Firma an der Börse wert ist im Vergleich zu dem, was sie heute verdient. Eine hohe Bewertung heißt, dass der Kurs von erwarteten künftigen Gewinnen abhängt."
+     }
     }
+   ],
+   "afectados": [
+    {
+     "nombre": {
+      "es": "Tesla",
+      "en": "Tesla",
+      "pt": "Tesla",
+      "fr": "Tesla",
+      "de": "Tesla"
+     },
+     "simbolo": "TSLA",
+     "tipo": "empresa",
+     "efecto": "sube",
+     "intensidad": "baja",
+     "plazo": "anios",
+     "porque": {
+      "es": "Si el servicio crece, sumaría ingresos por viajes, un negocio que el mercado valora más que vender autos.",
+      "en": "If the service grows, it would add ride revenue, a business the market values more than selling cars.",
+      "pt": "Se o serviço crescer, somaria receita de corridas, um negócio que o mercado valoriza mais do que vender carros.",
+      "fr": "Si le service se développe, il ajouterait des revenus de courses, une activité que le marché valorise plus que la vente de voitures.",
+      "de": "Wächst der Dienst, kämen Fahrterlöse hinzu, ein Geschäft, das der Markt höher bewertet als Autoverkäufe."
+     }
+    },
+    {
+     "nombre": {
+      "es": "Uber",
+      "en": "Uber",
+      "pt": "Uber",
+      "fr": "Uber",
+      "de": "Uber"
+     },
+     "simbolo": "UBER",
+     "tipo": "empresa",
+     "efecto": "mixto",
+     "intensidad": "baja",
+     "plazo": "anios",
+     "porque": {
+      "es": "Los robotaxis compiten con sus conductores, pero Uber también se asocia con empresas de conducción autónoma para ofrecerlos en su aplicación.",
+      "en": "Robotaxis compete with its drivers, but Uber also partners with self-driving companies to offer them in its app.",
+      "pt": "Robotáxis competem com seus motoristas, mas a Uber também faz parcerias com empresas de direção autônoma para oferecê-los no app.",
+      "fr": "Les robotaxis concurrencent ses chauffeurs, mais Uber s'associe aussi à des entreprises de conduite autonome pour les proposer dans son application.",
+      "de": "Robotaxis konkurrieren mit ihren Fahrern, aber Uber kooperiert auch mit Firmen für autonomes Fahren, um sie in der App anzubieten."
+     }
+    },
+    {
+     "nombre": {
+      "es": "Alphabet (Waymo)",
+      "en": "Alphabet (Waymo)",
+      "pt": "Alphabet (Waymo)",
+      "fr": "Alphabet (Waymo)",
+      "de": "Alphabet (Waymo)"
+     },
+     "simbolo": "GOOGL",
+     "tipo": "empresa",
+     "efecto": "baja",
+     "intensidad": "baja",
+     "plazo": "anios",
+     "porque": {
+      "es": "Su empresa Waymo opera robotaxis; más competencia de Tesla podría presionar los precios por viaje.",
+      "en": "Its Waymo unit runs robotaxis; more competition from Tesla could pressure prices per ride.",
+      "pt": "Sua empresa Waymo opera robotáxis; mais concorrência da Tesla pode pressionar os preços por corrida.",
+      "fr": "Sa filiale Waymo exploite des robotaxis ; plus de concurrence de Tesla pourrait peser sur les prix des courses.",
+      "de": "Ihre Tochter Waymo betreibt Robotaxis; mehr Konkurrenz durch Tesla könnte die Fahrpreise drücken."
+     }
+    }
+   ],
+   "empresas": [
+    {
+     "simbolo": "TSLA",
+     "corto": {
+      "tono": "neutral",
+      "texto": {
+       "es": "La nota no da cantidades; en días, el efecto depende de cómo salgan los primeros viajes.",
+       "en": "The story gives no numbers; in the short run, the effect depends on how the first rides go.",
+       "pt": "A notícia não dá quantidades; em dias, o efeito depende de como forem as primeiras corridas.",
+       "fr": "L'article ne donne pas de chiffres ; à court terme, l'effet dépend du déroulement des premières courses.",
+       "de": "Der Artikel nennt keine Zahlen; kurzfristig hängt die Wirkung davon ab, wie die ersten Fahrten laufen."
+      }
+     },
+     "largo": {
+      "tono": "mixto",
+      "texto": {
+       "es": "Si el servicio crece sin incidentes, sostiene la expectativa de ganancias por robotaxi; si se estanca o falla, la debilita.",
+       "en": "If the service grows without incidents, it supports the robotaxi profit expectation; if it stalls or fails, it weakens it.",
+       "pt": "Se o serviço crescer sem incidentes, sustenta a expectativa de lucro com robotáxi; se estagnar ou falhar, a enfraquece.",
+       "fr": "Si le service croît sans incident, il conforte l'espoir de profits des robotaxis ; s'il stagne ou échoue, il l'affaiblit.",
+       "de": "Wächst der Dienst ohne Vorfälle, stützt das die Gewinnerwartung an Robotaxis; stockt oder scheitert er, schwächt es sie."
+      }
+     },
+     "confianza": "baja"
+    }
+   ],
+   "no_sabemos": {
+    "es": "No sabemos cuántos vehículos habrá, cuánto costará el viaje, si el servicio gana dinero ni qué permisos tiene.",
+    "en": "We don't know how many vehicles there will be, what a ride costs, whether the service makes money or what permits it has.",
+    "pt": "Não sabemos quantos veículos haverá, quanto custará a corrida, se o serviço dá lucro nem que licenças tem.",
+    "fr": "On ne sait pas combien de véhicules il y aura, le prix d'une course, si le service est rentable ni quelles autorisations il a.",
+    "de": "Wir wissen nicht, wie viele Fahrzeuge es gibt, was eine Fahrt kostet, ob der Dienst Geld verdient und welche Genehmigungen er hat."
+   },
+   "certeza": "media",
+   "certeza_porque": {
+    "es": "Un medio local informa el lanzamiento con fecha concreta, pero solo tenemos el título y la descripción, sin cifras.",
+    "en": "A local outlet reports the launch with a specific date, but we only have the headline and description, without figures.",
+    "pt": "Um veículo local informa o lançamento com data concreta, mas só temos o título e a descrição, sem números.",
+    "fr": "Un média local annonce le lancement avec une date précise, mais nous n'avons que le titre et la description, sans chiffres.",
+    "de": "Ein lokales Medium meldet den Start mit konkretem Datum, aber wir haben nur Titel und Beschreibung, ohne Zahlen."
    }
-  },
-  "palabras": [
-   "Stocks ease",
-   "stock market",
-   "Stocks"
-  ]
+  }
  }
 ]

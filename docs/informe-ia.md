@@ -59,3 +59,20 @@ El modo desarrollador (o `?iaejemplo`) muestra el ejemplo `app/data/informe-ejem
 
 Peor caso con los topes: **≈ 0,026 USD por usuario al mes**; uso típico ≈ 0,012 USD. 1.000 Premium:
 12-26 USD al mes. Detalle y costo de las noticias con desglose: `docs/costos-ia.md`.
+
+## Noticias: tres niveles y dos lecturas (fuente de lo que recibe la función)
+
+La función no analiza noticias: reemplaza cada URL por el análisis ya hecho en `app/data/ia.json`
+(`pipeline/ia.py`, un pedido por noticia en Batch). Desde el 11-dic ese análisis viene en el **formato 2**:
+básico, normal y avanzado, cada uno con su **lectura a favor** y su **lectura en contra** (dos interpretaciones
+de la misma noticia, nunca "razones para comprar o vender"). `noticias.ts` manda al informe las dos lecturas del
+nivel normal (`a_favor`, `en_contra`) y el prompt `informe.md` pide que, si usa una, mencione la otra con el
+mismo cuidado.
+
+- Prompt: `pipeline/prompts/noticia.md`. Esquema: `"noticia"` en `pipeline/prompts/esquemas.json` (con `$defs`;
+  `ia.py` lo expande y agrega la lista de símbolos). `sincronizar.py` copia también ese esquema a `esquemas.ts`.
+- Validar sin red: `python3 pipeline/prompts/probar.py --validar` (esquema, frases de consejo, "plata", rayas
+  largas, largo parejo de las dos lecturas, sin porcentajes en el básico).
+- Costo: **≈ 0,0032-0,0037 USD por noticia** (≈ 18.400 tokens de entrada y ≈ 11.000 de salida, Haiku 5.5 a
+  0,10 / 0,50 USD por millón, Batch a mitad). 100 noticias al día ≈ 10-11 USD al mes; 300 ≈ 29-33 USD al mes
+  (con `tope_usd_dia` en 1 USD se corta cerca de 280 al día). Detalle en `docs/costos-ia.md`.

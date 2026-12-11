@@ -158,8 +158,10 @@ const PyGlos=(()=>{const SHOTQ=/[?&]shot=/.test(location.search);
   // En la bienvenida y en las lecciones, las palabras clave quedan subrayadas: al tocarlas se explica al momento.
   const KEY=["sp500","accion","indice","nasdaq","rango","media50","exdiv","L0","L1","L2","L4","L6","L7","infl","cripto","vol","bigtech","bono","dca","tasa","fondo","rent","riesgo"];
   function one(w){sheet((s,close)=>{s.classList.add("glos-sheet");s.append(el("h2",{},L(w.t)),el("p",{style:"font-size:1.05rem;line-height:1.6"},L(w.d)))});const x=[...document.querySelectorAll(".sheet-wrap")].at(-1);if(x)x.classList.add("over-wel")}
+  /* Definición que trae el análisis de una noticia (ia.js): misma ventana que las palabras del diccionario */
+  function ver(tt,dd){sheet(s=>{s.classList.add("glos-sheet");s.append(el("h2",{},tt),el("p",{style:"font-size:1.05rem;line-height:1.6"},dd))})}
   function mark(root){const done=new Set([...root.querySelectorAll(".gw")].map(b=>b.dataset.g));
-    const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest("button,a,input,textarea,select,summary,.gw,h1,.wel-greet,.an-co-top,.an-chips")?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}),nodes=[];
+    const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest("button,a,input,textarea,select,summary,.gw,h1,h2,h3,.wel-greet,.an-co-top,.an-chips,.ia-aft")?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}),nodes=[];
     while(tw.nextNode())nodes.push(tw.currentNode);
     nodes.forEach(n=>{KEY.forEach(id=>{if(done.has(id)||!n.parentNode)return;const w=ALLW.find(x=>x.id===id),m=w&&n.data.match(w.re);if(!m)return;
       const i=m.index,b=el("button",{type:"button",class:"gw","data-g":id},m[0]);b.onclick=e=>{e.stopPropagation();one(w)};
@@ -170,7 +172,7 @@ const PyGlos=(()=>{const SHOTQ=/[?&]shot=/.test(location.search);
     new MutationObserver(()=>{clearTimeout(timer);timer=setTimeout(scan,600)}).observe(document.body,{childList:true,subtree:true,characterData:true});
     setTimeout(scan,SHOTQ?150:800)}
   const label=()=>{if(btn){btn.querySelector(".glos-l").textContent=t("glos.btn");btn.setAttribute("aria-label",t("glos.title"))}};
-  return{init,label,scan,open,reset:()=>{seen=[];fresh.clear();store.del("glos");show()}};
+  return{init,label,scan,open,ver,reset:()=>{seen=[];fresh.clear();store.del("glos");show()}};
 })();
 PyGlos.init();
 window.PyGlos=PyGlos; /* visible como window.PyGlos para los demás módulos */

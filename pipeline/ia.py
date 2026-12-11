@@ -18,7 +18,7 @@ Cómo se usa
   python3 pipeline/ia.py              -> modo normal (Message Batches, 50 % más barato). Si no existe
                                          el secreto ANTHROPIC_API_KEY, se salta sin error.
   python3 pipeline/ia.py --directo    -> sin Batches (respuesta inmediata, precio completo). Para probar.
-  python3 pipeline/ia.py --simular    -> sin clave y sin gastar: escribe app/data/ia-ejemplo.json con 5
+  python3 pipeline/ia.py --simular    -> sin clave y sin gastar: escribe app/data/ia-ejemplo.json con los
                                          análisis de ejemplo (pipeline/ia_ejemplos.json). Se ven en la app
                                          abriendo la página con ?iaejemplo
   python3 pipeline/ia.py --semanal    -> GANCHO (apagado) del texto IA de "Tu semana" por usuario Premium. No hace nada
@@ -64,7 +64,7 @@ DEFECTO = {
     "importantes_por_dia": 0,                # 0 = apagado (todo con Haiku). Ej.: 10 -> hasta 10 al día con Sonnet
     "importante_si_mueve": 4.0,              # % del día de la empresa para considerar "importante"
     "esfuerzo": "low",                       # low / medium / high: cuánto "piensa" (y cuánto cuesta)
-    "max_tokens": 16000,                     # el desglose en 5 idiomas ocupa ~9.000 tokens de salida
+    "max_tokens": 16000,                     # los 3 niveles en 5 idiomas ocupan ~10.000 tokens de salida
     "tope_llamadas_dia": 300,                # máximo de noticias analizadas por día (UTC)
     "tope_usd_dia": 1.00,                    # máximo de dólares por día (estimado al enviar, real al recibir)
     "max_por_ejecucion": 120,
@@ -88,6 +88,9 @@ PRECIOS = {
     "claude-sonnet-5-5": {"in": 2.00, "out": 10.00, "cache_w": 2.50, "cache_r": 0.10},
 }
 DESCUENTO_BATCH = 0.5
+# Tokens de salida por noticia (3 niveles + lecturas a favor/en contra, 5 idiomas), medidos sobre los ejemplos
+# escritos a mano de pipeline/ia_ejemplos.json con probar.py --medir. Cota alta: se ajusta con el uso real.
+SALIDA_TOKENS = 11000
 
 
 def cfg():
@@ -140,52 +143,23 @@ def leer_prompt(nombre):
     return re.sub(r"^\s*<!--.*?-->\s*", "", txt, count=1, flags=re.S).strip()
 
 
+def _expandir(x, defs):
+    """Reemplaza {"$ref": "#/$defs/x"} por la definición (el esquema se manda sin referencias)."""
+    if isinstance(x, dict):
+        if "$ref" in x:
+            return _expandir(defs[x["$ref"].rsplit("/", 1)[-1]], defs)
+        return {k: _expandir(v, defs) for k, v in x.items() if k != "$defs"}
+    if isinstance(x, list):
+        return [_expandir(v, defs) for v in x]
+    return x
+
+
 def esquema(tickers):
-    texto5 = {"type": "object", "additionalProperties": False, "required": LANGS,
-              "properties": {l: {"type": "string"} for l in LANGS}}
-    lista5 = {"type": "array", "items": texto5}
-    horizonte = {"type": "object", "additionalProperties": False, "required": ["tono", "texto"],
-                 "properties": {"tono": {"type": "string", "enum": ["positivo", "negativo", "mixto", "neutral"]},
-                                "texto": texto5}}
-    nivel = {"type": "string", "enum": ["baja", "media", "alta"]}
-    afectado = {"type": "object", "additionalProperties": False,
-                "required": ["nombre", "simbolo", "tipo", "efecto", "intensidad", "plazo", "porque"],
-                "properties": {
-                    "nombre": texto5,
-                    "simbolo": {"type": "string"},
-                    "tipo": {"type": "string", "enum": ["empresa", "fondo", "sector", "materia_prima", "moneda", "cripto", "pais"]},
-                    "efecto": {"type": "string", "enum": ["sube", "baja", "mixto", "neutral"]},
-                    "intensidad": nivel,
-                    "plazo": {"type": "string", "enum": ["dias", "meses", "anios"]},
-                    "porque": texto5}}
-    vigilar = {"type": "object", "additionalProperties": False, "required": ["fecha", "que"],
-               "properties": {"fecha": {"type": "string"}, "que": texto5}}
-    desglose = {"type": "object", "additionalProperties": False,
-                "required": ["que_paso", "contexto", "datos_clave", "afectados", "segundo_orden", "vigilar",
-                             "no_sabemos", "certeza", "certeza_porque"],
-                "properties": {
-                    "que_paso": texto5, "contexto": texto5, "datos_clave": lista5,
-                    "afectados": {"type": "array", "items": afectado},
-                    "segundo_orden": lista5,
-                    "vigilar": {"type": "array", "items": vigilar},
-                    "no_sabemos": texto5, "certeza": nivel, "certeza_porque": texto5}}
-    return {
-        "type": "object", "additionalProperties": False,
-        "required": ["relevante", "resumen", "por_que_importa", "que_vigilar", "empresas", "desglose"],
-        "properties": {
-            "relevante": {"type": "boolean"},
-            "resumen": texto5,
-            "por_que_importa": texto5,
-            "que_vigilar": texto5,
-            "empresas": {"type": "array", "items": {
-                "type": "object", "additionalProperties": False,
-                "required": ["simbolo", "corto", "largo", "confianza"],
-                "properties": {"simbolo": {"type": "string", "enum": tickers},
-                               "corto": horizonte, "largo": horizonte,
-                               "confianza": nivel}}},
-            "desglose": desglose,
-        },
-    }
+    """Esquema "noticia" de pipeline/prompts/esquemas.json (fuente única), sin $ref y con los símbolos de la app."""
+    e = json.loads((PROMPTS / "esquemas.json").read_text(encoding="utf-8"))["noticia"]
+    out = _expandir(e, e.get("$defs") or {})
+    out["properties"]["empresas"]["items"]["properties"]["simbolo"]["enum"] = list(tickers)
+    return out
 
 
 def sistema(syms):
@@ -291,14 +265,15 @@ def simbolo_app(simbolo, tickers):
     return ""
 
 
-def compactar_desglose(d, tickers):
-    """Desglose -> formato corto que lee app/ia.js (claves de 1-2 letras para que ia.json pese poco)."""
-    if not isinstance(d, dict):
-        return None
+def lista5(xs, n):
+    return [y for y in (limpio5(x) for x in (xs or [])[:n]) if y["es"]]
+
+
+def compactar_afectados(lista, tickers):
     af = []
-    for a in d.get("afectados") or []:
+    for a in lista or []:
         n = limpio5(a.get("nombre") if isinstance(a.get("nombre"), dict) else {"es": a.get("nombre") or ""})
-        if not n["es"] or len(af) >= 10:
+        if not n["es"] or len(af) >= 8:
             continue
         x = {"n": {l: v[:60] for l, v in n.items()}, "k": TIPO.get(a.get("tipo"), "e"), "x": EFECTO.get(a.get("efecto"), "0"),
              "i": NIVEL.get(a.get("intensidad"), 1), "h": PLAZO.get(a.get("plazo"), "c"), "y": limpio5(a.get("porque"))}
@@ -309,27 +284,43 @@ def compactar_desglose(d, tickers):
             x["sx"] = a["simbolo"].strip()[:16]  # cotiza, pero no está en la app: se muestra sin enlace
         af.append(x)
     af.sort(key=lambda x: -x["i"])
-    vg = [{"f": v.get("fecha") if re.match(r"^\d{4}-\d{2}-\d{2}$", v.get("fecha") or "") else "", "y": limpio5(v.get("que"))}
-          for v in (d.get("vigilar") or [])[:4]]
-    return {"q": limpio5(d.get("que_paso")), "cx": limpio5(d.get("contexto")),
-            "dk": [limpio5(x) for x in (d.get("datos_clave") or [])[:4]],
-            "af": af, "so": [limpio5(x) for x in (d.get("segundo_orden") or [])[:3]], "vg": vg,
-            "ns": limpio5(d.get("no_sabemos")), "ct": NIVEL.get(d.get("certeza"), 1), "cy": limpio5(d.get("certeza_porque"))}
+    return af
+
+
+def fecha_ok(f):
+    return f if re.match(r"^\d{4}-\d{2}-\d{2}$", f or "") else ""
 
 
 def compactar(salida, modelo, fuente, tickers):
+    """Respuesta de la IA -> formato corto que lee app/ia.js (formato 2: tres niveles y dos lecturas).
+      b  = básico   {r: resumen, f: a favor, c: en contra}
+      nm = normal   {q: qué pasó, pq: por qué pasó, pi: por qué importa, f: [a favor], c: [en contra]}
+      av = avanzado {mc: mecanismos, f: [...], c: [...], rg: [riesgos], vg: [{f: fecha, y: qué mirar}]}
+      tm = términos [{t, d}] · e = empresas (cartera) · d = {af: afectados, ns, ct, cy}
+      r y p repiten el resumen básico y "por qué importa" para quien lee el formato 1 (Tu informe, Tu semana)."""
     emp = []
     for e in salida.get("empresas") or []:
         s = e.get("simbolo")
         if s not in tickers or any(x["s"] == s for x in emp):
             continue
-        emp.append({"s": s, "q": {"baja": 1, "media": 2, "alta": 3}.get(e.get("confianza"), 1),
+        emp.append({"s": s, "q": NIVEL.get(e.get("confianza"), 1),
                     "c": [TONO.get(e["corto"]["tono"], "0"), limpio5(e["corto"]["texto"])],
                     "l": [TONO.get(e["largo"]["tono"], "0"), limpio5(e["largo"]["texto"])]})
-    return {"rel": 1 if salida.get("relevante", True) else 0,
-            "r": limpio5(salida.get("resumen")), "p": limpio5(salida.get("por_que_importa")),
-            "w": limpio5(salida.get("que_vigilar")), "e": emp[:4],
-            **({"d": d} if (d := compactar_desglose(salida.get("desglose"), tickers)) else {}),
+    b, nm, av = salida.get("basico") or {}, salida.get("normal") or {}, salida.get("avanzado") or {}
+    basico = {"r": limpio5(b.get("resumen")), "f": limpio5(b.get("a_favor")), "c": limpio5(b.get("en_contra"))}
+    normal = {"q": limpio5(nm.get("que_paso")), "pq": limpio5(nm.get("por_que_paso")), "pi": limpio5(nm.get("por_que_importa")),
+              "f": lista5(nm.get("a_favor"), 3), "c": lista5(nm.get("en_contra"), 3)}
+    avanz = {"mc": limpio5(av.get("mecanismos")), "f": lista5(av.get("a_favor"), 4), "c": lista5(av.get("en_contra"), 4),
+             "rg": lista5(av.get("riesgos"), 3),
+             "vg": [{"f": fecha_ok(v.get("fecha")), "y": limpio5(v.get("que"))} for v in (av.get("datos_a_mirar") or [])[:3]
+                    if (v.get("que") or {}).get("es")]}
+    tm = [{"t": {l: v[:60] for l, v in limpio5(x.get("termino")).items()}, "d": limpio5(x.get("definicion"))}
+          for x in (salida.get("terminos") or [])[:4] if (x.get("termino") or {}).get("es")]
+    d = {"af": compactar_afectados(salida.get("afectados"), tickers), "ns": limpio5(salida.get("no_sabemos")),
+         "ct": NIVEL.get(salida.get("certeza"), 1), "cy": limpio5(salida.get("certeza_porque"))}
+    return {"f": 2, "rel": 1 if salida.get("relevante", True) else 0,
+            "b": basico, "nm": normal, "av": avanz, "tm": tm, "e": emp[:4], "d": d,
+            "r": basico["r"], "p": normal["pi"],
             "m": "sonnet" if "sonnet" in modelo else "haiku", "a": fuente,
             "t": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")}
 
@@ -391,8 +382,8 @@ def gastado_hoy(cache):
 def estimar_usd(chars_in, modelo, batch, c):
     """Estimación conservadora antes de enviar: ~2.8 caracteres por token (tokenizador nuevo, texto multilingüe)."""
     p = PRECIOS.get(modelo, PRECIOS["claude-haiku-5-5"])
-    # salida medida con el desglose: ~8.700 tokens en 5 idiomas + pensamiento (docs/costos-ia.md)
-    tin, tout = chars_in / 2.8, 8700 + (900 if c["esfuerzo"] != "low" else 400)
+    # salida estimada con los 3 niveles y las dos lecturas en 5 idiomas + pensamiento (docs/informe-ia.md)
+    tin, tout = chars_in / 2.8, SALIDA_TOKENS + (900 if c["esfuerzo"] != "low" else 400)
     return (tin * p["in"] + tout * p["out"]) / 1e6 * (DESCUENTO_BATCH if batch else 1)
 
 
@@ -599,16 +590,16 @@ def semanal(c, medir_solo=False):
 
 # ---------------------------------------------------------------- simular y medir (sin clave, sin gasto)
 def simular(tickers):
-    """Pone los 5 análisis de ejemplo en las noticias actuales (la misma URL si sigue; si no, la más nueva del tema)."""
+    """Pone los análisis de ejemplo en las noticias actuales (la misma URL si sigue; si no, la más nueva del tema)."""
     ej = leer_json(EJEMPLOS, [])
     noticias = todas_las_noticias()
     cache = {"hechos": {}}
     usados = set()
     for e in ej:
         mismas = [n for k, n in noticias if k == e["k"] and n["u"] not in usados]
-        # si la noticia original ya no está: la más parecida del mismo tema (palabras del título) o, si no, la más nueva
+        # si la noticia original ya no está: la del mismo tema que comparta las palabras clave del título
         cand = ([n for k, n in noticias if n["u"] == e["u"]]
-                or [n for p in e.get("palabras", []) for n in mismas if p.lower() in (n.get("t") or "").lower()] or mismas)
+                or [n for p in e.get("palabras", []) for n in mismas if p.lower() in (n.get("t") or "").lower()])  # sin coincidencia, no se pone: el ejemplo hablaría de otra noticia
         if not cand:
             continue
         n = cand[0]
