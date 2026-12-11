@@ -283,8 +283,12 @@ const PyInforme=(()=>{
       if(c.H)k.append(kpi(t("inf.k.anio"),pctf(c.H.anio),c.H.anio>=0?"up":"dn","S&P 500 "+pctf(c.H.anioV)));
       k.append(kpi(t("inf.k.top"),pc(c.pos[0].w),"",lab(c.pos[0].s)));h.append(k);
       const nav=E("nav",{class:"inf-idx","aria-label":t("inf.idx")});[["estado","inf.s.estado"],["claves","inf.s.claves"],["noticias","inf.s.noticias"],["riesgos","inf.s.riesgos"],["escenarios","inf.s.esc"],["fechas","inf.s.fechas"],["activos","inf.s.activos"]].forEach(([id,k2])=>{
-        const a=E("button",{type:"button",class:"chip"},t(k2));a.onclick=()=>$("inf-"+id)?.scrollIntoView({behavior:"smooth",block:"start"});nav.append(a)});h.append(nav);
+        const a=E("button",{type:"button",class:"chip"},t(k2));a.onclick=()=>$("inf-"+id)?.scrollIntoView({behavior:"smooth",block:"start"});nav.append(a)});if(premium)h.append(nav);
       const bt=botonIA("informe",entrada(c),()=>page());if(bt)h.append(bt);box.append(h)}
+    /* Sin Premium (v77): el informe completo es Premium. Un solo adelanto: sus secciones, los hallazgos por título y tus activos */
+    if(!premium){const hz=hallazgosTexto(c),nN=c.pos.reduce((a,p)=>a+Math.min(2,noticiasDe(p.s).length),0);
+      const partes=[{l:t("inf.s.estado")},...hz.map(h=>({l:t("inf.hk."+h.k)})),{l:t("inf.s.noticias"),r:nN?PyAdelanto.n("adl.nNews",nN):""},{l:t("inf.s.riesgos")},{l:t("inf.s.esc"),r:c.esc?.length?PyAdelanto.n("adl.nScen",c.esc.length):""},{l:t("inf.s.fechas")},{l:t("inf.s.activos"),r:PyAdelanto.n("adl.nAssets",c.pos.length)}];
+      box.append(PyAdelanto.caja({id:"informe",cls:"inf-adl",t:t("inf.lockT"),s:t("an.gateS"),partes,syms:c.pos.slice(0,5).map(p=>p.s)}));return}
     /* 1) Estado general */
     {const s=sec("estado","◎",t("inf.s.estado"));textos(s,premium?ia?.estado_general:null,premium?P.estado:P.estado.slice(0,1),iaEj);
       if(c.H)s.append(barra([{l:t("inf.k.you"),v:c.H.anio,t:pctf(c.H.anio),c:c.H.anio>=0?"up":"dn"},{l:"S&P 500",v:c.H.anioV,t:pctf(c.H.anioV),c:c.H.anioV>=0?"up":"dn"}],"inf-vs"),E("small",{class:"note"},t("inf.vsNote")));
@@ -406,7 +410,7 @@ const PyInforme=(()=>{
     proxima_semana:c.evs.map(({e,n})=>({f:e.f,que:Lx(e.t),detalle:Lx(e.d),s:e.sym||null})),
     contexto:k?{mayor:{s:k.pos[0].s,peso:r1(k.pos[0].w)},tecnologia_con_fondos:r1(k.tecTot)}:null}}
 
-  return{page,entry,calc,nHall:()=>{const c=calc();return c?hallazgosTexto(c).length:0},entrada,semanaSecs,semanaEntrada,semanaDias,semanaCadena,hallazgos:c=>(c||calc())?.hall||null,iaTexto,botonIA,noticiasDe}})();
+  return{fondoTop:FONDO_TOP,tecFondo:TEC_FONDO,page,entry,calc,nHall:()=>{const c=calc();return c?hallazgosTexto(c).length:0},entrada,semanaSecs,semanaEntrada,semanaDias,semanaCadena,hallazgos:c=>(c||calc())?.hall||null,iaTexto,botonIA,noticiasDe}})();
 window.PyInforme=PyInforme;
 
 Object.assign(TXT,{

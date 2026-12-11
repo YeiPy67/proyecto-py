@@ -153,7 +153,20 @@ const PyIA=(()=>{
 
   /* Lo llama newsSheet con la caja del resumen: si hay análisis, la reemplaza, quita "¿Qué significa?" (lo dice mejor
      el análisis) y agrega "Cómo afecta a tu cartera". El % de tu dinero queda una sola vez: en esa sección. */
+  /* Sin Premium (v77): el resumen de Seed queda en Premium. Se ve DE QUÉ trata (sus partes, cuántas lecturas, a quién
+     afecta) y el dato real de cuánto de tu dinero toca la noticia. Lo que dice el medio sigue a la vista, arriba. */
+  function adelanto(n,a){const N=a.nm||{},B=a.b||{},af=a.d?.af||[],partes=[];
+    if(!a.b)partes.push({l:t("ia.lv.what")},{l:t("ia.why")});
+    else if(!a.rel)partes.push({l:t("ia.lv.what")});
+    else{partes.push({l:t("ia.lv.what")});if(L(N.pq))partes.push({l:t("ia.lv.cause")});partes.push({l:t("ia.lv.why")});
+      const nf=(N.f||[B.f]).filter(x=>L(x)).length,nc=(N.c||[B.c]).filter(x=>L(x)).length;partes.push({l:t("ia.lv.for"),n:nf||null},{l:t("ia.lv.against"),n:nc||null});
+      if(af.length)partes.push({l:t("ia.dg.who"),n:af.length});if(a.e?.length)partes.push({l:t("ia.port")});partes.push({l:t("ia.dg.sure")})}
+    const syms=[...new Set([...(a.e||[]).map(x=>x.s),...af.map(x=>x.s)])].filter(existe);
+    const extra=[];if(a.rel&&a.e?.length)try{const fm=cruce(a).filter(f=>f.w>0),tw=fm.reduce((q,f)=>q+f.w,0);if((totals().totalUSD||0)>0&&fm.length)extra.push(el("p",{class:"ia-big"},t("ia.touch",{x:(tw<1?"<1":fix(tw,0))+" %"})))}catch(e){}
+    return PyAdelanto.caja({id:"noticia",cls:"ia-adl",k:t("st.sum"),t:t("ia.teT"),s:a.b?t("ia.teS"):"",partes,syms,extra})}
   function montar(n,sh,box){cargar().then(()=>{const a=de(n);if(!a||!box.isConnected)return;
+    if(!premium){const ad=adelanto(n,a);box.after(ad);if(ad.querySelector(".ia-big"))sh.querySelector(".ns-imp .ns-share")?.remove();
+      const nt=box.querySelector("small.note");if(nt)nt.textContent=t("ia.srcOnly",{f:n.f||t("ia.outlet")});return}
     cajaResumen(n,a,box);sh.querySelector(".ss-box.why")?.remove();
     if(a.rel&&a.e?.length){sh.querySelector(".ns-imp .ns-share")?.remove();box.after(seccionCartera(a,n))}})}
 
@@ -165,6 +178,9 @@ const PyIA=(()=>{
 window.PyIA=PyIA; /* visible para dev.js (recargar ejemplos, barras en el chat) */
 
 Object.assign(TXT,{
+"ia.srcOnly":["Es la descripción que publicó {f}.","This is the description {f} published.","É a descrição que {f} publicou.","C’est la description publiée par {f}.","Das ist die Beschreibung von {f}."],
+"ia.teT":["El resumen de Seed de esta noticia","Seed’s summary of this story","O resumo do Seed desta notícia","Le résumé de Seed de cette actualité","Die Seed-Zusammenfassung dieser Nachricht"],
+"ia.teS":["En tres niveles, de básico a avanzado, con las dos lecturas lado a lado.","In three levels, basic to advanced, with both readings side by side.","Em três níveis, do básico ao avançado, com as duas leituras lado a lado.","En trois niveaux, de l’essentiel à l’avancé, avec les deux lectures côte à côte.","In drei Stufen, von einfach bis vertieft, mit beiden Lesarten nebeneinander."],
 "ia.lv.label":["Nivel del resumen","Summary level","Nível do resumo","Niveau du résumé","Detailstufe"],
 "ia.lv.b":["Básico","Basic","Básico","Essentiel","Einfach"],
 "ia.lv.n":["Normal","Standard","Normal","Standard","Normal"],

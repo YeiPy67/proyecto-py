@@ -124,7 +124,10 @@ const PySemana=(()=>{
     /* 1) Lo que pasó */
     const hero=E("section",{class:"card pad sem-hero"});hero.append(E("p",{class:"sem-h"},titular(c)),barras(c),E("p",{},fraseSP(c)));
     if(c.nuevo>0)hero.append(E("p",{class:"note"},t("sem.newNote",{v:money(c.nuevo)})));box.append(hero);
-    if(!premium){const g=E("a",{class:"card pad an-gate sem-gate",href:"#premium"},E("b",{class:"lk"},t("sem.lockT")),E("span",{class:"note"},t("sem.lockS")),E("span",{class:"btn pri sm"},t("an.gateBtn")));box.append(g);return}
+    /* Sin Premium (v77): de qué trata el resto de tu semana (sus partes y tus activos), sin el contenido */
+    if(!premium){const top=[...c.cos].sort((a,b)=>Math.abs(b.c)-Math.abs(a.c)).slice(0,4).map(x=>x.s);
+      box.append(PyAdelanto.caja({id:"semana",cls:"sem-adl",t:t("sem.lockT"),s:t("sem.lockS"),syms:top,
+        partes:[{l:t("sem.iaT")},{l:t("sem.whyT"),r:c.cos.length?PyAdelanto.n("adl.nAssets",Math.min(5,c.cos.length)):""},{l:t("sem.newsT"),r:c.nws.length?PyAdelanto.n("adl.nNews",c.nws.length):""},{l:t("sem.nextT"),r:c.evs.length?PyAdelanto.n("adl.nDates",c.evs.length):""},{l:t("sem.steadyT")},{l:t("sem.longT")}]}));return}
     /* 1b) La semana explicada con IA (si existe; o el botón para pedirla) */
     {const ia=E("div",{});box.append(ia);iaBox(c).then(x=>{if(x)ia.replaceWith(x)})}
     /* 2) Por qué */

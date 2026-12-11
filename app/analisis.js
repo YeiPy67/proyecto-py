@@ -79,6 +79,8 @@ const goTo=h=>{document.querySelector(".sheet-wrap .sheet-x, .sheet-wrap [data-c
 function homeAnalysis(){if(!mySyms().length)return null;const ins=anInsights().slice(0,4);const c=el("section",{class:"card an-home an-v2",id:"homeAn"});
   const hd=el("div",{class:"an-h"}),ht=el("div",{class:"stack0"});ht.append(el("h2",{},t("an.title")),el("span",{class:"note"},t("an.homeSub")));hd.append(ht,el("span",{class:"pill-pr"},"★ Premium"));c.append(hd);
   if(!ins.length){c.append(el("p",{class:"an-calm"},t("an.calm")));return c}
+  /* Sin Premium (v77): todo el análisis es Premium. Se ve de qué trata cada punto y a quién toca, sin el punto */
+  if(!premium)return anAdelanto(ins,{mini:1})
   const grid=el("div",{class:"an-tiles"});
   /* Sin Premium: el primer punto completo y los demás borrosos, con la caja de "N puntos más" (pedido del dueño, 11 dic) */
   ins.forEach((i,k)=>{const lock=!premium&&k>0,b=el("button",{type:"button",class:"an-tile "+(i.cls||"")+(lock?" locked":""),...(lock?{tabindex:"-1","aria-hidden":"true"}:{})});
@@ -87,6 +89,16 @@ function homeAnalysis(){if(!mySyms().length)return null;const ins=anInsights().s
   if(!premium&&ins.length>1){const g=el("a",{class:"an-gate",href:"#premium"}),bt=el("b",{});bt.append(el("span",{class:"lk","aria-hidden":"true"}),document.createTextNode(t("an.gateT",{n:ins.length-1})));g.append(bt,el("span",{class:"note"},t("an.gateS")),el("span",{class:"btn pri sm"},t("an.gateBtn")));c.append(g)}
   else{const f=el("div",{class:"an-foot"}),all=el("button",{class:"btn pri sm",type:"button"},t("an.open"));all.onclick=()=>openAnalysis();f.append(all,el("span",{class:"note"},t("an.notAdvice")));c.append(f)}
   return c}
+
+/* Adelanto del análisis (adelanto.js): el tema de cada punto y su activo, nunca el texto del punto */
+const AN_TEMA={"an.conc":"conc","an.tech":"tech","an.crypto":"crypto","an.cash":"cash","an.bigUp":"move","an.bigDn":"move","an.wUp":"move","an.wDn":"move","an.high":"range","an.low":"range","an.ev":"ev","an.nPos":"news","an.nNeg":"news"};
+function anAdelanto(ins,o){o=o||{};/* puntos del mismo tema juntos: "Un movimiento fuerte · BTC, NVDA y GOOGL" */
+  const tm=new Map();ins.forEach(i=>{const k=AN_TEMA[i.k]||"move";if(!tm.has(k))tm.set(k,{n:0,s:[]});const x=tm.get(k);x.n++;if(i.s)x.s.push(i.s)});
+  const partes=[...tm].map(([k,x])=>({l:t("an.tm."+k)+(x.s.length?" · "+PyAdelanto.activos(x.s,3):""),n:x.n>1?x.n:null}));
+  if(o.page){const evs=(EV||[]).filter(e=>new Date(e.f+"T12:00")>=new Date(new Date().toDateString())).length,cos=mySyms().length;
+    partes.push({l:t("st.byCo")},{l:t("an.dates"),r:evs?PyAdelanto.n("adl.nDates",evs):""},{l:t("an.planT")},{l:t("an.each"),r:cos?PyAdelanto.n("adl.nAssets",cos):""},{l:t("sem.title")},{l:t("inf.title")});if(AN?.secciones?.length)partes.push({l:t("an.wkT"),r:PyAdelanto.n("adl.nSecs",AN.secciones.length)})}
+  const syms=[...new Set([...ins.map(i=>i.s),...(o.page?ownSyms():[])].filter(Boolean))];
+  return PyAdelanto.caja({id:o.page?"analisis":"homeAn",cls:"an-adl",mini:o.mini,t:ins.length?t("an.teT",{n:ins.length}):t("an.teT0"),s:t("an.gateS"),partes,syms})}
 
 /* "Ver análisis completo" lleva a la página (antes era una ventana). */
 function openAnalysis(focus){PyMedir.ev("analisis",focus||"");const go=()=>{if(focus==="plan")$("anPlanBlk")?.scrollIntoView({behavior:"smooth",block:"start"});else scrollTo({top:0,behavior:"smooth"})};
@@ -129,6 +141,9 @@ function anPlanBlock(redo){const c=el("section",{class:"card pad an-block",id:"a
 /* Página "Tu análisis": islas de lo más importante, noticias por empresa, fechas, plan y empresa por empresa. */
 function anPage(){const box=$("anLive");if(!box)return;box.innerHTML="";const redo=()=>{const y=scrollY;anPage();scrollTo(0,y)};
   if(!mySyms().length){const c=el("section",{class:"card pad"});c.append(el("p",{},t("an.empty")));const b=el("a",{class:"btn pri",href:"#search"},t("home.addMore"));c.append(b);box.append(c);return}
+  /* Sin Premium: un solo adelanto con todo lo que trae la página (y sin el resumen semanal del mercado) */
+  {const wk=$("anWk");if(wk)wk.hidden=!premium}
+  if(!premium){box.append(anAdelanto(anInsights().slice(0,6),{page:1}));return}
   // 0) Tu semana (semanal.js)
   {const ws=window.PySemana?.entry();if(ws)box.append(ws)}
   {const ie=window.PyInforme?.entry();if(ie)box.append(ie)}
@@ -242,6 +257,16 @@ Object.assign(TXT,{
 "more.glosS":["Las palabras que viste, explicadas","Words you have seen, explained","As palavras que você viu, explicadas","Les mots rencontrés, expliqués","Gesehene Begriffe, erklärt"],
 "dt.other":["Otras apps de calendario","Other calendar apps","Outros apps de calendário","Autres agendas","Andere Kalender-Apps"],
 "an.goAuto":["Ver tu análisis de hoy","See today's analysis","Ver sua análise de hoje","Voir l'analyse du jour","Heutige Analyse ansehen"],
+"an.teT":["Tu análisis: {n} puntos sobre tu cartera","Your analysis: {n} points on your portfolio","Sua análise: {n} pontos sobre sua carteira","Votre analyse : {n} points sur votre portefeuille","Deine Analyse: {n} Punkte zu deinem Depot"],
+"an.teT0":["Tu análisis de cartera","Your portfolio analysis","Sua análise de carteira","L’analyse de votre portefeuille","Deine Depot-Analyse"],
+"an.tm.conc":["Cuánto pesa una sola inversión","How much one holding weighs","Quanto pesa um só investimento","Le poids d’un seul placement","Wie viel eine einzelne Position wiegt"],
+"an.tm.tech":["Tu peso en tecnología","Your weight in tech","Seu peso em tecnologia","Votre poids en tech","Dein Tech-Anteil"],
+"an.tm.crypto":["Tu peso en cripto","Your weight in crypto","Seu peso em cripto","Votre poids en crypto","Dein Krypto-Anteil"],
+"an.tm.cash":["Tu efectivo sin invertir","Your uninvested cash","Seu dinheiro parado","Vos liquidités non investies","Dein nicht investiertes Geld"],
+"an.tm.move":["Un movimiento fuerte","A big move","Um movimento forte","Un mouvement marqué","Eine starke Bewegung"],
+"an.tm.range":["Precio en un extremo del año","Price at a yearly extreme","Preço num extremo do ano","Cours à un extrême annuel","Kurs am Jahresextrem"],
+"an.tm.ev":["Una fecha que se acerca","A date coming up","Uma data que se aproxima","Une date qui approche","Ein Termin rückt näher"],
+"an.tm.news":["El tono de sus noticias","The tone of its news","O tom das notícias","Le ton de ses actualités","Der Ton der Nachrichten"],
 "an.dates":["Fechas que vienen","Coming dates","Próximas datas","Dates à venir","Kommende Termine"],
 "an.more":["Más datos","More data","Mais dados","Plus de données","Mehr Daten"],
 "an.howOften":["¿Cada cuánto?","How often?","Com que frequência?","À quelle fréquence ?","Wie oft?"],
