@@ -28,7 +28,10 @@
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preload" href="fuentes/BricolageGrotesque-latin.woff2" as="font" type="font/woff2" crossorigin><!-- Estilos: seed.css lo genera tools/unir_css.py (une app.css, comunidad.css, ... marca.css, informe.css, premium.css, anotar.css en ese orden). -->
+<link rel="preload" href="fuentes/BricolageGrotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<!-- cuenta.js pide supabase-js a jsDelivr en cada arranque y luego habla con Supabase: abrir esas conexiones desde ya ahorra idas y vueltas en 4G -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="preconnect" href="https://gijkojbqenhwaqzsnhzo.supabase.co" crossorigin><!-- Estilos: seed.css lo genera tools/unir_css.py (une app.css, comunidad.css, ... marca.css, informe.css, premium.css, anotar.css en ese orden). -->
 <link rel="stylesheet" href="seed.css">
 </head>
 <body class="loading">
