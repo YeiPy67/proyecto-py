@@ -77,14 +77,14 @@ const goTo=h=>{document.querySelector(".sheet-wrap .sheet-x, .sheet-wrap [data-c
 
 /* Tarjeta del Inicio */
 function homeAnalysis(){if(!mySyms().length)return null;const ins=anInsights().slice(0,4);const c=el("section",{class:"card an-home an-v2",id:"homeAn"});
-  const hd=el("div",{class:"an-h"}),ht=el("div",{class:"stack0"});ht.append(el("h2",{},t("an.title")),el("span",{class:"note"},t("an.homeSub")));hd.append(ht);if(premium)hd.append(el("span",{class:"pill-pr"},"★ Premium"));c.append(hd);
+  const hd=el("div",{class:"an-h"}),ht=el("div",{class:"stack0"});ht.append(el("h2",{},t("an.title")),el("span",{class:"note"},t("an.homeSub")));hd.append(ht,el("span",{class:"pill-pr"},"★ Premium"));c.append(hd);
   if(!ins.length){c.append(el("p",{class:"an-calm"},t("an.calm")));return c}
   const grid=el("div",{class:"an-tiles"});
-  /* Sin Premium se ve el primer punto completo y una sola línea con cuántos más hay (sin tarjetas borrosas) */
-  (premium?ins:ins.slice(0,1)).forEach((i,k)=>{const lock=!premium&&k>0,b=el("button",{type:"button",class:"an-tile "+(i.cls||"")+(lock?" locked":""),...(lock?{tabindex:"-1","aria-hidden":"true"}:{})});
+  /* Sin Premium: el primer punto completo y los demás borrosos, con la caja de "N puntos más" (pedido del dueño, 11 dic) */
+  ins.forEach((i,k)=>{const lock=!premium&&k>0,b=el("button",{type:"button",class:"an-tile "+(i.cls||"")+(lock?" locked":""),...(lock?{tabindex:"-1","aria-hidden":"true"}:{})});
     b.append(el("span",{class:"an-tic"},i.ic||"•"),el("span",{class:"an-ttx"},t(i.k,i.v)));if(!lock){b.append(el("span",{class:"an-go","aria-hidden":"true"},"›"));b.onclick=()=>insightSheet(i)}grid.append(b)});
   c.append(grid);
-  if(!premium&&ins.length>1){const g=el("a",{class:"an-gate an-gate-mini",href:"#premium"});g.append(el("span",{class:"pill-pr"},"★"),el("span",{class:"agm-t"},t("an.gateT",{n:ins.length-1})),el("span",{class:"agm-go"},t("an.gateBtn")+" ›"));c.append(g)}
+  if(!premium&&ins.length>1){const g=el("a",{class:"an-gate",href:"#premium"}),bt=el("b",{});bt.append(el("span",{class:"lk","aria-hidden":"true"}),document.createTextNode(t("an.gateT",{n:ins.length-1})));g.append(bt,el("span",{class:"note"},t("an.gateS")),el("span",{class:"btn pri sm"},t("an.gateBtn")));c.append(g)}
   else{const f=el("div",{class:"an-foot"}),all=el("button",{class:"btn pri sm",type:"button"},t("an.open"));all.onclick=()=>openAnalysis();f.append(all,el("span",{class:"note"},t("an.notAdvice")));c.append(f)}
   return c}
 

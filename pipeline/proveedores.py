@@ -66,7 +66,9 @@ def precios_yahoo(s):
     if ext:
         out["ext"] = ext
     moneda = m.get("currency") or "USD"
-    if moneda != "USD":
+    # Los pares de monedas (COP=X: pesos por 1 USD) NO se pasan a dólares: el precio ya es el tipo de cambio.
+    # (Pasarlos dejaba COP, ARS, CLP y PEN en 1 y los totales en pesos salían inflados; 11 dic 2026.)
+    if moneda != "USD" and not s.endswith("=X"):
         a_dolares(out, moneda)
     return out
 

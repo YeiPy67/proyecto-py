@@ -6,6 +6,9 @@ Cada serie es un índice de "retorno total": cuánto vale lo invertido si los di
 - QQQ: antes de 1999 se usa el índice Nasdaq-100 (^NDX).
 - El resto: Yahoo mensual ajustado por dividendos, desde 1985 o desde que existe.
 No hace falta correrlo seguido: la app completa los últimos días con mercado.json.
+historia.json lleva solo las populares (se baja entero). El resto del universo (NAFTRAC, WALMEX, UCITS, Colombia,
+oro físico…) y los cierres DIARIOS de cada crisis están en app/data/largo/<s>.json, uno por símbolo y a pedido:
+los arma pipeline/largo.py (correrlo también de vez en cuando; con --seguir retoma una corrida cortada).
 Uso: historia.py
 """
 import csv

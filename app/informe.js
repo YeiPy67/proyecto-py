@@ -117,7 +117,7 @@ const PyInforme=(()=>{
     out.solap.forEach(x=>x.total=x.directa+x.dentro);out.solap.sort((a,b)=>b.total-a.total);
     pos.filter(p=>p.g!=null&&p.g<=-10).sort((a,b)=>a.g-b.g).forEach(p=>out.recup.push({s:p.s,g:p.g,sube:(1/(1+p.g/100)-1)*100,peso:p.w}));
     c.crisis.forEach(r=>{if(r.voo==null)return;const sin=r.miss.reduce((a,s)=>a+w(s),0);
-      out.crisis.push({key:r.key,y:r.d0.slice(0,4),dd:r.dd*100,sp:r.voo*100,dif:(r.dd-r.voo)*100,miss:r.miss,sin,parcial:r.miss.length>0})});
+      out.crisis.push({key:r.key,y:r.yr||r.d0.slice(0,4),dd:r.dd*100,sp:r.voo*100,dif:(r.dd-r.voo)*100,miss:r.miss,sin,parcial:r.miss.length>0})});
     return out}
   function hallazgosTexto(c){const h=c.hall,a=[];if(!h)return a;
     if(h.riesgo.length){const mas=h.riesgo.filter(x=>x.k==="mas").slice(0,2),menos=h.riesgo.filter(x=>x.k==="menos").slice(0,1);let x="";
@@ -151,9 +151,10 @@ const PyInforme=(()=>{
   /* ---------- Párrafos de la base (reglas) ---------- */
   function parrafos(c){const P={},pos=c.pos,top=pos[0],H=c.H,fx=fxNow(),M=v=>money(v*fx);
     // Estado general
-    {const a=[];let x=t("inf.p.est1",{n:pos.length,v:M(c.tot)});
+    {const a=[];/* N9: "tus 5 inversiones suman" es solo lo invertido; el ahorro va aparte y al final el total (el de arriba) */
+      let x=t("inf.p.est1",{n:pos.length,v:M(c.inv)});
       if(c.ganTot!=null)x+=" "+t(c.ganTot>=0?"inf.p.gan":"inf.p.pier",{x:pc1(c.ganTot/(c.costoTot||1)*100),v:M(Math.abs(c.ganTot))});
-      if(c.cashU)x+=" "+t("inf.p.cash",{x:pc(c.cashU/c.tot*100)});a.push(x);
+      if(c.cashU)x+=" "+t("inf.p.cash2",{c:M(c.cashU),x:pc(c.cashU/c.tot*100),v:M(c.tot)});a.push(x);
       if(H){let y=t("inf.p.vsMkt",{a:pctf(H.anio),b:pctf(H.anioV),c:pctf(H.mes),d:pctf(H.mesV)});
         y+=" "+(H.bajoMax<-3?t("inf.p.bajoMax",{x:pc1(H.bajoMax)}):t("inf.p.cercaMax"));a.push(y)}
       const bien=[],mal=[];
@@ -188,7 +189,7 @@ const PyInforme=(()=>{
         const rc=[...H.filas].sort((x,y)=>y.rc-x.rc)[0],pw=pos.find(p=>p.s===rc.s);if(rc&&pw&&rc.rc*100>pw.w*1.2)r5+=" "+t("inf.p.rc",{s:nm(rc.s),w:pc(pw.w),r:pc(rc.rc*100)});a.push(r5)}
       if(c.fuera.length)a.push(t("inf.p.fuera",{s:lista(c.fuera.map(lab))}));P.riesgos=a}
     // Escenarios
-    {const a=[];const cr=c.crisis.filter(r=>r.dd<-.02).sort((x,y)=>x.dd-y.dd)[0];
+    {const a=[];const crs=c.crisis.filter(r=>r.dd<-.02),cr=crs.length?(PyEstres.peor?PyEstres.peor(crs):crs.sort((x,y)=>x.dd-y.dd)[0]):null;/* la peor con toda la cartera, como en Crisis reales */
       if(cr)a.push(t("inf.p.cr",{c:t(cr.key),x:pc(cr.dd*100),m:cr.voo!=null?pc(cr.voo*100):"—"})+" "+(cr.months?t("inf.p.crBack",{n:cr.months}):t("inf.p.crNo"))+(cr.miss.length?" "+t("inf.p.crMiss",{s:lista(cr.miss.map(lab)),x:pc(cr.miss.reduce((a,s)=>a+(pos.find(p=>p.s===s)?.w||0),0))}):""));
       const peor=[...c.esc].sort((x,y)=>x.d-y.d)[0];if(peor)a.push(t("inf.p.esc",{e:t(peor.k,peor.v||{}),x:pc1(peor.d),v:M(Math.abs(peor.d)/100*c.tot)}));
       a.push(t("inf.p.escNota"));P.escenarios=a}
@@ -269,10 +270,12 @@ const PyInforme=(()=>{
     if(!holdings.length||!D?.precios?.VOO){box.append(E("section",{class:"card pad"},E("p",{},t("inf.empty")),E("a",{class:"btn pri",href:"#portfolio"},t("home.addMore"))));return}
     if(typeof HIST!=="undefined"&&!HIST&&typeof loadHist==="function"&&!page.h){page.h=1;loadHist()?.then(h=>{if(h&&VIEW==="informe"){if(typeof PyEstres!=="undefined")PyEstres.limpiar?.();page()}})}
     await window.PyIA?.cargar?.();if(VIEW!=="informe")return;
+    /* crisis reales con cierres diarios de cada inversión (data/largo): se bajan antes de calcular */
+    if(typeof PyEstres!=="undefined"&&PyEstres.cargar){const ss=[...new Set(holdings.map(h=>h.s)),"VOO"];if(!PyEstres.listo(ss)){await PyEstres.cargar(ss);if(VIEW!=="informe")return}}
     const c=calc();if(!c){box.append(E("p",{class:"card pad"},t("inf.empty")));return}
     const P=parrafos(c),ia=premium?await iaTexto("informe"):null,iaEj=!!ia?.ej,fx=fxNow(),M=v=>money(v*fx);
     if(VIEW!=="informe")return;box.innerHTML="";
-    $("infSub").textContent=fD(c.hoy,{day:"numeric",month:"long",year:"numeric"});
+    $("infSub").textContent=fD(new Date().toLocaleDateString("sv-SE"),{day:"numeric",month:"long",year:"numeric"});/* el día en que se calcula (en ?shot=1 todayISO() es la fecha de los datos) */
     /* Portada */
     {const h=E("section",{class:"card pad inf-hero"});h.append(E("h2",{class:"inf-tit"},ia?.titulo||t(c.ganTot!=null&&c.ganTot<0?"inf.titDn":"inf.titUp",{n:c.pos.length})));if(iaEj)h.append(E("span",{class:"tag soft"},t("inf.iaEjS")));
       const k=E("div",{class:"inf-kpis"});k.append(kpi(t("inf.k.tot"),M(c.tot)));
@@ -503,6 +506,7 @@ Object.assign(TXT,{
 "inf.p.est1":["Hoy tienes {n} inversiones que suman {v}.","Today you have {n} investments worth {v}.","Hoje você tem {n} investimentos que somam {v}.","Vous avez aujourd’hui {n} placements pour {v}.","Heute hast du {n} Anlagen im Wert von {v}."],
 "inf.p.gan":["Desde que las compraste, en conjunto ganas {x} ({v}).","Since you bought them, overall you're up {x} ({v}).","Desde que comprou, no conjunto você ganha {x} ({v}).","Depuis l’achat, vous gagnez {x} au total ({v}).","Seit dem Kauf liegst du insgesamt {x} im Plus ({v})."],
 "inf.p.pier":["Desde que las compraste, en conjunto pierdes {x} ({v}).","Since you bought them, overall you're down {x} ({v}).","Desde que comprou, no conjunto você perde {x} ({v}).","Depuis l’achat, vous perdez {x} au total ({v}).","Seit dem Kauf liegst du insgesamt {x} im Minus ({v})."],
+"inf.p.cash2":["Además tienes {c} en efectivo, ahorro o depósitos ({x} de tu dinero): en total, {v}.","You also have {c} in cash, savings or deposits ({x} of your money): {v} in total.","Além disso, você tem {c} em caixa, poupança ou depósitos ({x} do seu dinheiro): no total, {v}.","Vous avez aussi {c} en liquidités, épargne ou dépôts ({x} de votre argent) : {v} au total.","Dazu hast du {c} als Bargeld, Ersparnisse oder Einlagen ({x} deines Geldes): insgesamt {v}."],
 "inf.p.cash":["Además, {x} de tu dinero está en efectivo o depósitos.","Also, {x} of your money is in cash or deposits.","Além disso, {x} do seu dinheiro está em caixa ou depósitos.","De plus, {x} de votre argent est en liquidités ou dépôts.","Außerdem liegen {x} deines Geldes als Bargeld oder Einlagen."],
 "inf.p.vsMkt":["Si hubieras tenido esta misma mezcla durante el último año, habría hecho {a}; el S&P 500 hizo {b}. En el último mes: {c} frente a {d}.","Had you held this same mix over the last year, it would have done {a}; the S&P 500 did {b}. Over the last month: {c} versus {d}.","Com esta mesma mistura no último ano, teria feito {a}; o S&P 500 fez {b}. No último mês: {c} contra {d}.","Avec ce même mélange sur un an, vous auriez fait {a} ; le S&P 500 a fait {b}. Sur un mois : {c} contre {d}.","Mit dieser Mischung hättest du im letzten Jahr {a} gemacht; der S&P 500 {b}. Im letzten Monat: {c} gegenüber {d}."],
 "inf.p.bajoMax":["Hoy estás {x} por debajo del punto más alto que tuvo esta mezcla en el año.","Today you're {x} below this mix's highest point of the year.","Hoje você está {x} abaixo do ponto mais alto desta mistura no ano.","Vous êtes {x} sous le plus haut de l’année de ce mélange.","Du liegst {x} unter dem Jahreshoch dieser Mischung."],

@@ -90,3 +90,6 @@ a.link{display:inline-flex;align-items:center;min-height:24px}
 .so-soon{opacity:1}.so-soonp{color:var(--fg)}
 /* Pie de Ajustes: letra un poco mayor para no pasar de ~80 caracteres por línea */
 .set-foot{font-size:.82rem}
+
+/* Redibujo por precio en vivo: sin animaciones de entrada, para que no parezca que la página se recarga */
+html.live-tick *{animation:none!important;transition:none!important}

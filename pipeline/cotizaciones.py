@@ -99,6 +99,14 @@ def cotizar(simbolos, pausa=0.4, log=print):
             px, off = m["regularMarketPrice"], m.get("gmtoffset") or 0
             reg = m.get("regularMarketTime") or int(time.time())
             hoy = _fecha(reg, off)
+            # Yahoo a veces deja el "precio regular" congelado (NAFTRAC.MX traía el de junio de 2019: 45 MXN, cuando
+            # cotiza en 71): si el diario tiene cierres más nuevos, manda el último cierre del diario.
+            if s in diario:
+                cd = [(t, c) for t, c in _cierres(diario[s]) if c]
+                if cd and _fecha(cd[-1][0], off) > hoy and cd[-1][0] - reg > 5 * 86400:
+                    log("precio regular viejo", s, hoy, "→ cierre diario", _fecha(cd[-1][0], off))
+                    reg, px = cd[-1][0], cd[-1][1]
+                    hoy = _fecha(reg, off)
             prev = None
             if s in diario:  # cierre oficial del último día ANTERIOR a la sesión del precio
                 antes = [c for t, c in _cierres(diario[s]) if _fecha(t, off) < hoy]
@@ -149,6 +157,30 @@ def a_usd(out, log=print):
     return out
 
 
+# Activos que siguen lo mismo: si uno sube y el otro baja más de 1 % es un dato malo o sesiones distintas.
+LIGADOS = [("GC=F", "GLD"), ("GC=F", "IAU"), ("GLD", "IAU"), ("GLD", "GLDM"), ("SI=F", "SLV"),
+           ("BTC-USD", "IBIT"), ("BTC-USD", "FBTC"), ("VOO", "SPY"), ("VOO", "IVV"), ("QQQ", "QQQM"),
+           ("NAFTRAC.MX", "EWW"), ("CIB", "PFCIBEST.CL")]
+
+
+def ligados(q, log=print):
+    """Avisa (log) cuando dos activos ligados se mueven en sentido contrario más de 1 %. Si las sesiones son de días
+    distintos (el futuro del oro ya va en la sesión de hoy y GLD sigue en el cierre de ayer) lo dice: la app compara
+    el oro físico con la sesión de GLD justamente por eso. Devuelve la lista de avisos."""
+    avisos = []
+    for a, b in LIGADOS:
+        x, y = q.get(a), q.get(b)
+        if not x or not y:
+            continue
+        ca, cb = x.get("cambio") or 0, y.get("cambio") or 0
+        if ca * cb < 0 and abs(ca - cb) > 1 and max(abs(ca), abs(cb)) > 1:
+            nota = "" if x.get("d") == y.get("d") else " (sesiones distintas: %s / %s)" % (x.get("d"), y.get("d"))
+            avisos.append("AVISO ligados: %s %+.2f %% y %s %+.2f %%%s" % (a, ca, b, cb, nota))
+    for m in avisos:
+        log(m)
+    return avisos
+
+
 def fila(d, serie):
     """Fila compacta de cotizaciones.json (la lee app/mercado.js):
     [precio, cierre anterior, hora (epoch s), fecha de la sesión, max52, min52, tiene serie, ext precio, ext hora, ext tipo]"""
@@ -177,6 +209,7 @@ def main():
     if len(q) < len(simbolos) * 0.8:  # Yahoo falló a medias: mejor dejar el archivo anterior
         print("solo", len(q), "de", len(simbolos), "símbolos: no se guarda", flush=True)
         sys.exit(1)
+    ligados(q, log=lambda *a: print(*a, flush=True))
     cot = {s: fila(d, (previo.get(s) or [0] * 7)[6]) for s, d in q.items()}
     for s, f in previo.items():  # lo que falló esta vez se queda con el dato anterior (la app ve su hora)
         cot.setdefault(s, f)

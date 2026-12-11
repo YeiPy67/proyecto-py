@@ -19,7 +19,7 @@ const GDELT_LANG={es:"Spanish",en:"English",pt:"Portuguese",fr:"French",de:"Germ
 /* ?lang=xx (los enlaces de conoce/ y conoce/en/) solo elige el idioma si la persona aún no escogió uno */
 const QLANG=(new URLSearchParams(location.search).get("lang")||"").slice(0,2);
 let LANG=store.get("lang")||(LCODES.includes(QLANG)?QLANG:null)||(LCODES.includes(navigator.language.slice(0,2))?navigator.language.slice(0,2):"en");
-const t=(k,v={})=>{const row=TXT[k];let s=row?row[LCODES.indexOf(LANG)]||row[1]:k;for(const x in v)s=s.replace("{"+x+"}",v[x]);return s};
+const t=(k,v={})=>{const row=TXT[k];let s=row?row[LCODES.indexOf(LANG)]||row[1]:k;for(const x in v)s=s.split("{"+x+"}").join(v[x]);return s};/* todas las apariciones: "{d}" puede salir dos veces */
 function applyI18n(){document.documentElement.lang=LANG;if(typeof PyGlos!=="undefined")PyGlos.label();
   document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));
   /* Ejemplos en los campos con «Ej.:» delante, para que no parezcan valores ya escritos (prueba con 5 personas) */
@@ -380,9 +380,12 @@ $("interClose").addEventListener("click",()=>$("inter").hidden=true);
 
 /* ---------- Inicio: tu día en una frase · tu dinero · accesos · lo importante · extra según nivel ---------- */
 function portfolioHistory(days=30){const cashU=cash.reduce((a,c)=>a+cashUSD(c),0);if(!holdings.length)return[];
-  /* La curva empieza el día de la primera compra: antes no había nada y se veía un salto desde cero */
-  const first=Math.min(...holdings.map(h=>h.d?T(h.d):0)),lim=Math.max(END-days*864e5,first),dates=serie("VOO").filter(p=>T(p[0])>=lim).map(p=>p[0]);
-  return dates.map(d=>[T(d),cashU+holdings.reduce((a,h)=>D.precios[h.s]&&(!h.d||T(d)>=T(h.d))?a+h.q*valAt(serie(h.s),d):a,0)])}
+  /* Decisión (N9): la curva es lo que tienes HOY (mismas cantidades y el mismo ahorro) con los precios de cada día,
+     como si lo tuvieras desde antes. Antes cada compra entraba el día en que la anotaste y se veía un salto vertical
+     que parecía una subida (o, empezando en la primera compra, saltos con cada compra siguiente). Así la curva solo
+     muestra cómo se movió el mercado con lo tuyo, igual que "Tu dinero hoy", y el último punto es el total de arriba. */
+  const lim=END-days*864e5,dates=serie("VOO").filter(p=>T(p[0])>=lim).map(p=>p[0]);
+  return dates.map(d=>[T(d),cashU+holdings.reduce((a,h)=>D.precios[h.s]?a+h.q*valAt(serie(h.s),d):a,0)])}
 function rHome(){const P=D.precios,tt=totals();
   const h=new Date().getHours(),pf=store.get("profile",{});const hl=$("hello");hl.innerHTML="";
   hl.append(document.createTextNode(t(h<12?"home.morning":h<19?"home.afternoon":"home.evening")+(pf.name?", "+pf.name:"")));
@@ -433,7 +436,7 @@ function rHome(){const P=D.precios,tt=totals();
   add(homePie());
   /* sin cuenta no hay análisis: tarjeta con candado que lleva a crear cuenta (después de ver lo gratis) */
   if(guest&&mySyms().length)add(PyInvitado.candado("an"));
-  if(sem&&(!premium||guest)){sem.classList.add("sem-mini","a-side");sem.querySelectorAll(".an-gate .btn.pri").forEach(b=>b.classList.remove("pri"));if(guest)PyInvitado.aCuenta(sem,"sem");add(sem)}
+  /* Sin Premium no va "Tu semana" en Inicio: un solo aviso de Premium (el de Tu análisis) basta (pedido del dueño, 11 dic) */
   /* Anuncio nativo al final (nunca para Premium) */
   if(!premium&&window.PyAnuncios){const ad=el("div",{class:"ad-slot home-ad",id:"homeAd"});ad.append(PyAnuncios.espacio("inicio"));add(ad)}
   // (Lo importante hoy: ahora vive dentro de "Tu análisis")
@@ -465,10 +468,14 @@ function pct100(vals){const tot=vals.reduce((a,b)=>a+b,0);if(!tot)return vals.ma
   raw.map((v,i)=>[v-fl[i],i]).sort((a,b)=>b[0]-a[0]).forEach(([,i])=>{if(rest>0){fl[i]++;rest--}});return fl}
 /* Cambio del día: UNA sola cuenta para Inicio, Cartera, la noticia ("Lo tuyo hoy"), Tu análisis y Tu semana.
    Siempre contra el cierre oficial anterior de PyMkt (el mismo % que se ve junto a cada símbolo), también para lo
-   anotado hoy: así "Tu dinero hoy" y "Lo tuyo hoy" de una noticia cuadran siempre. En USD. */
+   anotado hoy: así "Tu dinero hoy" y "Lo tuyo hoy" de una noticia cuadran siempre. En USD.
+   El % es sobre TODO lo que se muestra al lado (inversiones + ahorro/CDT, que hoy no se mueve), como valía al cierre
+   anterior: −448.559 sobre un total de 40,8 M es −1,1 %, no el −2,1 % de solo lo invertido. pctInv es el de solo lo
+   invertido: si se usa, el texto tiene que decirlo. */
 const diaDe=(s,q)=>{const p=D.precios[s];return p&&q>0?q*(p.precio-(p.prev||p.precio)):0};
 function diaCartera(){let usd=0,val=0;const por={};holdings.forEach(h=>{const p=D.precios[h.s];if(!p||!(h.q>0))return;const d=diaDe(h.s,h.q);usd+=d;val+=h.q*p.precio;por[h.s]=(por[h.s]||0)+d});
-  return{usd,pct:val-usd>0?usd/(val-usd)*100:0,por,val}}
+  const cU=(typeof cash!=="undefined"&&Array.isArray(cash)?cash:[]).reduce((a,c)=>a+cashUSD(c),0),base=val+cU-usd;
+  return{usd,pct:base>0?usd/base*100:0,pctInv:val-usd>0?usd/(val-usd)*100:0,por,val}}
 function totals(){const P=D.precios;let investUSD=0,cUSD=0;const byAcct={};
   holdings.forEach(h=>{const p=P[h.s];if(!p)return;const v=h.q*p.precio;investUSD+=v;const a=h.acct||"";byAcct[a]=(byAcct[a]||0)+v});
   const dia=diaCartera(),dayUSD=dia.usd;
@@ -664,14 +671,15 @@ function drawProj(){if(VIEW!=="sim")return;
 /* Máquina del tiempo: con historia larga (data/historia.json, mensual y con dividendos) llega hasta 60 años atrás */
 let HIST=null,histP=null;const loadHist=()=>histP||(histP=fetch("data/historia.json",{cache:"no-cache"}).then(r=>r.json()).then(h=>{HIST=h.series;HIST._g=h.generado.slice(0,10);return HIST}).catch(()=>null));
 const CRISES=[["1973-10-15","cr.oil"],["1987-10-19","cr.87"],["2000-03-24","cr.com"],["2008-09-15","cr.08"],["2020-03-16","cr.cov"],["2022-06-16","cr.inf"]];
-function tmSerie(s){const sr=serie(s),h=HIST&&HIST[s];if(!h||h.length<13)return{sr,k:1,long:false};
+function tmSerie(s){const sr=serie(s),h=(HIST&&HIST[s])||(typeof PyEstres!=="undefined"&&PyEstres.mensual?.(s));if(!h||h.length<13||!(h._g||HIST?._g))return{sr,k:1,long:false};
+  /* historia.json trae las populares; el resto (NAFTRAC, WALMEX, UCITS…) viene de data/largo/<s>.json cuando ya se bajó (PyEstres.cargar) */
   /* El valor mensual de historia.json es el CIERRE de ese mes (Yahoo, interval=1mo): va con fecha de fin de mes.
      Antes iba con fecha "-01" y todo quedaba un mes corrido (el pico de una crisis salía más bajo). */
   const finMes=m=>{const[y,mo]=m.split("-").map(Number);return new Date(Date.UTC(y,mo,0)).toISOString().slice(0,10)};
-  const g=HIST._g,k=h.at(-1)[1]/valAt(sr,g),old=h.map(p=>[finMes(p[0]),p[1]]).filter(p=>p[0]<g);return{sr:[...old,...sr.filter(p=>p[0]>=g).map(p=>[p[0],p[1]*k])],k,long:true}}
+  const g=h._g||HIST._g,k=h.at(-1)[1]/valAt(sr,g),old=h.map(p=>[finMes(p[0]),p[1]]).filter(p=>p[0]<g);return{sr:[...old,...sr.filter(p=>p[0]>=g).map(p=>[p[0],p[1]*k])],k,long:true}}
 function rTM(){const S=$("tmSym");if(!S.options.length){ALL.filter(s=>s!=="^VIX"&&s!=="BZ=F").forEach(s=>S.append(el("option",{value:s},s==="VOO"?`S&P 500 (VOO)`:`${lab(s)} · ${nm(s)}`)));const tm=store.get("tm2",{});S.value=tm.s||"VOO";$("tmMode").value=tm.mode||"dca";$("tmAmt").value=tm.amt||+(100*fxNow()).toPrecision(2);$("tmYrs").value=tm.m||360;moneyInput("tmAmt")}
   [...$("tmMode").options].forEach(o=>o.textContent=t(o.dataset.t));drawTM();if(!HIST)loadHist().then(h=>h&&drawTM())}
-function drawTM(){if(VIEW!=="sim")return;const s=$("tmSym").value,mode=$("tmMode").value,amt=Math.max(0,numVal("tmAmt")||0),months=+$("tmYrs").value;store.set("tm2",{s,mode,amt,m:months});
+function drawTM(){if(VIEW!=="sim")return;const s=$("tmSym").value;if(HIST&&!HIST[s]&&typeof PyEstres!=="undefined"&&!PyEstres.listo([s]))PyEstres.cargar([s]).then(()=>{if($("tmSym").value===s)drawTM()});const mode=$("tmMode").value,amt=Math.max(0,numVal("tmAmt")||0),months=+$("tmYrs").value;store.set("tm2",{s,mode,amt,m:months});
   const per=months<24?t("u.m",{n:months}):t("u.y",{n:Math.round(months/12)});$("tmYrsL").textContent=t("sim.ago",{p:per});
   const{sr,k,long}=tmSerie(s),first=T(sr[0][0]),start=Math.max(END-months*30.44*864e5,first),pts=sr.filter(p=>T(p[0])>=start),out=$("tmOut");out.innerHTML="";
   if(pts.length<2||!amt){chart("tmChart","tmBox","tmTip",{h:230,label:t("sim.tm"),lines:[],yfmt:short,xfmt:timeFmt,tipx:timeTip,tipy:()=>""});return}

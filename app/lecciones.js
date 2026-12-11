@@ -145,7 +145,7 @@ window.TXT3={
 "imp.inDays":["En {n} días","In {n} days","Em {n} dias","Dans {n} jours","In {n} Tagen"],
 "imp.lesson":["Lección: {t}","Lesson: {t}","Lição: {t}","Leçon : {t}","Lektion: {t}"],
 "imp.week":["La semana, explicada","This week, explained","A semana, explicada","La semaine, expliquée","Die Woche, erklärt"],
-"home.30d":["últimos 30 días","last 30 days","últimos 30 dias","30 derniers jours","letzte 30 Tage"],
+"home.30d":["lo de hoy, últimos 30 días","what you hold, last 30 days","o que você tem, últimos 30 dias","vos placements, 30 derniers jours","dein Bestand, letzte 30 Tage"],
 "home.30dNow":["30 días de lo que tienes hoy","30 days of what you own today","30 dias do que você tem hoje","30 jours de ce que vous avez","30 Tage deiner aktuellen Werte"],
 "home.start":["Empieza aquí","Start here","Comece aqui","Commencez ici","Hier anfangen"],
 "home.startTxt":["Anota lo que tienes y Seed te lo explica todos los días.","Log what you own and Seed explains it every day.","Anote o que você tem e o Seed explica todo dia.","Notez ce que vous avez et Seed vous l’explique chaque jour.","Erfasse deine Werte, Seed erklärt sie täglich."],
