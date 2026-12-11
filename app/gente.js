@@ -10,14 +10,14 @@ window.PyGente=(()=>{
   const HAIR=["#2b2220","#4a2f22","#6b4430","#c99a55","#a2512c","#b8b4ae","#e4e0da"];
   const cache={};
   function svg(sp){const [sk,hs,hc,x,bg,sh]=sp,S=SKIN[sk%6],SD=SKIND[sk%6],H=HAIR[hc%7],o=[];
-    o.push(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="6 6 88 88"><rect width="100" height="100" fill="hsl(${bg} 70% 86%)"/>`);
+    o.push(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="6 6 88 88"><rect width="100" height="100" fill="hsl(${bg} 10% 91%)"/>`);
     /* sin burbujas decorativas en el borde: el círculo del avatar las cortaba */
     /* pelo de atrás */
     if(hs===2||hs===8)o.push(`<path d="M27 42Q26 16 50 16Q74 16 73 42L76 80Q50 90 24 80Z" fill="${H}"/>`);
     if(hs===7)o.push(`<path d="M27 42Q27 17 50 17Q73 17 73 42L73 63Q50 68 27 63Z" fill="${H}"/>`);
     if(hs===3)o.push(`<ellipse cx="71" cy="58" rx="6" ry="14" fill="${H}"/>`);
     /* ropa y cuello */
-    o.push(`<path d="M14 100Q17 75 50 72Q83 75 86 100Z" fill="hsl(${sh} 55% 52%)"/><rect x="44" y="58" width="12" height="16" rx="5" fill="${SD}"/>`);
+    o.push(`<path d="M14 100Q17 75 50 72Q83 75 86 100Z" fill="hsl(${sh} 12% 34%)"/><rect x="44" y="58" width="12" height="16" rx="5" fill="${SD}"/>`);
     o.push(`<path d="M43 73L50 81L57 73" fill="none" stroke="hsl(${sh} 50% 38%)" stroke-width="2" stroke-linejoin="round"/>`);
     /* orejas y cara */
     o.push(`<ellipse cx="31" cy="47" rx="3.6" ry="5" fill="${SD}"/><ellipse cx="69" cy="47" rx="3.6" ry="5" fill="${SD}"/><ellipse cx="50" cy="45" rx="19" ry="22" fill="${S}"/>`);
