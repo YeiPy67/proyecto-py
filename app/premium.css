@@ -65,3 +65,12 @@
   .pm-tab{grid-row:span 3}
 }
 .sem-ok{margin-top:8px}
+
+/* «Avísame» sin cuenta: correo opcional plegado, con casilla de consentimiento */
+.pm-av-mail{border-top:1px solid var(--line);padding-top:10px}
+.pm-av-mail summary{cursor:pointer;font-weight:600;font-size:.9rem;padding:6px 0;min-height:32px}
+.pm-av-form{display:grid;gap:8px;margin-top:6px}
+.pm-av-form input[type=email]{width:100%}
+.pm-av-ok{align-items:flex-start}
+.pm-av-msg{margin:0;color:var(--down)}
+.pm-av-msg:empty{display:none}

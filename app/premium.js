@@ -60,16 +60,46 @@ const PyPremium=(()=>{
   const aviso=()=>store.get("premAviso",null);
   async function nube(on,plan){const c=window.PyCuenta?.cliente?.();if(!c?.sb||!c?.user)return false;
     try{const q=c.sb.from("premium_interes");const {error}=on?await q.upsert({user_id:c.user.id,plan,idioma:LANG,moneda:CUR}):await q.delete().eq("user_id",c.user.id);return !error}catch(e){return false}}
+  /* Sin cuenta (prueba de usabilidad 2, Lucas): antes el interés quedaba solo en el dispositivo y Seed no se enteraba.
+     Ahora: 1) se cuenta un evento anónimo «premium_avisame» (PyMedir.contar: sin id, sin correo, sin montos);
+     2) se ofrece crear la cuenta para el aviso o, si no quiere cuenta, dejar SOLO un correo, opcional y con casilla de
+     consentimiento explícito (tabla premium_interes_correo, supabase/premium-interes.sql: anónimos solo pueden insertar). */
+  async function correoNube(correo,plan){const C=window.PY_CONFIG||{};if(!C.supabaseUrl)return false;
+    try{const r=await fetch(C.supabaseUrl+"/rest/v1/premium_interes_correo",{method:"POST",headers:{apikey:C.supabaseKey,Authorization:"Bearer "+C.supabaseKey,"Content-Type":"application/json",Prefer:"return=minimal"},
+      body:JSON.stringify({correo,plan,idioma:LANG,moneda:CUR,acepta:true})});return r.ok||r.status===409}catch(e){return false}}
+  const contar=(d)=>{try{(PyMedir.contar||PyMedir.ev)("premium_avisame",d)}catch(e){}};
+  const hoy=()=>new Date().toISOString().slice(0,10);
   function avisame(plan){sheet((S,close)=>{S.classList.add("pm-av");const s=E("div",{class:"stack pm-av-in","aria-live":"polite"});S.append(s);
+    const cuenta=!!window.PyCuenta?.hay?.(),puede=!!window.PyCuenta?.ready?.();
     const pinta=()=>{s.innerHTML="";const ya=aviso();
       s.append(E("h2",{},t(ya?"pm.avOkT":"pm.avT")));if(!ya)s.append(E("p",{},t("pm.avP")));
-      if(ya){s.append(E("p",{class:"note",role:"status"},t(window.PyCuenta?.hay?.()?"pm.avOkCta":"pm.avOkLoc")));
+      if(ya){s.append(E("p",{class:"note",role:"status"},t(cuenta?"pm.avOkCta":ya.correo?"pm.avOkMail":"pm.avOkLoc")));
         const r=E("div",{class:"row pm-av-acts"}),ok=E("button",{class:"btn pri",type:"button"},t("ad.close")),no=E("button",{class:"btn ghost",type:"button"},t("pm.avNo"));
         ok.onclick=close;no.onclick=async()=>{store.del("premAviso");nube(false);try{PyMedir.ev("premium_avisame","no")}catch(e){}pinta()};r.append(ok,no);s.append(r);setTimeout(()=>ok.focus(),60)}
-      else{const r=E("div",{class:"row pm-av-acts"}),go=E("button",{class:"btn pri",type:"button"},t("pm.avBtn")),no=E("button",{class:"btn ghost",type:"button"},t("pm.avLater"));
-        go.onclick=async()=>{go.disabled=true;store.set("premAviso",{plan,fecha:new Date().toISOString().slice(0,10)});try{PyMedir.ev("premium_avisame",plan)}catch(e){}await nube(true,plan);pinta()};
-        no.onclick=close;r.append(go,no);s.append(r,E("p",{class:"note"},t(window.PyCuenta?.hay?.()?"pm.avCta":"pm.avLoc")))}};
+      else if(cuenta||!puede){const r=E("div",{class:"row pm-av-acts"}),go=E("button",{class:"btn pri",type:"button"},t("pm.avBtn")),no=E("button",{class:"btn ghost",type:"button"},t("pm.avLater"));
+        go.onclick=async()=>{go.disabled=true;store.set("premAviso",{plan,fecha:hoy()});if(cuenta)try{PyMedir.ev("premium_avisame",plan)}catch(e){}else contar(plan+" local");await nube(true,plan);pinta()};
+        no.onclick=close;r.append(go,no);s.append(r,E("p",{class:"note"},t(cuenta?"pm.avCta":"pm.avLoc")))}
+      else{/* Sin cuenta: la cuenta es la vía principal; el correo suelto es opcional y va plegado */
+        const r=E("div",{class:"row pm-av-acts"}),go=E("button",{class:"btn pri",type:"button"},t("pm.avAcc")),loc=E("button",{class:"btn ghost",type:"button"},t("pm.avLocBtn"));
+        go.onclick=()=>{store.set("premAviso",{plan,fecha:hoy()});contar(plan+" cuenta");close();setTimeout(()=>window.PyCuenta?.muro(true),260)};
+        loc.onclick=()=>{store.set("premAviso",{plan,fecha:hoy()});contar(plan+" local");pinta()};
+        r.append(go);s.append(r,E("p",{class:"note"},t("pm.avAccS")));
+        const d=E("details",{class:"pm-av-mail"}),f=E("form",{class:"stack pm-av-form",novalidate:""});d.append(E("summary",{},t("pm.avMailT")),f);
+        const em=E("input",{type:"email",name:"email",id:"pmAvMail",autocomplete:"email",spellcheck:"false",autocapitalize:"off",placeholder:"nombre@correo.com"}),
+          ck=E("input",{type:"checkbox",id:"pmAvOk"}),msg=E("p",{class:"small pm-av-msg",role:"alert"}),send=E("button",{class:"btn",type:"submit"},t("pm.avMailBtn"));
+        const lab=E("label",{for:"pmAvMail",class:"small"},t("acc.email")),ok=E("label",{class:"pv-row pm-av-ok",for:"pmAvOk"});ok.append(ck,E("span",{class:"small"},t("pm.avMailOk")));
+        f.append(lab,em,ok,send,msg);
+        f.onsubmit=async e=>{e.preventDefault();const v=em.value.trim();msg.textContent="";
+          if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)||v.length>254){msg.textContent=t("acc.badMail");em.focus();return}
+          if(!ck.checked){msg.textContent=t("pm.avMailNeed");ck.focus();return}
+          send.disabled=true;const okN=await correoNube(v,plan);send.disabled=false;
+          if(!okN){msg.textContent=t("pm.avMailErr");return}
+          store.set("premAviso",{plan,fecha:hoy(),correo:true});contar(plan+" correo");pinta()};
+        s.append(d,E("div",{class:"row pm-av-acts"},loc),E("p",{class:"note"},t("pm.avCount")))}};
     pinta()})}
+  /* Quien pidió el aviso sin cuenta y luego la crea: se anota también en la tabla de su cuenta */
+  function alEntrar(){const a=aviso();if(!a||a.nube||!window.PyCuenta?.hay?.())return;nube(true,a.plan).then(ok=>{if(ok)store.set("premAviso",Object.assign({},a,{nube:true}))})}
+  setTimeout(alEntrar,4000);addEventListener("hashchange",()=>{if(typeof VIEW!=="undefined"&&VIEW==="premium")alEntrar()});
 
   /* Interés en pagar (anónimo, sin datos personales): se mide aunque todavía no haya pasarela */
   document.addEventListener("click",e=>{const b=e.target.closest?.("[data-plan]");if(b)try{PyMedir.ev("premium_cta",b.dataset.plan)}catch(x){}},true);
@@ -97,8 +127,8 @@ Object.assign(TXT,{
 "pm.p.inf":["{n} hallazgos en «Lo que la pantalla no muestra». Hoy ves el primero.","{n} findings in “What the screen doesn’t show”. Today you see the first.","{n} descobertas em «O que a tela não mostra». Hoje você vê a primeira.","{n} constats dans « Ce que l’écran ne montre pas ». Vous voyez le premier.","{n} Erkenntnisse in „Was der Bildschirm nicht zeigt“. Heute siehst du die erste."],
 "pm.p.an":["{n} puntos de análisis sobre tu dinero. Hoy ves el primero.","{n} analysis points about your money. Today you see the first.","{n} pontos de análise sobre seu dinheiro. Hoje você vê o primeiro.","{n} points d’analyse sur votre argent. Vous voyez le premier.","{n} Analysepunkte zu deinem Geld. Heute siehst du den ersten."],
 "pm.p.sem":["Esta semana tu dinero cambió {x}: por qué, qué empresa pesó más y qué viene.","This week your money changed {x}: why, which company weighed most and what’s next.","Nesta semana seu dinheiro mudou {x}: por quê, qual empresa pesou mais e o que vem.","Cette semaine, votre argent a varié de {x} : pourquoi, quelle entreprise a pesé et la suite.","Diese Woche hat sich dein Geld um {x} verändert: warum, welche Firma am meisten zählte und was kommt."],
-"pm.p.al":["Alertas al celular cuando {n} de tus empresas lleguen al precio que tú pongas.","Phone alerts when your {n} companies hit the price you set.","Alertas no celular quando suas {n} empresas chegarem ao preço que você definir.","Alertes quand vos {n} entreprises atteignent le prix que vous fixez.","Handy-Alarme, wenn deine {n} Firmen deinen Preis erreichen."],
-"pm.p.al1":["Una alerta al celular cuando tu empresa llegue al precio que tú pongas.","A phone alert when your company hits the price you set.","Um alerta no celular quando sua empresa chegar ao preço que você definir.","Une alerte quand votre entreprise atteint le prix que vous fixez.","Ein Handy-Alarm, wenn deine Firma deinen Preis erreicht."],
+"pm.p.al":["Alertas cuando {n} de tus empresas lleguen al precio que tú pongas.","Alerts when your {n} companies hit the price you set.","Alertas quando suas {n} empresas chegarem ao preço que você definir.","Alertes quand vos {n} entreprises atteignent le prix que vous fixez.","Alarme, wenn deine {n} Firmen deinen Preis erreichen."],
+"pm.p.al1":["Una alerta cuando tu empresa llegue al precio que tú pongas.","An alert when your company hits the price you set.","Um alerta quando sua empresa chegar ao preço que você definir.","Une alerte quand votre entreprise atteint le prix que vous fixez.","Ein Alarm, wenn deine Firma deinen Preis erreicht."],
 "pm.youN":["Son tus números de hoy; cambian cada día con el mercado.","These are your numbers today; they change daily with the market.","São seus números de hoje; mudam todo dia com o mercado.","Ce sont vos chiffres du jour ; ils changent chaque jour.","Das sind deine Zahlen von heute; sie ändern sich täglich."],
 "pm.emptyT":["Anota lo que tienes para ver qué te mostraría","Log what you own to see what it would show you","Anote o que você tem para ver o que ele mostraria","Notez ce que vous avez pour voir ce qu’il montrerait","Trag ein, was du hast, um zu sehen, was es zeigt"],
 "pm.emptyS":["Premium trabaja sobre tu propia cartera. Lo gratis ya te dice cuánto cambió hoy y por qué.","Premium works on your own portfolio. The free part already tells you how much it changed today and why.","O Premium trabalha sobre sua carteira. O grátis já diz quanto mudou hoje e por quê.","Premium travaille sur votre portefeuille. La version gratuite dit déjà combien il a varié et pourquoi.","Premium arbeitet mit deinem Depot. Gratis siehst du schon, wie viel es sich heute bewegt hat und warum."],
@@ -108,7 +138,7 @@ Object.assign(TXT,{
 "pm.yes":["Incluido","Included","Incluído","Inclus","Enthalten"],"pm.no":["No incluido","Not included","Não incluído","Non inclus","Nicht enthalten"],
 "pm.r.money":["Tu dinero hoy, tu cartera y su curva","Your money today, your portfolio and its chart","Seu dinheiro hoje, carteira e curva","Votre argent du jour, portefeuille et courbe","Dein Geld heute, Depot und Verlauf"],
 "pm.r.news":["Noticias y fechas de tus empresas","News and dates for your companies","Notícias e datas das suas empresas","Actualités et dates de vos entreprises","News und Termine deiner Firmen"],
-"pm.r.daily":["Resumen diario en el celular","Daily summary on your phone","Resumo diário no celular","Résumé quotidien sur mobile","Tägliche Übersicht aufs Handy"],
+"pm.r.daily":["Resumen diario en tu dispositivo","Daily summary on your device","Resumo diário no seu dispositivo","Résumé quotidien sur votre appareil","Tägliche Übersicht auf dein Gerät"],
 "pm.r.sim":["Simular, mercado y lecciones","Simulate, market and lessons","Simular, mercado e lições","Simuler, marché et leçons","Simulieren, Markt und Lektionen"],
 "pm.r.inf":["Informe «Lo que la pantalla no muestra»","“What the screen doesn’t show” report","Relatório «O que a tela não mostra»","Rapport « Ce que l’écran ne montre pas »","Bericht „Was der Bildschirm nicht zeigt“"],
 "pm.r.an":["Análisis de tu cartera","Analysis of your portfolio","Análise da sua carteira","Analyse de votre portefeuille","Analyse deines Depots"],
@@ -129,6 +159,16 @@ Object.assign(TXT,{
 "pm.avP":["Seed Premium aún no se cobra: hoy no te pedimos tarjeta ni dinero. Si quieres, te avisamos cuando se abran los pagos, con el precio en tu moneda.","Seed Premium isn’t charged yet: we won’t ask for a card or money today. If you like, we’ll tell you when payments open, with the price in your currency.","O Seed Premium ainda não é cobrado: hoje não pedimos cartão nem dinheiro. Se quiser, avisamos quando os pagamentos abrirem, com o preço na sua moeda.","Seed Premium n’est pas encore facturé : aucune carte ni argent demandé aujourd’hui. Si vous voulez, on vous prévient à l’ouverture des paiements, avec le prix dans votre devise.","Seed Premium kostet noch nichts: Heute fragen wir weder nach Karte noch nach Geld. Wenn du willst, sagen wir dir Bescheid, sobald Bezahlen möglich ist, mit dem Preis in deiner Währung."],
 "pm.avBtn":["Avísame cuando abra","Tell me when it opens","Me avise quando abrir","Prévenez-moi à l’ouverture","Sag mir Bescheid"],
 "pm.avLater":["Ahora no","Not now","Agora não","Pas maintenant","Jetzt nicht"],
+"pm.avAcc":["Crear cuenta y avisarme","Create account and notify me","Criar conta e me avisar","Créer un compte et me prévenir","Konto erstellen und Bescheid bekommen"],
+"pm.avAccS":["Gratis, con Google o tu correo. Te escribimos una sola vez cuando abra.","Free, with Google or your email. We’ll write once when it opens.","Grátis, com Google ou seu e-mail. Escrevemos uma só vez quando abrir.","Gratuit, avec Google ou votre e-mail. On vous écrit une seule fois à l’ouverture.","Kostenlos, mit Google oder deiner E-Mail. Wir schreiben dir einmal, sobald es so weit ist."],
+"pm.avMailT":["Prefiero dejar solo mi correo","I’d rather just leave my email","Prefiro deixar só meu e-mail","Je préfère laisser seulement mon e-mail","Lieber nur meine E-Mail angeben"],
+"pm.avMailOk":["Acepto que Seed use este correo solo para avisarme una vez cuando abra Premium. Después se borra.","I agree that Seed uses this email only to tell me once when Premium opens. Then it’s deleted.","Aceito que o Seed use este e-mail só para me avisar uma vez quando o Premium abrir. Depois ele é apagado.","J’accepte que Seed utilise cet e-mail uniquement pour me prévenir une fois à l’ouverture de Premium. Ensuite, il est supprimé.","Ich bin einverstanden, dass Seed diese E-Mail nur nutzt, um mir einmal Bescheid zu geben, wenn Premium startet. Danach wird sie gelöscht."],
+"pm.avMailBtn":["Avisarme a este correo","Notify this email","Avisar neste e-mail","Prévenir cette adresse","An diese E-Mail schicken"],
+"pm.avMailNeed":["Marca la casilla para que podamos escribirte.","Tick the box so we can write to you.","Marque a caixa para podermos escrever para você.","Cochez la case pour qu’on puisse vous écrire.","Setz das Häkchen, damit wir dir schreiben dürfen."],
+"pm.avMailErr":["No se pudo guardar ahora. Intenta de nuevo en un rato.","It couldn’t be saved right now. Try again in a while.","Não deu para salvar agora. Tente de novo daqui a pouco.","Impossible d’enregistrer pour l’instant. Réessayez plus tard.","Konnte gerade nicht gespeichert werden. Versuch es später noch mal."],
+"pm.avLocBtn":["Guardarlo solo en este dispositivo","Just save it on this device","Salvar só neste dispositivo","L’enregistrer seulement sur cet appareil","Nur auf diesem Gerät speichern"],
+"pm.avCount":["Seed cuenta que alguien pidió el aviso, sin guardar nada tuyo.","Seed counts that someone asked to be notified, without keeping anything about you.","O Seed conta que alguém pediu o aviso, sem guardar nada seu.","Seed compte qu’une personne a demandé l’alerte, sans rien garder sur vous.","Seed zählt, dass jemand Bescheid haben will, ohne etwas über dich zu speichern."],
+"pm.avOkMail":["Te escribiremos una sola vez a ese correo cuando se abran los pagos y después lo borramos. No se cobra nada hasta que tú decidas pagar.","We’ll email that address once when payments open, then delete it. Nothing is charged until you decide to pay.","Vamos escrever uma única vez para esse e-mail quando os pagamentos abrirem e depois apagamos. Nada é cobrado até você decidir pagar.","On écrira une seule fois à cette adresse à l’ouverture des paiements, puis on la supprime. Rien n’est facturé tant que vous ne décidez pas de payer.","Wir schreiben einmal an diese Adresse, sobald Bezahlen möglich ist, und löschen sie dann. Es wird nichts berechnet, bis du dich dafür entscheidest."],
 "pm.avNo":["Ya no quiero el aviso","Cancel the alert","Não quero mais o aviso","Annuler l’alerte","Hinweis abbestellen"],
 "pm.avCta":["Queda guardado en tu cuenta. Te escribimos al correo con el que entraste, una sola vez, cuando abra.","It’s saved to your account. We’ll email the address you signed in with, once, when it opens.","Fica salvo na sua conta. Escrevemos para o e-mail com que você entrou, uma só vez, quando abrir.","C’est enregistré dans votre compte. On écrira une seule fois à l’adresse de connexion, à l’ouverture.","Es wird in deinem Konto gespeichert. Wir schreiben dir einmal an deine Login-Adresse, sobald es so weit ist."],
 "pm.avLoc":["Sin cuenta se guarda solo en este dispositivo: lo verás aquí, en Seed, cuando abra.","Without an account it’s saved only on this device: you’ll see it here in Seed when it opens.","Sem conta fica salvo só neste dispositivo: você verá aqui, no Seed, quando abrir.","Sans compte, c’est enregistré uniquement sur cet appareil : vous le verrez ici, dans Seed, à l’ouverture.","Ohne Konto wird es nur auf diesem Gerät gespeichert: Du siehst es hier in Seed, sobald es so weit ist."],

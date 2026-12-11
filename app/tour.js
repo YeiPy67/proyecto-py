@@ -24,7 +24,13 @@ const PyTour=(()=>{
   const tiene=()=>(typeof holdings!=="undefined"&&holdings.length)||(typeof cash!=="undefined"&&cash.length);
   function maybe(v){clearTimeout(retry);if(o||done()[v]||!STEPS[v])return;const Q=new URLSearchParams(location.search);if(Q.has("shot")&&!Q.has("tour"))return;
     if(!Q.has("tour")&&!tiene())return;
-    retry=setTimeout(()=>{if(VIEW!==v)return;if(blocked())return maybe(v);start(v)},Q.has("shot")?50:700)}
+    /* En pantallas anchas no se muestra (prueba de usabilidad 2, Ana a 1366 px): ahí la tarjeta ya dice «Ver detalle ›»
+       y el globo no aportaba; además se calculaba antes de que terminara el diseño de 2 columnas y quedaba en la esquina. */
+    if(!Q.has("tour")&&matchMedia("(min-width:1024px)").matches)return;
+    retry=setTimeout(()=>{if(VIEW!==v)return;if(blocked())return maybe(v);quieto(v,()=>start(v))},Q.has("shot")?50:700)}
+  /* Espera a que el primer objetivo esté en su sitio dos cuadros seguidos (máximo ~1,5 s) */
+  function quieto(v,go){const sel=STEPS[v][0][0];let prev="",n=0;const mira=()=>{if(VIEW!==v||o)return;const e=find(sel),r=e?.getBoundingClientRect(),k=r?[r.left,r.top,r.width,r.height].map(Math.round).join():"";
+      if(k&&k===prev||++n>20)return go();prev=k;setTimeout(mira,75)};mira()}
   function start(v){view=v;steps=STEPS[v].map(([s,k])=>({s,e:find(s),k})).filter(x=>x.e);if(!steps.length)return;i=0;
     o=el("div",{class:"tour",role:"dialog","aria-modal":"true","aria-label":t("tour.lbl")});
     o.innerHTML='<div class="tour-blur"></div><div class="tour-ring"></div><div class="tour-pop"><i class="tour-arr"></i><p class="tour-tx"></p><div class="tour-ft"><span class="tour-n"></span><button type="button" class="btn sm tour-skip"></button><button type="button" class="btn sm pri tour-next"></button></div></div>';
@@ -40,7 +46,7 @@ const PyTour=(()=>{
     const p=o.querySelector(".tour-pop");p.classList.remove("in");void p.offsetWidth;p.classList.add("in");place();[250,600].forEach(ms=>setTimeout(place,ms));setTimeout(()=>o?.querySelector(".tour-next").focus(),50)}
   /* Medidas en px de CSS: con zoom o letra grande, getBoundingClientRect() viene en px de pantalla y left/top en px de CSS.
      Se divide por el zoom real (ancho en pantalla / ancho en CSS) para que la burbuja no se salga de la pantalla. */
-  function place(){if(!o)return;const s=steps[i];if(!s||!vis(s.e))return;const O=o.getBoundingClientRect(),W=o.offsetWidth||innerWidth,H=o.offsetHeight||innerHeight,z=O.width/W||1;
+  function place(){if(!o)return;const s=steps[i];if(!s)return;if(!vis(s.e))s.e=find(s.s);if(!s.e)return;const O=o.getBoundingClientRect(),W=o.offsetWidth||innerWidth,H=o.offsetHeight||innerHeight,z=O.width/W||1;
     const R=s.e.getBoundingClientRect(),pd=8,m=10;
     const x=Math.max(4,(R.left-O.left)/z-pd),y=Math.max(4,(R.top-O.top)/z-pd),w=Math.max(8,Math.min(W-4-x,R.width/z+pd*2)),h=Math.max(8,Math.min(H-4-y,R.height/z+pd*2)),rad=Math.min(18,h/2);
     const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><path fill-rule="evenodd" d="M0 0H${W}V${H}H0Z M${x+rad} ${y}H${x+w-rad}A${rad} ${rad} 0 0 1 ${x+w} ${y+rad}V${y+h-rad}A${rad} ${rad} 0 0 1 ${x+w-rad} ${y+h}H${x+rad}A${rad} ${rad} 0 0 1 ${x} ${y+h-rad}V${y+rad}A${rad} ${rad} 0 0 1 ${x+rad} ${y}Z"/></svg>`;

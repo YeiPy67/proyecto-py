@@ -62,7 +62,7 @@ const PyAvisos=(()=>{
 })();
 Object.assign(TXT,{
 "push.title":["Notificaciones","Notifications","Notificações","Notifications","Benachrichtigungen"],
-"push.sub":["Te avisamos en el celular aunque la app esté cerrada: alertas de precio y un resumen diario de tus empresas.","We notify your phone even when the app is closed: price alerts and a daily summary of your companies.","Avisamos no celular mesmo com o app fechado: alertas de preço e um resumo diário das suas empresas.","Nous vous prévenons même app fermée : alertes de prix et résumé quotidien de vos entreprises.","Wir benachrichtigen dich auch bei geschlossener App: Kursalarme und eine tägliche Übersicht."],
+"push.sub":["Te avisamos en este dispositivo aunque la app esté cerrada: alertas de precio y un resumen diario de tus empresas.","We notify this device even when the app is closed: price alerts and a daily summary of your companies.","Avisamos neste dispositivo mesmo com o app fechado: alertas de preço e um resumo diário das suas empresas.","Nous prévenons cet appareil même app fermée : alertes de prix et résumé quotidien de vos entreprises.","Wir benachrichtigen dieses Gerät auch bei geschlossener App: Kursalarme und eine tägliche Übersicht."],
 "push.on":["Activar notificaciones","Turn on notifications","Ativar notificações","Activer les notifications","Benachrichtigungen aktivieren"],
 "push.off":["Apagar notificaciones","Turn off notifications","Desligar notificações","Désactiver les notifications","Benachrichtigungen ausschalten"],
 "push.ok":["Listo: te llegarán las notificaciones.","Done: notifications are on.","Pronto: as notificações estão ativas.","C'est fait : notifications activées.","Erledigt: Benachrichtigungen sind an."],
