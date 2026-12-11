@@ -1837,3 +1837,18 @@ svg.donut .dc-n{font-size:16px;font-weight:600;fill:var(--text,currentColor)}
 svg.donut .dc-p{font-size:28px;font-weight:800;fill:var(--text,currentColor);font-variant-numeric:tabular-nums}
 #dlegend [data-i]{cursor:pointer;border-radius:999px;padding:2px 8px;transition:background .2s}
 #dlegend [data-i].on{background:var(--sunk)}
+
+/* ---------- Primer uso con zoom o letra grande (prueba con 5 personas, dic-2026) ----------
+   Un solo desplazamiento (el del escenario), sin listas con scroll propio, y el botón «Siguiente» pegado abajo.
+   Nada se mide con vh/dvh: con zoom de página, 100vh queda más alto que la pantalla. */
+.wel-stage{grid-template-columns:minmax(0,1fr);padding-top:calc(72px + env(safe-area-inset-top,0px));padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))}
+.wel-step{max-width:100%;grid-template-columns:minmax(0,1fr)}
+.wel-step h2{padding:0}
+.wel-step .wel-sub{justify-self:center}
+.wel-pick{max-height:none!important;overflow:visible!important;max-width:560px!important;grid-template-columns:repeat(auto-fill,minmax(min(130px,42%),1fr))!important;margin-bottom:4px}
+.wel-cta{position:sticky;bottom:calc(-28px - env(safe-area-inset-bottom,0px));z-index:2;width:100%;display:flex;justify-content:center;padding:12px 0 calc(16px + env(safe-area-inset-bottom,0px));background:#000;border-top:1px solid #1f1f1f}
+.wel-cta .wel-btn{min-width:min(200px,100%)}
+.wel-back{background:#000}
+.wel-step.tappable{min-height:0}
+.tour-pop{overflow:auto;box-sizing:border-box}
+.overlay>.imp{max-height:100%}

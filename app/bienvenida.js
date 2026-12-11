@@ -17,6 +17,8 @@ function welcome(done,startAt=0){
   setTimeout(()=>{if(w.isConnected&&!w.contains(document.activeElement))w.focus({preventScroll:true})},60);
   const prof=store.get("profile",{name:"",avatar:"∑"});if(!SYMBOLS.includes(prof.avatar))prof.avatar="∑";
   let lv=store.get("nivel",null),i=0;if(!store.get("cur"))CUR=guessCur();
+  /* Quien llega con ?lang=xx (los enlaces de conoce/) ya eligió idioma: no se le vuelve a preguntar */
+  {const Q=new URLSearchParams(location.search),ql=(Q.get("lang")||"").slice(0,2);if(!startAt&&!Q.has("welstep")&&LCODES.includes(ql)){LANG=ql;store.set("lang",ql);applyI18n();try{header()}catch(e){}startAt=1}}
   const steps=["lang","pick","next"]; /* sin pregunta de nivel ni video: todos ven lo mismo */
   const dots=()=>{foot.innerHTML="";if(steps.length<4)return;steps.slice(1,-1).forEach((_,k)=>foot.append(el("i",{class:k+1===i?"on":k+1<i?"past":""})))};
   function go(n){const old=stage.querySelector(".wel-step");if(old){old.classList.add(n>i?"out-l":"out-r");setTimeout(()=>old.remove(),420)}
@@ -40,7 +42,7 @@ function welcome(done,startAt=0){
     if(k==="pick"){const sel=new Set(watch),box=el("div",{class:"pick-grid wel-pick"});
       ["VOO","NVDA","AAPL","GOOGL","MSFT","AMZN","META","TSLA","ANT","AMD","MELI","NU","BTC-USD","ETH-USD"].filter(x=>D.precios[x]).forEach(x=>{const b=btn("","pick"+(sel.has(x)?" on":""));b.setAttribute("aria-pressed",String(sel.has(x)));b.append(el("b",{},lab(x)),el("span",{},nm(x)));
         b.onclick=()=>{sel.has(x)?sel.delete(x):sel.add(x);b.classList.toggle("on",sel.has(x));b.setAttribute("aria-pressed",String(sel.has(x)))};box.append(b)});
-      const ok=btn(t("onb.next"));ok.onclick=()=>{watch=[...sel];store.set("watch",watch);next()};s.append(el("h2",{},t("wel.pick")),el("p",{class:"wel-sub"},t("wel.pickSub")),box,ok)}
+      const ok=btn(t("onb.next")),cta=el("div",{class:"wel-cta"});ok.onclick=()=>{watch=[...sel];store.set("watch",watch);next()};s.append(el("h2",{},t("wel.pick")),el("p",{class:"wel-sub"},t("wel.pickSub")),box,cta);cta.append(ok)}
     if(k==="cur"){const sel=el("select",{class:"wel-select","aria-label":t("wel.cur")});CURS.forEach(([c,sy])=>sel.append(el("option",{value:c},`${c} · ${sy}`)));sel.value=CUR;
       const prev=el("div",{class:"wel-preview"}),upd=()=>{CUR=sel.value;prev.textContent=money(1000*fxNow())};sel.onchange=upd;upd();
       const ok=btn(t("onb.next"));ok.onclick=()=>{store.set("cur",CUR);next()};s.append(el("h2",{},t("wel.cur")),el("p",{class:"wel-sub"},t("wel.curSub")),sel,prev,ok)}
