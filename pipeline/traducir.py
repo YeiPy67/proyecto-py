@@ -125,6 +125,42 @@ def caso_frase(t, comunes):
     return " ".join(out)
 
 
+TRADUCIBLES = {"Fed", "SEC", "FBI", "IPO", "ETF", "Wall Street", "Huang"}
+
+
+def valida(orig, trad, de, a):
+    """¿La traducción se puede mostrar? Se descartan las que salen rotas (mejor el original que algo que se lee mal):
+    - un nombre protegido del original desaparece ("YouTube" -> "JUGEND");
+    - quedan sin traducir muchas palabras del original ("YouTube Visualizando Overshadowing Europe Broadcasters");
+    - el largo no tiene nada que ver con el original, o repite palabras ("la la la").
+    Devuelve el motivo del descarte o "" si está bien."""
+    if not trad or not trad.strip():
+        return "vacía"
+    if de == a:
+        return "mismo idioma"
+    for pat, n in _PAT:
+        # siglas que cada idioma escribe a su modo (Fed -> Reserva Federal, IPO -> OPI) no cuentan
+        if n not in TRADUCIBLES and pat.search(orig) and n.lower() not in trad.lower():
+            return "perdió el nombre " + n
+    r = len(trad) / max(1, len(orig))
+    if r < 0.45 or r > 2.3:
+        return "largo raro"
+    if re.search(r"\b(\w{2,})(?:\s+\1\b){2,}", trad, re.I):
+        return "repite"
+    nombres = {w.lower() for n in NOMBRES for w in n.split()}
+    todas = re.findall(r"[A-Za-zÀ-ÿ]{4,}", orig)
+    titulo = sum(1 for w in todas if w[:1].isupper()) > len(todas) * 0.5  # "Con Cada Palabra En Mayúscula"
+    # nombres propios (mayúscula en medio de la frase) se escriben igual en todos lados: no cuentan
+    pal = [w for w in todas if w.lower() not in nombres and (titulo or w[:1].islower())]
+    if len(pal) >= 3:
+        quedan = {w.lower() for w in re.findall(r"[A-Za-zÀ-ÿ]{4,}", trad)}
+        iguales = [w for w in pal if w.lower() in quedan]
+        # hay palabras que se escriben igual en los dos idiomas (crisis, global, Delhi...): se pide más de 60 %
+        if len(iguales) / len(pal) > 0.6:
+            return "sin traducir"
+    return ""
+
+
 # ---------------- Motores ----------------
 
 class Opus:
@@ -172,11 +208,14 @@ class Opus:
         self.cache[par] = m
         return m
 
+    def puede(self, de, a):
+        """Solo pares con modelo directo: pasar por el inglés (de -> en -> es) traducía dos veces y se leía peor.
+        Sin modelo directo la app muestra el original."""
+        return de + "_" + a in self.REPO
+
     def traducir(self, textos, de, a):
         if not textos:
             return []
-        if de != "en" and a != "en":  # sin modelo directo: se pasa por el inglés
-            return self.traducir(self.traducir(textos, de, "en"), "en", a)
         tr, src, dst, marca = self._modelo(de + "_" + a)
         toks = [([marca] if marca else []) + src.encode(t, out_type=str) + ["</s>"] for t in textos]
         r = tr.translate_batch(toks, beam_size=4, max_batch_size=16,
@@ -193,6 +232,9 @@ class DeepL:
             raise LookupError("falta DEEPL_KEY")
         self.url = "https://api-free.deepl.com/v2/translate" if self.k.endswith(":fx") else "https://api.deepl.com/v2/translate"
 
+    def puede(self, de, a):
+        return de != a and a in self.DEST
+
     def traducir(self, textos, de, a):
         out = []
         for i in range(0, len(textos), 40):
@@ -201,6 +243,36 @@ class DeepL:
             req = urllib.request.Request(self.url, data=cuerpo, headers={"Authorization": "DeepL-Auth-Key " + self.k})
             out += [x["text"] for x in json.loads(urllib.request.urlopen(req, timeout=60).read())["translations"]]
         return out
+
+
+def idioma_de(todas):
+    """Idioma original de cada texto (titular o resumen)."""
+    out = {}
+    for n in todas:
+        de = GDELT.get(n.get("l"))
+        for x in [n["t"]] + ([n["x"]] if n.get("x") else []):
+            out[x] = de
+    return out
+
+
+def repasar(hechas, idiomas):
+    """Arregla nombres y números de todas las traducciones (nuevas y guardadas) y quita las rotas, las del mismo
+    idioma del original y las hechas pasando por el inglés con el motor anterior. Devuelve cuántas quitó."""
+    n = 0
+    for orig, trs in hechas.items():
+        de = idiomas.get(orig)
+        for a in list(trs):
+            if trs[a] is None:  # ya descartada: no se vuelve a intentar con el mismo motor
+                continue
+            trs[a] = re.sub(r"([.!?]\s+)([a-zà-ÿ])", lambda m: m.group(1) + m.group(2).upper(), arreglar_nombres(orig, trs[a]))
+            trs[a] = numeros(orig, trs[a], a)
+            malo = "mismo idioma" if a == de else ("pasó por el inglés" if de and de != "en" and a != "en" and CONFIG.get("traductor") == "opus" else "")
+            # los resúmenes largos no se revisan palabra por palabra (solo los titulares, que es lo que se lee primero)
+            malo = malo or (valida(orig, trs[a], de or "en", a) if len(orig) < 160 else "")
+            if malo:
+                trs[a] = None
+                n += 1
+    return n
 
 
 def main():
@@ -218,7 +290,12 @@ def main():
     hechas = {n["t"]: n["tr"] for n in todas if n.get("tr")}
     previas_path = RAIZ / "pipeline" / ".traducciones.json"
     try:
-        hechas = {**json.loads(previas_path.read_text(encoding="utf-8")), **hechas}
+        previas = json.loads(previas_path.read_text(encoding="utf-8"))
+        hechas = {**previas, **{k: {**previas.get(k, {}), **v} for k, v in hechas.items()}}
+        for k, v in previas.items():  # lo descartado (None) sigue descartado
+            for a, x in v.items():
+                if x is None:
+                    hechas[k][a] = None
     except (OSError, ValueError):
         pass
     comunes = {w.lower() for n in todas if GDELT.get(n.get("l")) == "en"
@@ -237,7 +314,7 @@ def main():
         for texto in [n["t"]] + ([n["x"]] if n.get("x") else []):
             ya = hechas.get(texto, {})
             for a in LANGS:
-                if a != de and a not in ya:
+                if a != de and a not in ya and motor.puede(de, a):
                     pendientes.setdefault((de, a), []).append(texto)
     total = 0
     for (de, a), titulos in pendientes.items():
@@ -253,21 +330,18 @@ def main():
             if r:
                 hechas.setdefault(t, {})[a] = devolver(r, vuelta)
                 total += 1
-    for orig, trs in hechas.items():  # repasa también las traducciones guardadas
-        for a in trs:
-            trs[a] = re.sub(r"([.!?]\s+)([a-zà-ÿ])", lambda m: m.group(1) + m.group(2).upper(), arreglar_nombres(orig, trs[a]))
-            trs[a] = numeros(orig, trs[a], a)
+    descartes = repasar(hechas, idioma_de(todas))
     vivos = {n["t"] for n in todas} | {n["x"] for n in todas if n.get("x")}
     for n in todas:
         if n["t"] in hechas:
-            n["tr"] = {k: v for k, v in hechas[n["t"]].items() if k != GDELT.get(n.get("l"))}
+            n["tr"] = {k: v for k, v in hechas[n["t"]].items() if v and k != GDELT.get(n.get("l"))}
         if n.get("x") and n["x"] in hechas:
-            n["trx"] = {k: v for k, v in hechas[n["x"]].items() if k != GDELT.get(n.get("l"))}
+            n["trx"] = {k: v for k, v in hechas[n["x"]].items() if v and k != GDELT.get(n.get("l"))}
     datos["traductor"] = motor_nombre
     RUTA.write_text(json.dumps(datos, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     # Guarda solo lo que sigue en uso (para no crecer sin fin).
     previas_path.write_text(json.dumps({k: v for k, v in hechas.items() if k in vivos}, ensure_ascii=False), encoding="utf-8")
-    print(total, "traducciones nuevas con", motor_nombre, flush=True)
+    print(total, "traducciones nuevas con", motor_nombre, "·", descartes, "descartadas (se muestra el original)", flush=True)
 
 
 if __name__ == "__main__":

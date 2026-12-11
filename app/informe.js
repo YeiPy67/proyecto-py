@@ -263,7 +263,7 @@ const PyInforme=(()=>{
       r.append(E("span",{class:"inf-bl"},x.l),tr,E("b",{class:"num "+(x.c||"")},x.t));b.append(r)});return b}
   function kpi(l,v,cls,n){return E("div",{class:"inf-k"},E("span",{class:"lbl"},l),E("b",{class:"num "+(cls||"")},v),n?E("small",{class:"note"},n):null)}
   function noticiaFila(x){const tn=tonoDe(x),[c,ic]=ARW[tn]||ARW["0"],b=E("button",{type:"button",class:"inf-nw"});
-    b.append(E("span",{class:"ia-arw "+c,"aria-hidden":"true"},ic),E("span",{class:"stack0"},E("b",{},nT(x.n)),E("small",{class:"note"},(x.n.f||"")+" · "+ago(x.n)+" · "+t("inf.tono."+tn))));b.onclick=()=>newsSheet(x.n);return b}
+    b.append(E("span",{class:"ia-arw "+c,"aria-hidden":"true"},ic),E("span",{class:"stack0"},E("b",{},nT(x.n)),E("small",{class:"note"},(x.n.f||"")+" · "+ago(x.n)+(tn&&tn!=="0"?" · "+t("inf.tono."+tn):""))));b.onclick=()=>newsSheet(x.n);return b}
 
   async function page(){const box=$("infBody");if(!box)return;box.innerHTML="";document.querySelectorAll("#v-informe [data-t]").forEach(e=>e.textContent=t(e.dataset.t));
     if(!holdings.length||!D?.precios?.VOO){box.append(E("section",{class:"card pad"},E("p",{},t("inf.empty")),E("a",{class:"btn pri",href:"#portfolio"},t("home.addMore"))));return}

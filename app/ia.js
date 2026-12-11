@@ -38,7 +38,7 @@ const PyIA=(()=>{
     hd.append(el("span",{class:"ia-w"+(f.w>0?" own":"")},f.w>0?t("ia.ofYours",{x:(f.w<1?"<1":fix(f.w,0))+" %"}):t("ia.notOwn")));r.append(hd);
     if(f.mias.length&&!f.mias.includes(f.s))r.append(el("small",{class:"note"},t("ia.alias",{a:f.mias.map(lab).join(", "),b:lab(f.s)})));
     const g=el("div",{class:"ia-hz2"});[["c","ia.short"],["l","ia.long"]].forEach(([h,k])=>{const c=el("div",{class:"ia-cell"});
-      const top=el("div",{class:"ia-ctop"});top.append(el("span",{class:"lbl"},t(k)),chip(f[h][0]));c.append(top,el("p",{},L(f[h][1])));g.append(c)});
+      const top=el("div",{class:"ia-ctop"});top.append(el("span",{class:"lbl"},t(k)));if(f[h][0]&&f[h][0]!=="0")top.append(chip(f[h][0]));/* el tono solo se muestra si es positivo, negativo o mixto */c.append(top,el("p",{},L(f[h][1])));g.append(c)});
     r.append(g,conf(f.q));return r}
 
   function seccionCartera(a,n){const sec=el("div",{class:"ss-box ia-port"});const hd=el("div",{class:"ia-hd"});

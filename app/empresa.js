@@ -76,7 +76,7 @@ const cleanT=(tx,f)=>{if(!tx)return tx;const words=String(f||"").toLowerCase().s
   let parts=tx.split(/\s[–—|-]\s/);{const m=tx.match(/,\s*([^,]{2,30})$/);if(m&&words.some(w=>m[1].toLowerCase().includes(w)))return cleanT(tx.slice(0,m.index),f)}while(parts.length>1){const last=parts.at(-1).toLowerCase();const raw=parts.at(-1).trim().split(/\s+/);if(words.some(w=>last.includes(w))||raw.length<=4&&!/\d/.test(last)&&raw.every(x=>!/^\p{L}/u.test(x)||/^\p{Lu}/u.test(x))&&parts.slice(0,-1).join(" ").split(/\s+/).length>=6)parts.pop();else break}
   return parts.join(" – ")};
 const nT=n=>cleanT(nTr(n)?n.tr[LANG]:n.t,n.f);
-const nOk=n=>nSrc(n)===LANG||nTr(n)||(nSrc(n)==="en"&&!NEWS?.traductor);
+const nOk=n=>nSrc(n)===LANG||nTr(n)||nSrc(n)==="en";/* sin traducción buena (el bot descarta las rotas) se muestra el original en inglés */
 function newsOf(s){return(NEWS.temas[s]||[]).map(n=>({...n,k:s})).filter(n=>/^https?:\/\//.test(n.u)&&nOk(n)).sort((a,b)=>nDate(b)-nDate(a))}
 function ago(n){const ms=Date.now()-nDate(n),rt=new Intl.RelativeTimeFormat(loc(),{numeric:"auto",style:"short"});
   if(ms<36e5)return rt.format(-Math.max(1,Math.round(ms/6e4)),"minute");if(ms<864e5)return rt.format(-Math.round(ms/36e5),"hour");if(ms<7*864e5)return rt.format(-Math.round(ms/864e5),"day");
