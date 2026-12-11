@@ -13,7 +13,8 @@ function storyCard(n,big){const s=nKey(n),p=s&&D.precios[s],tn=toneOf(n.t);
   const who=el("span",{class:"st-who"},n.k==="MERCADO"?t("st.market"):n.k==="MUNDO"?t("st.world"):nm(s));
   top.append(tile,who);if(p)top.append(el("span",{class:"st-chg "+(p.cambio>=0?"up":"dn"),"data-live":s,"data-kind":"arrow"},(p.cambio>=0?"▲ ":"▼ ")+fix(Math.abs(p.cambio),1)+" %"));
   b.append(top,el("span",{class:"st-h"},nT(n)));
-  const ft=el("span",{class:"st-ft"});ft.append(el("i",{class:"st-dot "+(tn>0?"up":tn<0?"neg":"")}),document.createTextNode(t(tn>0?"st.good":tn<0?"st.bad":"st.neutral")+" · "+ago(n)));b.append(ft);
+  const ft=el("span",{class:"st-ft"});/* el tono solo si es positivo o negativo: "Neutral" en casi todas no decía nada */
+  if(tn)ft.append(el("i",{class:"st-dot "+(tn>0?"up":"neg")}),document.createTextNode(t(tn>0?"st.good":"st.bad")+" · "));ft.append(document.createTextNode(ago(n)));b.append(ft);
   b.onclick=()=>newsSheet(n);return b}
 
 /* Inicio: las noticias más importantes de lo tuyo, una por empresa, primero lo que tienes. */
@@ -27,7 +28,7 @@ function homeStories(){const own=ownSyms(),mine=[...new Set([...own,...mySyms()]
 
 /* "Cómo te afecta": lo que tienes, lo de hoy, cuánto pesa y una semana muy buena / muy mala. */
 function youBox(s,o){o=o||{};const p=D.precios[s],fx=fxNow(),c=el("div",{class:"ss-box you"});c.append(el("span",{class:"ss-lbl"},t("st.you")));const q=ownQty(s);
-  if(q>0){const v=q*p.precio,day=v*p.cambio/(100+p.cambio),tot=totals().totalUSD,sh2=tot?v/tot*100:0;
+  if(q>0){const v=q*p.precio,day=diaDe(s,q),tot=totals().totalUSD,sh2=tot?v/tot*100:0;
     const g=el("div",{class:"ss-kpis"});const k=(l,val,cls)=>{const d=el("div");d.append(el("span",{class:"lbl"},l),el("b",{class:cls||""},val));g.append(d)};
     if(!o.scenOnly){k(t("st.youHave"),money(v*fx));k(t("st.youToday"),(day>=0?"+":"−")+money(Math.abs(day)*fx),day>=0?"up":"dn");k(t("st.youShare"),fix(sh2,0)+" %");c.append(g);}else c.querySelector(".ss-lbl").textContent=t("ns.ifCont");
     const wm=weekMoves(s);if(wm){const r=el("div",{class:"ss-scen"});[[wm[1],"st.ifGood","up"],[wm[0],"st.ifBad","dn"]].forEach(([m,l,cls])=>{const d=el("div",{class:"ss-sc "+cls});
@@ -55,10 +56,13 @@ function newsSheet(n){PyMedir.ev("noticia",n.k+" "+(n.f||""));const s=nKey(n),p=
     // Cabecera: quién y de dónde (el número va una sola vez, abajo)
     const hd=el("div",{class:"ss-hd"});hd.append(el("span",{class:"st-tile "+(p?(p.cambio>=0?"up":"dn"):"")},n.k==="MERCADO"?"WS":n.k==="MUNDO"?"🌐":lab(s).slice(0,5)));
     const who=el("div",{class:"stack0"});who.append(el("b",{},n.k==="MERCADO"?t("st.market"):n.k==="MUNDO"?t("st.world"):nm(s)),el("span",{class:"note"},(n.f||"")+" · "+ago(n)));hd.append(who);
-    sh.append(hd,el("h2",{class:"ss-h"},nT(n)));
+    const h2=el("h2",{class:"ss-h"},nT(n));sh.append(hd,h2);
+    /* Titular traducido por el bot: se dice y se puede ver el original */
+    if(nTr(n)){const orig=cleanT(n.t,n.f),tr=nT(n),ln=el("p",{class:"note ns-tr"}),b=el("button",{type:"button"},t("st.seeOrig"));let ver=false;
+      b.onclick=()=>{ver=!ver;h2.textContent=ver?orig:tr;h2.lang=ver?nSrc(n):LANG;b.textContent=t(ver?"st.seeTr":"st.seeOrig")};ln.append(document.createTextNode(t("st.trAuto")+" · "),b);sh.append(ln)}
     // Lo importante en una franja: cuánto se movió y cuánto te toca a ti
     if(p){const im=el("div",{class:"ns-imp"}),a=el("div",{class:"ns-k"});a.append(el("span",{class:"lbl"},t("ns.today",{s:n.k==="MERCADO"?"S&P 500":lab(s)})),el("b",{class:"num "+(p.cambio>=0?"up":"dn")},pctf(p.cambio)));im.append(a);
-      const q=ownQty(s);if(q>0){const v=q*p.precio,day=v*p.cambio/(100+p.cambio),tot=totals().totalUSD,k=el("div",{class:"ns-k"});
+      const q=ownQty(s);if(q>0){const v=q*p.precio,day=diaDe(s,q),tot=totals().totalUSD,k=el("div",{class:"ns-k"});
         k.append(el("span",{class:"lbl"},t("ns.yours")),el("b",{class:"num "+(day>=0?"up":"dn")},(day>=0?"+":"−")+money(Math.abs(day)*fx)),el("span",{class:"note"},t("ns.share",{x:fix(tot?v/tot*100:0,0)+" %"})));im.append(k)}
       sh.append(im)}
     // Tres acciones claras
@@ -74,7 +78,7 @@ function newsSheet(n){PyMedir.ev("noticia",n.k+" "+(n.f||""));const s=nKey(n),p=
     if(p){const c=el("div",{class:"ss-box why "+toneTxt(tn)});c.append(el("span",{class:"ss-lbl"},t("ns.mean")));
       const same=newsOf(s).filter(o=>o.u!==n.u&&Date.now()-nDate(o)<2*864e5),pos=same.filter(o=>toneOf(o.t)>0).length,neg=same.filter(o=>toneOf(o.t)<0).length;
       const agree=(tn>0&&p.cambio>0)||(tn<0&&p.cambio<0);
-      c.append(el("p",{},t(tn>0?"st.toneGood":tn<0?"st.toneBad":"st.toneNeu")+" "+(tn&&agree?t("st.fits"):tn?t("st.notFits"):"")));
+      if(tn)c.append(el("p",{},t(tn>0?"st.toneGood":"st.toneBad")+" "+t(agree?"st.fits":"st.notFits")));
       if(Date.now()-nDate(n)>30*36e5)c.append(el("p",{class:"ss-old"},t("st.old",{a:ago(n)})));
       if(same.length)c.append(el("p",{class:"note"},t("st.others",{n:same.length,p:pos,q:neg})));
       c.append(el("small",{class:"note"},t("st.maybe")));sh.append(c)}
@@ -112,6 +116,9 @@ Object.assign(TXT,{
 "st.neutral":["Neutral","Neutral","Neutra","Neutre","Neutral"],
 "st.sum":["En resumen","In short","Em resumo","En bref","Kurz gesagt"],
 "st.noSum":["El medio no publicó un resumen. Toca «Leer la noticia» para verla completa.","The outlet didn't publish a summary. Tap “Read the story” to see it in full.","O veículo não publicou resumo. Toque em «Ler a notícia» para ver completa.","Le média n'a pas publié de résumé. Touchez « Lire l'article ».","Das Medium hat keine Zusammenfassung. Tippe auf „Artikel lesen“."],
+"st.trAuto":["Titular traducido automáticamente","Headline machine-translated","Título traduzido automaticamente","Titre traduit automatiquement","Überschrift maschinell übersetzt"],
+"st.seeOrig":["Ver original","See original","Ver original","Voir l’original","Original zeigen"],
+"st.seeTr":["Ver traducción","See translation","Ver tradução","Voir la traduction","Übersetzung zeigen"],
 "st.autoTr":["Resumen del medio, traducido automáticamente.","Outlet's own summary, machine-translated.","Resumo do veículo, traduzido automaticamente.","Résumé du média, traduit automatiquement.","Zusammenfassung des Mediums, maschinell übersetzt."],
 "st.why":["¿Por qué se movió?","Why did it move?","Por que se moveu?","Pourquoi a-t-elle bougé ?","Warum hat sie sich bewegt?"],
 "st.wentUp":["Hoy {s} sube {x}.","{s} is up {x} today.","Hoje {s} sobe {x}.","{s} monte de {x} aujourd'hui.","{s} steigt heute um {x}."],

@@ -263,7 +263,7 @@ const PyInforme=(()=>{
       r.append(E("span",{class:"inf-bl"},x.l),tr,E("b",{class:"num "+(x.c||"")},x.t));b.append(r)});return b}
   function kpi(l,v,cls,n){return E("div",{class:"inf-k"},E("span",{class:"lbl"},l),E("b",{class:"num "+(cls||"")},v),n?E("small",{class:"note"},n):null)}
   function noticiaFila(x){const tn=tonoDe(x),[c,ic]=ARW[tn]||ARW["0"],b=E("button",{type:"button",class:"inf-nw"});
-    b.append(E("span",{class:"ia-arw "+c,"aria-hidden":"true"},ic),E("span",{class:"stack0"},E("b",{},nT(x.n)),E("small",{class:"note"},(x.n.f||"")+" · "+ago(x.n)+" · "+t("inf.tono."+tn))));b.onclick=()=>newsSheet(x.n);return b}
+    b.append(E("span",{class:"ia-arw "+c,"aria-hidden":"true"},ic),E("span",{class:"stack0"},E("b",{},nT(x.n)),E("small",{class:"note"},(x.n.f||"")+" · "+ago(x.n)+(tn&&tn!=="0"?" · "+t("inf.tono."+tn):""))));b.onclick=()=>newsSheet(x.n);return b}
 
   async function page(){const box=$("infBody");if(!box)return;box.innerHTML="";document.querySelectorAll("#v-informe [data-t]").forEach(e=>e.textContent=t(e.dataset.t));
     if(!holdings.length||!D?.precios?.VOO){box.append(E("section",{class:"card pad"},E("p",{},t("inf.empty")),E("a",{class:"btn pri",href:"#portfolio"},t("home.addMore"))));return}
@@ -360,15 +360,17 @@ const PyInforme=(()=>{
     const hoy=[todayISO(),voo.at(-1)[0]].sort().at(-1),ini=haceDias(hoy,7);
     let k=voo.length-1;while(k>0&&voo[k][0]>ini)k--;const ref=voo.slice(k).map(x=>x[0]);
     const syms=[...new Set(holdings.filter(h=>Pp[h.s]).map(h=>h.s))];if(ref.length<2||!syms.length)return null;
-    const qEn=(s,d)=>holdings.reduce((a,h)=>a+(h.s===s&&(!h.d||h.d<=d)?h.q:0),0);
-    const px=(s,d,ult)=>ult?Pp[s].precio:precioEn(s,d);
+    /* Igual que "Tu dinero hoy" (diaCartera): lo anotado un día cuenta desde el cierre anterior a ese día, y el último
+       tramo es el cambio del día de PyMkt (cierre oficial anterior → precio de ahora), así el último día cuadra con Inicio. */
+    const qEn=(s,d1,ult)=>holdings.reduce((a,h)=>a+(h.s===s&&(ult||!h.d||h.d<=d1)?h.q:0),0);
+    const pen=ref.length-2,px=(s,d,i)=>i===ref.length-1?Pp[s].precio:i===pen?(Pp[s].prev||Pp[s].precio):precioEn(s,d);
     let W=1,usd=0,v0=null;const dias=[],ap={},sem={};syms.forEach(s=>ap[s]=0);
     for(let i=1;i<ref.length;i++){const d0=ref[i-1],d1=ref[i],ult=i===ref.length-1;
-      const movs=syms.map(s=>{const q=qEn(s,d0),x0=px(s,d0,false),x1=px(s,d1,ult);return{s,q,x0,c:q&&x0&&x1?q*(x1-x0):0,p:x0&&x1?(x1/x0-1)*100:0}});
+      const movs=syms.map(s=>{const q=qEn(s,d1,ult),x0=px(s,d0,i-1),x1=px(s,d1,i);return{s,q,x0,c:q&&x0&&x1?q*(x1-x0):0,p:x0&&x1?(x1/x0-1)*100:0}});
       const V0=movs.reduce((a,m)=>a+(m.q&&m.x0?m.q*m.x0:0),0);if(v0==null&&V0)v0=V0;
       movs.forEach(m=>{m.pp=V0?m.c/V0*100:0;ap[m.s]+=W*m.pp});
       const cambio=movs.reduce((a,m)=>a+m.c,0),r=V0?cambio/V0:0;W*=1+r;usd+=cambio;
-      const vo0=px("VOO",d0,false),vo1=px("VOO",d1,ult);
+      const vo0=px("VOO",d0,i-1),vo1=px("VOO",d1,i);
       const ns=[];syms.forEach(s=>(typeof newsOf==="function"?newsOf(s):[]).forEach(n=>{if(n.d&&n.d.slice(0,8)===d1.replace(/-/g,""))ns.push(n)}));
       const orden=[...movs].filter(m=>m.q).sort((x,y)=>Math.abs(y.c)-Math.abs(x.c));
       dias.push({f:d1,pct:r*100,cambio,sp:vo0&&vo1?(vo1/vo0-1)*100:null,top:orden[0],movs:orden,ns:ns.slice(0,2)})}
@@ -436,7 +438,8 @@ Object.assign(TXT,{
 "inf.hk.cr":["Crisis reales frente al S&P 500","Real crises versus the S&P 500","Crises reais frente ao S&P 500","Crises réelles face au S&P 500","Echte Krisen und der S&P 500"],
 "inf.h.crMas":["Entre las crisis con todos tus datos, caes bastante más que el S&P 500 en {n} de {k} ({c}), hasta {d} puntos más.","Among the crises with all your data, you fall clearly more than the S&P 500 in {n} of {k} ({c}), up to {d} points more.","Entre as crises com todos os dados, você cai bem mais que o S&P 500 em {n} de {k} ({c}), até {d} pontos a mais.","Parmi les crises avec toutes vos données, vous baissez nettement plus que le S&P 500 dans {n} sur {k} ({c}), jusqu’à {d} points de plus.","Bei den Krisen mit allen Daten fällst du in {n} von {k} ({c}) deutlich stärker als der S&P 500, bis zu {d} Punkte mehr."],
 "inf.h.crMenos":["En las {k} crisis con todos tus datos no caes bastante más que el S&P 500.","In the {k} crises with all your data you don't fall clearly more than the S&P 500.","Nas {k} crises com todos os dados você não cai bem mais que o S&P 500.","Dans les {k} crises avec toutes vos données, vous ne baissez pas nettement plus que le S&P 500.","In den {k} Krisen mit allen Daten fällst du nicht deutlich stärker als der S&P 500."],
-"inf.h.crPN":["Las parciales no son la cifra de toda tu cartera: lo que no existía entonces queda fuera.","Partial ones aren't the figure for your whole portfolio: what didn't exist then is left out.","As parciais não são o número da carteira toda: o que não existia fica de fora.","Les partiels ne valent pas pour tout le portefeuille : ce qui n’existait pas est exclu.","Teilwerte gelten nicht für dein ganzes Depot: Was es damals nicht gab, fehlt."],
+"inf.h.crPN":["Las parciales no son la cifra de toda tu cartera: lo que no tiene datos de esa época queda fuera.", "Partial ones aren't the figure for your whole portfolio: what has no data from back then is left out.", "As parciais não são o número da carteira toda: o que não tem dados dessa época fica de fora.", "Les partiels ne valent pas pour tout le portefeuille : ce qui n’a pas de données de l’époque est exclu.", "Teilwerte gelten nicht für dein ganzes Depot: Was für damals keine Daten hat, fehlt."],
+
 "inf.g.nw":["{n} noticias que tocaron tus empresas, explicadas","{n} stories that touched your companies, explained","{n} notícias que tocaram suas empresas, explicadas","{n} actualités qui ont touché vos entreprises, expliquées","{n} Meldungen zu deinen Firmen, erklärt"],
 "inf.g.nw1":["1 noticia que tocó tus empresas, explicada","1 story that touched your companies, explained","1 notícia que tocou suas empresas, explicada","1 actualité qui a touché vos entreprises, expliquée","1 Meldung zu deinen Firmen, erklärt"],
 "inf.g.risk":["Cuánto riesgo aporta cada inversión, con tus números","How much risk each investment adds, with your numbers","Quanto risco cada investimento traz, com seus números","Le risque apporté par chaque placement, chiffré","Wie viel Risiko jede Anlage bringt, mit deinen Zahlen"],
@@ -540,7 +543,8 @@ Object.assign(TXT,{
 "inf.p.cr":["Si lo que tienes hoy hubiera pasado por la {c}, habría caído {x} en su peor momento (el S&P 500 cayó {m}).","If what you own today had gone through the {c}, it would have fallen {x} at its worst point (the S&P 500 fell {m}).","Se o que você tem hoje tivesse passado pela {c}, teria caído {x} no pior momento (o S&P 500 caiu {m}).","Si vos placements actuels avaient traversé la {c}, ils auraient chuté de {x} au pire (S&P 500 : {m}).","Hätte dein heutiges Depot die {c} erlebt, wäre es im Tief um {x} gefallen (S&P 500: {m})."],
 "inf.p.crBack":["Habría tardado unos {n} meses en volver al punto de partida.","It would have taken about {n} months to get back to where it started.","Teria levado uns {n} meses para voltar ao ponto de partida.","Il aurait fallu environ {n} mois pour revenir au départ.","Die Erholung hätte etwa {n} Monate gedauert."],
 "inf.p.crNo":["En el periodo medido no alcanzó a volver al punto de partida.","Within the measured period it didn't get back to where it started.","No período medido não voltou ao ponto de partida.","Sur la période mesurée, il n’est pas revenu au départ.","Im Messzeitraum erholte es sich nicht vollständig."],
-"inf.p.crMiss":["Ojo: es una cifra parcial. {s} ({x} de tu cartera) no existía entonces y queda fuera; la caída de todo junto podría ser otra.","Note: this is a partial figure. {s} ({x} of your portfolio) didn't exist then and is left out; the drop for everything together could be different.","Atenção: é um número parcial. {s} ({x} da carteira) não existia e fica de fora; a queda de tudo junto poderia ser outra.","Attention : chiffre partiel. {s} ({x} du portefeuille) n’existait pas et est exclu ; la baisse de l’ensemble pourrait être différente.","Achtung: Teilwert. {s} ({x} deines Depots) gab es damals nicht und fehlt; der Rückgang des Ganzen könnte anders sein."],
+"inf.p.crMiss":["Ojo: es una cifra parcial. De {s} ({x} de tu cartera) no hay datos de esa época y queda fuera; la caída de todo junto podría ser otra.", "Note: this is a partial figure. There's no data for {s} ({x} of your portfolio) from back then, so it's left out; the drop for everything together could be different.", "Atenção: é um número parcial. Não há dados de {s} ({x} da carteira) dessa época e fica de fora; a queda de tudo junto poderia ser outra.", "Attention : chiffre partiel. Pas de données pour {s} ({x} du portefeuille) à cette époque, donc exclu ; la baisse de l’ensemble pourrait être différente.", "Achtung: Teilwert. Für {s} ({x} deines Depots) gibt es aus dieser Zeit keine Daten, daher fehlt es; der Rückgang des Ganzen könnte anders sein."],
+
 "inf.p.esc":["De los golpes hipotéticos, el que más te dolería es «{e}»: tu total bajaría cerca de {x} (unos {v}).","Of the hypothetical shocks, the one that would hurt you most is “{e}”: your total would drop about {x} (around {v}).","Dos golpes hipotéticos, o que mais doeria é «{e}»: seu total cairia cerca de {x} (uns {v}).","Parmi les chocs hypothétiques, le plus douloureux serait « {e} » : votre total baisserait d’environ {x} (environ {v}).","Von den hypothetischen Schocks träfe dich „{e}“ am meisten: minus etwa {x} (rund {v})."],
 "inf.p.escNota":["Son cuentas simples para entender tu riesgo, no predicciones: el futuro puede ser mejor o peor.","These are simple calculations to understand your risk, not predictions: the future can be better or worse.","São contas simples para entender seu risco, não previsões.","Ce sont des calculs simples pour comprendre votre risque, pas des prévisions.","Einfache Rechnungen zum Verständnis deines Risikos, keine Prognosen."],
 "inf.v.ev":["{e} ({d}).","{e} ({d}).","{e} ({d}).","{e} ({d}).","{e} ({d})."],

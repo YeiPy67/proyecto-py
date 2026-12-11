@@ -84,7 +84,7 @@ let cash=store.get("cash",[]);
 /* Defensa ante datos dañados (respaldo viejo, edición manual): siempre listas de objetos con número válido. */
 if(!Array.isArray(holdings))holdings=[];holdings=holdings.filter(h=>h&&typeof h.s==="string"&&Number.isFinite(+h.q)&&+h.q>0);
 if(!Array.isArray(cash))cash=[];cash=cash.filter(c=>c&&Number.isFinite(+c.amt));
-const saveHoldings=()=>{store.set("holdings",holdings);store.set("cash",cash);window.PySocial?.changed()};
+const saveHoldings=()=>{store.set("holdings",holdings);store.set("holdT",Date.now());store.set("cash",cash);window.PySocial?.changed()};
 /* Historial de movimientos (compras, ventas, importaciones): solo para que la persona vea qué anotó y cuándo. */
 const logMove=o=>{const mv=store.get("moves",[]);mv.unshift({...o,d:o.d||todayISO()});store.set("moves",mv.slice(0,300))};
 const hasAny=()=>holdings.length||cash.length;
@@ -105,7 +105,9 @@ const profiles=()=>[...PRESETS.map(p=>({id:p.id,name:t(p.k),syms:p.syms()})),...
 const prof=()=>profiles().find(p=>p.id===profId)||profiles()[0];
 const psyms=()=>[...new Set([sel,...mySyms()])].filter(s=>D.precios[s]);
 const colorOf=s=>`var(${PAL[Math.max(0,psyms().indexOf(s))%PAL.length]})`;
-let watch=store.get("watch");if(!Array.isArray(watch)){watch=[...new Set([...(custom||[]).flatMap(c=>c.syms),"VOO","NVDA","GOOGL","AAPL"])];store.set("watch",watch)}
+/* Lo que se sigue: solo lo que la persona eligió. Quien llega nuevo empieza sin nada marcado (antes venían NVDA y GOOGL
+   y llenaban Noticias y Tu análisis de empresas que no tenía); a quien ya usaba la app se le dejan las de antes. */
+let watch=store.get("watch");if(!Array.isArray(watch)){watch=[...new Set([...(custom||[]).flatMap(c=>c.syms),...(store.get("onboarded")?["VOO","NVDA","GOOGL","AAPL"]:[])])];store.set("watch",watch)}
 const ownSyms=()=>[...new Set(holdings.map(b=>b.s))].filter(s=>D.precios[s]);
 const mySyms=()=>[...new Set([...ownSyms(),...watch])].filter(s=>D.precios[s]);
 const isWatched=s=>watch.includes(s);
@@ -381,7 +383,7 @@ function rHome(){const P=D.precios,tt=totals();
   const body=$("homeBody");body.innerHTML="";const add=c=>{if(c)body.append(c)};
   // 1) Tu día en una frase
   const v=P.VOO.cambio,mk=t(v>1?"day.mkUp":v<-1?"day.mkDown":"day.mkFlat");const day=el("p",{class:"day-line"});
-  if(holdings.length){const pc=tt.investUSD?tt.dayUSD/(tt.investUSD-tt.dayUSD)*100:0,x=fix(Math.abs(pc),1)+" %";
+  if(holdings.length){const pc=tt.dayPct,x=fix(Math.abs(pc),1)+" %";
     const key=pc>.3?"day.mineUp":pc<-.3?"day.mineDown":"day.mineFlat",txt=t(key,{x});const i=txt.indexOf(x);
     if(i>=0){day.append(document.createTextNode(txt.slice(0,i)),el("span",{class:"mark "+(pc<0?"dn":"up")},x),document.createTextNode(txt.slice(i+x.length)+" "))}else day.append(document.createTextNode(txt+" "));
     day.append(el("span",{class:"muted"},mk))}
@@ -391,11 +393,11 @@ function rHome(){const P=D.precios,tt=totals();
   // 2) Tu dinero, con su curva de 30 días
   if(hasAny()){const c=el("section",{class:"card hero-money"}),top=el("div",{class:"hm-top"}),l=el("div",{class:"stack0"}),bn=el("div",{class:"big-n",id:"homeTotal"});
     {const lr=el("span",{class:"lbl lbl-eye"});lr.append(document.createTextNode(t("home.money")),eyeBtn());l.append(lr,bn)}countUp(bn,tt.totalUSD*fxNow(),q=>money(q),"home");
-    const dc=tt.dayUSD,pc=tt.investUSD>dc?dc/(tt.investUSD-dc)*100:0,chip=el("span",{class:"chg "+(dc>=0?"up":"dn"),id:"homeChg"},(dc>=0?"+":"−")+money(Math.abs(dc)*fxNow())+" · "+pctf(pc));
+    const dc=tt.dayUSD,pc=tt.dayPct,chip=el("span",{class:"chg "+(dc>=0?"up":"dn"),id:"homeChg"},dayTxt(tt));
     top.append(l,chip);c.append(top);
     {const lt=store.get("lastTot",null),now=tt.totalUSD*fxNow(),old=lt&&Date.now()-lt.ts>6*36e5;if(old&&lt.cur===CUR&&Date.now()-lt.ts<30*864e5){const d=now-lt.v;if(Math.abs(d)>=0.01)c.append(el("p",{class:"note hm-since"},t("home.since",{d:new Date(lt.ts).toLocaleDateString(loc(),{weekday:"long"}),v:(d>=0?"+":"−")+money(Math.abs(d))})))}
       if(!lt||old||lt.cur!==CUR)store.set("lastTot",{v:now,ts:Date.now(),cur:CUR})}
-    {const by={},hoy=todayISO();holdings.forEach(h=>{const p=D.precios[h.s];if(p&&h.d!==hoy)by[h.s]=(by[h.s]||0)+h.q*p.precio*p.cambio/(100+p.cambio)});
+    {const by=tt.dayBy;
       const k=Object.keys(by).sort((a,b)=>(dc>=0?by[b]-by[a]:by[a]-by[b]))[0];
       if(k&&Math.abs(pc)>=.1&&Math.sign(by[k])===Math.sign(dc)){const w=el("a",{class:"hm-why",href:"#market?"+encodeURIComponent(k)});w.append(document.createTextNode(t(PyMkt.esHoy(k)?"home.why":"home.whyLast",{s:nm(k)})+" "),el("b",{class:D.precios[k].cambio>=0?"up":"dn"},pctf(D.precios[k].cambio)));c.append(w)}}
     const hist=portfolioHistory();if(hist.length>3){const box=el("div",{class:"chartbox hm-chart",id:"hmBox"}),svgE=sv("svg",{class:"big",id:"hmChart"}),tip=el("div",{class:"tip",id:"hmTip",hidden:""});box.append(svgE,tip);c.append(box);
@@ -414,6 +416,7 @@ function rHome(){const P=D.precios,tt=totals();
      → 5 cómo está repartido → anuncio y extras al final. Premium se ve en su tarjeta, sin bloques borrosos. */
   const guest=!!window.PyInvitado?.es(),sem=window.PySemana?.home();
   if(sem&&premium&&!guest)add(sem);
+  add(cardDejar());/* recién anotado: ofrecer dejar de seguir lo que solo se sigue */
   if(!guest)add(homeAnalysis());
   add(window.PyPremium?.avisosHome());/* avisos diarios gratis: invitación suave desde la 2.ª visita */
   add(window.PyIdeas?.home());// racha de constancia con un amigo (si eligió uno)
@@ -435,19 +438,35 @@ function rHome(){const P=D.precios,tt=totals();
   // En computador: dos columnas independientes (sin huecos negros entre tarjetas de distinta altura)
   body.classList.toggle("two",WIDE.matches);if(WIDE.matches){const Lc=el("div",{class:"hcol hcol-l"}),Rc=el("div",{class:"hcol hcol-r"}),right=new Set(["homeWeek","homePie","homeAn","homeWatch"]);
     [...body.children].forEach(c=>{if(c.classList.contains("a-day"))return;(right.has(c.id)||c.classList.contains("a-side")?Rc:Lc).append(c)});body.append(Lc,Rc)}}
+/* Después de anotar inversiones (hasta 3 días): si sigue empresas que no tiene, se ofrece dejar de seguirlas una vez.
+   Sin ventanas: una tarjeta en el Inicio que se cierra con cualquiera de los dos botones. */
+function cardDejar(){const own=ownSyms();if(!own.length||Date.now()-store.get("holdT",0)>3*864e5)return null;const solo=watch.filter(s=>!own.includes(s)&&D.precios[s]);if(!solo.length)return null;
+  const firma=solo.slice().sort().join(",");if(store.get("dejarVisto")===firma)return null;const uno=solo.length===1;
+  const c=el("section",{class:"card pad dejar-card",id:"homeDejar"});c.append(el("p",{},t(uno?"dj.txt1":"dj.txt",{s:(()=>{try{return new Intl.ListFormat(loc(),{type:"conjunction"}).format(solo.map(lab))}catch(e){return solo.map(lab).join(", ")}})()})));
+  const r=el("div",{class:"row",style:"margin-top:10px"}),si=el("button",{class:"btn sm",type:"button"},t(uno?"dj.go1":"dj.go")),no=el("button",{class:"btn ghost sm",type:"button"},t("dj.keep"));
+  si.onclick=()=>{watch=watch.filter(s=>!solo.includes(s));store.set("watch",watch);window.PyAvisos?.cambio?.();PyMedir.ev("dejar_solo",String(solo.length));toast(t("dj.done"));render()};
+  no.onclick=()=>{store.set("dejarVisto",firma);c.remove()};r.append(si,no);c.append(r);return c}
 const WIDE=matchMedia("(min-width:1100px)");WIDE.addEventListener?.("change",()=>{if(VIEW==="home")rHome()});
-window.homeLive=()=>{const tt=totals(),n=$("homeTotal");if(n)countUp(n,tt.totalUSD*fxNow(),q=>money(q),"home")};
+const dayTxt=tt=>(tt.dayUSD>=0?"+":"−")+money(Math.abs(tt.dayUSD)*fxNow())+" · "+pctf(tt.dayPct);
+window.homeLive=()=>{const tt=totals(),n=$("homeTotal");if(n)countUp(n,tt.totalUSD*fxNow(),q=>money(q),"home");
+  const c=$("homeChg");if(c){c.textContent=dayTxt(tt);c.className="chg "+(tt.dayUSD>=0?"up":"dn")}};
 /* Totales en USD: inversiones, movimiento del día, ahorro y por dónde lo tienes */
 const fxOf=c=>c==="USD"?1:(D.fx[c]?.precio||1);
 const cashUSD=c=>c.amt/fxOf(c.cur||CUR);
 /* Porcentajes enteros que siempre suman 100 (se reparte el resto a los de mayor decimal) */
 function pct100(vals){const tot=vals.reduce((a,b)=>a+b,0);if(!tot)return vals.map(()=>0);const raw=vals.map(v=>v/tot*100),fl=raw.map(Math.floor);let rest=100-fl.reduce((a,b)=>a+b,0);
   raw.map((v,i)=>[v-fl[i],i]).sort((a,b)=>b[0]-a[0]).forEach(([,i])=>{if(rest>0){fl[i]++;rest--}});return fl}
-function totals(){const P=D.precios;let investUSD=0,dayUSD=0,cUSD=0;const byAcct={},other=t("port.where")+"?";
-  const hoy=todayISO();/* lo anotado hoy no "pierde" ni "gana" el cambio de hoy: lo compraste ya con ese precio */
-  holdings.forEach(h=>{const p=P[h.s];if(!p)return;const v=h.q*p.precio;investUSD+=v;if(h.d!==hoy)dayUSD+=v*p.cambio/(100+p.cambio);const a=h.acct||other;byAcct[a]=(byAcct[a]||0)+v});
+/* Cambio del día: UNA sola cuenta para Inicio, Cartera, la noticia ("Lo tuyo hoy"), Tu análisis y Tu semana.
+   Siempre contra el cierre oficial anterior de PyMkt (el mismo % que se ve junto a cada símbolo), también para lo
+   anotado hoy: así "Tu dinero hoy" y "Lo tuyo hoy" de una noticia cuadran siempre. En USD. */
+const diaDe=(s,q)=>{const p=D.precios[s];return p&&q>0?q*(p.precio-(p.prev||p.precio)):0};
+function diaCartera(){let usd=0,val=0;const por={};holdings.forEach(h=>{const p=D.precios[h.s];if(!p||!(h.q>0))return;const d=diaDe(h.s,h.q);usd+=d;val+=h.q*p.precio;por[h.s]=(por[h.s]||0)+d});
+  return{usd,pct:val-usd>0?usd/(val-usd)*100:0,por,val}}
+function totals(){const P=D.precios;let investUSD=0,cUSD=0;const byAcct={},other=t("port.where")+"?";
+  holdings.forEach(h=>{const p=P[h.s];if(!p)return;const v=h.q*p.precio;investUSD+=v;const a=h.acct||other;byAcct[a]=(byAcct[a]||0)+v});
+  const dia=diaCartera(),dayUSD=dia.usd;
   cash.forEach(c=>{const v=cashUSD(c);cUSD+=v;const a=c.acct||c.name;byAcct[a]=(byAcct[a]||0)+v});
-  return{investUSD,dayUSD,cashUSD:cUSD,totalUSD:investUSD+cUSD,byAcct,places:Object.keys(byAcct).length}}
+  return{investUSD,dayUSD,dayPct:dia.pct,dayBy:dia.por,cashUSD:cUSD,totalUSD:investUSD+cUSD,byAcct,places:Object.keys(byAcct).length}}
 
 /* Ganancia en tu moneda, con el dólar del día en que compraste: la misma cifra en Cartera (resumen y columna) y en la ficha */
 const costLocal=h=>h.q*h.px*(h.cur===CUR&&h.fx?h.fx:fxAt(h.d||todayISO()));
@@ -527,6 +546,7 @@ function rPortfolio(){{const m=$("bMoneyL");if(m)m.textContent=t("imp.orMoney",{
   // Resumen
   const ps=$("portSummary");ps.innerHTML="";const pbn=el("div",{class:"big-n"});{const lr=el("span",{class:"lbl lbl-eye"});lr.append(document.createTextNode(t("port.total")),eyeBtn());ps.append(lr,pbn)}countUp(pbn,tt.totalUSD*fxNow(),v=>money(v),"port");
   if(hasAny()){ps.append(el("div",{class:"small muted"},`${t("port.invest")} ${money(tt.investUSD*fxNow())} · ${t("port.cashL")} ${money(tt.cashUSD*fxNow())}`));
+    if(holdings.length&&tt.investUSD)ps.append(el("div",{class:"small port-day "+(tt.dayUSD>=0?"up":"dn"),id:"portDay"},t("port.today",{x:dayTxt(tt)})));
     ps.append(el("div",{class:"small muted port-when"},PyMkt.etiqueta(PyMkt.us().k)+" · "+t("upd.ago",{t:PyMkt.hora(Date.parse(D.generado))})));
     if(cost){const G=gainLocal(holdings),g=G.g;ps.append(el("div",{class:g>=0?"up":"dn"},t(g>=0?"port.youGain":"port.youLose",{x:money(Math.abs(g))+" ("+pctf(G.pc)+")"})))}
     const chips=el("div",{class:"acct-chips"}),accs=Object.entries(tt.byAcct).sort((a,b)=>b[1]-a[1]),apc=pct100(accs.map(x=>x[1]));accs.forEach(([k,v],i)=>{const c=el("span",{class:"acct"});c.append(el("b",{},k),document.createTextNode(" "+apc[i]+" %"));chips.append(c)});ps.append(el("span",{class:"lbl"},t("port.byAcct")),chips)}
@@ -633,7 +653,10 @@ function drawProj(){if(VIEW!=="sim")return;
 let HIST=null,histP=null;const loadHist=()=>histP||(histP=fetch("data/historia.json",{cache:"no-cache"}).then(r=>r.json()).then(h=>{HIST=h.series;HIST._g=h.generado.slice(0,10);return HIST}).catch(()=>null));
 const CRISES=[["1973-10-15","cr.oil"],["1987-10-19","cr.87"],["2000-03-24","cr.com"],["2008-09-15","cr.08"],["2020-03-16","cr.cov"],["2022-06-16","cr.inf"]];
 function tmSerie(s){const sr=serie(s),h=HIST&&HIST[s];if(!h||h.length<13)return{sr,k:1,long:false};
-  const g=HIST._g,k=h.at(-1)[1]/valAt(sr,g),old=h.map(p=>[p[0]+"-01",p[1]]).filter(p=>p[0]<g);return{sr:[...old,...sr.filter(p=>p[0]>=g).map(p=>[p[0],p[1]*k])],k,long:true}}
+  /* El valor mensual de historia.json es el CIERRE de ese mes (Yahoo, interval=1mo): va con fecha de fin de mes.
+     Antes iba con fecha "-01" y todo quedaba un mes corrido (el pico de una crisis salía más bajo). */
+  const finMes=m=>{const[y,mo]=m.split("-").map(Number);return new Date(Date.UTC(y,mo,0)).toISOString().slice(0,10)};
+  const g=HIST._g,k=h.at(-1)[1]/valAt(sr,g),old=h.map(p=>[finMes(p[0]),p[1]]).filter(p=>p[0]<g);return{sr:[...old,...sr.filter(p=>p[0]>=g).map(p=>[p[0],p[1]*k])],k,long:true}}
 function rTM(){const S=$("tmSym");if(!S.options.length){ALL.filter(s=>s!=="^VIX"&&s!=="BZ=F").forEach(s=>S.append(el("option",{value:s},s==="VOO"?`S&P 500 (VOO)`:`${lab(s)} · ${nm(s)}`)));const tm=store.get("tm2",{});S.value=tm.s||"VOO";$("tmMode").value=tm.mode||"dca";$("tmAmt").value=tm.amt||+(100*fxNow()).toPrecision(2);$("tmYrs").value=tm.m||360;moneyInput("tmAmt")}
   [...$("tmMode").options].forEach(o=>o.textContent=t(o.dataset.t));drawTM();if(!HIST)loadHist().then(h=>h&&drawTM())}
 function drawTM(){if(VIEW!=="sim")return;const s=$("tmSym").value,mode=$("tmMode").value,amt=Math.max(0,numVal("tmAmt")||0),months=+$("tmYrs").value;store.set("tm2",{s,mode,amt,m:months});

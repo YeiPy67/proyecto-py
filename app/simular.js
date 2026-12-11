@@ -262,7 +262,7 @@ Object.assign(TXT,{
 /* Episodios en que cayó al menos "thr" desde un máximo: cuántos y cuánto tardó en volver al máximo (meses, mediana) */
 function ddEpisodes(s,thr){const L=typeof HIST!=="undefined"&&HIST&&HIST[s]&&HIST[s].length>24&&typeof tmSerie==="function"?tmSerie(s).sr:serie(s);if(!L||L.length<10)return null;
   let pk=L[0],hit=null;const eps=[];
-  for(const q of L){if(q[1]>=pk[1]){if(hit){eps.push(Math.max(1,Math.round((T(q[0])-T(hit[0]))/(30.44*864e5))));hit=null}pk=q}else if(!hit&&q[1]/pk[1]-1<=-thr)hit=q}
+  for(const q of L){if(q[1]>=pk[1]){if(hit){eps.push(Math.max(1,Math.round((T(q[0])-T(pk[0]))/(30.44*864e5))));hit=null}pk=q}/* desde el máximo anterior, no desde que cruzó el umbral */else if(!hit&&q[1]/pk[1]-1<=-thr)hit=q}
   const open=!!hit,sd=eps.slice().sort((a,b)=>a-b);return{n:eps.length+(open?1:0),med:sd.length?sd[Math.floor((sd.length-1)/2)]:null,open,from:L[0][0].slice(0,4)}}
 const durM=m=>m<12?t(m===1?"u.m1":"u.mN",{n:m}):(()=>{const y=Math.floor(m/12),r=m%12;return t(y===1?"u.y1":"u.yN",{n:y})+(r?" "+t("u.and")+" "+t(r===1?"u.m1":"u.mN",{n:r}):"")})();
 /* Qué tan probable: cuántas veces terminó ganando, su peor caída y cuánto se mueve al día; con todos los resultados en barras. */
