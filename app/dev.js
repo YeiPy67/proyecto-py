@@ -13,7 +13,7 @@ const PyDev=(()=>{
   const HUELLA="ad3804dd6c960904856f30446a1b69213e4ff79e0816ba00b9d6563bcb3ebcfc";
   /* Premium regalado: huellas SHA-256 de correos (en minúsculas) de amigos a quienes el dueño les da Premium para probar.
      Entran con su cuenta (Google o correo) y se les enciende Premium; no ven el modo desarrollador. Ningún correo se guarda aquí. */
-  const REGALO=["33a8d7e0121f3b0ad43b27eab8d462d596db0467e320834609e7bdbf79e15037"];
+  const REGALO=["33a8d7e0121f3b0ad43b27eab8d462d596db0467e320834609e7bdbf79e15037","676084415777de6b8480aab4c5d7b76f549353a319c49f54e0c7077c1ab167dc"];
   const K="seeddev.";
   const g=k=>{try{return localStorage.getItem(K+k)==="1"}catch(e){return false}};
   const s1=(k,v)=>{try{v?localStorage.setItem(K+k,"1"):localStorage.removeItem(K+k)}catch(e){}};

@@ -73,6 +73,17 @@ EUROPA = """
 VWCE.DE CSPX.L IWDA.AS IWDA.L SWDA.L EUNL.DE SXR8.DE VUAA.DE VUSA.L VUSA.DE VWRL.L EIMI.L IS3N.DE SXRV.DE
 XDWD.DE IUSQ.DE SPPW.DE
 SAN.MC ITX.MC BBVA.MC IBE.MC
+IMEU.AS VEUR.AS EXSA.DE SXRT.DE EXW1.DE MEUD.PA SMEA.L
+SAP.DE SIE.DE ALV.DE DTE.DE MBG.DE BMW.DE AIR.PA MC.PA OR.PA TTE.PA SAN.PA RMS.PA BNP.PA SU.PA ASML.AS ADYEN.AS
+INGA.AS PRX.AS NESN.SW ROG.SW NOVN.SW UBSG.SW AZN.L SHEL.L HSBA.L ULVR.L BP.L RACE.MI ENEL.MI ISP.MI UCG.MI
+IEUR FEZ HEDJ EWG EWU EWQ EWP EWI EWL EWN FXE NVO SAP SHEL AZN UL TTE BP HSBC
+""".split()
+
+# China: ETF y acciones que cotizan en EE. UU. y las grandes de Hong Kong (.HK, en dólares de Hong Kong).
+CHINA = """
+CQQQ ASHR GXC CHIQ CXSE KBA FLCH KWEB MCHI FXI
+JD BIDU NIO LI XPEV TCEHY BILI TME NTES TCOM YUMC BEKE ZTO BYDDY XIACY VIPS HTHT PDD BABA
+0700.HK 9988.HK 1810.HK 1211.HK 3690.HK 2318.HK 0941.HK 1299.HK 2800.HK
 """.split()
 
 # Oro y plata (futuros, USD por onza troy): la app deriva de aquí el "oro físico por gramo" (ver app/mercado.js).
@@ -191,7 +202,7 @@ def main():
     for s in LATAM:
         x = lista.setdefault(s, {"s": s, "t": "accion", "i": []})
         x["i"].append("latam")
-    for grupo, marca in ((BMV, "mx"), (BVC, "co"), (EUROPA, "eu")):
+    for grupo, marca in ((BMV, "mx"), (BVC, "co"), (EUROPA, "eu"), (CHINA, "cn")):
         for s in grupo:
             x = lista.setdefault(s, {"s": s, "t": "accion", "i": []})
             x["i"].append(marca)
@@ -215,7 +226,7 @@ def main():
         x = {k: v for k, v in x.items() if v not in ("", [], None)}
         lista[s] = x
     datos = sorted(lista.values(), key=lambda x: x["s"])
-    SALIDA.write_text(json.dumps({"_ayuda": "Lo genera pipeline/universo.py. t: accion|etf|cripto|indice; i: índices (sp, ndx, latam, mx, co, eu).",
+    SALIDA.write_text(json.dumps({"_ayuda": "Lo genera pipeline/universo.py. t: accion|etf|cripto|indice; i: índices (sp, ndx, latam, mx, co, eu, cn).",
                                   "simbolos": datos}, ensure_ascii=False, indent=0), encoding="utf-8")
     cuenta = {}
     for x in datos:

@@ -1,6 +1,78 @@
 {
-"_ayuda": "Lo genera pipeline/universo.py. t: accion|etf|cripto|indice; i: índices (sp, ndx, latam, mx, co, eu).",
+"_ayuda": "Lo genera pipeline/universo.py. t: accion|etf|cripto|indice; i: índices (sp, ndx, latam, mx, co, eu, cn).",
 "simbolos": [
+{
+"s": "0700.HK",
+"t": "accion",
+"i": [
+"cn"
+],
+"n": "Tencent Holdings Limited"
+},
+{
+"s": "0941.HK",
+"t": "accion",
+"i": [
+"cn"
+],
+"n": "China Mobile Limited"
+},
+{
+"s": "1211.HK",
+"t": "accion",
+"i": [
+"cn"
+],
+"n": "BYD Company Limited"
+},
+{
+"s": "1299.HK",
+"t": "accion",
+"i": [
+"cn"
+],
+"n": "AIA Group Limited"
+},
+{
+"s": "1810.HK",
+"t": "accion",
+"i": [
+"cn"
+],
+"n": "Xiaomi Corporation"
+},
+{
+"s": "2318.HK",
+"t": "accion",
+"i": [
+"cn"
+],
+"n": "Ping An Insurance (Group) Company of China, Ltd."
+},
+{
+"s": "2800.HK",
+"t": "etf",
+"i": [
+"cn"
+],
+"n": "Tracker Fund Of Hong Kong"
+},
+{
+"s": "3690.HK",
+"t": "accion",
+"i": [
+"cn"
+],
+"n": "Meituan"
+},
+{
+"s": "9988.HK",
+"t": "accion",
+"i": [
+"cn"
+],
+"n": "Alibaba Group Holding Limited"
+},
 {
 "s": "A",
 "n": "Agilent Technologies",
@@ -146,6 +218,14 @@
 ]
 },
 {
+"s": "ADYEN.AS",
+"t": "accion",
+"i": [
+"eu"
+],
+"n": "Adyen N.V."
+},
+{
 "s": "AEE",
 "n": "Ameren",
 "t": "accion",
@@ -198,6 +278,14 @@
 "i": [
 "sp"
 ]
+},
+{
+"s": "AIR.PA",
+"t": "accion",
+"i": [
+"eu"
+],
+"n": "Airbus SE"
 },
 {
 "s": "AIZ",
@@ -300,11 +388,19 @@
 },
 {
 "s": "ALSEA.MX",
-"n": "Alsea, S.A.B. de C.V.",
 "t": "accion",
 "i": [
 "mx"
-]
+],
+"n": "Alsea, S.A.B. de C.V."
+},
+{
+"s": "ALV.DE",
+"t": "accion",
+"i": [
+"eu"
+],
+"n": "Allianz SE"
 },
 {
 "s": "AMAT",
@@ -389,11 +485,11 @@
 },
 {
 "s": "AMXB.MX",
-"n": "América Móvil",
 "t": "accion",
 "i": [
 "mx"
-]
+],
+"n": "América Móvil"
 },
 {
 "s": "AMZN",
@@ -548,7 +644,7 @@
 {
 "s": "ARKB",
 "t": "etf",
-"n": "ARK 21Shares Bitcoin ETF"
+"n": "ARK 21shares Bitcoin ETF"
 },
 {
 "s": "ARKF",
@@ -584,12 +680,28 @@
 ]
 },
 {
+"s": "ASHR",
+"t": "etf",
+"i": [
+"cn"
+],
+"n": "Xtrackers Harvest CSI 300 China A-Shares ETF"
+},
+{
 "s": "ASML",
 "n": "ASML Holding N.V.",
 "t": "accion",
 "i": [
 "ndx"
 ]
+},
+{
+"s": "ASML.AS",
+"t": "accion",
+"i": [
+"eu"
+],
+"n": "ASML Holding N.V."
 },
 {
 "s": "ASR",
@@ -601,11 +713,11 @@
 },
 {
 "s": "ASURB.MX",
-"n": "Grupo Aeroportuario del Sureste, S. A. B. de C. V.",
 "t": "accion",
 "i": [
 "mx"
-]
+],
+"n": "Grupo Aeroportuario del Sureste, S. A. B. de C. V."
 },
 {
 "s": "ATO",
@@ -693,6 +805,22 @@
 ]
 },
 {
+"s": "AZN",
+"t": "accion",
+"i": [
+"eu"
+],
+"n": "AstraZeneca PLC"
+},
+{
+"s": "AZN.L",
+"t": "accion",
+"i": [
+"eu"
+],
+"n": "AstraZeneca PLC"
+},
+{
 "s": "AZO",
 "n": "AutoZone",
 "t": "accion",
@@ -715,6 +843,9 @@
 {
 "s": "BABA",
 "t": "accion",
+"i": [
+"cn"
+],
 "n": "Alibaba Group Holding Limited"
 },
 {
@@ -765,11 +896,11 @@
 },
 {
 "s": "BBAJIOO.MX",
-"n": "Banco del Bajío, S.A., Institución de Banca Múltiple",
 "t": "accion",
 "i": [
 "mx"
-]
+],
+"n": "Banco del Bajío, S.A., Institución de Banca Múltiple"
 },
 {
 "s": "BBAR",
@@ -797,11 +928,11 @@
 },
 {
 "s": "BBVA.MC",
-"n": "BBVA",
 "t": "accion",
 "i": [
 "eu"
-]
+],
+"n": "BBVA"
 },
 {
 "s": "BBY",
@@ -847,6 +978,14 @@
 ]
 },
 {
+"s": "BEKE",
+"t": "accion",
+"i": [
+"cn"
+],
+"n": "KE Holdings Inc."
+},
+{
 "s": "BEN",
 "n": "Franklin Resources",
 "t": "accion",
@@ -877,6 +1016,14 @@
 ]
 },
 {
+"s": "BIDU",
+"t": "accion",
+"i": [
+"cn"
+],
+"n": "Baidu, Inc."
+},
+{
 "s": "BIIB",
 "n": "Biogen",
 "t": "accion",
@@ -892,12 +1039,20 @@
 "n": "State Street SPDR Bloomberg 1-3 Month T-Bill ETF"
 },
 {
+"s": "BILI",
+"t": "accion",
+"i": [
+"cn"
+],
+"n": "Bilibili Inc."
+},
+{
 "s": "BIMBOA.MX",
-"n": "Grupo Bimbo",
 "t": "accion",
 "i": [
 "mx"
-]
+],
+"n": "Grupo Bimbo"
 },
 {
 "s": "BITB",
@@ -958,6 +1113,14 @@
 "n": "Banco Macro S.A."
 },
 {
+"s": "BMW.DE",
+"t": "accion",
+"i": [
+"eu"
+],
+"n": "Bayerische Motoren Werke Aktiengesellschaft"
+},
+{
 "s": "BMY",
 "n": "Bristol Myers Squibb",
 "t": "accion",
@@ -983,6 +1146,14 @@
 "n": "Vanguard Total International Bond Index Fund ETF Shares"
 },
 {
+"s": "BNP.PA",
+"t": "accion",
+"i": [
+"eu"
+],
+"n": "BNP Paribas SA"
+},
+{
 "s": "BNY",
 "n": "BNY Mellon",
 "t": "accion",
@@ -996,6 +1167,22 @@
 "s": "BOTZ",
 "t": "etf",
 "n": "Global X Robotics & Artificial Intelligence ETF"
+},
+{
+"s": "BP",
+"t": "accion",
+"i": [
+"eu"
+],
+"n": "BP p.l.c."
+},
+{
+"s": "BP.L",
+"t": "accion",
+"i": [
+"eu"
+],
+"n": "BP p.l.c."
 },
 {
 "s": "BR",
@@ -1090,6 +1277,14 @@
 "i": [
 "sp"
 ]
+},
+{
+"s": "BYDDY",
+"t": "accion",
+"i": [
+"cn"
+],
+"n": "BYD Company Limited"
 },
 {
 "s": "BZ=F",
@@ -1254,19 +1449,19 @@
 },
 {
 "s": "CELSIA.CL",
-"n": "CELSIA S.A. E.S.P.",
 "t": "accion",
 "i": [
 "co"
-]
+],
+"n": "CELSIA S.A. E.S.P."
 },
 {
 "s": "CEMEXCPO.MX",
-"n": "Cemex",
 "t": "accion",
 "i": [
 "mx"
-]
+],
+"n": "Cemex"
 },
 {
 "s": "CEPU",
@@ -1305,6 +1500,14 @@
 "i": [
 "sp"
 ]
+},
+{
+"s": "CHIQ",
+"t": "etf",
+"i": [
+"cn"
+],
+"n": "Global X MSCI China Consumer Discretionary ETF"
 },
 {
 "s": "CHRW",
@@ -1346,11 +1549,11 @@
 },
 {
 "s": "CIBEST.CL",
-"n": "Grupo Cibest (Bancolombia)",
 "t": "accion",
 "i": [
 "co"
-]
+],
+"n": "Grupo Cibest (Bancolombia)"
 },
 {
 "s": "CIBR",
@@ -1607,6 +1810,14 @@
 ]
 },
 {
+"s": "CQQQ",
+"t": "etf",
+"i": [
+"cn"
+],
+"n": "Invesco China Technology ETF"
+},
+{
 "s": "CRESY",
 "t": "accion",
 "i": [
@@ -1694,11 +1905,11 @@
 },
 {
 "s": "CSPX.L",
-"n": "iShares Core S&P 500 UCITS (Acc)",
 "t": "etf",
 "i": [
 "eu"
-]
+],
+"n": "iShares Core S&P 500 UCITS (Acc)"
 },
 {
 "s": "CSX",
@@ -1769,6 +1980,14 @@
 "latam"
 ],
 "n": "CEMEX, S.A.B. de C.V."
+},
+{
+"s": "CXSE",
+"t": "etf",
+"i": [
+"cn"
+],
+"n": "WisdomTree China ex-State-Owned Enterprises Fund"
 },
 {
 "s": "D",
@@ -2021,6 +2240,14 @@
 ]
 },
 {
+"s": "DTE.DE",
+"t": "accion",
+"i": [
+"eu"
+],
+"n": "Deutsche Telekom AG"
+},
+{
 "s": "DUK",
 "n": "Duke Energy",
 "t": "accion",
@@ -2106,11 +2333,11 @@
 },
 {
 "s": "ECOPETROL.CL",
-"n": "Ecopetrol (Bolsa de Colombia)",
 "t": "accion",
 "i": [
 "co"
-]
+],
+"n": "Ecopetrol (Bolsa de Colombia)"
 },
 {
 "s": "ED",
@@ -2162,11 +2389,11 @@
 },
 {
 "s": "EIMI.L",
-"n": "iShares Core MSCI EM IMI UCITS",
 "t": "etf",
 "i": [
 "eu"
-]
+],
+"n": "iShares Core MSCI EM IMI UCITS"
 },
 {
 "s": "EIX",
@@ -2230,6 +2457,14 @@
 "i": [
 "sp"
 ]
+},
+{
+"s": "ENEL.MI",
+"t": "accion",
+"i": [
+"eu"
+],
+"n": "Enel SpA"
 },
 {
 "s": "ENIC",
@@ -2351,11 +2586,11 @@
 },
 {
 "s": "EUNL.DE",
-"n": "iShares Core MSCI World UCITS (Acc)",
 "t": "etf",
 "i": [
 "eu"
-]
+],
+"n": "iShares Core MSCI World UCITS (Acc)"
 },
 {
 "s": "EVRG",
@@ -2385,12 +2620,55 @@
 {
 "s": "EWG",
 "t": "etf",
+"i": [
+"eu"
+],
 "n": "iShares MSCI Germany ETF"
+},
+{
+"s": "EWI",
+"t": "etf",
+"i": [
+"eu"
+],
+"n": "iShares MSCI Italy ETF"
 },
 {
 "s": "EWJ",
 "t": "etf",
 "n": "iShares MSCI Japan ETF"
+},
+{
+"s": "EWL",
+"t": "etf",
+"i": [
+"eu"
+],
+"n": "iShares MSCI Switzerland ETF"
+},
+{
+"s": "EWN",
+"t": "etf",
+"i": [
+"eu"
+],
+"n": "iShares MSCI Netherlands ETF"
+},
+{
+"s": "EWP",
+"t": "etf",
+"i": [
+"eu"
+],
+"n": "iShares MSCI Spain ETF"
+},
+{
+"s": "EWQ",
+"t": "etf",
+"i": [
+"eu"
+],
+"n": "iShares MSCI France ETF"
 },
 {
 "s": "EWT",
@@ -2400,6 +2678,9 @@
 {
 "s": "EWU",
 "t": "etf",
+"i": [
+"eu"
+],
 "n": "iShares MSCI United Kingdom ETF"
 },
 {
@@ -2467,6 +2748,22 @@
 "i": [
 "sp"
 ]
+},
+{
+"s": "EXSA.DE",
+"t": "etf",
+"i": [
+"eu"
+],
+"n": "iShares STOXX Europe 600 UCITS ETF (DE) EUR (Dist)"
+},
+{
+"s": "EXW1.DE",
+"t": "etf",
+"i": [
+"eu"
+],
+"n": "iShares Core EURO STOXX 50 UCITS ETF (DE)"
 },
 {
 "s": "EZU",
@@ -2562,11 +2859,11 @@
 },
 {
 "s": "FEMSAUBD.MX",
-"n": "FEMSA",
 "t": "accion",
 "i": [
 "mx"
-]
+],
+"n": "FEMSA"
 },
 {
 "s": "FER",
@@ -2585,6 +2882,14 @@
 "i": [
 "sp"
 ]
+},
+{
+"s": "FEZ",
+"t": "etf",
+"i": [
+"eu"
+],
+"n": "State Street SPDR EURO STOXX 50 ETF"
 },
 {
 "s": "FFIV",
@@ -2655,6 +2960,14 @@
 "i": [
 "sp"
 ]
+},
+{
+"s": "FLCH",
+"t": "etf",
+"i": [
+"cn"
+],
+"n": "Franklin FTSE China ETF"
 },
 {
 "s": "FLEX",
@@ -2736,17 +3049,28 @@
 ]
 },
 {
+"s": "FXE",
+"t": "etf",
+"i": [
+"eu"
+],
+"n": "Invesco CurrencyShares Euro Currency Trust"
+},
+{
 "s": "FXI",
 "t": "etf",
+"i": [
+"cn"
+],
 "n": "iShares China Large-Cap ETF"
 },
 {
 "s": "GAPB.MX",
-"n": "Grupo Aeroportuario del Pacífico, S.A.B. de C.V.",
 "t": "accion",
 "i": [
 "mx"
-]
+],
+"n": "Grupo Aeroportuario del Pacífico, S.A.B. de C.V."
 },
 {
 "s": "GBTC",
@@ -2755,8 +3079,8 @@
 },
 {
 "s": "GC=F",
-"n": "Oro (onza)",
-"t": "indice"
+"t": "indice",
+"n": "Oro (onza)"
 },
 {
 "s": "GD",
@@ -2800,11 +3124,11 @@
 },
 {
 "s": "GEB.CL",
-"n": "Grupo Energía Bogotá S.A. E.S.P.",
 "t": "accion",
 "i": [
 "co"
-]
+],
+"n": "Grupo Energía Bogotá S.A. E.S.P."
 },
 {
 "s": "GEHC",
@@ -2839,11 +3163,11 @@
 },
 {
 "s": "GFNORTEO.MX",
-"n": "Grupo Financiero Banorte",
 "t": "accion",
 "i": [
 "mx"
-]
+],
+"n": "Grupo Financiero Banorte"
 },
 {
 "s": "GGAL",
@@ -2932,11 +3256,11 @@
 },
 {
 "s": "GMEXICOB.MX",
-"n": "Grupo México",
 "t": "accion",
 "i": [
 "mx"
-]
+],
+"n": "Grupo México"
 },
 {
 "s": "GNRC",
@@ -3015,11 +3339,11 @@
 },
 {
 "s": "GRUPOSURA.CL",
-"n": "Grupo de Inversiones Suramericana S.A.",
 "t": "accion",
 "i": [
 "co"
-]
+],
+"n": "Grupo de Inversiones Suramericana S.A."
 },
 {
 "s": "GS",
@@ -3040,6 +3364,14 @@
 "i": [
 "sp"
 ]
+},
+{
+"s": "GXC",
+"t": "etf",
+"i": [
+"cn"
+],
+"n": "State Street SPDR S&P China ETF"
 },
 {
 "s": "HACK",
@@ -3105,6 +3437,14 @@
 "s": "HDV",
 "t": "etf",
 "n": "iShares Core High Dividend ETF"
+},
+{
+"s": "HEDJ",
+"t": "etf",
+"i": [
+"eu"
+],
+"n": "WisdomTree Europe Hedged Equity Fund"
 },
 {
 "s": "HIG",
@@ -3199,6 +3539,22 @@
 ]
 },
 {
+"s": "HSBA.L",
+"t": "accion",
+"i": [
+"eu"
+],
+"n": "HSBC Holdings plc"
+},
+{
+"s": "HSBC",
+"t": "accion",
+"i": [
+"eu"
+],
+"n": "HSBC Holdings plc"
+},
+{
 "s": "HSIC",
 "n": "Henry Schein",
 "t": "accion",
@@ -3227,6 +3583,14 @@
 "i": [
 "sp"
 ]
+},
+{
+"s": "HTHT",
+"t": "accion",
+"i": [
+"cn"
+],
+"n": "H World Group Limited"
 },
 {
 "s": "HUBB",
@@ -3275,11 +3639,11 @@
 },
 {
 "s": "IBE.MC",
-"n": "Iberdrola",
 "t": "accion",
 "i": [
 "eu"
-]
+],
+"n": "Iberdrola"
 },
 {
 "s": "IBIT",
@@ -3323,11 +3687,11 @@
 },
 {
 "s": "ICOLCAP.CL",
-"n": "iShares MSCI COLCAP",
 "t": "etf",
 "i": [
 "co"
-]
+],
+"n": "iShares MSCI COLCAP"
 },
 {
 "s": "ICP-USD",
@@ -3359,6 +3723,14 @@
 "s": "IEMG",
 "t": "etf",
 "n": "iShares Core MSCI Emerging Markets ETF"
+},
+{
+"s": "IEUR",
+"t": "etf",
+"i": [
+"eu"
+],
+"n": "iShares Core MSCI Europe ETF"
 },
 {
 "s": "IEX",
@@ -3419,6 +3791,14 @@
 ]
 },
 {
+"s": "IMEU.AS",
+"t": "etf",
+"i": [
+"eu"
+],
+"n": "iShares Core MSCI Europe UCITS ETF EUR (Dist)"
+},
+{
 "s": "INCY",
 "n": "Incyte",
 "t": "accion",
@@ -3432,6 +3812,14 @@
 "s": "INDA",
 "t": "etf",
 "n": "iShares MSCI India ETF"
+},
+{
+"s": "INGA.AS",
+"t": "accion",
+"i": [
+"eu"
+],
+"n": "ING Groep N.V."
 },
 {
 "s": "INTC",
@@ -3515,19 +3903,27 @@
 },
 {
 "s": "IS3N.DE",
-"n": "iShares Core MSCI EM IMI UCITS (Acc)",
 "t": "etf",
 "i": [
 "eu"
-]
+],
+"n": "iShares Core MSCI EM IMI UCITS (Acc)"
 },
 {
 "s": "ISA.CL",
-"n": "Interconexión Eléctrica S.A. E.S.P.",
 "t": "accion",
 "i": [
 "co"
-]
+],
+"n": "Interconexión Eléctrica S.A. E.S.P."
+},
+{
+"s": "ISP.MI",
+"t": "accion",
+"i": [
+"eu"
+],
+"n": "Intesa Sanpaolo S.p.A."
 },
 {
 "s": "ISRG",
@@ -3585,19 +3981,19 @@
 },
 {
 "s": "ITX.MC",
-"n": "Inditex",
 "t": "accion",
 "i": [
 "eu"
-]
+],
+"n": "Inditex"
 },
 {
 "s": "IUSQ.DE",
-"n": "iShares MSCI ACWI UCITS (Acc)",
 "t": "etf",
 "i": [
 "eu"
-]
+],
+"n": "iShares MSCI ACWI UCITS (Acc)"
 },
 {
 "s": "IVE",
@@ -3611,11 +4007,11 @@
 },
 {
 "s": "IVVPESO.MX",
-"n": "iShares S&P 500 Peso Hedged TRAC",
 "t": "accion",
 "i": [
 "mx"
-]
+],
+"n": "iShares S&P 500 Peso Hedged TRAC"
 },
 {
 "s": "IVW",
@@ -3644,19 +4040,19 @@
 },
 {
 "s": "IWDA.AS",
-"n": "iShares Core MSCI World UCITS (Acc)",
 "t": "etf",
 "i": [
 "eu"
-]
+],
+"n": "iShares Core MSCI World UCITS (Acc)"
 },
 {
 "s": "IWDA.L",
-"n": "iShares Core MSCI World UCITS (Acc)",
 "t": "etf",
 "i": [
 "eu"
-]
+],
+"n": "iShares Core MSCI World UCITS (Acc)"
 },
 {
 "s": "IWF",
@@ -3724,6 +4120,14 @@
 ]
 },
 {
+"s": "JD",
+"t": "accion",
+"i": [
+"cn"
+],
+"n": "JD.com, Inc."
+},
+{
 "s": "JEPI",
 "t": "etf",
 "n": "JPMorgan Equity Premium Income ETF"
@@ -3772,6 +4176,14 @@
 "i": [
 "sp"
 ]
+},
+{
+"s": "KBA",
+"t": "etf",
+"i": [
+"cn"
+],
+"n": "KraneShares Bosera MSCI China A 50 Connect Index ETF"
 },
 {
 "s": "KBE",
@@ -3890,11 +4302,11 @@
 },
 {
 "s": "KOFUBL.MX",
-"n": "Coca-Cola FEMSA",
 "t": "accion",
 "i": [
 "mx"
-]
+],
+"n": "Coca-Cola FEMSA"
 },
 {
 "s": "KR",
@@ -3914,6 +4326,9 @@
 {
 "s": "KWEB",
 "t": "etf",
+"i": [
+"cn"
+],
 "n": "KraneShares CSI China Internet ETF"
 },
 {
@@ -3965,6 +4380,14 @@
 "i": [
 "sp"
 ]
+},
+{
+"s": "LI",
+"t": "accion",
+"i": [
+"cn"
+],
+"n": "Li Auto Inc."
 },
 {
 "s": "LII",
@@ -4177,6 +4600,22 @@
 ]
 },
 {
+"s": "MBG.DE",
+"t": "accion",
+"i": [
+"eu"
+],
+"n": "Mercedes-Benz Group AG"
+},
+{
+"s": "MC.PA",
+"t": "accion",
+"i": [
+"eu"
+],
+"n": "LVMH Moët Hennessy - Louis Vuitton, Société Européenne"
+},
+{
 "s": "MCD",
 "n": "McDonald's",
 "t": "accion",
@@ -4189,6 +4628,9 @@
 {
 "s": "MCHI",
 "t": "etf",
+"i": [
+"cn"
+],
 "n": "iShares MSCI China ETF"
 },
 {
@@ -4277,6 +4719,14 @@
 "ndx",
 "sp"
 ]
+},
+{
+"s": "MEUD.PA",
+"t": "etf",
+"i": [
+"eu"
+],
+"n": "Amundi Core Stoxx Europe 600 UCITS ETF Acc"
 },
 {
 "s": "MGK",
@@ -4509,11 +4959,11 @@
 },
 {
 "s": "NAFTRAC.MX",
-"n": "iShares NAFTRAC (IPC México)",
 "t": "accion",
 "i": [
 "mx"
-]
+],
+"n": "iShares NAFTRAC (IPC México)"
 },
 {
 "s": "NBIS",
@@ -4579,6 +5029,14 @@
 ]
 },
 {
+"s": "NESN.SW",
+"t": "accion",
+"i": [
+"eu"
+],
+"n": "Nestlé S.A."
+},
+{
 "s": "NFLX",
 "n": "Netflix",
 "t": "accion",
@@ -4598,6 +5056,14 @@
 "i": [
 "sp"
 ]
+},
+{
+"s": "NIO",
+"t": "accion",
+"i": [
+"cn"
+],
+"n": "NIO Inc."
 },
 {
 "s": "NKE",
@@ -4623,6 +5089,14 @@
 "i": [
 "sp"
 ]
+},
+{
+"s": "NOVN.SW",
+"t": "accion",
+"i": [
+"eu"
+],
+"n": "Novartis AG"
 },
 {
 "s": "NOW",
@@ -4665,6 +5139,14 @@
 ]
 },
 {
+"s": "NTES",
+"t": "accion",
+"i": [
+"cn"
+],
+"n": "NetEase, Inc."
+},
+{
 "s": "NTRS",
 "n": "Northern Trust",
 "t": "accion",
@@ -4694,11 +5176,11 @@
 },
 {
 "s": "NUTRESA.CL",
-"n": "Grupo Nutresa S. A.",
 "t": "accion",
 "i": [
 "co"
-]
+],
+"n": "Grupo Nutresa S. A."
 },
 {
 "s": "NVDA",
@@ -4710,6 +5192,14 @@
 "ndx",
 "sp"
 ]
+},
+{
+"s": "NVO",
+"t": "accion",
+"i": [
+"eu"
+],
+"n": "Novo Nordisk A/S"
 },
 {
 "s": "NVR",
@@ -4827,12 +5317,20 @@
 "n": "Optimism USD"
 },
 {
+"s": "OR.PA",
+"t": "accion",
+"i": [
+"eu"
+],
+"n": "L'Oréal S.A."
+},
+{
 "s": "ORBIA.MX",
-"n": "Orbia Advance Corporation, S.A.B. de C.V.",
 "t": "accion",
 "i": [
 "mx"
-]
+],
+"n": "Orbia Advance Corporation, S.A.B. de C.V."
 },
 {
 "s": "ORCL",
@@ -4983,6 +5481,7 @@
 "n": "PDD Holdings Inc.",
 "t": "accion",
 "i": [
+"cn",
 "ndx"
 ]
 },
@@ -5014,19 +5513,19 @@
 },
 {
 "s": "PFAVAL.CL",
-"n": "Grupo Aval Acciones y Valores S.A.",
 "t": "accion",
 "i": [
 "co"
-]
+],
+"n": "Grupo Aval Acciones y Valores S.A."
 },
 {
 "s": "PFCIBEST.CL",
-"n": "Grupo Cibest (Bancolombia) preferencial",
 "t": "accion",
 "i": [
 "co"
-]
+],
+"n": "Grupo Cibest (Bancolombia) preferencial"
 },
 {
 "s": "PFE",
@@ -5205,6 +5704,14 @@
 ]
 },
 {
+"s": "PRX.AS",
+"t": "accion",
+"i": [
+"eu"
+],
+"n": "Prosus N.V."
+},
+{
 "s": "PSA",
 "n": "Public Storage",
 "t": "accion",
@@ -5295,6 +5802,14 @@
 "s": "QYLD",
 "t": "etf",
 "n": "Global X NASDAQ 100 Covered Call ETF"
+},
+{
+"s": "RACE.MI",
+"t": "accion",
+"i": [
+"eu"
+],
+"n": "Ferrari N.V."
 },
 {
 "s": "RCL",
@@ -5396,6 +5911,14 @@
 ]
 },
 {
+"s": "RMS.PA",
+"t": "accion",
+"i": [
+"eu"
+],
+"n": "Hermès International Société en commandite par actions"
+},
+{
 "s": "ROBO",
 "t": "etf",
 "n": "Robo Global Robotics and Automation Index ETF"
@@ -5479,11 +6002,35 @@
 },
 {
 "s": "SAN.MC",
-"n": "Banco Santander",
 "t": "accion",
 "i": [
 "eu"
-]
+],
+"n": "Banco Santander"
+},
+{
+"s": "SAN.PA",
+"t": "accion",
+"i": [
+"eu"
+],
+"n": "Sanofi"
+},
+{
+"s": "SAP",
+"t": "accion",
+"i": [
+"eu"
+],
+"n": "SAP SE"
+},
+{
+"s": "SAP.DE",
+"t": "accion",
+"i": [
+"eu"
+],
+"n": "SAP SE"
 },
 {
 "s": "SBAC",
@@ -5578,6 +6125,22 @@
 "n": "iShares 0-3 Month Treasury Bond ETF"
 },
 {
+"s": "SHEL",
+"t": "accion",
+"i": [
+"eu"
+],
+"n": "Shell plc"
+},
+{
+"s": "SHEL.L",
+"t": "accion",
+"i": [
+"eu"
+],
+"n": "Shell plc"
+},
+{
 "s": "SHIB-USD",
 "t": "cripto",
 "n": "Shiba Inu USD"
@@ -5612,8 +6175,8 @@
 },
 {
 "s": "SI=F",
-"n": "Plata (onza)",
-"t": "indice"
+"t": "indice",
+"n": "Plata (onza)"
 },
 {
 "s": "SID",
@@ -5622,6 +6185,14 @@
 "latam"
 ],
 "n": "Companhia Siderúrgica Nacional"
+},
+{
+"s": "SIE.DE",
+"t": "accion",
+"i": [
+"eu"
+],
+"n": "Siemens Aktiengesellschaft"
 },
 {
 "s": "SIM",
@@ -5675,6 +6246,14 @@
 "i": [
 "sp"
 ]
+},
+{
+"s": "SMEA.L",
+"t": "etf",
+"i": [
+"eu"
+],
+"n": "iShares Core MSCI Europe UCITS ETF EUR (Acc)"
 },
 {
 "s": "SMH",
@@ -5818,11 +6397,11 @@
 },
 {
 "s": "SPPW.DE",
-"n": "SPDR MSCI World UCITS (Acc)",
 "t": "etf",
 "i": [
 "eu"
-]
+],
+"n": "SPDR MSCI World UCITS (Acc)"
 },
 {
 "s": "SPXL",
@@ -5937,6 +6516,14 @@
 ]
 },
 {
+"s": "SU.PA",
+"t": "accion",
+"i": [
+"eu"
+],
+"n": "Schneider Electric S.E."
+},
+{
 "s": "SUI20947-USD",
 "t": "cripto",
 "n": "Sui USD"
@@ -5969,11 +6556,11 @@
 },
 {
 "s": "SWDA.L",
-"n": "iShares Core MSCI World UCITS (Acc, Londres)",
 "t": "etf",
 "i": [
 "eu"
-]
+],
+"n": "iShares Core MSCI World UCITS (Acc, Londres)"
 },
 {
 "s": "SWK",
@@ -5997,19 +6584,27 @@
 },
 {
 "s": "SXR8.DE",
-"n": "iShares Core S&P 500 UCITS (Acc)",
 "t": "etf",
 "i": [
 "eu"
-]
+],
+"n": "iShares Core S&P 500 UCITS (Acc)"
+},
+{
+"s": "SXRT.DE",
+"t": "etf",
+"i": [
+"eu"
+],
+"n": "iShares VII PLC - iShares Core EURO STOXX 50 ETF EUR Acc"
 },
 {
 "s": "SXRV.DE",
-"n": "iShares Nasdaq 100 UCITS (Acc)",
 "t": "etf",
 "i": [
 "eu"
-]
+],
+"n": "iShares Nasdaq 100 UCITS (Acc)"
 },
 {
 "s": "SYF",
@@ -6055,6 +6650,22 @@
 "s": "TAN",
 "t": "etf",
 "n": "Invesco Solar ETF"
+},
+{
+"s": "TCEHY",
+"t": "accion",
+"i": [
+"cn"
+],
+"n": "Tencent Holdings Limited"
+},
+{
+"s": "TCOM",
+"t": "accion",
+"i": [
+"cn"
+],
+"n": "Trip.com Group Limited"
 },
 {
 "s": "TDG",
@@ -6176,16 +6787,24 @@
 },
 {
 "s": "TLEVISACPO.MX",
-"n": "Televisa",
 "t": "accion",
 "i": [
 "mx"
-]
+],
+"n": "Televisa"
 },
 {
 "s": "TLT",
 "t": "etf",
 "n": "iShares 20+ Year Treasury Bond ETF"
+},
+{
+"s": "TME",
+"t": "accion",
+"i": [
+"cn"
+],
+"n": "Tencent Music Entertainment Group"
 },
 {
 "s": "TMO",
@@ -6343,6 +6962,22 @@
 ]
 },
 {
+"s": "TTE",
+"t": "accion",
+"i": [
+"eu"
+],
+"n": "TotalEnergies SE"
+},
+{
+"s": "TTE.PA",
+"t": "accion",
+"i": [
+"eu"
+],
+"n": "TotalEnergies SE"
+},
+{
 "s": "TTWO",
 "n": "Take-Two Interactive",
 "t": "accion",
@@ -6431,6 +7066,22 @@
 ]
 },
 {
+"s": "UBSG.SW",
+"t": "accion",
+"i": [
+"eu"
+],
+"n": "UBS Group AG"
+},
+{
+"s": "UCG.MI",
+"t": "accion",
+"i": [
+"eu"
+],
+"n": "UniCredit S.p.A."
+},
+{
 "s": "UDR",
 "n": "UDR, Inc.",
 "t": "accion",
@@ -6459,6 +7110,14 @@
 ]
 },
 {
+"s": "UL",
+"t": "accion",
+"i": [
+"eu"
+],
+"n": "Unilever PLC"
+},
+{
 "s": "ULTA",
 "n": "Ulta Beauty",
 "t": "accion",
@@ -6467,6 +7126,14 @@
 "i": [
 "sp"
 ]
+},
+{
+"s": "ULVR.L",
+"t": "accion",
+"i": [
+"eu"
+],
+"n": "Unilever PLC"
 },
 {
 "s": "UNG",
@@ -6627,6 +7294,14 @@
 "n": "VeChain USD"
 },
 {
+"s": "VEUR.AS",
+"t": "etf",
+"i": [
+"eu"
+],
+"n": "Vanguard FTSE Developed Europe UCITS ETF"
+},
+{
 "s": "VFH",
 "t": "etf",
 "n": "Vanguard Financials Index Fund ETF Shares"
@@ -6660,6 +7335,14 @@
 "s": "VIG",
 "t": "etf",
 "n": "Vanguard Dividend Appreciation Index Fund ETF Shares"
+},
+{
+"s": "VIPS",
+"t": "accion",
+"i": [
+"cn"
+],
+"n": "Vipshop Holdings Limited"
 },
 {
 "s": "VIST",
@@ -6856,11 +7539,11 @@
 },
 {
 "s": "VUAA.DE",
-"n": "Vanguard S&P 500 UCITS (Acc)",
 "t": "etf",
 "i": [
 "eu"
-]
+],
+"n": "Vanguard S&P 500 UCITS (Acc)"
 },
 {
 "s": "VUG",
@@ -6869,19 +7552,19 @@
 },
 {
 "s": "VUSA.DE",
-"n": "Vanguard S&P 500 UCITS",
 "t": "etf",
 "i": [
 "eu"
-]
+],
+"n": "Vanguard S&P 500 UCITS"
 },
 {
 "s": "VUSA.L",
-"n": "Vanguard S&P 500 UCITS",
 "t": "etf",
 "i": [
 "eu"
-]
+],
+"n": "Vanguard S&P 500 UCITS"
 },
 {
 "s": "VV",
@@ -6890,11 +7573,11 @@
 },
 {
 "s": "VWCE.DE",
-"n": "Vanguard FTSE All-World UCITS (Acc)",
 "t": "etf",
 "i": [
 "eu"
-]
+],
+"n": "Vanguard FTSE All-World UCITS (Acc)"
 },
 {
 "s": "VWO",
@@ -6903,11 +7586,11 @@
 },
 {
 "s": "VWRL.L",
-"n": "Vanguard FTSE All-World UCITS",
 "t": "etf",
 "i": [
 "eu"
-]
+],
+"n": "Vanguard FTSE All-World UCITS"
 },
 {
 "s": "VXUS",
@@ -6951,11 +7634,11 @@
 },
 {
 "s": "WALMEX.MX",
-"n": "Walmart de México (Walmex)",
 "t": "accion",
 "i": [
 "mx"
-]
+],
+"n": "Walmart de México (Walmex)"
 },
 {
 "s": "WAT",
@@ -7122,11 +7805,11 @@
 },
 {
 "s": "XDWD.DE",
-"n": "Xtrackers MSCI World UCITS (Acc)",
 "t": "etf",
 "i": [
 "eu"
-]
+],
+"n": "Xtrackers MSCI World UCITS (Acc)"
 },
 {
 "s": "XEL",
@@ -7143,6 +7826,14 @@
 "s": "XHB",
 "t": "etf",
 "n": "State Street SPDR S&P Homebuilders ETF"
+},
+{
+"s": "XIACY",
+"t": "accion",
+"i": [
+"cn"
+],
+"n": "Xiaomi Corporation"
 },
 {
 "s": "XLB",
@@ -7223,6 +7914,14 @@
 "n": "XP Inc."
 },
 {
+"s": "XPEV",
+"t": "accion",
+"i": [
+"cn"
+],
+"n": "XPeng Inc."
+},
+{
 "s": "XRP-USD",
 "t": "cripto",
 "n": "XRP USD"
@@ -7276,6 +7975,14 @@
 ]
 },
 {
+"s": "YUMC",
+"t": "accion",
+"i": [
+"cn"
+],
+"n": "Yum China Holdings, Inc."
+},
+{
 "s": "ZBH",
 "n": "Zimmer Biomet",
 "t": "accion",
@@ -7294,6 +8001,14 @@
 "i": [
 "sp"
 ]
+},
+{
+"s": "ZTO",
+"t": "accion",
+"i": [
+"cn"
+],
+"n": "ZTO Express (Cayman) Inc."
 },
 {
 "s": "ZTS",

@@ -74,15 +74,18 @@ const PyMkt=(()=>{
     if(td&&n.mins>=570&&n.mins<closeAt)k="open";else if(td&&n.mins>=240&&n.mins<570)k="pre";else if(td&&n.mins>=closeAt&&n.mins<1200)k="post";
     let toOpen=0;if(k!=="open"){if(td&&n.mins<570)toOpen=570-n.mins;else{toOpen=1440-n.mins+570;let d=nextYmd(n.ymd);while(!tradeDay(d)){toOpen+=1440;d=nextYmd(d)}}}
     return{k,ymd:n.ymd,toOpen,toClose:k==="open"?closeAt-n.mins:0}}
-  const kind=s=>/-USD$/.test(s)?"24h":/=X$/.test(s)?"fx":METAL[s]?kind(fuenteMetal(s)?.[0]||METAL[s][1][0]):/=F$/.test(s)?"fut":/* el metal físico tiene el horario de su fuente (GLD: Nueva York) *//^\^/.test(s)?"idx":EU.test(s)?"eu":"us";
+  const kind=s=>/-USD$/.test(s)?"24h":/=X$/.test(s)?"fx":METAL[s]?kind(fuenteMetal(s)?.[0]||METAL[s][1][0]):/=F$/.test(s)?"fut":/* el metal físico tiene el horario de su fuente (GLD: Nueva York) *//^\^/.test(s)?"idx":EU.test(s)?"eu":/\.HK$/.test(s)?"hk":"us";
   /* Futuros (petróleo, índices…): de domingo 18:00 a viernes 17:00 de Nueva York, con pausa diaria de 17:00 a 18:00. */
   function fut(now){const n=ny(now);if(n.dow===6)return"closed";if(n.dow===0)return n.mins>=1080?"open":"closed";if(n.dow===5&&n.mins>=1020)return"closed";return n.mins>=1020&&n.mins<1080?"closed":"open"}
   /* Estado de UN símbolo: cripto 24 h; monedas de lunes a viernes; futuros casi 23 h; el resto, el horario de Nueva York
      (y "Sesión nocturna" solo si hay un precio nocturno reciente de la fuente). */
   /* Bolsas europeas (Londres, Xetra, Ámsterdam, Madrid, París): de lunes a viernes, 8:00–16:30 de Londres (9:00–17:30 en el continente). */
+  /* Bolsa de Hong Kong: de lunes a viernes, 9:30–12:00 y 13:00–16:00 de Hong Kong. */
+  function hk(now){const p={};new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Hong_Kong",hour:"2-digit",minute:"2-digit",hourCycle:"h23",weekday:"short"}).formatToParts(new Date(now)).forEach(x=>p[x.type]=x.value);
+    const m=(+p.hour%24)*60+ +p.minute;return/Sat|Sun/.test(p.weekday)?"closed":(m>=570&&m<720)||(m>=780&&m<960)?"open":"closed"}
   function eu(now){const p={};new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/London",hour:"2-digit",minute:"2-digit",hourCycle:"h23",weekday:"short"}).formatToParts(new Date(now)).forEach(x=>p[x.type]=x.value);
     const m=(+p.hour%24)*60+ +p.minute;return/Sat|Sun/.test(p.weekday)?"closed":m>=480&&m<990?"open":"closed"}
-  function estado(s,now){now=now||Date.now();const k=kind(s);if(k==="24h")return"24h";if(k==="eu")return eu(now);if(k==="fx"){const d=ny(now).dow;return d===0||d===6?"closed":"open"}
+  function estado(s,now){now=now||Date.now();const k=kind(s);if(k==="24h")return"24h";if(k==="eu")return eu(now);if(k==="hk")return hk(now);if(k==="fx"){const d=ny(now).dow;return d===0||d===6?"closed":"open"}
     if(k==="fut")return fut(now);const m=us(now).k;
     /* Índices (^VIX…): algunos cotizan en horario extendido (Cboe desde las 3:00); si el dato es de hace menos de 30 min, está abierto */
     if(k==="idx"){const p=D.precios[s];return p&&m!=="open"&&now-(p.t||0)*1e3<30*6e4&&tradeDay(ny(now).ymd)?"open":m==="open"?"open":"closed"}if(m==="closed"&&ext(s,now)?.k==="night")return"night";return m}
@@ -110,7 +113,7 @@ const PyMkt=(()=>{
     if(day(ms)===day(now))return t("t.today",{h});if(day(ms)===day(now-DAY))return t("t.yday",{h});
     return new Date(ms).toLocaleDateString(loc(),{weekday:"short",day:"numeric",month:"short"})+" "+h}
   /* ¿Cuánto puede tener un dato antes de ser "viejo" con el mercado abierto? (el bot pasa cada 5 min; Yahoo va ~15 min atrás en algunas bolsas) */
-  const VIEJO={us:25,idx:40,fut:40,"24h":30,fx:90,eu:40};
+  const VIEJO={us:25,idx:40,fut:40,"24h":30,fx:90,eu:40,hk:40};
   /* Línea corta para debajo del precio: estado del símbolo + de cuándo es el precio. {txt, viejo, k} */
   function cuando(s,now){now=now||Date.now();const p=D.precios[s];if(!p)return null;const k=estado(s,now),ms=(p.t||0)*1e3;
     if(p.live)return{k,txt:etiqueta(k)+" · "+t("px.live2"),viejo:false};
